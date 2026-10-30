@@ -27,6 +27,19 @@ def write(name, payload, sources=None):
     return doc
 
 
+def write_private(name, payload):
+    """Per-user data (portfolios, reviews). Lives in private/, which git ignores and
+    the workflow never publishes. In production use a database with access control."""
+    d = path("private")
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, name + ".json")
+    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump({"generated_at": now_iso(), "data": payload}, f, ensure_ascii=False, default=str)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, p)
+
+
 def read(name, default=None):
     p = path("output", name + ".json")
     if not os.path.exists(p):

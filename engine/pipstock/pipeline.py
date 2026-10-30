@@ -261,7 +261,7 @@ def job_portfolio_reviews(companies):
         r = portfolio.review(u["holdings"], companies, u.get("profile", "balanced"), u.get("limits"), u.get("fee_pct", 0.4))
         r["text"] = reports.portfolio_text(r)
         res[os.path.basename(f)[:-5]] = r
-    store.write("portfolio_reviews", res, ["Pipstock rules engine"])
+    store.write_private("portfolio_reviews", res)  # personal data: never in output/
     _ok("portfolio", users=len(res))
     return res
 
@@ -357,6 +357,6 @@ def run_all():
     safe("us", job_us, st)
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "portfolio_reviews", "brief", "status"],
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

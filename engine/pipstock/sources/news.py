@@ -17,8 +17,17 @@ TAG = re.compile(r"<[^>]+>")
 WS = re.compile(r"\s+")
 
 
+CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
 def clean(s, n=300):
-    s = WS.sub(" ", html.unescape(TAG.sub(" ", s or ""))).strip()
+    """Plain text only: decode entities first, then strip tags (twice, for double-encoded
+    input), drop control characters, and neutralise any remaining angle brackets."""
+    s = html.unescape(s or "")
+    s = TAG.sub(" ", s)
+    s = TAG.sub(" ", html.unescape(s))
+    s = CTRL.sub("", s).replace("<", "‹").replace(">", "›")
+    s = WS.sub(" ", s).strip()
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
@@ -37,8 +46,17 @@ def _when(s):
     return int(d.timestamp())
 
 
+def safe_link(u):
+    """Only plain web links; anything else (javascript:, data:, file:) is dropped."""
+    u = (u or "").strip()
+    return u if re.match(r"^https?://[^\s<>\"']+$", u) else ""
+
+
 def parse_feed(xml_text, feed):
     items = []
+    head = (xml_text or "")[:4096].upper()
+    if "<!DOCTYPE" in head or "<!ENTITY" in (xml_text or "").upper():
+        return items  # no feed needs a DTD; refusing it blocks entity-expansion attacks
     try:
         root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
     except ET.ParseError:
@@ -54,6 +72,8 @@ def parse_feed(xml_text, feed):
                       "link": link.get("href") if link is not None else "",
                       "ts": _when(it.findtext("a:updated", namespaces=ns) or it.findtext("a:published", namespaces=ns)),
                       "summary": clean(it.findtext("a:summary", namespaces=ns))})
+    for x in items:
+        x["link"] = safe_link(x["link"])
     for x in items:
         x.update({"source": feed["name"], "source_id": feed["id"], "weight": feed["weight"], "lang": feed["lang"], "markets": feed["markets"]})
     return [x for x in items if x["title"] and x["link"]]

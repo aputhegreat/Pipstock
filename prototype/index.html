@@ -449,7 +449,7 @@ body.focus .top .menu-btn{display:none}
 <nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
 <div id="modalRoot"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';s.integrity='sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP';s.crossOrigin='anonymous';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
 <script>
 /* ---------- state ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('ps_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps_'+k,JSON.stringify(v))}catch(e){}}};
@@ -1194,7 +1194,7 @@ V.brokers=()=>`<div class="pagehead"><div><div class="eyebrow">Your choice sets 
 V.journal=()=>{const J=S.journal,t=J.filter(j=>j.r!=null),adh=J.filter(j=>j.rule).length/(J.length||1)*100,tot=t.reduce((a,j)=>a+j.r,0);
  const body=`<div class="g g4"><div class="card"><span class="eyebrow">Trades</span><span class="num" style="font-size:1.5rem">${J.length}</span></div><div class="card"><span class="eyebrow">Total</span><span class="num ${cls(tot)}" style="font-size:1.5rem">${f(tot,1)}R</span></div><div class="card"><span class="eyebrow">Rules followed</span><span class="num" style="font-size:1.5rem">${f(adh,0)}%</span></div><div class="card"><span class="eyebrow">Today's loss limit</span><span class="num" style="font-size:1.5rem">0.0% / 5%</span><span class="badge b-ok" style="align-self:start">OK to trade</span></div></div>
  <div class="card"><h2>Add a trade</h2><form id="jForm" class="form" novalidate><div class="field"><label for="j-sym">Instrument</label><select id="j-sym">${Object.values(INSTR).map(i=>`<option>${i.sym}</option>`).join('')}<option>DSE stock</option></select></div><div class="field"><label for="j-side">Side</label><select id="j-side"><option>BUY</option><option>SELL</option></select></div><div class="field"><label for="j-plan">Signal followed</label><select id="j-plan"><option>Own trade</option>${SIGNALS.map(s=>`<option>${s.id}</option>`).join('')}</select></div><div class="field"><label for="j-r">Result in R</label><input id="j-r" type="number" step="0.1" value="1"></div><div class="field"><label for="j-rule">Followed my rules?</label><select id="j-rule"><option value="1">Yes</option><option value="0">No</option></select></div><div class="field"><label for="j-note">Note</label><input id="j-note" placeholder="What happened"></div><div class="field" style="justify-content:flex-end"><button class="btn pri" type="submit">Save trade</button></div></form><button class="btn sm" data-mt5 style="align-self:start">Import MT5 history</button></div>
- <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Instrument</th><th>Side</th><th>Signal</th><th class="r">Result</th><th>Rules</th><th>Note</th></tr></thead><tbody>${J.map(j=>`<tr><td>${j.d}</td><td>${j.sym}</td><td><span class="dir ${j.side.toLowerCase()}">${j.side}</span></td><td>${j.plan}</td><td class="r num ${cls(j.r)}">${(j.r>0?'+':'')+f(j.r,1)}R</td><td>${j.rule?'<span class="badge b-ok">Followed</span>':'<span class="badge b-bad">Broken</span>'}</td><td>${esc(j.note)}</td></tr>`).join('')}</tbody></table></div>`;
+ <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Instrument</th><th>Side</th><th>Signal</th><th class="r">Result</th><th>Rules</th><th>Note</th></tr></thead><tbody>${J.map(j=>`<tr><td>${esc(j.d)}</td><td>${esc(j.sym)}</td><td><span class="dir ${j.side.toLowerCase()}">${j.side}</span></td><td>${esc(j.plan)}</td><td class="r num ${cls(j.r)}">${(j.r>0?'+':'')+f(j.r,1)}R</td><td>${j.rule?'<span class="badge b-ok">Followed</span>':'<span class="badge b-bad">Broken</span>'}</td><td>${esc(j.note)}</td></tr>`).join('')}</tbody></table></div>`;
  return `<div class="pagehead"><div><div class="eyebrow">Private to you</div><h1>${L('Trading journal','ট্রেডিং জার্নাল')}</h1><p>Record what you actually did. The tracker turns red when you reach the 5% daily or 10% weekly loss limit, or 3 losses in a row.</p></div><span class="sample">Example entries</span></div>${lockBox(body,'The journal is part of Premium')}`};
 
 V.learn=()=>`<div class="pagehead"><div><h1>${L('Learn','শিখুন')}</h1><p>Short lessons and a Bangla–English glossary.</p></div></div>
@@ -1222,6 +1222,7 @@ V.plans=()=>`<div class="pagehead"><div><h1>${L('Plans','প্ল্যান')
 
 V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্রোফাইল ও সেটিং')}</h1><p>${L('Choose your markets and appearance, and set the risk limits that drive the portfolio review and calculators.','মার্কেট, থিম ও ঝুঁকির সীমা ঠিক করুন।')}</p></div></div>
  ${marketsCard()}
+ <div class="card"><h2>${L('Your data on this device','এই ডিভাইসে আপনার ডাটা')}</h2><p class="note">${L('Your portfolio, journal, watchlist, alerts, drawings and settings are saved only in this browser. They are not sent to Pipstock in this prototype. Anyone using this browser can see them.','আপনার পোর্টফোলিও, জার্নাল, ওয়াচলিস্ট, অ্যালার্ট, ড্রয়িং ও সেটিং শুধু এই ব্রাউজারে সেভ থাকে; এই প্রোটোটাইপে কোথাও পাঠানো হয় না। এই ব্রাউজার যে ব্যবহার করবে সে দেখতে পাবে।')}</p><div class="row"><button class="btn" data-wipe>${L('Delete my data from this device','এই ডিভাইস থেকে আমার ডাটা মুছুন')}</button></div></div>
  <div class="card"><h2>${L('Appearance','চেহারা')}</h2><p class="note">${L('Light, dark, or follow your phone or computer setting automatically.','লাইট, ডার্ক, অথবা আপনার ফোন বা কম্পিউটারের সেটিং অনুযায়ী।')}</p><div class="seg theme-seg" role="group" aria-label="Theme">${['light','dark','system'].map(t=>`<button data-themeset="${t}" class="${S.theme===t?'on':''}" aria-pressed="${S.theme===t}">${L(THEME_LABEL[t][0],THEME_LABEL[t][1])}</button>`).join('')}</div></div>
  <form id="profForm" class="card" novalidate><div class="form">
   <div class="field"><label for="pr-name">Name</label><input id="pr-name" value="${esc(S.profile.name)}"></div>
@@ -1232,7 +1233,7 @@ V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্�
   <div class="field"><label for="pr-tg">Telegram alerts</label><select id="pr-tg"><option value="1" ${S.profile.tg?'selected':''}>On</option><option value="0" ${!S.profile.tg?'selected':''}>Off</option></select></div>
  </div><div class="row"><button class="btn pri" type="submit">Save profile</button><a class="btn" href="#brokers">Broker settings</a></div></form>
  <div class="card"><h2>Risk profile quiz</h2><p class="note">Five questions set your profile. Example question:</p><p><b>If your portfolio fell 20% in a month, what would you do?</b></p><div class="row"><button class="chip" data-quiz="careful">Sell to stop the loss</button><button class="chip" data-quiz="balanced">Wait and review</button><button class="chip" data-quiz="aggressive">Buy more</button></div></div>
- <div class="card"><h2>Watchlist</h2><div class="row">${S.watch.map(w=>`<span class="chip">${w}</span>`).join('')||'<span class="note">Nothing watched yet.</span>'}</div></div>`;
+ <div class="card"><h2>Watchlist</h2><div class="row">${S.watch.map(w=>`<span class="chip">${esc(w)}</span>`).join('')||'<span class="note">Nothing watched yet.</span>'}</div></div>`;
 
 V.notfound=()=>`<div class="card"><h1>Page not found</h1><p><a href="#home">Go to Home</a></p></div>`;
 
@@ -1554,7 +1555,7 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(t.id==='menuBtn'||d.menu!==undefined){document.body.classList.toggle('nav-open');return}
   if(t.id==='fsBtn'){setFocus(!document.body.classList.contains('focus'));return}
-  if(d.chartfs){const c=t.closest('.chart').cloneNode(true);c.querySelector('.chart-fs').remove();modal(`<div class="row between"><h2>${d.chartfs} · chart</h2><button class="btn sm" data-close>Close</button></div>${c.outerHTML}<p class="note">Rotate your phone for a wider chart.</p>`,'wide');return}
+  if(d.chartfs){const c=t.closest('.chart').cloneNode(true);c.querySelector('.chart-fs').remove();modal(`<div class="row between"><h2>${esc(d.chartfs)} · chart</h2><button class="btn sm" data-close>Close</button></div>${c.outerHTML}<p class="note">Rotate your phone for a wider chart.</p>`,'wide');return}
   if(d.lang){S.lang=d.lang;save();render(true);return}
   if(d.themeset){S.theme=d.themeset;save();applyTheme();render(true);toast(L(`Theme: ${THEME_LABEL[S.theme][0]}`,`থিম: ${THEME_LABEL[S.theme][1]}`));return}
   if(d.plan){S.plan=d.plan;save();render(true);toast(`Previewing as ${d.plan==='premium'?'Premium':'Free'} user`);return}
@@ -1570,6 +1571,8 @@ document.addEventListener('click',e=>{
   if(d.newstab){newsTab=d.newstab;document.querySelectorAll('#newsTabs button').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('#newsList').innerHTML=newsList();return}
   if(d.newssort){newsSort=d.newssort;document.querySelectorAll('[data-newssort]').forEach(b=>b.classList.toggle('on',b===t));$('#newsList').innerHTML=newsList();return}
   if(d.newsopen!==undefined){toast(L('In the full site this opens the original article on the publisher\'s website.','আসল সাইটে এটি প্রকাশকের ওয়েবসাইটে মূল খবর খুলবে।'));return}
+  if(d.wipe!==undefined){modal(`<h2>${L('Delete your data from this device?','এই ডিভাইস থেকে ডাটা মুছবেন?')}</h2><p>${L('This removes your portfolio, journal, watchlist, alerts, chart drawings and settings from this browser. It cannot be undone.','পোর্টফোলিও, জার্নাল, ওয়াচলিস্ট, অ্যালার্ট, ড্রয়িং ও সেটিং মুছে যাবে। ফেরত আনা যাবে না।')}</p><div class="row"><button class="btn pri" data-wipeyes>${L('Delete everything','সব মুছুন')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`);return}
+  if(d.wipeyes!==undefined){try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')).forEach(k=>localStorage.removeItem(k))}catch(e){}closeModal();toast(L('Your data was deleted from this device','ডাটা মুছে ফেলা হয়েছে'));setTimeout(()=>location.reload(),900);return}
   if(d.wlrm){S.watch=S.watch.filter(x=>x!==d.wlrm);if(S.alerts)delete S.alerts[d.wlrm];save();render(true);toast(L(`${d.wlrm} removed from watchlist`,`${d.wlrm} সরানো হয়েছে`));return}
   if(d.wlalert){wlAlertModal(d.wlalert);return}
   if(d.alclear){delete S.alerts[d.alclear];save();closeModal();render(true);toast(L('Alert removed','অ্যালার্ট মুছে দেওয়া হয়েছে'));return}
@@ -1606,7 +1609,7 @@ document.addEventListener('click',e=>{
   if(d.setplan){S.plan='free';save();render(true);toast('You are on the Free plan');return}
   if(d.checkout!==undefined){if(isPro())return;modal(`<h2>Start Premium</h2><p class="note">Prototype checkout. No payment is taken.</p><div class="g" style="gap:8px"><label class="sugg"><input type="radio" name="pay" checked> <span><b>SSLCommerz</b> — cards, bKash and other mobile banking (Bangladesh)</span></label><label class="sugg"><input type="radio" name="pay"> <span><b>International card</b> — via a merchant-of-record service</span></label><label class="sugg" style="opacity:.6"><input type="radio" name="pay" disabled> <span><b>Nagad</b> — coming later</span></label></div><div class="row"><button class="btn pri" data-pay>Continue to payment</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.pay!==undefined){S.plan='premium';save();closeModal();render(true);toast('Premium active (prototype). Ads removed.');return}
-  if(d.lesson){modal(`<h2>${d.lesson}</h2><p class="note">Lesson content goes here in the full build: a short article with diagrams, in Bangla and English.</p><button class="btn" data-close>Close</button>`);return}
+  if(d.lesson){modal(`<h2>${esc(d.lesson)}</h2><p class="note">Lesson content goes here in the full build: a short article with diagrams, in Bangla and English.</p><button class="btn" data-close>Close</button>`);return}
   if(d.quiz){S.profile.risk=d.quiz;save();toast(`Risk profile set to ${d.quiz}`);render(true);return}
   if(d.mt5!==undefined){toast('Prototype: upload an MT5 account history report (HTML or CSV)');return}
   if(t.closest('.sresults')&&t.tagName==='A'){$('#sres').hidden=true;$('#q').value=''}
@@ -1614,7 +1617,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.name&&t.name.startsWith('br-')){S.broker[t.name.slice(3)]=t.value;save();render(true);toast('Broker saved — fees and lot sizes updated');return}
-  if(t.id==='br-custom'){const b=BROKERS.dse.find(x=>x.id==='other-dse');b.fee=+t.value;S.broker.dse='other-dse';save();render(true);toast(`Using ${t.value}% commission`);return}
+  if(t.id==='br-custom'){const b=BROKERS.dse.find(x=>x.id==='other-dse');b.fee=Math.min(5,Math.max(0,+t.value||0));S.broker.dse='other-dse';save();render(true);toast(`Using ${b.fee}% commission`);return}
   if(t.id==='pf-file'&&t.files[0]){const r=new FileReader();r.onload=()=>importCsv(r.result);r.readAsText(t.files[0]);return}
   if(t.id==='pf-scan'&&t.files[0]){doScan();return}
   if(t.id==='c-inst'){const s=SIGNALS.find(x=>x.inst===t.value);if(s)applyPreset(s.id,true);else runCalc();return}
@@ -1660,6 +1663,10 @@ function search(q){const r=$('#sres');q=q.trim().toLowerCase();if(!q){r.hidden=t
   r.innerHTML=items.map(i=>`<a href="#${i[2]}"><b>${i[0]}</b><span class="note">${i[1]}</span></a>`).join('')||'<div class="note" style="padding:10px">No match</div>';r.hidden=false}
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sres').hidden=true},true);
 window.addEventListener('hashchange',()=>{if(S._preset&&route()==='calculator'){const p=S._preset;S._preset=null;setTimeout(()=>applyPreset(p),0)}});
+/* Values read back from browser storage are untrusted: keep only known symbols and real numbers. */
+S.portfolio=(Array.isArray(S.portfolio)?S.portfolio:[]).filter(h=>h&&CO[h.code]&&+h.qty>0&&+h.cost>0).map(h=>({code:h.code,qty:+h.qty,cost:+h.cost}));
+S.watch=(Array.isArray(S.watch)?S.watch:[]).filter(w=>typeof w==='string'&&wlItem(w));
+S.journal=(Array.isArray(S.journal)?S.journal:[]).filter(j=>j&&typeof j==='object').map(j=>({d:String(j.d||''),sym:String(j.sym||''),side:j.side==='SELL'?'SELL':'BUY',plan:String(j.plan||''),r:+j.r||0,rule:!!j.rule,note:String(j.note||'')}));
 applyTheme();
 render();
 </script>

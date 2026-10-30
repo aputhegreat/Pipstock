@@ -189,6 +189,43 @@ class Redaction(unittest.TestCase):
         self.assertTrue(http._allowed("https://api.twelvedata.com/time_series?symbol=EUR/USD"))
 
 
+class Security(unittest.TestCase):
+    def test_feed_text_is_plain(self):
+        from pipstock.sources.news import clean
+        for bad in ["<script>alert(1)</script>Gold up", "&lt;script&gt;alert(1)&lt;/script&gt;Gold up",
+                    "&amp;lt;img src=x onerror=alert(1)&amp;gt;Gold up"]:
+            out = clean(bad)
+            self.assertNotIn("<", out)
+            self.assertIn("Gold up", out)
+
+    def test_javascript_links_dropped(self):
+        from pipstock.sources.news import parse_feed
+        xml = '<rss><channel><item><title>A</title><link>javascript:alert(1)</link></item>' \
+              '<item><title>B</title><link>https://example.com/b</link></item></channel></rss>'
+        got = parse_feed(xml, {"name": "T", "id": "t", "weight": 1, "lang": "en", "markets": []})
+        self.assertEqual([x["title"] for x in got], ["B"])
+
+    def test_entity_expansion_refused(self):
+        from pipstock.sources.news import parse_feed
+        xml = '<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "aaaa"><!ENTITY b "&a;&a;&a;">]><rss><channel><item><title>&b;</title><link>https://x.y/1</link></item></channel></rss>'
+        self.assertEqual(parse_feed(xml, {"name": "T", "id": "t", "weight": 1, "lang": "en", "markets": []}), [])
+
+    def test_https_only(self):
+        from pipstock import http
+        os.environ["PIPSTOCK_OFFLINE"] = "0"
+        try:
+            with self.assertRaises(http.FetchError):
+                http.fetch("http://example.com/feed")
+        finally:
+            os.environ["PIPSTOCK_OFFLINE"] = "1"
+
+    def test_portfolio_reviews_stay_private(self):
+        from pipstock import pipeline, path
+        pipeline.job_portfolio_reviews({"GP": {"close": 238, "sector": "Telecom", "category": "A"}})
+        self.assertFalse(os.path.exists(path("output", "portfolio_reviews.json")))
+        self.assertTrue(os.path.exists(path("private", "portfolio_reviews.json")))
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

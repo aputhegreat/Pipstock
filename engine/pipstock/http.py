@@ -19,6 +19,7 @@ _cfg = load_config("sources")["http"]
 _last_hit = {}
 _robots = {}
 _fails = {}          # host -> consecutive failures in this run
+MAX_BYTES = 40 * 1024 * 1024  # largest response we accept (SEC company facts are the biggest, a few MB)
 DEAD_AFTER = 2       # after this many, skip the host for the rest of the run
 
 
@@ -87,6 +88,8 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
                 return f.read()
         except FileNotFoundError:
             raise FetchError(f"offline fixture missing: {fixture}")
+    if not url.startswith("https://"):
+        raise FetchError(f"refusing non-HTTPS URL {url}")
     cf = _cache_file(url)
     if ttl and os.path.exists(cf) and time.time() - os.path.getmtime(cf) < ttl:
         with open(cf, encoding="utf-8") as f:
@@ -102,11 +105,18 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": _cfg["user_agent"], "Accept": "*/*", **(headers or {})})
             with urllib.request.urlopen(req, timeout=_cfg["timeout_s"]) as r:
-                body = r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
+                if not r.geturl().startswith("https://"):
+                    raise FetchError(f"{url} redirected to a non-HTTPS address")
+                raw = r.read(MAX_BYTES + 1)
+                if len(raw) > MAX_BYTES:
+                    raise FetchError(f"{url}: response larger than {MAX_BYTES // 2**20} MB")
+                body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
             with open(cf, "w", encoding="utf-8") as f:
                 f.write(body)
             _fails[host] = 0
             return body
+        except FetchError:
+            raise
         except urllib.error.HTTPError as e:
             last = e
             if e.code in (400, 401, 403, 404):
