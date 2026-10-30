@@ -103,4 +103,9 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
 
 
 def fetch_json(url, **kw):
-    return json.loads(fetch(url, **kw))
+    text = fetch(url, **kw)
+    try:
+        return json.loads(text)
+    except ValueError:
+        # an HTML block page, rate-limit notice or cut-off body: treat as a failed fetch
+        raise FetchError(f"{url}: response was not JSON ({text[:80].strip()!r})")

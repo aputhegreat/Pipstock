@@ -12,7 +12,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: engine
@@ -28,7 +28,12 @@ jobs:
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: python run.py all
+      - name: Source status
+        if: always()
+        run: |
+          python3 -c "import json;d=json.load(open('output/status.json'))['data'];[print(('OK ' if v['ok'] else 'ERR'),k,v.get('error','')) for k,v in sorted(d.items())]" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish output
+        if: always()
         run: |
           git config user.name "pipstock-bot"
           git config user.email "bot@pipstock.com"

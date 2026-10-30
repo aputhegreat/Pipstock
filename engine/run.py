@@ -26,8 +26,10 @@ def main():
     t0 = time.time()
     jobs = {"all": p.run_all, "prices": p.job_prices, "candles": p.job_candles, "macro": p.job_macro, "calendar": p.job_calendar,
             "news": p.job_news, "analysis": p.job_analysis, "track": p.job_track, "dse": p.job_dse, "us": p.job_us, "brief": p.job_brief}
-    jobs[a.job]()
-    if a.job != "all":
+    if a.job == "all":
+        jobs[a.job]()
+    else:
+        p.safe(a.job, jobs[a.job])
         p.save_status()
     print(f"{a.job} finished in {time.time() - t0:.1f}s")
     for k, v in sorted(p._status.items()):

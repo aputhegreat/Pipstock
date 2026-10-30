@@ -331,19 +331,30 @@ def job_brief(inst=None, events=None, macro=None):
 
 
 # ------------------------------------------------------------------ all
+def safe(name, fn, *args, default=None):
+    """Run one job; an unexpected error is recorded in status.json and the run carries on."""
+    try:
+        return fn(*args)
+    except Exception as e:  # noqa: BLE001 - one broken source must not stop the other jobs
+        import traceback
+        _fail(name, f"{type(e).__name__}: {e} @ {traceback.extract_tb(e.__traceback__)[-1].name}")
+        return default
+
+
 def run_all():
-    q = job_prices()
-    c = job_candles()
-    mac, cot, fng = job_macro()
-    ev = job_calendar()
-    inst, ctx = job_analysis(c, q, ev, [], {"fred": mac, "cot": cot, "fear_greed": fng})
-    st = job_news(ctx)
-    inst, ctx = job_analysis(c, q, ev, st, {"fred": mac, "cot": cot, "fear_greed": fng})  # second pass adds news to reports
-    job_track(c)
-    dse_out, companies = job_dse(st)
-    job_us(st)
-    job_portfolio_reviews(companies)
-    job_brief(inst, ev, {"fred": mac, "cot": cot, "fear_greed": fng})
+    q = safe("prices", job_prices, default={})
+    c = safe("candles", job_candles, default={})
+    mac, cot, fng = safe("macro", job_macro, default=({}, {}, None))
+    m = {"fred": mac, "cot": cot, "fear_greed": fng}
+    ev = safe("calendar", job_calendar, default=[])
+    inst, ctx = safe("analysis", job_analysis, c, q, ev, [], m, default=({}, {}))
+    st = safe("news", job_news, ctx, default=[])
+    inst, ctx = safe("analysis", job_analysis, c, q, ev, st, m, default=(inst, ctx))  # second pass adds news to reports
+    safe("track", job_track, c)
+    dse_out, companies = safe("dse", job_dse, st, default=({}, {}))
+    safe("us", job_us, st)
+    safe("portfolio", job_portfolio_reviews, companies)
+    safe("brief", job_brief, inst, ev, m)
     store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "portfolio_reviews", "brief", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status()
