@@ -1,129 +1,71 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:07:17+00:00",
+ "generated_at": "2026-10-30T19:15:09+00:00",
  "sources": [],
  "data": {
   "prices": {
    "ok": true,
-   "at": "2026-10-30T19:05:41+00:00",
+   "at": "2026-10-30T19:10:02+00:00",
    "instruments": 6,
    "mismatches": [
-    "eurusd"
+    "btcusd",
+    "eurusd",
+    "ethusd"
    ]
-  },
-  "candles:xauusd:1H": {
-   "ok": false,
-   "at": "2026-10-30T18:40:49+00:00",
-   "error": "no candles for xauusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=400&timezone=UTC&apikey=***"
-  },
-  "candles:xauusd:4H": {
-   "ok": false,
-   "at": "2026-10-30T18:40:49+00:00",
-   "error": "no candles for xauusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=4h&outputsize=400&timezone=UTC&apikey=***"
-  },
-  "candles:xauusd:1D": {
-   "ok": false,
-   "at": "2026-10-30T18:42:26+00:00",
-   "error": "no candles for xauusd 1D: https://stooq.com/q/d/l/?s=xauusd&i=d: <urlopen error timed out>"
-  },
-  "candles:eurusd:1H": {
-   "ok": false,
-   "at": "2026-10-30T18:42:29+00:00",
-   "error": "no candles for eurusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=1h&outputsize=400&timezone=UTC&apikey=***"
-  },
-  "candles:eurusd:4H": {
-   "ok": false,
-   "at": "2026-10-30T19:05:56+00:00",
-   "error": "no candles for eurusd 4H: https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=4h&outputsize=400&timezone=UTC&apikey=*** HTTP Error 429: Too Many Requests"
-  },
-  "candles:eurusd:1D": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for eurusd 1D: robots.txt disallows https://stooq.com/q/d/l/?s=eurusd&i=d"
-  },
-  "candles:gbpusd:1H": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for gbpusd 1H: api.twelvedata.com skipped: failed 2 times in a row this run"
-  },
-  "candles:gbpusd:4H": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for gbpusd 4H: api.twelvedata.com skipped: failed 2 times in a row this run"
-  },
-  "candles:gbpusd:1D": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for gbpusd 1D: robots.txt disallows https://stooq.com/q/d/l/?s=gbpusd&i=d"
-  },
-  "candles:usdjpy:1H": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for usdjpy 1H: api.twelvedata.com skipped: failed 2 times in a row this run"
-  },
-  "candles:usdjpy:4H": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for usdjpy 4H: api.twelvedata.com skipped: failed 2 times in a row this run"
-  },
-  "candles:usdjpy:1D": {
-   "ok": false,
-   "at": "2026-10-30T19:06:03+00:00",
-   "error": "no candles for usdjpy 1D: robots.txt disallows https://stooq.com/q/d/l/?s=usdjpy&i=d"
   },
   "candles": {
    "ok": true,
-   "at": "2026-10-30T19:06:07+00:00",
-   "sets": 10
+   "at": "2026-10-30T19:11:39+00:00",
+   "sets": 18
   },
   "macro": {
    "ok": true,
-   "at": "2026-10-30T19:06:31+00:00",
+   "at": "2026-10-30T19:11:57+00:00",
    "series": 8
   },
   "calendar": {
    "ok": true,
-   "at": "2026-10-30T19:06:31+00:00",
+   "at": "2026-10-30T19:11:57+00:00",
    "events": 97
   },
   "analysis": {
    "ok": true,
-   "at": "2026-10-30T19:06:41+00:00",
-   "instruments": 3,
+   "at": "2026-10-30T19:12:08+00:00",
+   "instruments": 6,
    "new_signals": []
   },
   "news": {
    "ok": true,
-   "at": "2026-10-30T19:06:41+00:00",
-   "stories": 54,
+   "at": "2026-10-30T19:12:08+00:00",
+   "stories": 55,
    "feeds_ok": 13,
    "feeds": 16
   },
   "track": {
    "ok": true,
-   "at": "2026-10-30T19:06:41+00:00",
+   "at": "2026-10-30T19:12:08+00:00",
    "signals": 2,
    "closed": 0
   },
   "dse": {
    "ok": true,
-   "at": "2026-10-30T19:07:03+00:00",
+   "at": "2026-10-30T19:12:25+00:00",
    "companies": 30,
    "with_price": 1
   },
   "us": {
-   "ok": false,
-   "at": "2026-10-30T19:07:17+00:00",
-   "error": "AAPL quote: api.twelvedata.com skipped: failed 2 times in a row this run; AAPL: robots.txt disallows https://stooq.com/q/d/l/?s=aapl.us&i=d; MSFT quote: api.twelvedata.com skipped: failed 2 times in a"
+   "ok": true,
+   "at": "2026-10-30T19:15:09+00:00",
+   "companies": 10
   },
   "portfolio": {
    "ok": true,
-   "at": "2026-10-30T19:07:17+00:00",
+   "at": "2026-10-30T19:15:09+00:00",
    "users": 1
   },
   "brief": {
    "ok": true,
-   "at": "2026-10-30T19:07:17+00:00"
+   "at": "2026-10-30T19:15:09+00:00"
   }
  }
 }
