@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:15:09+00:00",
+ "generated_at": "2026-10-30T19:24:06+00:00",
  "sources": [],
  "data": {
   "files": [
@@ -13,7 +13,6 @@
    "track_record",
    "dse",
    "us",
-   "portfolio_reviews",
    "brief",
    "status"
   ],
