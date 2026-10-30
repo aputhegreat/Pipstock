@@ -295,31 +295,32 @@
         "pct": 0.05
       },
       "btcusd": {
-        "pct": 0.15
+        "pct": 0.4
       },
       "eurusd": {
-        "pips": 3,
+        "pips": 5,
         "pip": 0.0001
       },
       "gbpusd": {
-        "pips": 3,
+        "pips": 5,
         "pip": 0.0001
       },
       "usdjpy": {
-        "pips": 3,
+        "pips": 5,
         "pip": 0.01
       },
       "dse": {
         "pct": 0.0
       },
       "ethusd": {
-        "pct": 0.2
+        "pct": 0.4
       },
       "us": {
         "pct": 0.1
       }
     },
-    "stale_after_s": 900
+    "stale_after_s": 900,
+    "_note": "Limits catch wrong prices, not small differences between providers (Binance quotes in USDT; providers update at different moments). Observed on 30 Oct 2026: BTC/ETH 0.25%, EUR/USD 4 pips."
   },
   "sec": {
     "enabled": true,
