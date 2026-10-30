@@ -70,7 +70,7 @@ def _allowed(url):
 
 def _throttle(url, min_interval=None):
     host = urllib.parse.urlsplit(url).netloc
-    gap = min_interval or _cfg["min_interval_per_host_s"]
+    gap = max(min_interval or 0, _cfg.get("host_min_interval_s", {}).get(host, 0)) or _cfg["min_interval_per_host_s"]
     wait = _last_hit.get(host, 0) + gap - time.time()
     if wait > 0:
         time.sleep(wait)

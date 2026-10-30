@@ -19,7 +19,11 @@
       "api.alternative.me",
       "fred.stlouisfed.org",
       "nfs.faireconomy.media"
-    ]
+    ],
+    "host_min_interval_s": {
+      "api.twelvedata.com": 8.5,
+      "www.alphavantage.co": 13
+    }
   },
   "prices": {
     "twelvedata": {
@@ -48,9 +52,10 @@
       "role": "crosscheck_crypto"
     },
     "stooq": {
-      "enabled": true,
+      "enabled": false,
       "base": "https://stooq.com/q/d/l/",
-      "role": "daily_history_backup"
+      "role": "daily_history_backup",
+      "note": "robots.txt disallows /q/d/l/ (checked 30 Oct 2026)"
     }
   },
   "macro": {

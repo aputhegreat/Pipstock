@@ -28,8 +28,9 @@ def _fail(job, err):
     _status[job] = {"ok": False, "at": store.now_iso(), "error": redact(err)[:200]}
 
 
-def save_status():
-    prev = store.read("status", {}) or {}
+def save_status(merge=True):
+    """A full run replaces the file; a single job only updates its own entries."""
+    prev = (store.read("status", {}) or {}) if merge else {}
     prev.update(_status)
     store.write("status", prev)
 
@@ -163,7 +164,7 @@ def job_analysis(candles=None, quotes=None, events=None, news=None, macro=None):
         drv = reports.drivers_for(key, m.get("fred", {}), (m.get("cot") or {}).get(key), m.get("fear_greed"))
         inews = [s for s in news if key in s.get("impact", {})][:3]
         win = [e for e in relevant if now <= e["ts"] <= now + 24 * 3600 and e["impact"] >= 3]
-        rep = reports.instrument_report(key, meta, price, chg, ctx, plan, drv, inews, win, now, _extreme(daily))
+        rep = reports.instrument_report(key, meta, price, chg, ctx, plan, drv, inews, win, now, _extreme(daily) if cs.get("1D") else None)
         if plan:
             plan["published_at"] = now
             plan["state"] = "PENDING"
@@ -358,4 +359,4 @@ def run_all():
     safe("brief", job_brief, inst, ev, m)
     store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "portfolio_reviews", "brief", "status"],
                              "engine": "rules + templates (no AI model)"})
-    save_status()
+    save_status(merge=False)

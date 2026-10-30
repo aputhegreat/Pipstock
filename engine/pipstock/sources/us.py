@@ -26,7 +26,7 @@ TAGS = {
 
 
 def quote(sym):
-    js = fetch_json(f"{PX['twelvedata']['base']}/quote?symbol={sym}&apikey={_key(PX['twelvedata']['key_env'])}", ttl=60, fixture=f"twelvedata_quote_{sym}.json")
+    js = fetch_json(f"{PX['twelvedata']['base']}/quote?symbol={sym}&apikey={_key(PX['twelvedata']['key_env'])}", ttl=6 * 3600, fixture=f"twelvedata_quote_{sym}.json")
     return {"price": float(js["close"]), "ts": int(js.get("last_quote_at") or js.get("timestamp")), "source": "Twelve Data",
             "prev_close": float(js["previous_close"]) if js.get("previous_close") else None}
 
@@ -41,13 +41,15 @@ def quote_check(sym):
 def daily(sym, n=300):
     try:
         js = fetch_json(f"{PX['twelvedata']['base']}/time_series?symbol={sym}&interval=1day&outputsize={n}&timezone=UTC&apikey={_key(PX['twelvedata']['key_env'])}",
-                        ttl=3600, fixture=f"twelvedata_{sym}_1D.json")
+                        ttl=43200, fixture=f"twelvedata_{sym}_1D.json")
         if js.get("status") == "error":
             raise FetchError(js.get("message"))
         rows = [{"t": _ts(v["datetime"]), "o": float(v["open"]), "h": float(v["high"]), "l": float(v["low"]), "c": float(v["close"]),
                  "v": float(v.get("volume") or 0)} for v in js["values"]]
         return sorted(rows, key=lambda r: r["t"]), "Twelve Data"
     except (FetchError, KeyError):
+        if not PX["stooq"].get("enabled", True):
+            raise FetchError(f"no daily candles for {sym}: Twelve Data failed and Stooq is disabled")
         text = fetch(f"{PX['stooq']['base']}?s={sym.lower()}.us&i=d", ttl=3600, fixture=f"stooq_{sym}.csv")
         rows = [{"t": _ts(r["Date"]), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"]),
                  "v": float(r.get("Volume") or 0)} for r in csv.DictReader(io.StringIO(text))]

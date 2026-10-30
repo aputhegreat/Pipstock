@@ -35,7 +35,8 @@ def _ts(s):
 def twelvedata_candles(key, tf, n=400):
     cfg, sym = SRC["twelvedata"], UNI[key]["twelvedata"]
     url = f"{cfg['base']}/time_series?symbol={sym}&interval={TD_INTERVAL[tf]}&outputsize={n}&timezone=UTC&apikey={_key(cfg['key_env'])}"
-    js = fetch_json(url, ttl=60, fixture=f"twelvedata_{key}_{tf}.json")
+    # cache lifetimes keep the free plan's 800 calls a day: 1H refreshes each 30-min run, 4H every 2 h, 1D twice a day
+    js = fetch_json(url, ttl={"15m": 300, "1H": 1500, "4H": 7200, "1D": 43200}[tf], fixture=f"twelvedata_{key}_{tf}.json")
     if js.get("status") == "error":
         raise FetchError(js.get("message", "twelvedata error"))
     rows = [{"t": _ts(v["datetime"]), "o": float(v["open"]), "h": float(v["high"]), "l": float(v["low"]),
@@ -115,7 +116,7 @@ def candles(key, tf):
     """Primary candles for an instrument. Returns (rows, source_name)."""
     m = UNI[key]["market"]
     tries = [("Binance", binance_candles)] if m == "crypto" else [("Twelve Data", twelvedata_candles)]
-    if m != "crypto" and tf == "1D":
+    if m != "crypto" and tf == "1D" and SRC["stooq"].get("enabled", True):
         tries.append(("Stooq", lambda k, _tf: stooq_daily(k)))
     err = None
     for name, fn in tries:
