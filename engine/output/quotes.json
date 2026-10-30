@@ -1,58 +1,85 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T18:40:49+00:00",
+ "generated_at": "2026-10-30T19:05:41+00:00",
  "sources": [
   "Alpha Vantage",
-  "Binance"
+  "Binance",
+  "CoinGecko",
+  "Twelve Data"
  ],
  "data": {
   "xauusd": {
-   "price": 3882.2588534913,
-   "ts": 1793385644,
+   "price": 3876.96436,
+   "ts": 1793387100,
    "sources": [
+    "Twelve Data",
     "Alpha Vantage"
    ],
-   "status": "Single-source"
+   "other": 3877.7891483173,
+   "gap": 0.8247883172998627,
+   "tolerance": 1.93848218,
+   "status": "Verified"
   },
   "btcusd": {
-   "price": 76816.47,
-   "ts": 1793385645,
+   "price": 76587.61,
+   "ts": 1793387137,
    "sources": [
-    "Binance"
+    "Binance",
+    "CoinGecko"
    ],
-   "status": "Single-source"
+   "other": 76585.0,
+   "gap": 2.610000000000582,
+   "tolerance": 114.881415,
+   "status": "Verified"
   },
   "eurusd": {
-   "price": 1.11724173,
-   "ts": 1793385645,
+   "price": 1.11674,
+   "ts": 1793387100,
    "sources": [
+    "Twelve Data",
     "Alpha Vantage"
    ],
-   "status": "Single-source"
+   "other": 1.11715511,
+   "gap": 0.0004151099999998298,
+   "tolerance": 0.00030000000000000003,
+   "status": "Mismatch",
+   "note": "sources differ by 0.00041511, above the 0.0003 limit"
   },
   "gbpusd": {
-   "price": 1.33974488,
-   "ts": 1793385647,
+   "price": 1.33954,
+   "ts": 1793387100,
    "sources": [
+    "Twelve Data",
     "Alpha Vantage"
    ],
-   "status": "Single-source"
+   "other": 1.33942344,
+   "gap": 0.00011655999999993227,
+   "tolerance": 0.00030000000000000003,
+   "status": "Verified"
   },
   "usdjpy": {
-   "price": 157.34271717,
-   "ts": 1793385648,
+   "price": 157.37723,
+   "ts": 1793387100,
    "sources": [
+    "Twelve Data",
     "Alpha Vantage"
    ],
-   "status": "Single-source"
+   "other": 157.37577873,
+   "gap": 0.0014512699999897904,
+   "tolerance": 0.03,
+   "status": "Verified"
   },
   "ethusd": {
-   "price": 2231.9,
-   "ts": 1793385649,
+   "price": 2231.2,
+   "ts": 1793387141,
    "sources": [
-    "Binance"
+    "Binance",
+    "CoinGecko"
    ],
-   "status": "Single-source"
+   "other": 2227.26,
+   "gap": 3.9399999999996,
+   "tolerance": 4.4624,
+   "status": "Verified"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:01:44+00:00",
+ "generated_at": "2026-10-30T19:07:17+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -27,9 +27,19 @@
   },
   "markets": [
    {
+    "key": "xauusd",
+    "label": "XAUUSD",
+    "price": 3876.96436,
+    "bias": "sideways",
+    "plan": {
+     "en": "Sideways bias. No trade plan right now.",
+     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
     "key": "btcusd",
     "label": "BTCUSD",
-    "price": 76816.47,
+    "price": 76587.61,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -39,7 +49,7 @@
    {
     "key": "ethusd",
     "label": "ETHUSD",
-    "price": 2231.9,
+    "price": 2231.2,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",

@@ -1,11 +1,80 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T18:46:29+00:00",
+ "generated_at": "2026-10-30T19:06:41+00:00",
  "sources": [
   "Pipstock signal log"
  ],
  "data": {
   "signals": [
+   {
+    "id": "PS-1030-BTC",
+    "key": "btcusd",
+    "tf": "1H",
+    "setup": "pullback",
+    "direction": "SELL",
+    "entry": [
+     78047.81963914735,
+     78420.90180426324
+    ],
+    "sl": 78856.16433023178,
+    "tps": [
+     77301.65530891556,
+     76679.85170038906,
+     76058.04809186258
+    ],
+    "conviction": "A",
+    "score": 0.762,
+    "rr1": 1.4999999999999882,
+    "valid_until": 1793430391,
+    "created": 1793387191,
+    "published_at": 1793387191,
+    "state": "PENDING",
+    "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+    "invalidation": "1H close above 78856",
+    "why": [
+     "higher-timeframe downtrend",
+     "nearest resistance has 1 touches"
+    ],
+    "checks": [
+     {
+      "id": "no_trade_zone",
+      "ok": true,
+      "text": "Entry outside no-trade zone"
+     },
+     {
+      "id": "conflict",
+      "ok": true,
+      "text": "No conflicting plan"
+     },
+     {
+      "id": "rr",
+      "ok": true,
+      "text": "R:R to TP1 is 1:1.5"
+     },
+     {
+      "id": "stop_atr",
+      "ok": true,
+      "text": "Stop is 1.0× ATR away"
+     },
+     {
+      "id": "price_check",
+      "ok": true,
+      "warn": false,
+      "text": "Two-source price"
+     },
+     {
+      "id": "events",
+      "ok": true,
+      "warn": false,
+      "text": "No high-impact event in the entry window"
+     }
+    ],
+    "hit": 0,
+    "realised": 0.0,
+    "events": [],
+    "closed": false,
+    "r": null
+   },
    {
     "id": "PS-1030-ETH",
     "key": "ethusd",
@@ -73,11 +142,12 @@
     "realised": 0.0,
     "events": [],
     "closed": false,
-    "r": null
+    "r": null,
+    "last_t": 1793386800
    }
   ],
   "stats": {
-   "published": 1,
+   "published": 2,
    "closed": 0,
    "win_rate": 0,
    "avg_win_r": 0,
