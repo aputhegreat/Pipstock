@@ -12,12 +12,12 @@
   "candles:xauusd:1H": {
    "ok": false,
    "at": "2026-10-30T18:40:49+00:00",
-   "error": "no candles for xauusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for xauusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:xauusd:4H": {
    "ok": false,
    "at": "2026-10-30T18:40:49+00:00",
-   "error": "no candles for xauusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for xauusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=4h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:xauusd:1D": {
    "ok": false,
@@ -27,12 +27,12 @@
   "candles:eurusd:1H": {
    "ok": false,
    "at": "2026-10-30T18:42:29+00:00",
-   "error": "no candles for eurusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for eurusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=1h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:eurusd:4H": {
    "ok": false,
    "at": "2026-10-30T18:42:29+00:00",
-   "error": "no candles for eurusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for eurusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=4h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:eurusd:1D": {
    "ok": false,
@@ -42,12 +42,12 @@
   "candles:gbpusd:1H": {
    "ok": false,
    "at": "2026-10-30T18:43:36+00:00",
-   "error": "no candles for gbpusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for gbpusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=1h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:gbpusd:4H": {
    "ok": false,
    "at": "2026-10-30T18:43:36+00:00",
-   "error": "no candles for gbpusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for gbpusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=4h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:gbpusd:1D": {
    "ok": false,
@@ -57,12 +57,12 @@
   "candles:usdjpy:1H": {
    "ok": false,
    "at": "2026-10-30T18:44:42+00:00",
-   "error": "no candles for usdjpy 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for usdjpy 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=1h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:usdjpy:4H": {
    "ok": false,
    "at": "2026-10-30T18:44:42+00:00",
-   "error": "no candles for usdjpy 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+   "error": "no candles for usdjpy 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=4h&outputsize=400&timezone=UTC&apikey=***"
   },
   "candles:usdjpy:1D": {
    "ok": false,
@@ -112,7 +112,7 @@
   "us": {
    "ok": false,
    "at": "2026-10-30T19:01:44+00:00",
-   "error": "AAPL quote: robots.txt disallows https://api.twelvedata.com/quote?symbol=AAPL&apikey=79a9ffa5e80c424d95f22d72971e8b95; AAPL: https://stooq.com/q/d/l/?s=aapl.us&i=d: <urlopen error timed out>; MSFT quo"
+   "error": "AAPL quote: robots.txt disallows https://api.twelvedata.com/quote?symbol=AAPL&apikey=*** AAPL: https://stooq.com/q/d/l/?s=aapl.us&i=d: <urlopen error timed out>; MSFT quo"
   },
   "portfolio": {
    "ok": true,

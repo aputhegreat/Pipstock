@@ -24,7 +24,8 @@ def _ok(job, **kw):
 
 
 def _fail(job, err):
-    _status[job] = {"ok": False, "at": store.now_iso(), "error": str(err)[:200]}
+    from .http import redact
+    _status[job] = {"ok": False, "at": store.now_iso(), "error": redact(err)[:200]}
 
 
 def save_status():

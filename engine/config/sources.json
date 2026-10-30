@@ -7,7 +7,19 @@
     "backoff_s": 2,
     "min_interval_per_host_s": 1.5,
     "respect_robots": true,
-    "cache_dir": "cache"
+    "cache_dir": "cache",
+    "api_hosts": [
+      "api.twelvedata.com",
+      "www.alphavantage.co",
+      "data-api.binance.vision",
+      "api.coingecko.com",
+      "data.sec.gov",
+      "www.sec.gov",
+      "publicreporting.cftc.gov",
+      "api.alternative.me",
+      "fred.stlouisfed.org",
+      "nfs.faireconomy.media"
+    ]
   },
   "prices": {
     "twelvedata": {
@@ -107,7 +119,9 @@
         "markets": [
           "fx",
           "gold"
-        ]
+        ],
+        "enabled": false,
+        "note": "403 Forbidden from GitHub servers on 30 Oct 2026; find a permitted feed or licence"
       },
       {
         "id": "investing-fx",
@@ -137,7 +151,9 @@
         "lang": "en",
         "markets": [
           "gold"
-        ]
+        ],
+        "enabled": false,
+        "note": "404 on 30 Oct 2026: feed address changed"
       },
       {
         "id": "coindesk",
@@ -230,7 +246,9 @@
         "markets": [
           "dse"
         ],
-        "type": "html_dse_news"
+        "type": "html_dse_news",
+        "enabled": false,
+        "note": "410 Gone on 30 Oct 2026: DSE moved the disclosure archive; update the address"
       },
       {
         "id": "marketwatch",

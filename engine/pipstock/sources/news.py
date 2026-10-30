@@ -116,6 +116,9 @@ def collect():
     """Fetch every enabled feed. Returns (items, per-feed status)."""
     items, status = [], {}
     for feed in CFG["feeds"]:
+        if feed.get("enabled") is False:
+            status[feed["id"]] = {"ok": False, "error": "disabled: " + feed.get("note", "")}
+            continue
         try:
             text = fetch(feed["url"], ttl=600, fixture=f"news_{feed['id']}.xml" if feed.get("type") != "html_dse_news" else "dse_news.html")
             got = parse_dse_news(text, feed) if feed.get("type") == "html_dse_news" else parse_feed(text, feed)

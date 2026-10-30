@@ -162,6 +162,33 @@ class Portfolio(unittest.TestCase):
         self.assertLess(r["score"], 70)
 
 
+class Http(unittest.TestCase):
+    def test_dead_host_is_skipped(self):
+        from pipstock import http
+        os.environ["PIPSTOCK_OFFLINE"] = "0"
+        try:
+            http._fails["unreachable.example"] = http.DEAD_AFTER
+            t0 = time.time()
+            with self.assertRaises(http.FetchError):
+                http.fetch("https://unreachable.example/data.json")
+            self.assertLess(time.time() - t0, 1)  # no network wait at all
+        finally:
+            os.environ["PIPSTOCK_OFFLINE"] = "1"
+            http._fails.clear()
+
+
+class Redaction(unittest.TestCase):
+    def test_keys_hidden(self):
+        from pipstock import http
+        e = http.FetchError("https://api.twelvedata.com/quote?symbol=AAPL&apikey=abc123SECRET&x=1")
+        self.assertNotIn("abc123SECRET", str(e))
+        self.assertIn("apikey=***", str(e))
+
+    def test_api_hosts_skip_robots(self):
+        from pipstock import http
+        self.assertTrue(http._allowed("https://api.twelvedata.com/time_series?symbol=EUR/USD"))
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

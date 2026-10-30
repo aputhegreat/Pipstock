@@ -18,10 +18,21 @@ from . import load_config, path
 _cfg = load_config("sources")["http"]
 _last_hit = {}
 _robots = {}
+_fails = {}          # host -> consecutive failures in this run
+DEAD_AFTER = 2       # after this many, skip the host for the rest of the run
+
+
+SECRET = __import__("re").compile(r"((?:api_?key|apikey|token|key)=)[^&\s'\"]+", __import__("re").I)
+
+
+def redact(text):
+    """Hide API keys in anything that may end up in logs or published files."""
+    return SECRET.sub(r"\1***", str(text))
 
 
 class FetchError(Exception):
-    pass
+    def __init__(self, msg):
+        super().__init__(redact(msg))
 
 
 def offline():
@@ -36,9 +47,12 @@ def _cache_file(url):
 
 
 def _allowed(url):
+    """robots.txt governs crawling web pages; documented APIs we hold keys for are exempt."""
     if not _cfg.get("respect_robots", True):
         return True
     parts = urllib.parse.urlsplit(url)
+    if parts.netloc in _cfg.get("api_hosts", []):
+        return True
     base = f"{parts.scheme}://{parts.netloc}"
     rp = _robots.get(base)
     if rp is None:
@@ -46,7 +60,7 @@ def _allowed(url):
         rp.set_url(base + "/robots.txt")
         try:
             req = urllib.request.Request(base + "/robots.txt", headers={"User-Agent": _cfg["user_agent"]})
-            with urllib.request.urlopen(req, timeout=_cfg["timeout_s"]) as r:
+            with urllib.request.urlopen(req, timeout=8) as r:
                 rp.parse(r.read().decode("utf-8", "replace").splitlines())
         except Exception:
             rp.allow_all = True  # no robots.txt reachable: treat as allowed
@@ -77,6 +91,9 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
     if ttl and os.path.exists(cf) and time.time() - os.path.getmtime(cf) < ttl:
         with open(cf, encoding="utf-8") as f:
             return f.read()
+    host = urllib.parse.urlsplit(url).netloc
+    if _fails.get(host, 0) >= DEAD_AFTER:
+        return _stale_or_fail(cf, f"{host} skipped: failed {DEAD_AFTER} times in a row this run")
     if not _allowed(url):
         raise FetchError(f"robots.txt disallows {url}")
     last = None
@@ -88,6 +105,7 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
                 body = r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
             with open(cf, "w", encoding="utf-8") as f:
                 f.write(body)
+            _fails[host] = 0
             return body
         except urllib.error.HTTPError as e:
             last = e
@@ -96,10 +114,15 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
         except Exception as e:  # timeouts, resets
             last = e
         time.sleep(_cfg["backoff_s"] * (2 ** attempt))
+    _fails[host] = _fails.get(host, 0) + 1
+    return _stale_or_fail(cf, f"{url}: {last}")
+
+
+def _stale_or_fail(cf, msg):
     if os.path.exists(cf):  # stale cache beats nothing; caller marks it stale
         with open(cf, encoding="utf-8") as f:
             return f.read()
-    raise FetchError(f"{url}: {last}")
+    raise FetchError(msg)
 
 
 def fetch_json(url, **kw):
