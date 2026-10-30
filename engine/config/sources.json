@@ -1,0 +1,308 @@
+{
+  "_comment": "Every external source Pipstock reads. Keys come from environment variables named in key_env. Set enabled=false to switch a source off without touching code.",
+  "http": {
+    "user_agent": "PipstockEngine/1.0 (+https://pipstock.com/methodology; data@pipstock.com)",
+    "timeout_s": 20,
+    "retries": 3,
+    "backoff_s": 2,
+    "min_interval_per_host_s": 1.5,
+    "respect_robots": true,
+    "cache_dir": "cache"
+  },
+  "prices": {
+    "twelvedata": {
+      "enabled": true,
+      "key_env": "TWELVEDATA_API_KEY",
+      "base": "https://api.twelvedata.com",
+      "role": "primary_fx_gold"
+    },
+    "alphavantage": {
+      "enabled": true,
+      "key_env": "ALPHAVANTAGE_API_KEY",
+      "base": "https://www.alphavantage.co/query",
+      "role": "crosscheck_fx_gold",
+      "daily_call_budget": 25,
+      "us_function": "GLOBAL_QUOTE"
+    },
+    "binance": {
+      "enabled": true,
+      "base": "https://data-api.binance.vision",
+      "role": "primary_crypto"
+    },
+    "coingecko": {
+      "enabled": true,
+      "key_env": "COINGECKO_API_KEY",
+      "base": "https://api.coingecko.com/api/v3",
+      "role": "crosscheck_crypto"
+    },
+    "stooq": {
+      "enabled": true,
+      "base": "https://stooq.com/q/d/l/",
+      "role": "daily_history_backup"
+    }
+  },
+  "macro": {
+    "fred_csv": {
+      "enabled": true,
+      "base": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+      "series": {
+        "DFII10": "US 10-year real yield",
+        "DGS10": "US 10-year Treasury yield",
+        "DGS2": "US 2-year Treasury yield",
+        "T10YIE": "US 10-year breakeven inflation",
+        "DTWEXBGS": "Broad US dollar index",
+        "GVZCLS": "Gold volatility index (GVZ)",
+        "VIXCLS": "Equity volatility index (VIX)",
+        "DCOILBRENTEU": "Brent crude oil"
+      }
+    }
+  },
+  "positioning": {
+    "cftc": {
+      "enabled": true,
+      "base": "https://publicreporting.cftc.gov/resource/6dca-aqww.json",
+      "markets": {
+        "xauusd": "GOLD - COMMODITY EXCHANGE INC.",
+        "eurusd": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
+        "usdjpy": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
+        "gbpusd": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE",
+        "btcusd": "BITCOIN - CHICAGO MERCANTILE EXCHANGE"
+      }
+    }
+  },
+  "sentiment": {
+    "fear_greed": {
+      "enabled": true,
+      "url": "https://api.alternative.me/fng/?limit=8"
+    }
+  },
+  "calendar": {
+    "ff_weekly": {
+      "enabled": true,
+      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+      "note": "Unofficial feed. Keep manual overrides in data/manual/calendar_overrides.json."
+    }
+  },
+  "dse": {
+    "enabled": true,
+    "base": "https://www.dsebd.org",
+    "pages": {
+      "latest": "/latest_share_price_scroll_l.php",
+      "company": "/displayCompany.php?name={code}",
+      "index": "/index.php"
+    },
+    "min_interval_s": 4,
+    "manual_csv": "data/manual/dse_dayend.csv",
+    "note": "DSE asserts copyright on its data. Fetch day-end pages slowly, keep attribution, and prefer the manual CSV if DSE objects."
+  },
+  "news": {
+    "max_age_hours": 48,
+    "feeds": [
+      {
+        "id": "fxstreet",
+        "name": "FXStreet",
+        "url": "https://www.fxstreet.com/rss/news",
+        "weight": 0.9,
+        "lang": "en",
+        "markets": [
+          "fx",
+          "gold"
+        ]
+      },
+      {
+        "id": "investing-fx",
+        "name": "Investing.com Forex",
+        "url": "https://www.investing.com/rss/news_1.rss",
+        "weight": 0.8,
+        "lang": "en",
+        "markets": [
+          "fx"
+        ]
+      },
+      {
+        "id": "investing-commod",
+        "name": "Investing.com Commodities",
+        "url": "https://www.investing.com/rss/news_11.rss",
+        "weight": 0.8,
+        "lang": "en",
+        "markets": [
+          "gold"
+        ]
+      },
+      {
+        "id": "kitco",
+        "name": "Kitco",
+        "url": "https://www.kitco.com/rss/KitcoNews.xml",
+        "weight": 0.8,
+        "lang": "en",
+        "markets": [
+          "gold"
+        ]
+      },
+      {
+        "id": "coindesk",
+        "name": "CoinDesk",
+        "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+        "weight": 0.9,
+        "lang": "en",
+        "markets": [
+          "crypto"
+        ]
+      },
+      {
+        "id": "cointelegraph",
+        "name": "Cointelegraph",
+        "url": "https://cointelegraph.com/rss",
+        "weight": 0.7,
+        "lang": "en",
+        "markets": [
+          "crypto"
+        ]
+      },
+      {
+        "id": "fed",
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+        "weight": 1.0,
+        "lang": "en",
+        "markets": [
+          "fx",
+          "gold",
+          "crypto"
+        ]
+      },
+      {
+        "id": "ecb",
+        "name": "European Central Bank",
+        "url": "https://www.ecb.europa.eu/rss/press.html",
+        "weight": 1.0,
+        "lang": "en",
+        "markets": [
+          "fx"
+        ]
+      },
+      {
+        "id": "tbs-stocks",
+        "name": "The Business Standard",
+        "url": "https://www.tbsnews.net/economy/stocks/rss.xml",
+        "weight": 0.9,
+        "lang": "en",
+        "markets": [
+          "dse"
+        ]
+      },
+      {
+        "id": "dailystar-biz",
+        "name": "The Daily Star Business",
+        "url": "https://www.thedailystar.net/business/rss.xml",
+        "weight": 0.85,
+        "lang": "en",
+        "markets": [
+          "dse"
+        ]
+      },
+      {
+        "id": "fe-stock",
+        "name": "The Financial Express",
+        "url": "https://thefinancialexpress.com.bd/feed",
+        "weight": 0.85,
+        "lang": "en",
+        "markets": [
+          "dse"
+        ]
+      },
+      {
+        "id": "prothomalo-biz",
+        "name": "Prothom Alo Business",
+        "url": "https://www.prothomalo.com/feed/",
+        "weight": 0.75,
+        "lang": "bn",
+        "markets": [
+          "dse"
+        ]
+      },
+      {
+        "id": "dse-news",
+        "name": "DSE disclosures",
+        "url": "https://www.dsebd.org/news_archive.php",
+        "weight": 1.0,
+        "lang": "en",
+        "markets": [
+          "dse"
+        ],
+        "type": "html_dse_news"
+      },
+      {
+        "id": "marketwatch",
+        "name": "MarketWatch",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "weight": 0.85,
+        "lang": "en",
+        "markets": [
+          "us"
+        ]
+      },
+      {
+        "id": "cnbc-markets",
+        "name": "CNBC Markets",
+        "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+        "weight": 0.85,
+        "lang": "en",
+        "markets": [
+          "us"
+        ]
+      },
+      {
+        "id": "sec-press",
+        "name": "SEC press releases",
+        "url": "https://www.sec.gov/news/pressreleases.rss",
+        "weight": 0.9,
+        "lang": "en",
+        "markets": [
+          "us"
+        ]
+      }
+    ],
+    "republish_policy": "Headline, source, link and our own summary only. Never copy article text."
+  },
+  "crosscheck": {
+    "max_age_gap_s": 60,
+    "tolerance": {
+      "xauusd": {
+        "pct": 0.05
+      },
+      "btcusd": {
+        "pct": 0.15
+      },
+      "eurusd": {
+        "pips": 3,
+        "pip": 0.0001
+      },
+      "gbpusd": {
+        "pips": 3,
+        "pip": 0.0001
+      },
+      "usdjpy": {
+        "pips": 3,
+        "pip": 0.01
+      },
+      "dse": {
+        "pct": 0.0
+      },
+      "ethusd": {
+        "pct": 0.2
+      },
+      "us": {
+        "pct": 0.1
+      }
+    },
+    "stale_after_s": 900
+  },
+  "sec": {
+    "enabled": true,
+    "tickers": "https://www.sec.gov/files/company_tickers.json",
+    "facts": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json",
+    "min_interval_s": 0.2,
+    "note": "SEC asks for a User-Agent with a contact email and at most 10 requests a second."
+  }
+}

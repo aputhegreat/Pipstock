@@ -1,0 +1,29 @@
+# Pipstock
+
+**Every pip. Every stock.** A bilingual (Bangla/English) trading research site for gold, forex, crypto, the Dhaka Stock Exchange and US stocks.
+
+| Folder | What it is |
+| --- | --- |
+| `prototype/` | Clickable UI prototype (`index.html`, one file). Open it in a browser. All figures are samples dated 30 Oct 2026. |
+| `engine/` | Background data engine in Python (standard library only): collects prices, filings, macro data and news, runs rule-based analysis and writes the JSON the site reads. No AI model is used. See `engine/README.md`. |
+| `docs/` | The original investment chat summary the project started from. |
+| `.claude/agents/ui-designer.md` | The UI designer agent used for the design pass. |
+| `.github/workflows/` | Runs the engine's tests and then the engine every 30 minutes, and commits `engine/output/`. |
+
+## Run it
+
+```bash
+# engine, offline with sample data
+cd engine && python3 tools/make_fixtures.py && python3 run.py all --offline && python3 -m unittest discover -s tests
+
+# prototype browser checks
+cd prototype && npm install && npx playwright install chromium && npm test
+```
+
+## Before the scheduled workflow can run live
+
+1. Add repository secrets: `TWELVEDATA_API_KEY`, `ALPHAVANTAGE_API_KEY` (and optionally `COINGECKO_API_KEY`).
+2. Put a real contact email in `engine/config/sources.json` (the SEC requires one in every request).
+3. The design skill (UI UX Pro Max, MIT licence) is not stored here; install it from `nextlevelbuilder/ui-ux-pro-max-skill` if you want the designer agent to use it.
+
+General education only, not financial advice.

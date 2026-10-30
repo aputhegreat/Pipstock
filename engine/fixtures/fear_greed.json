@@ -1,0 +1,44 @@
+{
+ "data": [
+  {
+   "value": "30",
+   "value_classification": "Fear",
+   "timestamp": "1793373509"
+  },
+  {
+   "value": "34",
+   "value_classification": "Fear",
+   "timestamp": "1793287109"
+  },
+  {
+   "value": "41",
+   "value_classification": "Fear",
+   "timestamp": "1793200709"
+  },
+  {
+   "value": "45",
+   "value_classification": "Fear",
+   "timestamp": "1793114309"
+  },
+  {
+   "value": "49",
+   "value_classification": "Neutral",
+   "timestamp": "1793027909"
+  },
+  {
+   "value": "51",
+   "value_classification": "Neutral",
+   "timestamp": "1792941509"
+  },
+  {
+   "value": "52",
+   "value_classification": "Neutral",
+   "timestamp": "1792855109"
+  },
+  {
+   "value": "51",
+   "value_classification": "Neutral",
+   "timestamp": "1792768709"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "0": {
+  "cik_str": 320193,
+  "ticker": "AAPL",
+  "title": "AAPL"
+ },
+ "1": {
+  "cik_str": 789019,
+  "ticker": "MSFT",
+  "title": "MSFT"
+ },
+ "2": {
+  "cik_str": 1045810,
+  "ticker": "NVDA",
+  "title": "NVDA"
+ },
+ "3": {
+  "cik_str": 1018724,
+  "ticker": "AMZN",
+  "title": "AMZN"
+ },
+ "4": {
+  "cik_str": 1652044,
+  "ticker": "GOOGL",
+  "title": "GOOGL"
+ },
+ "5": {
+  "cik_str": 1326801,
+  "ticker": "META",
+  "title": "META"
+ },
+ "6": {
+  "cik_str": 1318605,
+  "ticker": "TSLA",
+  "title": "TSLA"
+ },
+ "7": {
+  "cik_str": 19617,
+  "ticker": "JPM",
+  "title": "JPM"
+ },
+ "8": {
+  "cik_str": 21344,
+  "ticker": "KO",
+  "title": "KO"
+ },
+ "9": {
+  "cik_str": 200406,
+  "ticker": "JNJ",
+  "title": "JNJ"
+ }
+}

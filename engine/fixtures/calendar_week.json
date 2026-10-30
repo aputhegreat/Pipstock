@@ -1,0 +1,66 @@
+[
+ {
+  "title": "Unemployment Claims",
+  "country": "USD",
+  "date": "2026-10-31T01:18:29+00:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "ISM Manufacturing PMI",
+  "country": "USD",
+  "date": "2026-10-31T15:18:29+00:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "ECB President Lagarde Speaks",
+  "country": "EUR",
+  "date": "2026-11-01T05:18:29+00:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "ADP Non-Farm Employment Change",
+  "country": "USD",
+  "date": "2026-11-01T19:18:29+00:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "BOJ Core CPI y/y",
+  "country": "JPY",
+  "date": "2026-11-02T09:18:29+00:00",
+  "impact": "Low",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Non-Farm Payrolls",
+  "country": "USD",
+  "date": "2026-11-02T23:18:29+00:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "Average Hourly Earnings m/m",
+  "country": "USD",
+  "date": "2026-11-03T13:18:29+00:00",
+  "impact": "High",
+  "forecast": "",
+  "previous": ""
+ },
+ {
+  "title": "UK GDP m/m",
+  "country": "GBP",
+  "date": "2026-11-04T03:18:29+00:00",
+  "impact": "Medium",
+  "forecast": "",
+  "previous": ""
+ }
+]

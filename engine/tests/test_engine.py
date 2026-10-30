@@ -1,0 +1,200 @@
+"""Unit tests for the parts where a silent mistake would mislead readers:
+indicator maths, price checks, signal rules, outcome tracking, news rules
+and the report writer. Run: python -m unittest discover -s tests"""
+
+import os
+import sys
+import time
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.environ["PIPSTOCK_OFFLINE"] = "1"
+
+from pipstock.analytics import indicators as ind, crosscheck, tracker, signals, exposure, dse_company, portfolio, structure
+from pipstock.news import classify, dedupe
+from pipstock.nlg import reports, realizer
+
+
+class Indicators(unittest.TestCase):
+    def test_sma_ema(self):
+        self.assertEqual(ind.sma([1, 2, 3, 4], 2), [None, 1.5, 2.5, 3.5])
+        e = ind.ema([10] * 30, 10)
+        self.assertAlmostEqual(e[-1], 10)
+
+    def test_rsi_bounds(self):
+        up = list(range(1, 60))
+        self.assertGreater(ind.rsi(up)[-1], 95)
+        self.assertLess(ind.rsi(up[::-1])[-1], 5)
+
+    def test_atr_constant_range(self):
+        h, l, c = [11] * 40, [9] * 40, [10] * 40
+        self.assertAlmostEqual(ind.atr(h, l, c)[-1], 2.0)
+
+    def test_pivots(self):
+        p = ind.pivots_classic(110, 90, 100)
+        self.assertAlmostEqual(p["P"], 100)
+        self.assertAlmostEqual(p["R1"], 110)
+
+
+class CrossCheck(unittest.TestCase):
+    def test_statuses(self):
+        now = time.time()
+        a = {"price": 4000.0, "ts": now, "source": "A"}
+        self.assertEqual(crosscheck.verify("xauusd", a, {"price": 4001.0, "ts": now, "source": "B"}, now)["status"], "Verified")
+        self.assertEqual(crosscheck.verify("xauusd", a, {"price": 4010.0, "ts": now, "source": "B"}, now)["status"], "Mismatch")
+        self.assertEqual(crosscheck.verify("xauusd", a, None, now)["status"], "Single-source")
+        self.assertEqual(crosscheck.verify("xauusd", {**a, "ts": now - 3600}, None, now)["status"], "Stale")
+        self.assertEqual(crosscheck.verify("eurusd", {"price": 1.1180, "ts": now, "source": "A"}, {"price": 1.1182, "ts": now, "source": "B"}, now)["status"], "Verified")
+
+
+class SignalRules(unittest.TestCase):
+    def plan(self, **kw):
+        p = {"direction": "SELL", "entry": [4030, 4044], "sl": 4058, "tps": [4000, 3978, 3955], "setup": "pullback",
+             "zone": {"strength": 0.8}, "htf_dir": -1, "ltf_dir": -1}
+        p.update(kw)
+        return p
+
+    def test_no_trade_zone_blocks_entry(self):
+        p = self.plan(direction="BUY", entry=[3981, 3983], sl=3968, tps=[4005, 4028, 4040])
+        ch = {c["id"]: c for c in signals.checks(p, [3980, 4000], [], "Verified", 10, [])}
+        self.assertFalse(ch["no_trade_zone"]["ok"])
+
+    def test_conflicting_target(self):
+        other = {"direction": "SELL", "entry": [4020, 4030]}
+        p = self.plan(direction="BUY", entry=[3980, 3984], sl=3968, tps=[4025, 4040, 4050])
+        ch = {c["id"]: c for c in signals.checks(p, None, [other], "Verified", 10, [])}
+        self.assertFalse(ch["conflict"]["ok"])
+
+    def test_rr_from_mid(self):
+        self.assertAlmostEqual(signals._rr(4037, 4058, 4000), 37 / 21)
+
+    def test_mismatch_blocks(self):
+        ch = {c["id"]: c for c in signals.checks(self.plan(), None, [], "Mismatch", 15, [])}
+        self.assertFalse(ch["price_check"]["ok"])
+
+
+class Tracker(unittest.TestCase):
+    def sig(self):
+        return {"id": "T", "key": "xauusd", "direction": "SELL", "entry": [4030, 4044], "sl": 4058, "tps": [4000, 3978, 3955],
+                "created": 0, "valid_until": 10 ** 9}
+
+    def k(self, t, o, h, l, c):
+        return {"t": t, "o": o, "h": h, "l": l, "c": c, "v": 0}
+
+    def test_full_win(self):
+        cs = [self.k(1, 4020, 4031, 4015, 4025), self.k(2, 4025, 4026, 3999, 4001), self.k(3, 4001, 4002, 3950, 3952)]
+        s = tracker.evaluate(self.sig(), cs)
+        self.assertEqual(s["state"], "TP3")
+        risk = 4058 - 4030
+        exp = 0.5 * 30 / risk + 0.3 * 52 / risk + 0.2 * 75 / risk
+        self.assertAlmostEqual(s["realised"], round(exp, 2))
+
+    def test_same_candle_stop_counts(self):
+        cs = [self.k(1, 4020, 4060, 4010, 4040)]
+        self.assertEqual(tracker.evaluate(self.sig(), cs)["state"], "STOPPED")
+
+    def test_breakeven_after_tp1(self):
+        cs = [self.k(1, 4020, 4031, 4015, 4025), self.k(2, 4025, 4026, 3999, 4001), self.k(3, 4001, 4031, 4000, 4030)]
+        s = tracker.evaluate(self.sig(), cs)
+        self.assertEqual(s["state"], "BREAKEVEN")
+        self.assertGreater(s["realised"], 0)
+
+    def test_stats(self):
+        st = tracker.stats([{"closed": True, "r": 2.0, "created": 1}, {"closed": True, "r": -1.0, "created": 2}, {"closed": True, "r": -1.0, "created": 3}])
+        self.assertAlmostEqual(st["win_rate"], 1 / 3, places=3)
+        self.assertEqual(st["longest_losing_streak"], 2)
+        self.assertAlmostEqual(st["max_drawdown_r"], 2.0)
+
+
+class Exposure(unittest.TestCase):
+    def test_gold_short_is_long_usd(self):
+        e = exposure.net_legs([{"key": "xauusd", "direction": "SELL"}, {"key": "eurusd", "direction": "BUY"}, {"key": "usdjpy", "direction": "SELL"}])
+        self.assertEqual(e["usd"], -1)  # +1 from gold short, -1 each from the other two
+
+
+class News(unittest.TestCase):
+    def test_fed_rule(self):
+        s = classify.classify({"title": "Fed signals rate hike as inflation stays high", "summary": "", "weight": 0.9, "ts": time.time()})
+        self.assertEqual(s["impact"].get("xauusd"), -1)
+        self.assertEqual(s["impact"].get("usd"), 1)
+
+    def test_ecb_story_is_not_fed(self):
+        s = classify.classify({"title": "EUR/USD rises as ECB signals hike in December", "summary": "", "weight": 0.9, "ts": time.time()})
+        self.assertEqual(s["impact"].get("eurusd"), 1)
+        self.assertNotIn("xauusd", s["impact"])
+
+    def test_negation(self):
+        self.assertLess(classify.tone("Profits did not rise")[0], 0)
+
+    def test_company_detected(self):
+        s = classify.classify({"title": "Grameenphone profit rose in Q3", "summary": "", "weight": 0.9, "ts": time.time()})
+        self.assertIn("GP", s["companies"])
+        self.assertEqual(s["impact"].get("GP"), 1)
+
+    def test_dedupe(self):
+        it = [{"title": "Gold slides below $4,000 as yields jump", "source": "A", "link": "a", "weight": 0.9, "ts": 1},
+              {"title": "Gold slides below $4,000 as Treasury yields jump", "source": "B", "link": "b", "weight": 0.8, "ts": 2}]
+        self.assertEqual(len(dedupe.cluster(it)), 1)
+
+
+class Writing(unittest.TestCase):
+    def test_deterministic(self):
+        v1, v2 = realizer.Voice("2026-10-30", "xauusd"), realizer.Voice("2026-10-30", "xauusd")
+        self.assertEqual([v1.pick(list("abcdef")) for _ in range(5)], [v2.pick(list("abcdef")) for _ in range(5)])
+
+    def test_grammar_helpers(self):
+        self.assertEqual(realizer.art("uptrend"), "an uptrend")
+        self.assertEqual(realizer.times(1), "once")
+        self.assertEqual(realizer.ordinal(3), "3rd")
+        self.assertEqual(realizer.ordinal(11), "11th")
+
+    def test_dividend_taka(self):
+        self.assertEqual(dse_company.dividend_taka(15), 1.5)
+
+
+class Portfolio(unittest.TestCase):
+    def test_limits(self):
+        comp = {"GP": {"close": 238, "sector": "Telecom", "category": "A"}, "KEYACOSMET": {"close": 6.1, "sector": "Misc", "category": "Z"}}
+        r = portfolio.review([{"code": "GP", "qty": 1000, "cost": 250}, {"code": "KEYACOSMET", "qty": 100, "cost": 7}], comp)
+        texts = " ".join(p["text"] for p in r["points"])
+        self.assertIn("above your 20% limit", texts)
+        self.assertIn("Z category", texts)
+        self.assertLess(r["score"], 70)
+
+
+class USStocks(unittest.TestCase):
+    def test_sec_annual_ignores_quarters(self):
+        from pipstock.sources import us
+        facts = {"facts": {"us-gaap": {"EarningsPerShareDiluted": {"units": {"USD/shares": [
+            {"start": "2024-10-01", "end": "2025-09-30", "val": 6.0, "form": "10-K", "filed": "2025-11-01"},
+            {"start": "2025-07-01", "end": "2025-09-30", "val": 1.5, "form": "10-K", "filed": "2025-11-01"},
+            {"start": "2023-10-01", "end": "2024-09-30", "val": 5.0, "form": "10-K", "filed": "2024-11-01"},
+            {"start": "2023-10-01", "end": "2024-09-30", "val": 5.1, "form": "10-K", "filed": "2025-11-01"}]}}}}}
+        a = us._annual(facts, ["EarningsPerShareDiluted"], "USD/shares")
+        self.assertEqual([x["value"] for x in a], [5.1, 6.0])  # restated value wins, quarter ignored
+
+    def test_valuation(self):
+        from pipstock.analytics import us_company
+        a = us_company.analyse("KO", 70.0, {"eps": [{"end": "2025-12-31", "value": 2.5}], "dps": [{"end": "2025-12-31", "value": 2.1}],
+                                            "revenue": [], "net_income": []}, [])
+        self.assertEqual(a["pe"], 28.0)
+        self.assertEqual(a["dividend_yield"], 3.0)
+        self.assertEqual(a["payout_ratio"], 84.0)
+
+    def test_ticker_case(self):
+        self.assertIn("KO", classify.companies_in("KO raises its dividend"))
+        self.assertNotIn("KO", classify.companies_in("The fighter won by ko in round two"))
+        self.assertIn("AAPL", classify.companies_in("Apple's iPhone sales beat estimates"))
+
+    def test_bsec_is_not_sec(self):
+        s = classify.classify({"title": "BSEC fines four brokerages for bending margin rules", "summary": "", "weight": 0.9, "ts": time.time()})
+        self.assertNotIn("us_stocks", s["assets"])
+        self.assertIn("dse", s["assets"])
+
+    def test_eth_hack_rule(self):
+        s = classify.classify({"title": "Ethereum bridge hack drains $50 million", "summary": "", "weight": 0.9, "ts": time.time()})
+        self.assertEqual(s["impact"].get("ethusd"), -1)
+
+
+if __name__ == "__main__":
+    unittest.main()

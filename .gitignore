@@ -1,0 +1,6 @@
+node_modules/
+*.png
+__pycache__/
+*.pyc
+engine/cache/
+engine/logs/

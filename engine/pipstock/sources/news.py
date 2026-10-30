@@ -1,0 +1,126 @@
+"""News collector: RSS/Atom feeds plus the DSE disclosure page.
+Keeps only headline, link, time, source and the feed's own short summary
+(stripped of HTML and cut to 300 characters). Article text is never copied."""
+
+import html
+import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
+
+from .. import load_config
+from ..http import fetch, FetchError
+
+CFG = load_config("sources")["news"]
+TAG = re.compile(r"<[^>]+>")
+WS = re.compile(r"\s+")
+
+
+def clean(s, n=300):
+    s = WS.sub(" ", html.unescape(TAG.sub(" ", s or ""))).strip()
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def _when(s):
+    if not s:
+        return None
+    try:
+        d = parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return int(d.timestamp())
+
+
+def parse_feed(xml_text, feed):
+    items = []
+    try:
+        root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
+    except ET.ParseError:
+        return items
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for it in root.iter("item"):
+        items.append({"title": clean(it.findtext("title"), 220), "link": (it.findtext("link") or "").strip(),
+                      "ts": _when(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date")),
+                      "summary": clean(it.findtext("description"))})
+    for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
+        link = it.find("a:link", ns)
+        items.append({"title": clean(it.findtext("a:title", namespaces=ns), 220),
+                      "link": link.get("href") if link is not None else "",
+                      "ts": _when(it.findtext("a:updated", namespaces=ns) or it.findtext("a:published", namespaces=ns)),
+                      "summary": clean(it.findtext("a:summary", namespaces=ns))})
+    for x in items:
+        x.update({"source": feed["name"], "source_id": feed["id"], "weight": feed["weight"], "lang": feed["lang"], "markets": feed["markets"]})
+    return [x for x in items if x["title"] and x["link"]]
+
+
+class _DseNews(HTMLParser):
+    """DSE news archive: table rows of Trading Code / News Title / News / Post Date."""
+
+    def __init__(self):
+        super().__init__()
+        self.cells, self.cur, self.rows, self.in_td = [], "", [], False
+
+    def handle_starttag(self, tag, a):
+        if tag in ("td", "th"):
+            self.in_td, self.cur = True, ""
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.in_td:
+            self.cells.append(WS.sub(" ", self.cur).strip())
+            self.in_td = False
+        if tag == "tr" and self.cells:
+            self.rows.append(self.cells)
+            self.cells = []
+
+    def handle_data(self, d):
+        if self.in_td:
+            self.cur += d
+
+
+def parse_dse_news(text, feed):
+    p = _DseNews()
+    p.feed(text)
+    out, rec = [], {}
+    for r in p.rows:
+        if len(r) < 2:
+            continue
+        k, v = r[0].rstrip(":").lower(), r[1]
+        if k.startswith("trading code"):
+            if rec.get("title"):
+                out.append(rec)
+            rec = {"code": v.upper()}
+        elif k.startswith("news title"):
+            rec["title"] = clean(v, 220)
+        elif k == "news":
+            rec["summary"] = clean(v)
+        elif k.startswith("post date"):
+            try:
+                rec["ts"] = int(datetime.strptime(v[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+            except ValueError:
+                rec["ts"] = None
+    if rec.get("title"):
+        out.append(rec)
+    for x in out:
+        x.update({"link": feed["url"], "source": feed["name"], "source_id": feed["id"], "weight": feed["weight"],
+                  "lang": "en", "markets": ["dse"], "disclosure": True})
+    return out
+
+
+def collect():
+    """Fetch every enabled feed. Returns (items, per-feed status)."""
+    items, status = [], {}
+    for feed in CFG["feeds"]:
+        try:
+            text = fetch(feed["url"], ttl=600, fixture=f"news_{feed['id']}.xml" if feed.get("type") != "html_dse_news" else "dse_news.html")
+            got = parse_dse_news(text, feed) if feed.get("type") == "html_dse_news" else parse_feed(text, feed)
+            items.extend(got)
+            status[feed["id"]] = {"ok": True, "items": len(got)}
+        except (FetchError, FileNotFoundError) as e:
+            status[feed["id"]] = {"ok": False, "error": str(e)[:160]}
+    return items, status

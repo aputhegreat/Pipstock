@@ -1,0 +1,37 @@
+name: pipstock-engine
+on:
+  schedule:
+    - cron: "*/30 * * * *"     # everything; every 30 min keeps Twelve Data under its free daily limit
+    - cron: "30 9 * * 0-4"     # DSE day-end, 3:30 PM Dhaka
+    - cron: "45 7 * * *"       # daily brief, 1:45 PM Dhaka
+    - cron: "30 21 * * 1-5"    # US stocks after the New York close (3:30 AM Dhaka)
+  workflow_dispatch:
+concurrency: pipstock-engine
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tests
+        run: python -m unittest discover -s tests
+      - name: Run engine
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: python run.py all
+      - name: Publish output
+        run: |
+          git config user.name "pipstock-bot"
+          git config user.email "bot@pipstock.com"
+          git add -A output
+          git diff --cached --quiet || git commit -m "data: engine run $(date -u +%FT%TZ)"
+          git push

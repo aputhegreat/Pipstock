@@ -1,0 +1,17 @@
+# Pipstock engine schedule. Server clock in UTC. Dhaka = UTC+6.
+# Twelve Data's free tier allows about 800 calls a day. 4 FX/gold symbols:
+#   quotes every 15 min = 384 calls, candles (1H, 4H, 1D) every hour = 288 calls -> 672 a day.
+# Need faster updates? Move to a paid Twelve Data plan and tighten these lines.
+*/15 * * * 1-5   cd /opt/pipstock-engine && python3 run.py prices   >> logs/prices.log 2>&1
+1 * * * *        cd /opt/pipstock-engine && python3 run.py candles  >> logs/candles.log 2>&1
+2-59/15 * * * *  cd /opt/pipstock-engine && python3 run.py analysis >> logs/analysis.log 2>&1 && python3 run.py track >> logs/track.log 2>&1
+*/20 * * * *     cd /opt/pipstock-engine && python3 run.py news     >> logs/news.log 2>&1
+# Macro (FRED, CFTC, Fear & Greed) twice a day; calendar every 3 hours
+5 1,13 * * *     cd /opt/pipstock-engine && python3 run.py macro    >> logs/macro.log 2>&1
+10 */3 * * *     cd /opt/pipstock-engine && python3 run.py calendar >> logs/calendar.log 2>&1
+# DSE day-end: 3:30 PM Dhaka = 09:30 UTC, Sunday-Thursday
+30 9 * * 0-4     cd /opt/pipstock-engine && python3 run.py dse      >> logs/dse.log 2>&1
+# US stocks after the New York close: 21:30 UTC = 3:30 AM Dhaka, Tuesday-Saturday (covers Mon-Fri sessions)
+30 21 * * 1-5     cd /opt/pipstock-engine && python3 run.py us       >> logs/us.log 2>&1
+# Daily brief: 1:45 PM Dhaka = 07:45 UTC (before the 2 PM trading window)
+45 7 * * *       cd /opt/pipstock-engine && python3 run.py brief    >> logs/brief.log 2>&1

@@ -1,0 +1,336 @@
+{
+  "instruments": {
+    "xauusd": {
+      "label": "XAUUSD",
+      "name": "Gold",
+      "name_bn": "গোল্ড",
+      "market": "gold",
+      "dec": 2,
+      "twelvedata": "XAU/USD",
+      "alphavantage": {
+        "function": "GOLD_SILVER_SPOT",
+        "symbol": "GOLD"
+      },
+      "stooq": "xauusd",
+      "legs": {
+        "XAU": 1,
+        "USD": -1
+      },
+      "no_trade_pad_atr": 0.5
+    },
+    "btcusd": {
+      "label": "BTCUSD",
+      "name": "Bitcoin",
+      "name_bn": "বিটকয়েন",
+      "market": "crypto",
+      "dec": 0,
+      "binance": "BTCUSDT",
+      "coingecko": "bitcoin",
+      "legs": {
+        "BTC": 1,
+        "USD": -1
+      }
+    },
+    "eurusd": {
+      "label": "EURUSD",
+      "name": "Euro / US Dollar",
+      "name_bn": "ইউরো / ডলার",
+      "market": "fx",
+      "dec": 4,
+      "twelvedata": "EUR/USD",
+      "alphavantage": {
+        "function": "CURRENCY_EXCHANGE_RATE",
+        "from": "EUR",
+        "to": "USD"
+      },
+      "stooq": "eurusd",
+      "legs": {
+        "EUR": 1,
+        "USD": -1
+      }
+    },
+    "gbpusd": {
+      "label": "GBPUSD",
+      "name": "Pound / US Dollar",
+      "name_bn": "পাউন্ড / ডলার",
+      "market": "fx",
+      "dec": 4,
+      "twelvedata": "GBP/USD",
+      "alphavantage": {
+        "function": "CURRENCY_EXCHANGE_RATE",
+        "from": "GBP",
+        "to": "USD"
+      },
+      "stooq": "gbpusd",
+      "legs": {
+        "GBP": 1,
+        "USD": -1
+      }
+    },
+    "usdjpy": {
+      "label": "USDJPY",
+      "name": "US Dollar / Yen",
+      "name_bn": "ডলার / ইয়েন",
+      "market": "fx",
+      "dec": 2,
+      "twelvedata": "USD/JPY",
+      "alphavantage": {
+        "function": "CURRENCY_EXCHANGE_RATE",
+        "from": "USD",
+        "to": "JPY"
+      },
+      "stooq": "usdjpy",
+      "legs": {
+        "USD": 1,
+        "JPY": -1
+      },
+      "intervention_zone": [
+        158.0,
+        160.0
+      ]
+    },
+    "ethusd": {
+      "label": "ETHUSD",
+      "name": "Ether",
+      "name_bn": "ইথার",
+      "market": "crypto",
+      "dec": 2,
+      "binance": "ETHUSDT",
+      "coingecko": "ethereum",
+      "legs": {
+        "ETH": 1,
+        "USD": -1
+      }
+    }
+  },
+  "dse_coverage": [
+    "GP",
+    "SQURPHARMA",
+    "BATBC",
+    "BRACBANK",
+    "ROBI",
+    "WALTONHIL",
+    "RENATA",
+    "LHBL",
+    "BXPHARMA",
+    "OLYMPIC",
+    "ISLAMIBANK",
+    "BEXIMCO",
+    "UPGDCL",
+    "BERGERPBL",
+    "MARICO",
+    "CITYBANK",
+    "PUBALIBANK",
+    "BSRMLTD",
+    "SUMITPOWER",
+    "UNILEVERCL",
+    "BSCCL",
+    "SINGERBD",
+    "EBL",
+    "PRIMEBANK",
+    "DUTCHBANGL",
+    "SEAPEARL",
+    "BEACONPHAR",
+    "ACI",
+    "SAPORTL",
+    "POWERGRID"
+  ],
+  "dse_aliases": {
+    "GP": [
+      "grameenphone",
+      "গ্রামীণফোন"
+    ],
+    "SQURPHARMA": [
+      "square pharmaceuticals",
+      "square pharma",
+      "স্কয়ার ফার্মা"
+    ],
+    "BATBC": [
+      "british american tobacco",
+      "bat bangladesh"
+    ],
+    "BRACBANK": [
+      "brac bank",
+      "ব্র্যাক ব্যাংক"
+    ],
+    "ROBI": [
+      "robi axiata",
+      "robi",
+      "রবি"
+    ],
+    "WALTONHIL": [
+      "walton hi-tech",
+      "walton"
+    ],
+    "RENATA": [
+      "renata"
+    ],
+    "LHBL": [
+      "lafargeholcim",
+      "lafarge holcim"
+    ],
+    "BXPHARMA": [
+      "beximco pharma",
+      "beximco pharmaceuticals"
+    ],
+    "BEXIMCO": [
+      "beximco limited",
+      "bangladesh export import"
+    ],
+    "OLYMPIC": [
+      "olympic industries"
+    ],
+    "ISLAMIBANK": [
+      "islami bank"
+    ],
+    "UPGDCL": [
+      "united power"
+    ],
+    "BERGERPBL": [
+      "berger paints"
+    ],
+    "MARICO": [
+      "marico bangladesh"
+    ],
+    "CITYBANK": [
+      "city bank"
+    ],
+    "PUBALIBANK": [
+      "pubali bank"
+    ],
+    "BSRMLTD": [
+      "bsrm"
+    ],
+    "SUMITPOWER": [
+      "summit power"
+    ],
+    "UNILEVERCL": [
+      "unilever consumer care"
+    ],
+    "BSCCL": [
+      "bangladesh submarine cable",
+      "bsccl"
+    ],
+    "SINGERBD": [
+      "singer bangladesh"
+    ],
+    "EBL": [
+      "eastern bank"
+    ],
+    "PRIMEBANK": [
+      "prime bank"
+    ],
+    "DUTCHBANGL": [
+      "dutch-bangla bank",
+      "dutch bangla bank"
+    ],
+    "SEAPEARL": [
+      "sea pearl"
+    ],
+    "BEACONPHAR": [
+      "beacon pharmaceuticals"
+    ],
+    "ACI": [
+      "advanced chemical industries",
+      "aci limited"
+    ],
+    "SAPORTL": [
+      "summit alliance port"
+    ],
+    "POWERGRID": [
+      "power grid company"
+    ]
+  },
+  "dse_settings": {
+    "face_value": 10,
+    "dividend_tax_with_tin": 0.1,
+    "dividend_tax_without_tin": 0.15,
+    "session_dhaka": [
+      "10:00",
+      "14:30"
+    ],
+    "trading_days": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu"
+    ]
+  },
+  "us_stocks": {
+    "AAPL": {
+      "name": "Apple",
+      "aliases": [
+        "apple inc",
+        "apple's",
+        "iphone"
+      ]
+    },
+    "MSFT": {
+      "name": "Microsoft",
+      "aliases": [
+        "microsoft"
+      ]
+    },
+    "NVDA": {
+      "name": "NVIDIA",
+      "aliases": [
+        "nvidia"
+      ]
+    },
+    "AMZN": {
+      "name": "Amazon",
+      "aliases": [
+        "amazon"
+      ]
+    },
+    "GOOGL": {
+      "name": "Alphabet",
+      "aliases": [
+        "alphabet",
+        "google"
+      ]
+    },
+    "META": {
+      "name": "Meta Platforms",
+      "aliases": [
+        "meta platforms",
+        "facebook"
+      ]
+    },
+    "TSLA": {
+      "name": "Tesla",
+      "aliases": [
+        "tesla"
+      ]
+    },
+    "JPM": {
+      "name": "JPMorgan Chase",
+      "aliases": [
+        "jpmorgan",
+        "jp morgan"
+      ]
+    },
+    "KO": {
+      "name": "Coca-Cola",
+      "aliases": [
+        "coca-cola",
+        "coca cola"
+      ]
+    },
+    "JNJ": {
+      "name": "Johnson & Johnson",
+      "aliases": [
+        "johnson & johnson",
+        "j&j"
+      ]
+    }
+  },
+  "us_settings": {
+    "session_new_york": [
+      "09:30",
+      "16:00"
+    ],
+    "dividend_withholding_default": 0.3
+  }
+}
