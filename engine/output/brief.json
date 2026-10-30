@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:24:06+00:00",
+ "generated_at": "2026-10-30T21:53:42+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -29,7 +29,7 @@
    {
     "key": "xauusd",
     "label": "XAUUSD",
-    "price": 3878.48134,
+    "price": 3875.43041,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -39,7 +39,7 @@
    {
     "key": "btcusd",
     "label": "BTCUSD",
-    "price": 76549.07,
+    "price": 76717.7,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -49,7 +49,7 @@
    {
     "key": "eurusd",
     "label": "EURUSD",
-    "price": 1.11699,
+    "price": 1.12017,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -59,7 +59,7 @@
    {
     "key": "gbpusd",
     "label": "GBPUSD",
-    "price": 1.33966,
+    "price": 1.33968,
     "bias": "bullish",
     "plan": {
      "en": "Bullish bias. No trade plan right now.",
@@ -69,7 +69,7 @@
    {
     "key": "usdjpy",
     "label": "USDJPY",
-    "price": 157.46408,
+    "price": 157.45531,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -79,7 +79,7 @@
    {
     "key": "ethusd",
     "label": "ETHUSD",
-    "price": 2228.11,
+    "price": 2237.65,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",

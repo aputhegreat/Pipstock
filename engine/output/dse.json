@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:24:06+00:00",
+ "generated_at": "2026-10-30T21:53:42+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -160,16 +160,10 @@
     "source": null,
     "mismatch": null,
     "note": {
-     "en": [
-      "Latest: যাত্রাবাড়ীতে মাদক অভিযানে এসআরবি-পুলিশের ওপর হামলা, গ্রেপ্তার ২৬ জনকে কারাগারে পাঠানোর আদেশ (Prothom Alo Business)."
-     ],
-     "bn": [
-      "সর্বশেষ: যাত্রাবাড়ীতে মাদক অভিযানে এসআরবি-পুলিশের ওপর হামলা, গ্রেপ্তার ২৬ জনকে কারাগারে পাঠানোর আদেশ (Prothom Alo Business)।"
-     ]
+     "en": [],
+     "bn": []
     },
-    "news": [
-     "https://www.prothomalo.com/bangladesh/crime/ctfxz4o2bw"
-    ]
+    "news": []
    },
    "WALTONHIL": {
     "code": "WALTONHIL",

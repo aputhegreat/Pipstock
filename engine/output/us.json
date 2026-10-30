@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T19:24:06+00:00",
+ "generated_at": "2026-10-30T21:53:42+00:00",
  "sources": [
   "Alpha Vantage",
   "SEC EDGAR",
@@ -19486,7 +19486,6 @@
       "The share is moving sideways and is 11.2% above its 200-day average.",
       "On the numbers, a P/E of 24.9, earnings per share up 90% in the last fiscal year and a 28% net margin.",
       "The dividend yields 1.87%, 47% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
-      "In the news: The big winners of the tech wreck are biopharma stocks (MarketWatch).",
       "Quality score 90/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
@@ -19494,13 +19493,10 @@
       "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 11.2% ওপরে।",
       "P/E 24.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 90% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 1.87%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
-      "খবরে: The big winners of the tech wreck are biopharma stocks (MarketWatch)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 90/100।"
      ]
     },
-    "news": [
-     "https://www.marketwatch.com/story/the-big-winners-of-the-tech-wreck-are-biopharma-stocks-2ac4d175?mod=mw_rss_topstories"
-    ],
+    "news": [],
     "candles": [
      {
       "t": 1760918400,
