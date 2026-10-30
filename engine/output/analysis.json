@@ -1,0 +1,340 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T18:46:29+00:00",
+ "sources": [
+  "Pipstock rules engine"
+ ],
+ "data": {
+  "instruments": {
+   "btcusd": {
+    "label": "BTCUSD",
+    "price": 76816.47,
+    "change_pct": -1.51,
+    "check": {
+     "price": 76816.47,
+     "ts": 1793385645,
+     "sources": [
+      "Binance"
+     ],
+     "status": "Single-source"
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Bitcoin slid 1.51% to 76,816, its lowest close in 43 sessions.",
+     "bn": "বিটকয়েন 1.51% নেমেছে, দাম এখন 76,816; গত 43 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+    },
+    "body": {
+     "en": [
+      "On the higher timeframe, the picture is a downtrend (price below the 20 and 50 averages and ADX 26 shows a trend), and the 1-hour chart agrees.",
+      "Sellers have defended 78,048–78,172 once, while buyers have stepped in near 76,500–76,632.",
+      "The 76,632–78,048 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 32 (negative), MACD crossed below its signal line and bullish divergence: price made a new low but RSI did not.",
+      "Crypto sentiment reads 30 (fear) from 50 a week ago.",
+      "In the news: CoinDesk reports “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”. Security incidents tend to hurt crypto sentiment.",
+      "In the news: CoinDesk reports “Binance arranges $6.34 billion to cover losses from record crypto hack”. Security incidents tend to hurt crypto sentiment.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও ADX 26, প্রবণতা আছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 78,048–78,172 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 76,500–76,632।",
+      "মাঝের 76,632–78,048 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 32 (নেতিবাচক), MACD সিগন্যাল লাইনের নিচে নেমেছে ও বুলিশ ডাইভারজেন্স: দাম নতুন লো করলেও RSI করেনি।",
+      "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 50।",
+      "খবরে: CoinDesk জানিয়েছে “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "খবরে: CoinDesk জানিয়েছে “Binance arranges $6.34 billion to cover losses from record crypto hack”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 31.1,
+     "bb_width_rank": 72,
+     "squeeze": false,
+     "ema_fast": 77873.50995721307,
+     "ema_slow": 78888.19720282791,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 31 shows a strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 25.6,
+     "bb_width_rank": 100,
+     "squeeze": false,
+     "ema_fast": 79317.49826789416,
+     "ema_slow": 80290.7528095736,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 26 shows a trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 32.5,
+     "state": "negative",
+     "macd_turn": "MACD crossed below its signal line",
+     "stoch_k": 4,
+     "divergence": "bullish divergence: price made a new low but RSI did not"
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 78047.7329575433,
+       "hi": 78172.2670424567,
+       "mid": 78110.0,
+       "touches": 1,
+       "strength": 0.82,
+       "kind": "resistance"
+      },
+      {
+       "lo": 78741.74295754329,
+       "hi": 78866.2770424567,
+       "mid": 78804.01,
+       "touches": 1,
+       "strength": 0.82,
+       "kind": "resistance"
+      },
+      {
+       "lo": 79220.74,
+       "hi": 79800.0,
+       "mid": 79510.37,
+       "touches": 9,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 76500.11,
+       "hi": 76632.0,
+       "mid": 76566.055,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": [
+     76632.0,
+     78047.7329575433
+    ],
+    "atr": 622.6704245669893,
+    "patterns": [],
+    "plan": null
+   },
+   "ethusd": {
+    "label": "ETHUSD",
+    "price": 2231.9,
+    "change_pct": -0.94,
+    "check": {
+     "price": 2231.9,
+     "ts": 1793385649,
+     "sources": [
+      "Binance"
+     ],
+     "status": "Single-source"
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Ether edged lower 0.94% to 2,231.90, its lowest close in 73 sessions.",
+     "bn": "ইথার 0.94% কিছুটা নেমেছে, দাম এখন 2,231.90; গত 73 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+    },
+    "body": {
+     "en": [
+      "Structurally, the market is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), and the 1-hour chart agrees.",
+      "Price sits between resistance at 2,252.70–2,262.49 and support at 2,171.57–2,176.59.",
+      "RSI is 42 (negative) and the last candle formed a bearish engulfing.",
+      "Crypto sentiment reads 30 (fear) from 50 a week ago.",
+      "In the news: CoinDesk reports “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”. Security incidents tend to hurt crypto sentiment.",
+      "In the news: CoinDesk writes “Binance arranges $6.34 billion to cover losses from record crypto hack”. Security incidents tend to hurt crypto sentiment.",
+      "No trade plan right now: no setup passes all checks. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 2,252.70–2,262.49 (এখানে 3 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 2,171.57–2,176.59।",
+      "RSI 42 (নেতিবাচক) ও শেষ ক্যান্ডেলে বেয়ারিশ এনগালফিং তৈরি হয়েছে।",
+      "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 50।",
+      "খবরে: CoinDesk জানিয়েছে “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”। এর প্রভাব ইথার-এর জন্য নেতিবাচক।",
+      "খবরে: CoinDesk জানিয়েছে “Binance arranges $6.34 billion to cover losses from record crypto hack”। এর প্রভাব ইথার-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: কোনো সেটআপ সব যাচাই পার হয়নি। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 26.4,
+     "bb_width_rank": 48,
+     "squeeze": false,
+     "ema_fast": 2245.7716789547367,
+     "ema_slow": 2277.215140774463,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 26 shows a trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "downtrend",
+     "score": -2.5,
+     "adx": 28.4,
+     "bb_width_rank": 98,
+     "squeeze": false,
+     "ema_fast": 2294.2252455012535,
+     "ema_slow": 2335.7647619355857,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 28 shows a trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 42.0,
+     "state": "negative",
+     "macd_turn": null,
+     "stoch_k": 38,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 2252.7,
+       "hi": 2262.49,
+       "mid": 2257.595,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 2282.46,
+       "hi": 2304.44,
+       "mid": 2293.45,
+       "touches": 7,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 2313.65,
+       "hi": 2338.27,
+       "mid": 2325.96,
+       "touches": 9,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 2171.57187909842,
+       "hi": 2176.5881209015797,
+       "mid": 2174.08,
+       "touches": 1,
+       "strength": 0.9,
+       "kind": "support"
+      }
+     ],
+     "inside": [
+      {
+       "lo": 2208.4,
+       "hi": 2233.0,
+       "mid": 2220.7,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "inside"
+      }
+     ]
+    },
+    "no_trade_zone": null,
+    "atr": 25.08120901579796,
+    "patterns": [
+     {
+      "name": "bearish engulfing",
+      "bias": -1,
+      "bars_ago": 0
+     }
+    ],
+    "plan": {
+     "id": "PS-1030-ETH",
+     "key": "ethusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "SELL",
+     "entry": [
+      2252.7,
+      2267.7487254094785
+     ],
+     "sl": 2285.305571720537,
+     "tps": [
+      2179.0962418031595,
+      2154.0150327873616,
+      2128.9338237715638
+     ],
+     "conviction": "A",
+     "score": 0.94,
+     "rr1": 3.234617631489759,
+     "valid_until": 1793429171,
+     "created": 1793385971,
+     "published_at": 1793385971,
+     "state": "PENDING",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close above 2285.31",
+     "why": [
+      "higher-timeframe downtrend",
+      "nearest resistance has 3 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:3.2"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": true,
+       "text": "Single-source price"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": false,
+       "text": "No high-impact event in the entry window"
+      }
+     ]
+    }
+   }
+  },
+  "exposure": {
+   "legs": {
+    "ETH": -1,
+    "USD": 1
+   },
+   "usd": 1,
+   "summary": "Net long USD across 1 plans: they all gain if the dollar strengthens.",
+   "same_direction_cluster": false
+  }
+ }
+}

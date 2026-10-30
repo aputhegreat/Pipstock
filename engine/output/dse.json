@@ -1,0 +1,942 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T18:50:38+00:00",
+ "sources": [
+  "DSE",
+  "Manual entry"
+ ],
+ "data": {
+  "companies": {
+   "GP": {
+    "code": "GP",
+    "price": 238.0,
+    "score": 85,
+    "parts": {
+     "liquidity": 0.85
+    },
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Grameenphone",
+    "sector": null,
+    "category": null,
+    "source": "Manual entry",
+    "mismatch": null,
+    "note": {
+     "en": [
+      "Grameenphone (GP) closed at ৳238.00.",
+      "Quality score 85/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Grameenphone (GP) ৳238.00-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 85/100।"
+     ]
+    },
+    "news": []
+   },
+   "SQURPHARMA": {
+    "code": "SQURPHARMA",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Square Pharmaceuticals",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BATBC": {
+    "code": "BATBC",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "British American Tobacco",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BRACBANK": {
+    "code": "BRACBANK",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Brac Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "ROBI": {
+    "code": "ROBI",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Robi Axiata",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "WALTONHIL": {
+    "code": "WALTONHIL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Walton Hi-Tech",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "RENATA": {
+    "code": "RENATA",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Renata",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "LHBL": {
+    "code": "LHBL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Lafargeholcim",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BXPHARMA": {
+    "code": "BXPHARMA",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Beximco Pharma",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [
+      "Latest: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)."
+     ],
+     "bn": [
+      "সর্বশেষ: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)।"
+     ]
+    },
+    "news": [
+     "https://www.tbsnews.net/economy/stocks/beximco-pharma-posts-record-tk916-crore-profit-fy26-1586456"
+    ]
+   },
+   "OLYMPIC": {
+    "code": "OLYMPIC",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Olympic Industries",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "ISLAMIBANK": {
+    "code": "ISLAMIBANK",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Islami Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BEXIMCO": {
+    "code": "BEXIMCO",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Beximco Limited",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [
+      "Latest: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)."
+     ],
+     "bn": [
+      "সর্বশেষ: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)।"
+     ]
+    },
+    "news": [
+     "https://www.tbsnews.net/economy/stocks/beximco-pharma-posts-record-tk916-crore-profit-fy26-1586456"
+    ]
+   },
+   "UPGDCL": {
+    "code": "UPGDCL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "United Power",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BERGERPBL": {
+    "code": "BERGERPBL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Berger Paints",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "MARICO": {
+    "code": "MARICO",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Marico Bangladesh",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "CITYBANK": {
+    "code": "CITYBANK",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "City Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "PUBALIBANK": {
+    "code": "PUBALIBANK",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Pubali Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BSRMLTD": {
+    "code": "BSRMLTD",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Bsrm",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "SUMITPOWER": {
+    "code": "SUMITPOWER",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Summit Power",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "UNILEVERCL": {
+    "code": "UNILEVERCL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Unilever Consumer Care",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BSCCL": {
+    "code": "BSCCL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Bangladesh Submarine Cable",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "SINGERBD": {
+    "code": "SINGERBD",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Singer Bangladesh",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "EBL": {
+    "code": "EBL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Eastern Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "PRIMEBANK": {
+    "code": "PRIMEBANK",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Prime Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "DUTCHBANGL": {
+    "code": "DUTCHBANGL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Dutch-Bangla Bank",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "SEAPEARL": {
+    "code": "SEAPEARL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Sea Pearl",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "BEACONPHAR": {
+    "code": "BEACONPHAR",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Beacon Pharmaceuticals",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "ACI": {
+    "code": "ACI",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Advanced Chemical Industries",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "SAPORTL": {
+    "code": "SAPORTL",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Summit Alliance Port",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   },
+   "POWERGRID": {
+    "code": "POWERGRID",
+    "price": null,
+    "score": null,
+    "parts": {},
+    "flags": [],
+    "notes": [],
+    "metrics": {
+     "pe": null,
+     "nav": null,
+     "eps": null,
+     "nocfps": null,
+     "dividend_taka": null,
+     "yield_after_tax": null,
+     "cash_dividend_streak": null,
+     "free_float_pct": null,
+     "range_pos": null,
+     "days_to_exit": null
+    },
+    "name": "Power Grid Company",
+    "sector": null,
+    "category": null,
+    "source": null,
+    "mismatch": null,
+    "note": {
+     "en": [],
+     "bn": []
+    },
+    "news": []
+   }
+  },
+  "sector_pe_median": {},
+  "sources_status": {
+   "dse_page": {
+    "ok": false,
+    "error": "https://www.dsebd.org/latest_share_price_scroll_l.php: HTTP Error 410: Gone"
+   },
+   "manual": {
+    "rows": 1
+   }
+  }
+ }
+}

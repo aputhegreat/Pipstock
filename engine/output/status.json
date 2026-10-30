@@ -1,0 +1,127 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T19:01:44+00:00",
+ "sources": [],
+ "data": {
+  "prices": {
+   "ok": true,
+   "at": "2026-10-30T18:40:49+00:00",
+   "instruments": 6,
+   "mismatches": []
+  },
+  "candles:xauusd:1H": {
+   "ok": false,
+   "at": "2026-10-30T18:40:49+00:00",
+   "error": "no candles for xauusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:xauusd:4H": {
+   "ok": false,
+   "at": "2026-10-30T18:40:49+00:00",
+   "error": "no candles for xauusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:xauusd:1D": {
+   "ok": false,
+   "at": "2026-10-30T18:42:26+00:00",
+   "error": "no candles for xauusd 1D: https://stooq.com/q/d/l/?s=xauusd&i=d: <urlopen error timed out>"
+  },
+  "candles:eurusd:1H": {
+   "ok": false,
+   "at": "2026-10-30T18:42:29+00:00",
+   "error": "no candles for eurusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:eurusd:4H": {
+   "ok": false,
+   "at": "2026-10-30T18:42:29+00:00",
+   "error": "no candles for eurusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=EUR/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:eurusd:1D": {
+   "ok": false,
+   "at": "2026-10-30T18:43:36+00:00",
+   "error": "no candles for eurusd 1D: https://stooq.com/q/d/l/?s=eurusd&i=d: <urlopen error timed out>"
+  },
+  "candles:gbpusd:1H": {
+   "ok": false,
+   "at": "2026-10-30T18:43:36+00:00",
+   "error": "no candles for gbpusd 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:gbpusd:4H": {
+   "ok": false,
+   "at": "2026-10-30T18:43:36+00:00",
+   "error": "no candles for gbpusd 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=GBP/USD&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:gbpusd:1D": {
+   "ok": false,
+   "at": "2026-10-30T18:44:42+00:00",
+   "error": "no candles for gbpusd 1D: https://stooq.com/q/d/l/?s=gbpusd&i=d: <urlopen error timed out>"
+  },
+  "candles:usdjpy:1H": {
+   "ok": false,
+   "at": "2026-10-30T18:44:42+00:00",
+   "error": "no candles for usdjpy 1H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=1h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:usdjpy:4H": {
+   "ok": false,
+   "at": "2026-10-30T18:44:42+00:00",
+   "error": "no candles for usdjpy 4H: robots.txt disallows https://api.twelvedata.com/time_series?symbol=USD/JPY&interval=4h&outputsize=400&timezone=UTC&apikey=79a9ffa5e80c424d95f22d72971e8b95"
+  },
+  "candles:usdjpy:1D": {
+   "ok": false,
+   "at": "2026-10-30T18:45:49+00:00",
+   "error": "no candles for usdjpy 1D: https://stooq.com/q/d/l/?s=usdjpy&i=d: <urlopen error timed out>"
+  },
+  "candles": {
+   "ok": true,
+   "at": "2026-10-30T18:45:52+00:00",
+   "sets": 6
+  },
+  "macro": {
+   "ok": true,
+   "at": "2026-10-30T18:46:11+00:00",
+   "series": 8
+  },
+  "calendar": {
+   "ok": true,
+   "at": "2026-10-30T18:46:11+00:00",
+   "events": 97
+  },
+  "analysis": {
+   "ok": true,
+   "at": "2026-10-30T18:46:29+00:00",
+   "instruments": 2,
+   "new_signals": []
+  },
+  "news": {
+   "ok": true,
+   "at": "2026-10-30T18:46:29+00:00",
+   "stories": 53,
+   "feeds_ok": 13,
+   "feeds": 16
+  },
+  "track": {
+   "ok": true,
+   "at": "2026-10-30T18:46:29+00:00",
+   "signals": 1,
+   "closed": 0
+  },
+  "dse": {
+   "ok": true,
+   "at": "2026-10-30T18:50:38+00:00",
+   "companies": 30,
+   "with_price": 1
+  },
+  "us": {
+   "ok": false,
+   "at": "2026-10-30T19:01:44+00:00",
+   "error": "AAPL quote: robots.txt disallows https://api.twelvedata.com/quote?symbol=AAPL&apikey=79a9ffa5e80c424d95f22d72971e8b95; AAPL: https://stooq.com/q/d/l/?s=aapl.us&i=d: <urlopen error timed out>; MSFT quo"
+  },
+  "portfolio": {
+   "ok": true,
+   "at": "2026-10-30T19:01:44+00:00",
+   "users": 1
+  },
+  "brief": {
+   "ok": true,
+   "at": "2026-10-30T19:01:44+00:00"
+  }
+ }
+}

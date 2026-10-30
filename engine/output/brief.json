@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T19:01:44+00:00",
+ "sources": [
+  "Pipstock rules engine"
+ ],
+ "data": {
+  "title": {
+   "en": "Dollar firm, metals and crypto on the back foot",
+   "bn": "ডলার শক্ত, ঝুঁকিপূর্ণ সম্পদে চাপ"
+  },
+  "macro": {
+   "en": [
+    "US 10-year yield 5.05% (−8 bp on the week); real yield 2.67%.",
+    "The dollar is flat on the week (−0.1%).",
+    "Brent crude at $123.1, +7.9 dollars on the week.",
+    "Risk mood: steady (VIX 17.2).",
+    "No high-impact releases in the next 36 hours."
+   ],
+   "bn": [
+    "আমেরিকার ১০ বছরের ইল্ড 5.05% (সপ্তাহে −8 bp); রিয়েল ইল্ড 2.67%।",
+    "সপ্তাহে ডলার প্রায় স্থির (−0.1%)।",
+    "ব্রেন্ট ক্রুড $123.1।",
+    "ঝুঁকির মনোভাব: স্থিতিশীল (VIX 17.2)।",
+    "আগামী ৩৬ ঘণ্টায় বড় প্রভাবের কোনো ডাটা নেই।"
+   ]
+  },
+  "markets": [
+   {
+    "key": "btcusd",
+    "label": "BTCUSD",
+    "price": 76816.47,
+    "bias": "bearish",
+    "plan": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "ethusd",
+    "label": "ETHUSD",
+    "price": 2231.9,
+    "bias": "bearish",
+    "plan": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   }
+  ],
+  "dse": {
+   "en": null,
+   "bn": null
+  },
+  "results": [],
+  "sessions": {
+   "tokyo": [
+    "6:00 AM",
+    "3:00 PM"
+   ],
+   "london": [
+    "2:00 PM",
+    "10:30 PM"
+   ],
+   "new_york": [
+    "6:00 PM",
+    "3:00 AM"
+   ],
+   "overlap": [
+    "6:00 PM",
+    "10:30 PM"
+   ]
+  },
+  "weekly_close": "Sat 31 Oct, 3:00 AM",
+  "next_dse_open": "Sun 01 Nov, 10:00 AM",
+  "clock_changes": [
+   {
+    "region": "US",
+    "date": "2026-11-01",
+    "shift_hours": -1.0
+   }
+  ]
+ }
+}

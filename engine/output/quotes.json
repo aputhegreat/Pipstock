@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T18:40:49+00:00",
+ "sources": [
+  "Alpha Vantage",
+  "Binance"
+ ],
+ "data": {
+  "xauusd": {
+   "price": 3882.2588534913,
+   "ts": 1793385644,
+   "sources": [
+    "Alpha Vantage"
+   ],
+   "status": "Single-source"
+  },
+  "btcusd": {
+   "price": 76816.47,
+   "ts": 1793385645,
+   "sources": [
+    "Binance"
+   ],
+   "status": "Single-source"
+  },
+  "eurusd": {
+   "price": 1.11724173,
+   "ts": 1793385645,
+   "sources": [
+    "Alpha Vantage"
+   ],
+   "status": "Single-source"
+  },
+  "gbpusd": {
+   "price": 1.33974488,
+   "ts": 1793385647,
+   "sources": [
+    "Alpha Vantage"
+   ],
+   "status": "Single-source"
+  },
+  "usdjpy": {
+   "price": 157.34271717,
+   "ts": 1793385648,
+   "sources": [
+    "Alpha Vantage"
+   ],
+   "status": "Single-source"
+  },
+  "ethusd": {
+   "price": 2231.9,
+   "ts": 1793385649,
+   "sources": [
+    "Binance"
+   ],
+   "status": "Single-source"
+  }
+ }
+}

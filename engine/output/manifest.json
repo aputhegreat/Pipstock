@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-30T19:01:44+00:00",
+ "sources": [],
+ "data": {
+  "files": [
+   "quotes",
+   "candles",
+   "macro",
+   "calendar",
+   "news",
+   "analysis",
+   "track_record",
+   "dse",
+   "us",
+   "portfolio_reviews",
+   "brief",
+   "status"
+  ],
+  "engine": "rules + templates (no AI model)"
+ }
+}

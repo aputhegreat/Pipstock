@@ -1,0 +1,6 @@
+{"t": 1793385644, "key": "xauusd", "price": 3882.2588534913, "status": "Single-source", "sources": ["Alpha Vantage"]}
+{"t": 1793385645, "key": "btcusd", "price": 76816.47, "status": "Single-source", "sources": ["Binance"]}
+{"t": 1793385645, "key": "eurusd", "price": 1.11724173, "status": "Single-source", "sources": ["Alpha Vantage"]}
+{"t": 1793385647, "key": "gbpusd", "price": 1.33974488, "status": "Single-source", "sources": ["Alpha Vantage"]}
+{"t": 1793385648, "key": "usdjpy", "price": 157.34271717, "status": "Single-source", "sources": ["Alpha Vantage"]}
+{"t": 1793385649, "key": "ethusd", "price": 2231.9, "status": "Single-source", "sources": ["Binance"]}
