@@ -1,0 +1,215 @@
+"""Build a prototype page that shows the engine's latest real output.
+
+    python3 prototype/build_live.py [engine/output] [out.html]
+
+Reads the engine's public JSON files (quotes, analysis, candles, news, calendar,
+brief, US companies, DSE companies, status), keeps only what the screens use,
+and writes a copy of prototype/index.html with that snapshot inside it.
+Without a snapshot the page shows its built-in sample data, as before.
+No network access; personal data (engine/private) is never read.
+"""
+
+import json
+import math
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "index.html")
+DHAKA = timezone(timedelta(hours=6))
+MARKER = re.compile(r"/\*LIVE-START\*/.*?/\*LIVE-END\*/", re.S)
+FX = {"xauusd", "eurusd", "gbpusd", "usdjpy", "usd"}
+CRYPTO = {"btcusd", "ethusd"}
+OFFICIAL = {"fed", "ecb", "dse-news", "sec-press"}
+CAL_CCY = {"USD", "EUR", "GBP", "JPY", "CNY"}
+CB_WORDS = re.compile(r"\b(rate|statement|press conference|minutes|speaks|monetary|policy)\b", re.I)
+
+
+def load(folder, name):
+    try:
+        with open(os.path.join(folder, name + ".json"), encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("data"), d.get("generated_at")
+    except (OSError, ValueError):
+        return None, None
+
+
+def num(x, nd=None):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        return None
+    return round(x, nd) if nd is not None else x
+
+
+def txt(x, n=600):
+    # Angle brackets never appear in engine text; dropping them keeps every string inert in HTML.
+    return x[:n].replace("<", "").replace(">", "") if isinstance(x, str) else ""
+
+
+def dhaka(ts):
+    return datetime.fromtimestamp(ts, DHAKA)
+
+
+def hm(dt):
+    return dt.strftime("%I:%M %p").lstrip("0")
+
+
+def bars(rows, keep):
+    out = []
+    for r in (rows or [])[-keep:]:
+        v = [num(r.get(k)) for k in ("t", "o", "h", "l", "c")]
+        if None not in v and v[1] > 0:
+            out.append([int(v[0])] + [num(x, 6) for x in v[1:]] + [num(r.get("v"), 0) or 0])
+    return out
+
+
+def zones(z, price, kind):
+    xs = [(num(a.get("lo")), num(a.get("hi"))) for a in (z or {}).get(kind, [])]
+    xs = [(lo, hi) for lo, hi in xs if lo is not None and hi is not None]
+    xs.sort(key=lambda p: abs((p[0] + p[1]) / 2 - price))
+    return [[lo, hi] for lo, hi in xs[:3]]
+
+
+def ntz_txt(z, price):
+    if isinstance(z, dict):
+        z = [z.get("lo"), z.get("hi")]
+    if not isinstance(z, (list, tuple)) or len(z) != 2 or None in [num(x) for x in z]:
+        return ""
+    nd = 0 if price >= 1000 else 2 if price >= 10 else 4
+    return "–".join(f"{x:,.{nd}f}" for x in z)
+
+
+def build(folder):
+    status, gen = load(folder, "status")
+    quotes, _ = load(folder, "quotes")
+    analysis, _ = load(folder, "analysis")
+    candles, _ = load(folder, "candles")
+    news, _ = load(folder, "news")
+    cal, _ = load(folder, "calendar")
+    brief, _ = load(folder, "brief")
+    us, _ = load(folder, "us")
+    track, _ = load(folder, "track_record")
+    if not gen or not analysis:
+        raise SystemExit("engine output not found or incomplete: " + folder)
+    now = datetime.fromisoformat(gen).astimezone(DHAKA)
+    live = {"generated": gen, "asof": now.strftime("%a %d %b %Y · ") + hm(now) + " Dhaka time",
+            "today": now.strftime("%Y-%m-%d"), "now_min": now.hour * 60 + now.minute, "inst": {}, "candles": {},
+            "news": [], "cal": [], "us": {}, "brief": None, "status": {}, "signals": []}
+
+    for k, a in (analysis.get("instruments") or {}).items():
+        price = num(a.get("price"))
+        if not price:
+            continue
+        chk = a.get("check") or {}
+        reg = a.get("regime") or {}
+        srcs = [txt(s, 40) for s in chk.get("sources") or []]
+        body = [txt(s, 300) for s in (a.get("body") or {}).get("en", [])][:3]
+        live["inst"][k] = {"price": price, "chg": num(a.get("change_pct"), 2) or 0, "src": srcs[0] if srcs else "—",
+                           "src2": srcs[1] if len(srcs) > 1 else "—", "xc": txt(chk.get("status"), 30) or "Single-source",
+                           "time": hm(dhaka(chk["ts"])) if num(chk.get("ts")) else "",
+                           "regime": txt(reg.get("label"), 60).capitalize(), "atr": num(a.get("atr")),
+                           "R": zones(a.get("zones"), price, "resistance"), "S": zones(a.get("zones"), price, "support"),
+                           "drivers": body, "headline": {l: txt((a.get("headline") or {}).get(l), 300) for l in ("en", "bn")},
+                           "summary": {l: txt((a.get("summary") or {}).get(l), 300) for l in ("en", "bn")},
+                           "bias": txt(a.get("bias"), 20), "ntz": ntz_txt(a.get("no_trade_zone"), price)}
+        cs = (candles or {}).get(k) or {}
+        live["candles"][k] = {tf: bars(cs.get(tf), 320) for tf in ("1H", "4H", "1D") if cs.get(tf)}
+
+    us_codes = set((us or {}).get("companies", {}).keys())
+    for s in (news or {}).get("stories", [])[:40]:
+        a = set(s.get("assets") or []) | set(s.get("impact") or {})
+        co = [c for c in s.get("companies") or [] if isinstance(c, str)][:6]
+        mk = s.get("markets") or []
+        tabs = []
+        if "dse" in a or "bd_macro" in a or (set(co) - us_codes) or "dse" in mk:
+            tabs.append("dse")
+        if a & FX:
+            tabs.append("fx")
+        if a & CRYPTO:
+            tabs.append("crypto")
+        if "us_stocks" in a or (set(co) & us_codes) or "us" in mk:
+            tabs.append("us")
+        card = s.get("card") or {}
+        link = s.get("link") if isinstance(s.get("link"), str) and s["link"].startswith("https://") else ""
+        live["news"].append({"t": txt(s.get("title"), 300), "src": txt(s.get("source"), 60), "time": txt(s.get("time_dhaka"), 40),
+                             "imp": {txt(k, 20): (1 if v > 0 else -1) for k, v in (s.get("impact") or {}).items() if num(v)},
+                             "co": co, "score": num(s.get("importance"), 3) or 0, "outlets": int(num(s.get("outlets")) or 1),
+                             "card": {l: {f: txt((card.get(l) or {}).get(f)) for f in ("news", "impact", "watch")} for l in ("en", "bn")},
+                             "tabs": tabs, "direct": [m for m in mk if m in ("dse", "fx", "crypto", "us")], "off": s.get("source_id") in OFFICIAL,
+                             "link": link})
+
+    for e in cal or []:
+        ts, imp, ccy = num(e.get("ts")), int(num(e.get("impact")) or 1), txt(e.get("country"), 5)
+        if not ts or not (ccy in CAL_CCY and imp >= 2 or imp >= 3):
+            continue
+        dt = dhaka(ts)
+        title = txt(e.get("title"), 120)
+        extra = " · ".join(f"{n} {txt(str(e[f]), 20)}" for f, n in (("actual", "actual"), ("forecast", "forecast"), ("previous", "previous")) if e.get(f) not in (None, ""))
+        live["cal"].append({"d": dt.strftime("%Y-%m-%d"), "t": hm(dt), "m": "eco", "k": "cb" if CB_WORDS.search(title) else "data",
+                            "ev": f"{ccy} {title}" + (f" ({extra})" if extra else ""), "imp": min(imp, 3), "real": 1})
+
+    for code, c in ((us or {}).get("companies") or {}).items():
+        price = num(c.get("price"))
+        if not price:
+            continue
+        live["us"][code] = {"price": price, "chg": num(c.get("chg_1d"), 2) or 0, "pe": num(c.get("pe"), 1),
+                            "yld": num(c.get("dividend_yield"), 2), "note": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:3]}
+        live["candles"][code.lower()] = {"1D": bars(c.get("candles"), 260)}
+
+    if brief:
+        live["brief"] = {"title": {l: txt((brief.get("title") or {}).get(l), 200) for l in ("en", "bn")},
+                         "macro": {l: [txt(x, 300) for x in (brief.get("macro") or {}).get(l, [])][:6] for l in ("en", "bn")},
+                         "markets": [{"key": txt(m.get("key"), 20), "label": txt(m.get("label"), 20), "price": num(m.get("price")),
+                                      "bias": txt(m.get("bias"), 20), "plan": {l: txt((m.get("plan") or {}).get(l), 200) for l in ("en", "bn")}}
+                                     for m in brief.get("markets") or []][:8],
+                         "results": [txt(x, 120) for x in brief.get("results") or []][:6],
+                         "sessions": {k: [txt(x, 12) for x in v][:2] for k, v in (brief.get("sessions") or {}).items() if isinstance(v, list)},
+                         "weekly_close": txt(brief.get("weekly_close"), 40)}
+    setups = {"pullback": "Pullback to value", "range_fade": "Range fade", "breakout": "Breakout retest"}
+    states = {"PENDING": "Pending", "TRIGGERED": "Triggered", "TP1": "TP1 hit", "TP2": "TP2 hit"}
+    for g in (track or {}).get("signals", []):
+        if g.get("closed") or g.get("state") not in states or g.get("key") not in live["inst"]:
+            continue
+        entry = [num(x) for x in g.get("entry") or []]
+        tps = [num(x) for x in g.get("tps") or []]
+        if len(entry) != 2 or None in entry or None in tps or not num(g.get("sl")):
+            continue
+        ev = next((c.get("text") for c in g.get("checks") or [] if c.get("id") == "events"), "")
+        live["signals"].append({"id": txt(g.get("id"), 30), "inst": g["key"], "dir": "BUY" if g.get("direction") == "BUY" else "SELL",
+                                "setup": setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()),
+                                "tf": txt(g.get("tf"), 10), "entry": entry, "sl": num(g["sl"]), "tps": tps, "status": states[g["state"]],
+                                "conv": txt(g.get("conviction"), 2) or "B",
+                                "valid": dhaka(g["valid_until"]).strftime("%a %d %b, ") + hm(dhaka(g["valid_until"])) if num(g.get("valid_until")) else "—",
+                                "trigger": "Price trades into the entry zone, then a 1H candle closes back in the plan's direction",
+                                "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
+                                "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
+    if len(live["signals"]) > 1:
+        live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
+    for k, v in (status or {}).items():
+        if isinstance(v, dict):
+            live["status"][k] = bool(v.get("ok"))
+    return live
+
+
+def main():
+    folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "engine", "output")
+    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "live", "index.html")
+    live = build(folder)
+    # Safe inside <script>: no "</script>", "<!--" or line separators can appear.
+    blob = json.dumps(live, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    blob = blob.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    with open(SRC, encoding="utf-8") as f:
+        page = f.read()
+    if not MARKER.search(page):
+        raise SystemExit("LIVE marker missing in index.html")
+    page = MARKER.sub(lambda _: "/*LIVE-START*/const LIVE=" + blob + ";/*LIVE-END*/", page, count=1)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"{out}: data as of {live['asof']}; {len(live['inst'])} instruments, {len(live['news'])} stories, "
+          f"{len(live['cal'])} calendar events, {len(live['us'])} US stocks, {len(live['signals'])} open signals, {len(blob) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

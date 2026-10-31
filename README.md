@@ -4,7 +4,7 @@
 
 | Folder | What it is |
 | --- | --- |
-| `prototype/` | Clickable UI prototype (`index.html`, one file). Open it in a browser. All figures are samples dated 30 Oct 2026. |
+| `prototype/` | Clickable UI prototype (`index.html`, one file). Opened as is, it shows sample figures dated 30 Oct 2026. `build_live.py` writes a copy with the engine's latest real output inside it (prices, charts, news, calendar, brief, US stocks, open signals). |
 | `engine/` | Background data engine in Python (standard library only): collects prices, filings, macro data and news, runs rule-based analysis and writes the JSON the site reads. No AI model is used. See `engine/README.md`. |
 | `docs/` | The original investment chat summary the project started from. |
 | `.claude/agents/ui-designer.md` | The UI designer agent used for the design pass. |
@@ -15,6 +15,9 @@
 ```bash
 # engine, offline with sample data
 cd engine && python3 tools/make_fixtures.py && python3 run.py all --offline && python3 -m unittest discover -s tests
+
+# prototype with the engine's latest output (writes prototype/live/index.html)
+python3 prototype/build_live.py
 
 # prototype browser checks
 cd prototype && npm install && npx playwright install chromium && npm test

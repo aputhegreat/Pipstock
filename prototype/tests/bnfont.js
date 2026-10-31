@@ -9,8 +9,8 @@ const FD=process.env.FONT_DIR;const lwd=path.dirname(require.resolve('lightweigh
   await p.route('**/*',r=>{const u=r.request().url();
    if(u.startsWith('http://proto.local'))return r.fulfill({body:html,contentType:'text/html; charset=utf-8'});
    if(u.includes('lightweight-charts'))return r.fulfill({body:fs.readFileSync(lw),contentType:'application/javascript'});
-   if(u.includes('fonts.googleapis.com'))return r.fulfill({contentType:'text/css',body:[400,600,700].map(x=>`@font-face{font-family:'Hind Siliguri';font-weight:${x};src:url(http://font.local/${x}.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1;}`).join('')});
-   if(u.startsWith('http://font.local/')){const x=u.split('/').pop().split('.')[0];return r.fulfill({body:fs.readFileSync(path.join(FD,`hind-siliguri-bengali-${x}-normal.woff2`)),contentType:'font/woff2'})}
+   if(u.includes('fonts.googleapis.com')&&FD)return r.fulfill({contentType:'text/css',body:[400,600,700].map(x=>`@font-face{font-family:'Hind Siliguri';font-weight:${x};src:url(http://font.local/${x}.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A8F1;}`).join('')});
+   if(u.startsWith('http://font.local/')&&FD){const x=u.split('/').pop().split('.')[0];return r.fulfill({body:fs.readFileSync(path.join(FD,`hind-siliguri-bengali-${x}-normal.woff2`)),contentType:'font/woff2'})}
    return r.abort()});
   await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.setItem('ps_lang','"bn"')});await p.reload();await p.waitForTimeout(600);
   const out={};

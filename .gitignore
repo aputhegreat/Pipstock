@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 engine/cache/
 engine/logs/
+prototype/live/
+package-lock.json
