@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:11:42+00:00",
+ "generated_at": "2026-10-31T15:15:55+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -50,7 +50,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.755,
+    "importance": 0.753,
     "card": {
      "en": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
@@ -62,7 +62,7 @@
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
       "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146।"
      },
-     "confidence": 0.76
+     "confidence": 0.75
     },
     "time_dhaka": "Sat 31 Oct, 6:49 PM"
    },
@@ -106,7 +106,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.746,
+    "importance": 0.744,
     "card": {
      "en": {
       "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
@@ -118,7 +118,7 @@
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
       "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.75
+     "confidence": 0.74
     },
     "time_dhaka": "Sat 31 Oct, 6:00 PM"
    },
@@ -173,7 +173,7 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.695,
+    "importance": 0.694,
     "card": {
      "en": {
       "news": "DSE disclosures: BSEC NEWS: Awareness Message for Investors",
@@ -223,7 +223,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.689,
+    "importance": 0.687,
     "card": {
      "en": {
       "news": "CoinDesk: Institutions embrace crypto staking despite shrinking yields",
@@ -342,7 +342,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.594,
+    "importance": 0.592,
     "card": {
      "en": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
@@ -397,7 +397,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.591,
+    "importance": 0.59,
     "card": {
      "en": {
       "news": "Cointelegraph: Bitcoin turns 18: Has the original rebel grown up?",
@@ -933,48 +933,6 @@
      "confidence": 0.55
     },
     "time_dhaka": "Sat 31 Oct, 1:55 AM"
-   },
-   {
-    "title": "The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
-    "link": "https://www.marketwatch.com/story/the-stock-markets-front-runners-stumbled-in-october-heres-where-the-smart-money-is-moving-now-f901472a?mod=mw_rss_topstories",
-    "ts": 1793451660,
-    "summary": "U.S. stocks saw a stronger reversal in fortunes in October, as worries about dwindling free cash flows and rising borrowing costs threw a wrench into the works of the artificial-intelligence trade.",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
-    "lang": "en",
-    "markets": [
-     "us"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "us_stocks",
-     "dse"
-    ],
-    "companies": [],
-    "topics": [],
-    "tone": 0.245,
-    "tone_words": [
-     "stronger"
-    ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.544,
-    "card": {
-     "en": {
-      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
-      "impact": "Leans positive in tone.",
-      "watch": "Follow-up statements from officials."
-     },
-     "bn": {
-      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
-      "impact": "সুর ইতিবাচক।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
-     },
-     "confidence": 0.54
-    },
-    "time_dhaka": "Sat 31 Oct, 7:01 PM"
    },
    {
     "code": "UNIQUEHRL",
@@ -1609,6 +1567,48 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
+    "title": "The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+    "link": "https://www.marketwatch.com/story/the-stock-markets-front-runners-stumbled-in-october-heres-where-the-smart-money-is-moving-now-f901472a?mod=mw_rss_topstories",
+    "ts": 1793451660,
+    "summary": "U.S. stocks saw a stronger reversal in fortunes in October, as worries about dwindling free cash flows and rising borrowing costs threw a wrench into the works of the artificial-intelligence trade.",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "us_stocks",
+     "dse"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.245,
+    "tone_words": [
+     "stronger"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.543,
+    "card": {
+     "en": {
+      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+      "impact": "Leans positive in tone.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.54
+    },
+    "time_dhaka": "Sat 31 Oct, 7:01 PM"
+   },
+   {
     "code": "NAVANAPHAR",
     "title": "NAVANAPHARM: Dividend Declaration",
     "summary": "(cont. news of NAVANAPHARM): Reasons for stock dividend recommendation: Bonus shares have been recommended with a view to utilize them for business expansion. Bonus shares declared out of accumulated profit. Bonus share is not declared from capital reserve or revaluation reserve or any unrealized…",
@@ -2113,55 +2113,6 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
-    "title": "As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-    "link": "https://www.coindesk.com/tech/2026/10/31/as-big-bitcoin-miners-chase-ai-profits-individuals-get-another-shot-at-the-rewards",
-    "ts": 1793455200,
-    "summary": "Several companies offer access to bitcoin mining without the hassle of running equipment, but high costs and the 2028 reward halving make profits uncertain.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "earnings"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "btcusd": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.536,
-    "card": {
-     "en": {
-      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-      "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,082–77,146."
-     },
-     "bn": {
-      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146।"
-     },
-     "confidence": 0.54
-    },
-    "time_dhaka": "Sat 31 Oct, 8:00 PM"
-   },
-   {
     "code": "ISLAMICFIN",
     "title": "ISLAMICFIN: Q3 Financials",
     "summary": "(Cont. News of ISLAMICFIN): The decline in NAVPS is mainly attributable to the net loss incurred during the period ended 30 September 2026. The improvement in NOCFPS is primarily attributable to recovery from non-performing investment during the period compared to the previous year. (end)",
@@ -2221,6 +2172,55 @@
      "confidence": 0.54
     },
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
+   },
+   {
+    "title": "As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+    "link": "https://www.coindesk.com/tech/2026/10/31/as-big-bitcoin-miners-chase-ai-profits-individuals-get-another-shot-at-the-rewards",
+    "ts": 1793455200,
+    "summary": "Several companies offer access to bitcoin mining without the hassle of running equipment, but high costs and the 2028 reward halving make profits uncertain.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "earnings"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.535,
+    "card": {
+     "en": {
+      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+      "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 77,082–77,146."
+     },
+     "bn": {
+      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146।"
+     },
+     "confidence": 0.54
+    },
+    "time_dhaka": "Sat 31 Oct, 8:00 PM"
    },
    {
     "code": "PRIMELIFE",
@@ -3710,47 +3710,6 @@
     "time_dhaka": "Fri 30 Oct, 8:13 PM"
    },
    {
-    "title": "Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
-    "link": "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories",
-    "ts": 1793452500,
-    "summary": "Wall Street is grappling with a fundamental question: Are Google’s AI Overviews bound to save search — or ruin the whole business?",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
-    "lang": "en",
-    "markets": [
-     "us"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "us_stocks"
-    ],
-    "companies": [
-     "GOOGL"
-    ],
-    "topics": [],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {},
-    "rules": [],
-    "importance": 0.519,
-    "card": {
-     "en": {
-      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
-      "impact": "Mostly neutral.",
-      "watch": "The market's reaction in the next session."
-     },
-     "bn": {
-      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
-      "impact": "মোটামুটি নিরপেক্ষ।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
-     },
-     "confidence": 0.52
-    },
-    "time_dhaka": "Sat 31 Oct, 7:15 PM"
-   },
-   {
     "code": "TILIL",
     "title": "TILIL: Board Meeting schedule under LR 16(1)",
     "summary": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on November 05, 2026 at 3:00 PM to consider, among others, Un-Audited Financial Statements for the First Quarter (Q1) period ended March…",
@@ -4274,6 +4233,47 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
+    "title": "Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+    "link": "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories",
+    "ts": 1793452500,
+    "summary": "Wall Street is grappling with a fundamental question: Are Google’s AI Overviews bound to save search — or ruin the whole business?",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "us_stocks"
+    ],
+    "companies": [
+     "GOOGL"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.517,
+    "card": {
+     "en": {
+      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Sat 31 Oct, 7:15 PM"
+   },
+   {
     "title": "Binance $6.3B record hack sparks pre-election political clashes",
     "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "ts": 1793440730,
@@ -4312,7 +4312,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.517,
+    "importance": 0.516,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
@@ -4701,7 +4701,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.512,
+    "importance": 0.511,
     "card": {
      "en": {
       "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
@@ -5435,7 +5435,7 @@
       "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
      }
     ],
-    "importance": 0.487,
+    "importance": 0.486,
     "card": {
      "en": {
       "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
@@ -6004,67 +6004,6 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
-    "title": "Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
-    "link": "https://www.coindesk.com/tech/2026/10/30/here-s-how-one-ethereum-permission-let-an-attacker-drain-usd2-5-billion-from-binance",
-    "ts": 1793360116,
-    "summary": "On Ethereum, the attacker used a 2025 upgrade built to make ordinary wallets smarter, armed with 50 signatures from Binance's own wallet.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "rating"
-    ],
-    "tone": 0.555,
-    "tone_words": [
-     "upgrade",
-     "loss",
-     "upgrade",
-     "loss",
-     "upgrade"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     },
-     {
-      "rule": "company_profit_down",
-      "why": "Lower earnings weigh on the share price."
-     }
-    ],
-    "importance": 0.464,
-    "card": {
-     "en": {
-      "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
-      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
-     },
-     "bn": {
-      "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
-     },
-     "confidence": 0.46
-    },
-    "time_dhaka": "Fri 30 Oct, 5:35 PM"
-   },
-   {
     "code": "GREENDELT",
     "title": "GREENDELT: Q3 Financials",
     "summary": "(Cont. News of GREENDELT): The Net Operating Cash Flow Per Share (NOCFPS) decreased in Q3 2026 compared to Q3 2025 due to a decline in revenue and higher claims payout this period. (end)",
@@ -6120,6 +6059,67 @@
      "confidence": 0.46
     },
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
+   },
+   {
+    "title": "Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
+    "link": "https://www.coindesk.com/tech/2026/10/30/here-s-how-one-ethereum-permission-let-an-attacker-drain-usd2-5-billion-from-binance",
+    "ts": 1793360116,
+    "summary": "On Ethereum, the attacker used a 2025 upgrade built to make ordinary wallets smarter, armed with 50 signatures from Binance's own wallet.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "rating"
+    ],
+    "tone": 0.555,
+    "tone_words": [
+     "upgrade",
+     "loss",
+     "upgrade",
+     "loss",
+     "upgrade"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     },
+     {
+      "rule": "company_profit_down",
+      "why": "Lower earnings weigh on the share price."
+     }
+    ],
+    "importance": 0.463,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
+      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Fri 30 Oct, 5:35 PM"
    },
    {
     "code": "MEGHNAINS",
@@ -6878,9 +6878,6 @@
    "MEGHNACEM": [
     "https://dse.com.bd/company/MEGHNACEM"
    ],
-   "GOOGL": [
-    "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories"
-   ],
    "TILIL": [
     "https://dse.com.bd/company/TILIL"
    ],
@@ -6899,6 +6896,9 @@
    ],
    "BRACBANK": [
     "https://dse.com.bd/company/BRACBANK"
+   ],
+   "GOOGL": [
+    "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories"
    ],
    "RUPALIBANK": [
     "https://dse.com.bd/company/RUPALIBANK"
@@ -7149,7 +7149,7 @@
    "investing-commod": {
     "ok": true,
     "items": 10,
-    "newest": "2026-10-31 07:58 UTC"
+    "newest": "2026-10-31 15:00 UTC"
    },
    "kitco": {
     "ok": false,
@@ -7163,7 +7163,7 @@
    "cointelegraph": {
     "ok": true,
     "items": 30,
-    "newest": "2026-10-31 14:27 UTC"
+    "newest": "2026-10-31 15:09 UTC"
    },
    "fed": {
     "ok": true,

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:11:42+00:00",
+ "generated_at": "2026-10-31T15:19:50+00:00",
  "sources": [
   "Alpha Vantage",
   "SEC EDGAR",
@@ -59,11 +59,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 348.91,
-     "gap": 4.28000000000003,
+     "other": 344.63,
+     "gap": 0.0,
      "tolerance": 0.34463,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -2214,11 +2213,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 530.14,
-     "gap": 8.230029999999942,
+     "other": 521.91,
+     "gap": 2.999999992425728e-05,
      "tolerance": 0.5219099700000001,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -4370,11 +4368,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 213.66,
-     "gap": 9.02000000000001,
+     "other": 204.64,
+     "gap": 0.0,
      "tolerance": 0.20464,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -6529,11 +6526,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 243.79,
-     "gap": 3.4399899999999946,
+     "other": 240.35,
+     "gap": 1.0000000003174137e-05,
      "tolerance": 0.24035001,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -8684,11 +8680,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 283.82,
-     "gap": 3.980000000000018,
+     "other": 279.84,
+     "gap": 0.0,
      "tolerance": 0.27984,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -10842,11 +10837,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 624.52,
-     "gap": 9.530009999999947,
+     "other": 614.99,
+     "gap": 9.999999974752427e-06,
      "tolerance": 0.6149899900000001,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -13009,11 +13003,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 403.3,
-     "gap": 3.490000000000009,
+     "other": 399.81,
+     "gap": 0.0,
      "tolerance": 0.39981,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -15170,11 +15163,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 343.58,
-     "gap": 6.539990999999986,
+     "other": 337.04,
+     "gap": 8.999999977277184e-06,
      "tolerance": 0.33704000900000003,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -17325,11 +17317,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 92.82,
-     "gap": 1.260002,
+     "other": 94.08,
+     "gap": 1.9999999949504854e-06,
      "tolerance": 0.094080002,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
@@ -19481,11 +19472,10 @@
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 275.2,
-     "gap": 1.9999899999999684,
+     "other": 273.2,
+     "gap": 1.0000000031595846e-05,
      "tolerance": 0.27320001000000005,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "note": {
      "en": [
