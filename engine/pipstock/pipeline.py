@@ -237,7 +237,7 @@ def _dse_session_bar(old, feed, now_dhaka):
     if last and last[0] < t and abs(last[4] - c) < 1e-9 and last[5] == v:
         return None  # unchanged since the last stored session: a holiday
     o = feed.get("open") or feed.get("ycp") or c
-    return [t, o, max(feed.get("high") or c, o, c), min(feed.get("low") or c, o, c), c, v]
+    return [t, o, max(feed.get("high") or c, o, c), min(feed.get("low") or c, o, c), c, v, feed.get("ycp")]
 
 
 def job_dse(news=None):
@@ -258,7 +258,7 @@ def job_dse(news=None):
         d = docs[c]
         if not d.get("profile_at"):
             return (0, 0)
-        if not d.get("candles"):
+        if not d.get("candles") or len(d["candles"][-1]) < 7:  # no history, or history from before YCP was kept
             return (1, d.get("profile_at", 0))
         return (2, d.get("profile_at", 0))
     queue = sorted(codes, key=due)
@@ -274,7 +274,8 @@ def job_dse(news=None):
     for code in queue:
         d = dict(docs[code])
         feed = prices_.get(code, {})
-        stale = now_s - d.get("profile_at", 0) > 20 * 3600
+        old_hist = bool(d.get("candles")) and len(d["candles"][-1]) < 7
+        stale = now_s - d.get("profile_at", 0) > 20 * 3600 or old_hist
         if stale and refreshed < budget and _t.time() - t0 < limit_s:
             refreshed += 1
             try:
@@ -283,11 +284,11 @@ def job_dse(news=None):
                 d["profile_at"] = now_s
             except (FetchError, FileNotFoundError, ValueError) as e:
                 d.setdefault("errors", {})["profile"] = str(e)[:120]
-            if not d.get("candles") or now_s - d.get("history_at", 0) > 14 * 86400:
+            if not d.get("candles") or old_hist or now_s - d.get("history_at", 0) > 14 * 86400:
                 try:
                     h = dse_src.history(code)
                     if h:
-                        d["candles"] = [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"]] for x in h][-400:]
+                        d["candles"] = [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"], x.get("y")] for x in h][-400:]
                         d["history_at"] = now_s
                 except (FetchError, FileNotFoundError, ValueError) as e:
                     d.setdefault("errors", {})["history"] = str(e)[:120]
@@ -312,11 +313,11 @@ def job_dse(news=None):
         a = dse_company.analyse(code, rec, med)
         cn = [s for s in news if code in s.get("companies", []) or s.get("code") == code]
         nm = (pr.get("basic") or {}).get("name") or rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
-        cd = [{"t": x[0], "o": x[1], "h": x[2], "l": x[3], "c": x[4], "v": x[5]} for x in d.get("candles") or []]
+        cd, adj = dse_company.adjust_candles(d.get("candles") or [])
         full[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
                       "type": (pr.get("basic") or {}).get("type"), "mismatch": rec.get("mismatch"),
                       "note": reports.company_note(code, nm, a, cn), "news": [s["link"] for s in cn[:5]], "profile": pr,
-                      "technicals": technicals.summary(cd), "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
+                      "technicals": technicals.summary(cd), "adjustments": adj, "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
     for code, v in full.items():
         v["peers"] = dse_company.peers(code, full)
     summary = {}
@@ -332,7 +333,7 @@ def job_dse(news=None):
                          "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
                          "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr)}
         detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
-                                    "profile", "technicals", "events", "peers", "mismatch")}
+                                    "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
         detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"),
                        "history_at": d.get("history_at"), "errors": d.get("errors")})
         store.write_if_changed(f"dse/{code}", detail, ["DSE"])

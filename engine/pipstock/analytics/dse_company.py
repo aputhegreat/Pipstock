@@ -148,3 +148,30 @@ def peers(code, companies, n=6):
                      "free_float_pct": st_.get("free_float_pct"), "category": v.get("category"), "self": c == code})
     rows.sort(key=lambda r: -(r["market_cap_mn"] or 0))
     return rows[:n] if any(r["self"] for r in rows[:n]) else rows[:n - 1] + [r for r in rows if r["self"]]
+
+
+def adjust_candles(raw, min_gap=0.003):
+    """Back-adjust daily bars for bonus and rights issues.
+
+    raw: [[t, o, h, l, c, v, ycp], ...] oldest first (ycp may be missing or None).
+    On a record date DSE lowers that day's "previous close" (YCP) below the real
+    previous close. The ratio YCP / previous close is the adjustment; every earlier
+    bar is multiplied by it (volume divided), so the chart and indicators show no
+    false drop. Returns (bars as dicts, [{"t", "factor", "from", "to"}])."""
+    rows = [r for r in raw if isinstance(r, list) and len(r) >= 6]
+    events, factors = [], [1.0] * len(rows)
+    for i in range(1, len(rows)):
+        prev_c = rows[i - 1][4]
+        y = rows[i][6] if len(rows[i]) > 6 else None
+        if not prev_c or not y or y <= 0:
+            continue
+        f = y / prev_c
+        if abs(f - 1) > min_gap and abs(y - prev_c) > 0.05 and 0.2 < f < 1.5:
+            events.append({"t": rows[i][0], "factor": round(f, 6), "from": prev_c, "to": y})
+            for j in range(i):
+                factors[j] *= f
+    out = []
+    for r, f in zip(rows, factors):
+        out.append({"t": r[0], "o": round(r[1] * f, 2), "h": round(r[2] * f, 2), "l": round(r[3] * f, 2), "c": round(r[4] * f, 2),
+                    "v": round(r[5] / f) if f else r[5]})
+    return out, events

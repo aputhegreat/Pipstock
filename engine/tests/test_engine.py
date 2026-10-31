@@ -422,6 +422,32 @@ class DSECompanyExtras(unittest.TestCase):
         self.assertTrue(p[0]["self"])
 
 
+class DSEAdjusted(unittest.TestCase):
+    def test_bonus_issue_back_adjusted(self):
+        from pipstock.analytics import dse_company
+        # 20% bonus: closes at 120, next day DSE sets YCP to 100 (120 / 1.2); the stock opens near 100
+        raw = [[1, 118, 121, 117, 120, 1000, 118], [2, 120, 122, 119, 120, 1000, 120], [3, 101, 103, 99, 102, 1200, 100],
+               [4, 102, 104, 101, 103, 900, 102]]
+        bars, ev = dse_company.adjust_candles(raw)
+        self.assertEqual(len(ev), 1)
+        self.assertAlmostEqual(ev[0]["factor"], 100 / 120, places=5)
+        self.assertAlmostEqual(bars[1]["c"], 100.0)  # the day before now matches YCP: no false 15% drop
+        self.assertEqual(bars[2]["c"], 102)  # bars from the record date on are unchanged
+        self.assertEqual(bars[1]["v"], 1200)  # volume scaled up by the same ratio
+
+    def test_no_ycp_no_change(self):
+        from pipstock.analytics import dse_company
+        raw = [[1, 10, 11, 9, 10, 5], [2, 10, 11, 9, 8, 5]]
+        bars, ev = dse_company.adjust_candles(raw)
+        self.assertEqual(ev, [])
+        self.assertEqual([b["c"] for b in bars], [10, 8])
+
+    def test_small_rounding_gap_ignored(self):
+        from pipstock.analytics import dse_company
+        bars, ev = dse_company.adjust_candles([[1, 100, 101, 99, 100.0, 5, 99], [2, 100, 101, 99, 100.5, 5, 100.04]])
+        self.assertEqual(ev, [])
+
+
 class DSEAllCompanies(unittest.TestCase):
     def test_session_bar(self):
         from pipstock import pipeline
@@ -431,7 +457,7 @@ class DSEAllCompanies(unittest.TestCase):
         t = int(datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp())
         old = [[t - 3 * 86400, 238, 238.5, 237, 237.3, 67443]]
         feed = {"close": 240.0, "ycp": 237.3, "high": 241, "low": 237.5, "volume": 90000}
-        self.assertEqual(pipeline._dse_session_bar(old, feed, sun), [t, 237.3, 241, 237.3, 240.0, 90000])
+        self.assertEqual(pipeline._dse_session_bar(old, feed, sun), [t, 237.3, 241, 237.3, 240.0, 90000, 237.3])
         same = {"close": 237.3, "volume": 67443}
         self.assertIsNone(pipeline._dse_session_bar(old, same, sun))  # holiday: nothing new
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 10, 31, 15, 0, tzinfo=dh)))  # Saturday

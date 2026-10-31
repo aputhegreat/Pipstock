@@ -412,7 +412,8 @@ def history(code, days=400):
         except ValueError:
             continue
         o = o or c
-        out[t] = {"t": t, "o": o, "h": max(h or c, o, c), "l": min(l or c, o, c), "c": c, "v": _n(r.get("volume")) or 0}
+        out[t] = {"t": t, "o": o, "h": max(h or c, o, c), "l": min(l or c, o, c), "c": c, "v": _n(r.get("volume")) or 0,
+                  "y": _n(r.get("ycp"))}  # DSE's previous close for that day: it moves on record dates of bonus/rights
     return [out[k] for k in sorted(out)]
 
 

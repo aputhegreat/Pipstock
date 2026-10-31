@@ -17,6 +17,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "engine"))
+from pipstock.analytics.dse_company import adjust_candles  # same adjustment as the engine (bonus and rights issues)
 SRC = os.path.join(HERE, "index.html")
 DHAKA = timezone(timedelta(hours=6))
 MARKER = re.compile(r"/\*LIVE-START\*/.*?/\*LIVE-END\*/", re.S)
@@ -211,9 +213,9 @@ def build(folder):
         det, _ = load(os.path.join(folder, "dse"), code) if c.get("has_detail") else (None, None)
         if det:
             d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
-                                                    "profile", "technicals", "events", "peers")})
-            d["candles"] = bars([{"t": r[0], "o": r[1], "h": r[2], "l": r[3], "c": r[4], "v": r[5]}
-                                 for r in det.get("candles") or [] if isinstance(r, list) and len(r) == 6], 260)
+                                                    "profile", "technicals", "adjustments", "events", "peers")})
+            adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
+            d["candles"] = bars(adj, 260)
             live["_dse_detail"][code] = d
     live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in ((dse or {}).get("sector_pe_median") or {}).items()}
     for k, v in (status or {}).items():
