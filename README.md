@@ -30,3 +30,18 @@ cd prototype && npm install && npx playwright install chromium && npm test
 3. The design skill (UI UX Pro Max, MIT licence) is not stored here; install it from `nextlevelbuilder/ui-ux-pro-max-skill` if you want the designer agent to use it.
 
 General education only, not financial advice.
+
+## Failure alerts
+
+If a run fails, the workflow opens a GitHub issue labelled `engine-failure` (GitHub notifies you by email and in the app) and closes it after the next successful run. If a core source (prices, analysis, DSE, brief) reports an error, it opens a `source-down` issue the same way.
+
+Optional Telegram alerts: create a bot with @BotFather, then add two repository secrets, `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (Settings → Secrets and variables → Actions). Without them only the issues are used.
+
+## Where the data lives
+
+Engine output is published to the `data` branch, one commit that is replaced on every run, so the repository does not grow. To build the prototype with it locally:
+
+```bash
+git fetch origin data && mkdir -p engine/output && git archive FETCH_HEAD | tar -x -C engine/output
+python3 prototype/build_live.py
+```

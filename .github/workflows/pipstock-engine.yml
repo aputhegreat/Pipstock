@@ -19,6 +19,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
+      issues: write       # to open and close the "engine run failed" issue
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -100,3 +101,48 @@ jobs:
         with:
           path: engine/cache
           key: pipstock-cache-${{ github.run_id }}
+      - name: Alert when the run fails (GitHub issue, plus Telegram if configured)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create engine-failure --color B60205 --description "Engine run failed" --force >/dev/null 2>&1 || true
+          status=$(python3 -c "import json;d=json.load(open('output/status.json'))['data'];print(', '.join(k for k,v in sorted(d.items()) if not v.get('ok')) or 'none')" 2>/dev/null || echo "status.json not written")
+          body="The scheduled engine run failed: $RUN_URL
+          Sources reporting an error: $status
+          Open the run, read the failed step, and re-run it from the Actions tab once fixed. This issue closes itself after the next successful run."
+          open=$(gh issue list --label engine-failure --state open --json number -q '.[0].number' || true)
+          if [ -n "$open" ]; then gh issue comment "$open" --body "Failed again: $RUN_URL (sources with errors: $status)"; else gh issue create --title "Pipstock engine run failed" --label engine-failure --body "$body"; fi
+          if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --data-urlencode "chat_id=${TG_CHAT}" --data-urlencode "text=Pipstock engine run failed. Sources with errors: ${status}. ${RUN_URL}" || true
+          fi
+      - name: Watch the core data sources
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create source-down --color D93F0B --description "A core data source failed" --force >/dev/null 2>&1 || true
+          down=$(python3 -c "import json;d=json.load(open('output/status.json'))['data'];print(', '.join(k for k in ('prices','analysis','dse','brief') if not d.get(k,{}).get('ok')))")
+          open=$(gh issue list --label source-down --state open --json number -q '.[0].number' || true)
+          if [ -n "$down" ]; then
+            if [ -n "$open" ]; then gh issue comment "$open" --body "Still failing: $down ($RUN_URL)"; else
+              gh issue create --title "Core data source failing: $down" --label source-down --body "These core sources reported an error: $down. Run: $RUN_URL. The site keeps showing the last good data, marked with its time. This issue closes itself when they recover."
+              if [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ]; then curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --data-urlencode "chat_id=${TG_CHAT}" --data-urlencode "text=Pipstock: core source failing: ${down}. ${RUN_URL}" || true; fi
+            fi
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "Recovered in $RUN_URL"; fi
+      - name: Close the failure issue after a successful run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label engine-failure --state open --json number -q '.[].number' || true); do gh issue close "$n" --comment "Recovered in $RUN_URL"; done
