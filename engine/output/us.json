@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T08:31:02+00:00",
+ "generated_at": "2026-10-31T13:54:39+00:00",
  "sources": [
   "Alpha Vantage",
   "SEC EDGAR",
@@ -2226,7 +2226,6 @@
       "The share is moving sideways and is 19.2% above its 200-day average.",
       "Fundamentals: a P/E of 29.1, earnings per share up 32% in the last fiscal year and a 214% net margin.",
       "The dividend yields 0.70%, 20% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
-      "In the news: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch).",
       "Quality score 92/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
@@ -2234,13 +2233,10 @@
       "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 19.2% ওপরে।",
       "P/E 29.1; শেষ অর্থবছরে শেয়ারপ্রতি আয় 32% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.70%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
-      "খবরে: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 92/100।"
      ]
     },
-    "news": [
-     "https://www.marketwatch.com/story/microsoft-is-winning-the-cloud-wars-and-becoming-wall-streets-new-golden-child-62eecbbd?mod=mw_rss_topstories"
-    ],
+    "news": [],
     "candles": [
      {
       "t": 1760918400,
@@ -4386,6 +4382,7 @@
       "The share is drifting lower and is 0.1% above its 200-day average.",
       "On the numbers, a P/E of 41.8, earnings per share up 67% in the last fiscal year and a 56% net margin.",
       "It pays only a token dividend (0.02% yield); returns depend on the share price.",
+      "In the news: Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips (MarketWatch).",
       "Quality score 71/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
@@ -4393,10 +4390,13 @@
       "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 0.1% ওপরে।",
       "P/E 41.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 67% বেড়েছে।",
       "নামমাত্র ডিভিডেন্ড দেয় (0.02%); রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
+      "খবরে: Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips (MarketWatch)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 71/100।"
      ]
     },
-    "news": [],
+    "news": [
+     "https://www.marketwatch.com/story/nvidias-megaspeed-ties-show-potential-blind-spots-in-the-u-s-effort-to-block-china-from-accessing-advanced-chips-e75d541a?mod=mw_rss_topstories"
+    ],
     "candles": [
      {
       "t": 1760918400,
@@ -8696,6 +8696,7 @@
       "The share is in a downtrend and is 17.9% below its 200-day average.",
       "On the numbers, a P/E of 25.9, earnings per share up 34% in the last fiscal year and a 33% net margin.",
       "The dividend yields 0.30%, 8% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
+      "In the news: Google taught the world how to search. Now it faces a revolution it can’t afford to lose. (MarketWatch).",
       "Quality score 69/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
@@ -8703,10 +8704,13 @@
       "শেয়ারটি নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 17.9% নিচে।",
       "P/E 25.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 34% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.30%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
+      "খবরে: Google taught the world how to search. Now it faces a revolution it can’t afford to lose. (MarketWatch)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 69/100।"
      ]
     },
-    "news": [],
+    "news": [
+     "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories"
+    ],
     "candles": [
      {
       "t": 1760918400,

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T08:28:04+00:00",
+ "generated_at": "2026-10-31T13:54:22+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -11,6 +11,116 @@
  ],
  "data": {
   "stories": [
+   {
+    "title": "A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
+    "link": "https://www.coindesk.com/markets/2026/10/31/a-nasdaq-listed-company-may-sell-usd450-million-bitcoin-citing-binance-hack-and-quantum-fears",
+    "ts": 1793450987,
+    "summary": "Next Technology Holding cited exchange security and quantum computing risks in authorizing sales or loans against its 5,833 BTC. It says none of the coins are held at Binance.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "us_stocks"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.905,
+    "tone_words": [
+     "hack",
+     "fears",
+     "hack",
+     "fears"
+    ],
+    "impact": {
+     "btcusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.787,
+    "card": {
+     "en": {
+      "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
+      "impact": "Negative for Bitcoin. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149."
+     },
+     "bn": {
+      "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149।"
+     },
+     "confidence": 0.79
+    },
+    "time_dhaka": "Sat 31 Oct, 6:49 PM"
+   },
+   {
+    "title": "The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
+    "link": "https://www.coindesk.com/business/2026/10/31/the-usd6-3-billion-binance-hack-paradox-centralization-made-the-hack-possible-but-also-saved-usd3-billion",
+    "ts": 1793448000,
+    "summary": "The Binance hack has revived debates about whether decentralization is the digital asset industry’s greatest security advantage or its biggest point of weakness.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.987,
+    "tone_words": [
+     "hack",
+     "hack",
+     "hack",
+     "hack",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.776,
+    "card": {
+     "en": {
+      "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.78
+    },
+    "time_dhaka": "Sat 31 Oct, 6:00 PM"
+   },
    {
     "title": "Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
     "link": "https://www.coindesk.com/markets/2026/10/31/bitcoin-stolen-from-binance-tops-tesla-s-holdings-and-is-over-twice-el-salvador-s-reserve",
@@ -50,21 +160,63 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.717,
+    "importance": 0.614,
     "card": {
      "en": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
       "impact": "Negative for Bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155."
+      "watch": "Support on Bitcoin at 77,079–77,149."
      },
      "bn": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149।"
      },
-     "confidence": 0.72
+     "confidence": 0.61
     },
     "time_dhaka": "Sat 31 Oct, 11:01 AM"
+   },
+   {
+    "title": "The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+    "link": "https://www.marketwatch.com/story/the-stock-markets-front-runners-stumbled-in-october-heres-where-the-smart-money-is-moving-now-f901472a?mod=mw_rss_topstories",
+    "ts": 1793451660,
+    "summary": "U.S. stocks saw a stronger reversal in fortunes in October, as worries about dwindling free cash flows and rising borrowing costs threw a wrench into the works of the artificial-intelligence trade.",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "us_stocks",
+     "dse"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.245,
+    "tone_words": [
+     "stronger"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.567,
+    "card": {
+     "en": {
+      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+      "impact": "Leans positive in tone.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.57
+    },
+    "time_dhaka": "Sat 31 Oct, 7:01 PM"
    },
    {
     "title": "Experts divided over Binance hack asset freezes, warn recovery is another matter",
@@ -108,21 +260,167 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.632,
+    "importance": 0.561,
     "card": {
      "en": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
       "impact": "Negative for Bitcoin and negative for Ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.63
+     "confidence": 0.56
     },
     "time_dhaka": "Sat 31 Oct, 1:55 AM"
+   },
+   {
+    "title": "Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+    "link": "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories",
+    "ts": 1793452500,
+    "summary": "Wall Street is grappling with a fundamental question: Are Google’s AI Overviews bound to save search — or ruin the whole business?",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "us_stocks"
+    ],
+    "companies": [
+     "GOOGL"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.541,
+    "card": {
+     "en": {
+      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.54
+    },
+    "time_dhaka": "Sat 31 Oct, 7:15 PM"
+   },
+   {
+    "title": "Binance $6.3B record hack sparks pre-election political clashes",
+    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793440730,
+    "summary": "Some political and administration figures tried to make hay of the biggest-ever crypto heist.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.664,
+    "tone_words": [
+     "record",
+     "hack",
+     "record",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.537,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.54
+    },
+    "time_dhaka": "Sat 31 Oct, 3:58 PM"
+   },
+   {
+    "title": "Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+    "link": "https://cointelegraph.com/news/texas-brothers-sentenced-to-15-years-in-prison-for-armed-crypto-robbery-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793453869,
+    "summary": "Home invasions became the most common form of crypto wrench attacks worldwide during the first half of 2026, rising to 20 incidents from one.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.534,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+      "impact": "Negative for Bitcoin and negative for Ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.53
+    },
+    "time_dhaka": "Sat 31 Oct, 7:37 PM"
    },
    {
     "title": "Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
@@ -163,133 +461,21 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.587,
+    "importance": 0.533,
     "card": {
      "en": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.59
+     "confidence": 0.53
     },
     "time_dhaka": "Fri 30 Oct, 8:13 PM"
-   },
-   {
-    "title": "Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
-    "link": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749",
-    "ts": 1793393076,
-    "summary": "",
-    "source": "Investing.com Forex",
-    "source_id": "investing-fx",
-    "weight": 0.8,
-    "lang": "en",
-    "markets": [
-     "fx"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "eurusd",
-     "usdjpy",
-     "usd"
-    ],
-    "companies": [],
-    "topics": [
-     "central_bank"
-    ],
-    "tone": 0.462,
-    "tone_words": [
-     "rises",
-     "rises"
-    ],
-    "impact": {
-     "usd": 1,
-     "xauusd": -1,
-     "btcusd": -1,
-     "ethusd": -1,
-     "us_stocks": -1,
-     "eurusd": -1,
-     "gbpusd": -1,
-     "usdjpy": 1
-    },
-    "rules": [
-     {
-      "rule": "hawkish_fed",
-      "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
-     }
-    ],
-    "importance": 0.564,
-    "card": {
-     "en": {
-      "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
-      "impact": "Positive for the US dollar, negative for Euro / US Dollar, positive for US Dollar / Yen and negative for Gold. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
-      "watch": "Support on Euro / US Dollar at 1.1107–1.1137 and resistance on US Dollar / Yen at 157.71–157.87."
-     },
-     "bn": {
-      "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
-      "impact": "মার্কিন ডলার-এর জন্য ইতিবাচক, ইউরো / ডলার-এর জন্য নেতিবাচক, ডলার / ইয়েন-এর জন্য ইতিবাচক ও গোল্ড-এর জন্য নেতিবাচক।",
-      "watch": "ইউরো / ডলার-এর সাপোর্ট 1.1107–1.1137 ও ডলার / ইয়েন-এর রেজিস্ট্যান্স 157.71–157.87।"
-     },
-     "confidence": 0.56
-    },
-    "time_dhaka": "Sat 31 Oct, 2:44 AM"
-   },
-   {
-    "title": "Microsoft is winning the cloud wars and becoming Wall Street’s new golden child",
-    "link": "https://www.marketwatch.com/story/microsoft-is-winning-the-cloud-wars-and-becoming-wall-streets-new-golden-child-62eecbbd?mod=mw_rss_topstories",
-    "ts": 1793392140,
-    "summary": "Various factors indicate that Microsoft is in a better financial position than its cloud rivals, analysts say.",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
-    "lang": "en",
-    "markets": [
-     "us"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "xauusd",
-     "us_stocks"
-    ],
-    "companies": [
-     "MSFT"
-    ],
-    "topics": [
-     "geopolitics"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "xauusd": 1,
-     "us_stocks": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.554,
-    "card": {
-     "en": {
-      "news": "MarketWatch: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child",
-      "impact": "Positive for Gold and negative for US stocks. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Resistance on Gold at 3,965.17–3,966.62."
-     },
-     "bn": {
-      "news": "MarketWatch: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child",
-      "impact": "গোল্ড-এর জন্য ইতিবাচক ও মার্কিন শেয়ারবাজার-এর জন্য নেতিবাচক।",
-      "watch": "গোল্ড-এর রেজিস্ট্যান্স 3,965.17–3,966.62।"
-     },
-     "confidence": 0.55
-    },
-    "time_dhaka": "Sat 31 Oct, 2:29 AM"
    },
    {
     "title": "Binance arranges $6.34 billion to cover losses from record crypto hack",
@@ -336,21 +522,81 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.552,
+    "importance": 0.505,
     "card": {
      "en": {
       "news": "CoinDesk: Binance arranges $6.34 billion to cover losses from record crypto hack",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Binance arranges $6.34 billion to cover losses from record crypto hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.55
+     "confidence": 0.51
     },
     "time_dhaka": "Fri 30 Oct, 6:13 PM"
+   },
+   {
+    "title": "Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
+    "link": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749",
+    "ts": 1793393076,
+    "summary": "",
+    "source": "Investing.com Forex",
+    "source_id": "investing-fx",
+    "weight": 0.8,
+    "lang": "en",
+    "markets": [
+     "fx"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "eurusd",
+     "usdjpy",
+     "usd"
+    ],
+    "companies": [],
+    "topics": [
+     "central_bank"
+    ],
+    "tone": 0.462,
+    "tone_words": [
+     "rises",
+     "rises"
+    ],
+    "impact": {
+     "usd": 1,
+     "xauusd": -1,
+     "btcusd": -1,
+     "ethusd": -1,
+     "us_stocks": -1,
+     "eurusd": -1,
+     "gbpusd": -1,
+     "usdjpy": 1
+    },
+    "rules": [
+     {
+      "rule": "hawkish_fed",
+      "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
+     }
+    ],
+    "importance": 0.5,
+    "card": {
+     "en": {
+      "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
+      "impact": "Positive for the US dollar, negative for Euro / US Dollar, positive for US Dollar / Yen and negative for Gold. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "watch": "Support on Euro / US Dollar at 1.1107–1.1144 and resistance on US Dollar / Yen at 157.64–157.76."
+     },
+     "bn": {
+      "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
+      "impact": "মার্কিন ডলার-এর জন্য ইতিবাচক, ইউরো / ডলার-এর জন্য নেতিবাচক, ডলার / ইয়েন-এর জন্য ইতিবাচক ও গোল্ড-এর জন্য নেতিবাচক।",
+      "watch": "ইউরো / ডলার-এর সাপোর্ট 1.1107–1.1144 ও ডলার / ইয়েন-এর রেজিস্ট্যান্স 157.64–157.76।"
+     },
+     "confidence": 0.5
+    },
+    "time_dhaka": "Sat 31 Oct, 2:44 AM"
    },
    {
     "title": "Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
@@ -396,132 +642,21 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.538,
+    "importance": 0.498,
     "card": {
      "en": {
       "news": "CoinDesk: Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.54
+     "confidence": 0.5
     },
     "time_dhaka": "Fri 30 Oct, 2:36 PM"
-   },
-   {
-    "title": "Binance hackers raced to move billions before it could be frozen",
-    "link": "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793397600,
-    "summary": "Attackers raced to convert stolen stablecoins into crypto that issuers could not freeze as industry players like Tether and Circle moved to immobilize billions of dollars in assets.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd",
-     "usd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "security"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "xauusd": 1,
-     "usdjpy": -1,
-     "btcusd": -1,
-     "ethusd": -1,
-     "us_stocks": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     },
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.535,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
-      "impact": "Negative for Bitcoin, negative for Ether, positive for Gold and negative for US Dollar / Yen. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক, ইথার-এর জন্য নেতিবাচক, গোল্ড-এর জন্য ইতিবাচক ও ডলার / ইয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.54
-    },
-    "time_dhaka": "Sat 31 Oct, 4:00 AM"
-   },
-   {
-    "title": "Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
-    "link": "https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart",
-    "ts": 1793377877,
-    "summary": "CEO Richard Teng said hackers erased evidence and bypassed security checks. Binance plans to publish its proof of reserves Monday.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "bd_macro"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.762,
-    "tone_words": [
-     "exploit",
-     "exploit"
-    ],
-    "impact": {
-     "btcusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.515,
-    "card": {
-     "en": {
-      "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
-      "impact": "Negative for Bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155."
-     },
-     "bn": {
-      "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155।"
-     },
-     "confidence": 0.52
-    },
-    "time_dhaka": "Fri 30 Oct, 10:31 PM"
    },
    {
     "title": "Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
@@ -568,64 +703,132 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.515,
+    "importance": 0.472,
     "card": {
      "en": {
       "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
       "impact": "Negative for Bitcoin and negative for Ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.52
+     "confidence": 0.47
     },
     "time_dhaka": "Fri 30 Oct, 5:35 PM"
    },
    {
-    "title": "দুই দফায় ভরিতে সোনার দাম কমল ৭ হাজার ১১৫ টাকা",
-    "link": "https://www.prothomalo.com/business/industry/tf7sijmdam",
-    "ts": 1793427051,
-    "summary": "টানা দুই দফা বাড়ার পর দেশের বাজারে দুই দিন ধরে কমছে সোনার দাম। আজ শনিবার ২২ ক্যারেটের সোনার ভরিতে কমেছে ৫ হাজার ৪৮১ টাকা। বিশ্ববাজারেও কমেছে সোনার দাম।",
-    "source": "Prothom Alo Business",
-    "source_id": "prothomalo-biz",
-    "weight": 0.75,
-    "lang": "bn",
+    "title": "Binance hackers raced to move billions before it could be frozen",
+    "link": "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793397600,
+    "summary": "Attackers raced to convert stolen stablecoins into crypto that issuers could not freeze as industry players like Tether and Circle moved to immobilize billions of dollars in assets.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
     "markets": [
-     "dse"
+     "crypto"
     ],
     "also": [],
     "outlets": 1,
     "assets": [
-     "xauusd",
+     "btcusd",
+     "ethusd",
+     "usd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "security"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "xauusd": 1,
+     "usdjpy": -1,
+     "btcusd": -1,
+     "ethusd": -1,
+     "us_stocks": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     },
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.472,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
+      "impact": "Negative for Bitcoin, negative for Ether, positive for Gold and negative for US Dollar / Yen. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক, ইথার-এর জন্য নেতিবাচক, গোল্ড-এর জন্য ইতিবাচক ও ডলার / ইয়েন-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.47
+    },
+    "time_dhaka": "Sat 31 Oct, 4:00 AM"
+   },
+   {
+    "title": "Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
+    "link": "https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart",
+    "ts": 1793377877,
+    "summary": "CEO Richard Teng said hackers erased evidence and bypassed security checks. Binance plans to publish its proof of reserves Monday.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
      "bd_macro"
     ],
     "companies": [],
-    "topics": [],
-    "tone": -0.462,
-    "tone_words": [
-     "কমেছে",
-     "কমেছে"
+    "topics": [
+     "security"
     ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.501,
+    "tone": -0.762,
+    "tone_words": [
+     "exploit",
+     "exploit"
+    ],
+    "impact": {
+     "btcusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.464,
     "card": {
      "en": {
-      "news": "Prothom Alo Business: দুই দফায় ভরিতে সোনার দাম কমল ৭ হাজার ১১৫ টাকা",
-      "impact": "Leans negative in tone.",
-      "watch": "The market's reaction in the next session."
+      "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
+      "impact": "Negative for Bitcoin. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149."
      },
      "bn": {
-      "news": "Prothom Alo Business: দুই দফায় ভরিতে সোনার দাম কমল ৭ হাজার ১১৫ টাকা",
-      "impact": "সুর নেতিবাচক।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+      "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149।"
      },
-     "confidence": 0.5
+     "confidence": 0.46
     },
-    "time_dhaka": "Sat 31 Oct, 12:10 PM"
+    "time_dhaka": "Fri 30 Oct, 10:31 PM"
    },
    {
     "title": "Institutional crypto investors rush to pull funds from exchanges after Binance hack",
@@ -665,71 +868,103 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.487,
+    "importance": 0.457,
     "card": {
      "en": {
       "news": "CoinDesk: Institutional crypto investors rush to pull funds from exchanges after Binance hack",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Institutional crypto investors rush to pull funds from exchanges after Binance hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.49
+     "confidence": 0.46
     },
     "time_dhaka": "Fri 30 Oct, 9:56 AM"
    },
    {
-    "title": "SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
-    "link": "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo",
-    "ts": 1793388600,
-    "summary": "The Securities and Exchange Commission took another step forward today to assist broker-dealers and other market participants on the path to central clearing of U.S. Treasury securities by issuing exemptive relief related to inter-affiliate repo…",
-    "source": "SEC press releases",
-    "source_id": "sec-press",
-    "weight": 0.9,
+    "title": "Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips",
+    "link": "https://www.marketwatch.com/story/nvidias-megaspeed-ties-show-potential-blind-spots-in-the-u-s-effort-to-block-china-from-accessing-advanced-chips-e75d541a?mod=mw_rss_topstories",
+    "ts": 1793449800,
+    "summary": "Nvidia CEO Jensen Huang’s business meetings are routine practice and existing U.S. export controls largely miss the cloud, experts say.",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
     "lang": "en",
     "markets": [
      "us"
     ],
     "also": [],
     "outlets": 1,
-    "assets": [
-     "us_stocks",
-     "dse"
+    "assets": [],
+    "companies": [
+     "NVDA"
     ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "regulation"
+    "topics": [],
+    "tone": -0.291,
+    "tone_words": [
+     "miss"
     ],
-    "tone": 0.0,
-    "tone_words": [],
     "impact": {
-     "us_stocks": -1
+     "NVDA": -1
     },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.48,
+    "rules": [],
+    "importance": 0.441,
     "card": {
      "en": {
-      "news": "SEC press releases: SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
-      "impact": "Negative for US stocks. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "news": "MarketWatch: Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips",
+      "impact": "Negative for NVDA.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "MarketWatch: Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips",
+      "impact": "NVDA-এর জন্য নেতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.44
+    },
+    "time_dhaka": "Sat 31 Oct, 6:30 PM"
+   },
+   {
+    "title": "18 years in, what has Bitcoin truly done?",
+    "link": "https://www.coindesk.com/opinion/2026/10/31/18-years-in-what-has-bitcoin-truly-done",
+    "ts": 1793451600,
+    "summary": "The Bitcoin white paper achieved a lot of what Satoshi Nakamoto set out to accomplish, but the cultural impact it had may outweigh Bitcoin itself, writes CoinDesk's Nikhilesh De.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.437,
+    "card": {
+     "en": {
+      "news": "CoinDesk: 18 years in, what has Bitcoin truly done?",
+      "impact": "Mostly neutral.",
       "watch": "The market's reaction in the next session."
      },
      "bn": {
-      "news": "SEC press releases: SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
-      "impact": "মার্কিন শেয়ারবাজার-এর জন্য নেতিবাচক।",
+      "news": "CoinDesk: 18 years in, what has Bitcoin truly done?",
+      "impact": "মোটামুটি নিরপেক্ষ।",
       "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
      },
-     "confidence": 0.48
+     "confidence": 0.44
     },
-    "time_dhaka": "Sat 31 Oct, 1:30 AM"
+    "time_dhaka": "Sat 31 Oct, 7:00 PM"
    },
    {
     "title": "Crypto liquidations jump to $1.57 billion as Binance hack sends bitcoin, ether lower",
@@ -772,30 +1007,30 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.466,
+    "importance": 0.428,
     "card": {
      "en": {
       "news": "CoinDesk: Crypto liquidations jump to $1.57 billion as Binance hack sends bitcoin, ether lower",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Crypto liquidations jump to $1.57 billion as Binance hack sends bitcoin, ether lower",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.47
+     "confidence": 0.43
     },
     "time_dhaka": "Fri 30 Oct, 5:09 PM"
    },
    {
-    "title": "Warsh wants the Fed to say less. Two officials are pushing for more transparency.",
-    "link": "https://www.marketwatch.com/story/the-fed-held-interest-rates-steady-but-these-officials-see-more-hikes-coming-soon-2098bbd8?mod=mw_rss_topstories",
-    "ts": 1793395380,
-    "summary": "More interest-rate hikes are needed to fight inflation, Fed officials say.",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
+    "title": "SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
+    "link": "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo",
+    "ts": 1793388600,
+    "summary": "The Securities and Exchange Commission took another step forward today to assist broker-dealers and other market participants on the path to central clearing of U.S. Treasury securities by issuing exemptive relief related to inter-affiliate repo…",
+    "source": "SEC press releases",
+    "source_id": "sec-press",
+    "weight": 0.9,
     "lang": "en",
     "markets": [
      "us"
@@ -803,49 +1038,40 @@
     "also": [],
     "outlets": 1,
     "assets": [
-     "usd"
+     "us_stocks",
+     "dse"
     ],
     "companies": [],
     "topics": [
-     "central_bank",
-     "inflation",
-     "geopolitics"
+     "geopolitics",
+     "regulation"
     ],
     "tone": 0.0,
     "tone_words": [],
     "impact": {
-     "usd": 1,
-     "btcusd": -1,
-     "ethusd": -1,
-     "us_stocks": -1,
-     "eurusd": -1,
-     "gbpusd": -1
+     "us_stocks": -1
     },
     "rules": [
-     {
-      "rule": "hawkish_fed",
-      "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
-     },
      {
       "rule": "risk_off",
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.455,
+    "importance": 0.427,
     "card": {
      "en": {
-      "news": "MarketWatch: Warsh wants the Fed to say less. Two officials are pushing for more transparency.",
-      "impact": "Positive for the US dollar, negative for Bitcoin, negative for Ether and negative for US stocks. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "news": "SEC press releases: SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
+      "impact": "Negative for US stocks. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "The market's reaction in the next session."
      },
      "bn": {
-      "news": "MarketWatch: Warsh wants the Fed to say less. Two officials are pushing for more transparency.",
-      "impact": "মার্কিন ডলার-এর জন্য ইতিবাচক, বিটকয়েন-এর জন্য নেতিবাচক, ইথার-এর জন্য নেতিবাচক ও মার্কিন শেয়ারবাজার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "news": "SEC press releases: SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
+      "impact": "মার্কিন শেয়ারবাজার-এর জন্য নেতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
      },
-     "confidence": 0.46
+     "confidence": 0.43
     },
-    "time_dhaka": "Sat 31 Oct, 3:23 AM"
+    "time_dhaka": "Sat 31 Oct, 1:30 AM"
    },
    {
     "title": "Binance loses over $6 billion in 'biggest crypto hack in history'",
@@ -889,21 +1115,185 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.444,
+    "importance": 0.423,
     "card": {
      "en": {
       "news": "CoinDesk: Binance loses over $6 billion in 'biggest crypto hack in history'",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Binance loses over $6 billion in 'biggest crypto hack in history'",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.44
+     "confidence": 0.42
     },
     "time_dhaka": "Fri 30 Oct, 3:12 AM"
+   },
+   {
+    "title": "Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
+    "link": "https://www.coindesk.com/markets/2026/10/30/usd6-billion-binance-hack-sends-bitcoin-ether-tumbling-standard-chartered-sees-more-losses-ahead",
+    "ts": 1793332843,
+    "summary": "Bitcoin and ether slid after a suspected $6.3 billion Binance security breach and a Polymarket exploit. Standard Chartered says crypto prices may remain under pressure before finding a base.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.967,
+    "tone_words": [
+     "hack",
+     "lower",
+     "hack",
+     "lower",
+     "slid",
+     "exploit"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.405,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.41
+    },
+    "time_dhaka": "Fri 30 Oct, 10:00 AM"
+   },
+   {
+    "title": "Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
+    "link": "https://www.coindesk.com/policy/2026/10/29/crypto-s-longtime-foe-north-korea-s-lazarus-group-likely-behind-binance-hack-blockchain-sleuths",
+    "ts": 1793331371,
+    "summary": "Security researchers suggested that the hermit kingdom's Lazarus Group was behind Thursday's nearly $6 billion hack of the world's largest crypto exchange.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.905,
+    "tone_words": [
+     "hack",
+     "hack",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.399,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.4
+    },
+    "time_dhaka": "Fri 30 Oct, 9:36 AM"
+   },
+   {
+    "title": "Binance hack bites India's largest crypto exchange as it curbs futures trading",
+    "link": "https://www.coindesk.com/markets/2026/10/30/coindcx-halts-new-crypto-futures-bets-as-binance-incident-disrupts-liquidity",
+    "ts": 1793338987,
+    "summary": "CoinDCX has restricted new futures positions after Binance’s security incident disrupted a key liquidity provider. Deposits, withdrawals and customer funds remain unaffected, the exchange said.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.762,
+    "tone_words": [
+     "hack",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.398,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.4
+    },
+    "time_dhaka": "Fri 30 Oct, 11:43 AM"
    },
    {
     "title": "Binance says it holds $5B in matching tokens to cover hack losses",
@@ -948,239 +1338,21 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.433,
+    "importance": 0.395,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance says it holds $5B in matching tokens to cover hack losses",
       "impact": "Negative for Bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155."
+      "watch": "Support on Bitcoin at 77,079–77,149."
      },
      "bn": {
       "news": "Cointelegraph: Binance says it holds $5B in matching tokens to cover hack losses",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149।"
      },
-     "confidence": 0.43
+     "confidence": 0.4
     },
     "time_dhaka": "Fri 30 Oct, 6:41 PM"
-   },
-   {
-    "title": "Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
-    "link": "https://www.coindesk.com/markets/2026/10/30/usd6-billion-binance-hack-sends-bitcoin-ether-tumbling-standard-chartered-sees-more-losses-ahead",
-    "ts": 1793332843,
-    "summary": "Bitcoin and ether slid after a suspected $6.3 billion Binance security breach and a Polymarket exploit. Standard Chartered says crypto prices may remain under pressure before finding a base.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.967,
-    "tone_words": [
-     "hack",
-     "lower",
-     "hack",
-     "lower",
-     "slid",
-     "exploit"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.431,
-    "card": {
-     "en": {
-      "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.43
-    },
-    "time_dhaka": "Fri 30 Oct, 10:00 AM"
-   },
-   {
-    "title": "Binance hack bites India's largest crypto exchange as it curbs futures trading",
-    "link": "https://www.coindesk.com/markets/2026/10/30/coindcx-halts-new-crypto-futures-bets-as-binance-incident-disrupts-liquidity",
-    "ts": 1793338987,
-    "summary": "CoinDCX has restricted new futures positions after Binance’s security incident disrupted a key liquidity provider. Deposits, withdrawals and customer funds remain unaffected, the exchange said.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.762,
-    "tone_words": [
-     "hack",
-     "hack"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.426,
-    "card": {
-     "en": {
-      "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.43
-    },
-    "time_dhaka": "Fri 30 Oct, 11:43 AM"
-   },
-   {
-    "title": "Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
-    "link": "https://www.coindesk.com/policy/2026/10/29/crypto-s-longtime-foe-north-korea-s-lazarus-group-likely-behind-binance-hack-blockchain-sleuths",
-    "ts": 1793331371,
-    "summary": "Security researchers suggested that the hermit kingdom's Lazarus Group was behind Thursday's nearly $6 billion hack of the world's largest crypto exchange.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.905,
-    "tone_words": [
-     "hack",
-     "hack",
-     "hack"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.424,
-    "card": {
-     "en": {
-      "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.42
-    },
-    "time_dhaka": "Fri 30 Oct, 9:36 AM"
-   },
-   {
-    "title": "Coinbase leads crypto stock selloff following $6.3B Binance hack",
-    "link": "https://cointelegraph.com/markets/coinbase-leads-crypto-stock-selloff-shares-tumble?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793382507,
-    "summary": "Circle, Strategy and other crypto-linked stocks fell sharply Friday, a day after Binance disclosed a $6.3 billion security breach.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.848,
-    "tone_words": [
-     "hack",
-     "hack",
-     "fell"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.418,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.42
-    },
-    "time_dhaka": "Fri 30 Oct, 11:48 PM"
    },
    {
     "title": "EIP-7702 didn’t cause Binance hack, but may have amplified losses",
@@ -1232,27 +1404,80 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.412,
+    "importance": 0.378,
     "card": {
      "en": {
       "news": "Cointelegraph: EIP-7702 didn’t cause Binance hack, but may have amplified losses",
       "impact": "Negative for Bitcoin and negative for Ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: EIP-7702 didn’t cause Binance hack, but may have amplified losses",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.41
+     "confidence": 0.38
     },
     "time_dhaka": "Fri 30 Oct, 5:00 PM"
    },
    {
-    "title": "Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
-    "link": "https://cointelegraph.com/news/tethers-excess-reserves-nearly-double-to-8b-as-q3-profit-hits-15b?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793386918,
-    "summary": "The stablecoin issuer’s US Treasury holdings are comparable to those of major foreign holders, while its Bitcoin reserves were valued at $8.37 billion at the end of September.",
+    "title": "Binance hack drained wallets backing customer assets, reserve data shows",
+    "link": "https://www.coindesk.com/business/2026/10/30/binance-hack-drained-wallets-backing-customer-assets-reserve-data-shows",
+    "ts": 1793319430,
+    "summary": "Binance’s own reserve data lists the drained wallets as backing customer balances, leaving its ether backing an estimated 6% short until the exchange replaces what was stolen.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.762,
+    "tone_words": [
+     "hack",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.377,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.38
+    },
+    "time_dhaka": "Fri 30 Oct, 6:17 AM"
+   },
+   {
+    "title": "Coinbase leads crypto stock selloff following $6.3B Binance hack",
+    "link": "https://cointelegraph.com/markets/coinbase-leads-crypto-stock-selloff-shares-tumble?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793382507,
+    "summary": "Circle, Strategy and other crypto-linked stocks fell sharply Friday, a day after Binance disclosed a $6.3 billion security breach.",
     "source": "Cointelegraph",
     "source_id": "cointelegraph",
     "weight": 0.7,
@@ -1264,35 +1489,43 @@
     "outlets": 1,
     "assets": [
      "btcusd",
-     "ethusd",
-     "bd_macro"
+     "ethusd"
     ],
     "companies": [],
     "topics": [
-     "earnings"
+     "security"
     ],
-    "tone": 0.38,
+    "tone": -0.848,
     "tone_words": [
-     "profit",
-     "profit"
+     "hack",
+     "hack",
+     "fell"
     ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.411,
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.375,
     "card": {
      "en": {
-      "news": "Cointelegraph: Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
-      "impact": "Leans positive in tone.",
-      "watch": "The market's reaction in the next session."
+      "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
+      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
-      "news": "Cointelegraph: Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
-      "impact": "সুর ইতিবাচক।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+      "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.41
+     "confidence": 0.38
     },
-    "time_dhaka": "Sat 31 Oct, 1:01 AM"
+    "time_dhaka": "Fri 30 Oct, 11:48 PM"
    },
    {
     "title": "As it happened: Binance’s record $6.3B crypto hack",
@@ -1334,80 +1567,30 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.41,
+    "importance": 0.369,
     "card": {
      "en": {
       "news": "Cointelegraph: As it happened: Binance’s record $6.3B crypto hack",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: As it happened: Binance’s record $6.3B crypto hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.41
+     "confidence": 0.37
     },
     "time_dhaka": "Fri 30 Oct, 10:49 PM"
    },
    {
-    "title": "Why gold plunged to its lowest price in a year despite renewed Iran jitters",
-    "link": "https://www.marketwatch.com/story/why-gold-plunged-to-its-lowest-price-in-a-year-despite-renewed-iran-jitters-365be0e2?mod=mw_rss_topstories",
-    "ts": 1793395800,
-    "summary": "Safe-haven gold fell to its lowest price in a year, despite jitters around the potential for fresh Middle East attacks following the U.S. midterm elections on Tuesday",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
-    "lang": "en",
-    "markets": [
-     "us"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "xauusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics"
-    ],
-    "tone": -0.245,
-    "tone_words": [
-     "fell"
-    ],
-    "impact": {
-     "xauusd": 1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.405,
-    "card": {
-     "en": {
-      "news": "MarketWatch: Why gold plunged to its lowest price in a year despite renewed Iran jitters",
-      "impact": "Positive for Gold. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Resistance on Gold at 3,965.17–3,966.62."
-     },
-     "bn": {
-      "news": "MarketWatch: Why gold plunged to its lowest price in a year despite renewed Iran jitters",
-      "impact": "গোল্ড-এর জন্য ইতিবাচক।",
-      "watch": "গোল্ড-এর রেজিস্ট্যান্স 3,965.17–3,966.62।"
-     },
-     "confidence": 0.41
-    },
-    "time_dhaka": "Sat 31 Oct, 3:30 AM"
-   },
-   {
-    "title": "Binance hack drained wallets backing customer assets, reserve data shows",
-    "link": "https://www.coindesk.com/business/2026/10/30/binance-hack-drained-wallets-backing-customer-assets-reserve-data-shows",
-    "ts": 1793319430,
-    "summary": "Binance’s own reserve data lists the drained wallets as backing customer balances, leaving its ether backing an estimated 6% short until the exchange replaces what was stolen.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
+    "title": "Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
+    "link": "https://cointelegraph.com/news/tethers-excess-reserves-nearly-double-to-8b-as-q3-profit-hits-15b?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793386918,
+    "summary": "The stablecoin issuer’s US Treasury holdings are comparable to those of major foreign holders, while its Bitcoin reserves were valued at $8.37 billion at the end of September.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
     "lang": "en",
     "markets": [
      "crypto"
@@ -1416,42 +1599,35 @@
     "outlets": 1,
     "assets": [
      "btcusd",
-     "ethusd"
+     "ethusd",
+     "bd_macro"
     ],
     "companies": [],
     "topics": [
-     "security"
+     "earnings"
     ],
-    "tone": -0.762,
+    "tone": 0.38,
     "tone_words": [
-     "hack",
-     "hack"
+     "profit",
+     "profit"
     ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.398,
+    "impact": {},
+    "rules": [],
+    "importance": 0.366,
     "card": {
      "en": {
-      "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "news": "Cointelegraph: Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
+      "impact": "Leans positive in tone.",
+      "watch": "The market's reaction in the next session."
      },
      "bn": {
-      "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "news": "Cointelegraph: Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
      },
-     "confidence": 0.4
+     "confidence": 0.37
     },
-    "time_dhaka": "Fri 30 Oct, 6:17 AM"
+    "time_dhaka": "Sat 31 Oct, 1:01 AM"
    },
    {
     "title": "Here's how big bitcoin traders responded after the Binance hack hit",
@@ -1488,111 +1664,110 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.391,
+    "importance": 0.358,
     "card": {
      "en": {
       "news": "CoinDesk: Here's how big bitcoin traders responded after the Binance hack hit",
       "impact": "Negative for Bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155."
+      "watch": "Support on Bitcoin at 77,079–77,149."
      },
      "bn": {
       "news": "CoinDesk: Here's how big bitcoin traders responded after the Binance hack hit",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149।"
      },
-     "confidence": 0.39
+     "confidence": 0.36
     },
     "time_dhaka": "Fri 30 Oct, 5:51 PM"
    },
    {
-    "title": "Bitcoin risks worst October in 12 years as tech sell-off spreads to gold",
-    "link": "https://cointelegraph.com/markets/bitcoin-risks-worst-october-in-12-years-as-tech-sell-off-spreads-to-gold?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793376388,
-    "summary": "Bitcoin circled $77,000 as crypto markets navigated US stock-market downside, while the gold price fell to its lowest in a year.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
+    "title": "Why gold plunged to its lowest price in a year despite renewed Iran jitters",
+    "link": "https://www.marketwatch.com/story/why-gold-plunged-to-its-lowest-price-in-a-year-despite-renewed-iran-jitters-365be0e2?mod=mw_rss_topstories",
+    "ts": 1793395800,
+    "summary": "Safe-haven gold fell to its lowest price in a year, despite jitters around the potential for fresh Middle East attacks following the U.S. midterm elections on Tuesday",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
     "lang": "en",
     "markets": [
-     "crypto"
+     "us"
     ],
     "also": [],
     "outlets": 1,
     "assets": [
-     "xauusd",
-     "btcusd",
-     "ethusd"
+     "xauusd"
     ],
     "companies": [],
-    "topics": [],
+    "topics": [
+     "geopolitics"
+    ],
     "tone": -0.245,
     "tone_words": [
      "fell"
     ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.376,
+    "impact": {
+     "xauusd": 1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.358,
     "card": {
      "en": {
-      "news": "Cointelegraph: Bitcoin risks worst October in 12 years as tech sell-off spreads to gold",
-      "impact": "Leans negative in tone.",
-      "watch": "Follow-up statements from officials."
+      "news": "MarketWatch: Why gold plunged to its lowest price in a year despite renewed Iran jitters",
+      "impact": "Positive for Gold. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Resistance on Gold at 3,965.39–3,966.40."
      },
      "bn": {
-      "news": "Cointelegraph: Bitcoin risks worst October in 12 years as tech sell-off spreads to gold",
-      "impact": "সুর নেতিবাচক।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+      "news": "MarketWatch: Why gold plunged to its lowest price in a year despite renewed Iran jitters",
+      "impact": "গোল্ড-এর জন্য ইতিবাচক।",
+      "watch": "গোল্ড-এর রেজিস্ট্যান্স 3,965.39–3,966.40।"
      },
-     "confidence": 0.38
+     "confidence": 0.36
     },
-    "time_dhaka": "Fri 30 Oct, 10:06 PM"
+    "time_dhaka": "Sat 31 Oct, 3:30 AM"
    },
    {
-    "title": "Crypto Biz: Bitcoin’s quantum threat is becoming an economic problem",
-    "link": "https://cointelegraph.com/news/bitcoin-quantum-threat-ripple-bank-usdc-vaneck-crypto-biz?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793380171,
-    "summary": "Bitcoin faces mounting quantum security concerns as Ripple secures a US banking charter, USDC gains ground in Europe and VanEck adds BTC to a new ETF.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
+    "title": "৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’",
+    "link": "https://www.prothomalo.com/technology/freelancing/cfm9u2t31p",
+    "ts": 1793448000,
+    "summary": "বিশ্বের অন্যতম নামী স্টার্টআপ একসিলারেটর ওয়াই কম্বিনেটর (ওয়াইসি) টিলিয়নকে বেছে নিয়েছে তাদের ২০২৬ সালের ফল ব্যাচে। এয়ারবিএনবি, স্ট্রাইপ ও রেডিটের মতো প্রতিষ্ঠানের যাত্রা শুরু হয়েছিল এই ওয়াইসি থেকেই। বাংলাদেশের চালডালও আছে সেই তালিকায়।",
+    "source": "Prothom Alo Business",
+    "source_id": "prothomalo-biz",
+    "weight": 0.75,
+    "lang": "bn",
     "markets": [
-     "crypto"
+     "dse"
     ],
     "also": [],
     "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd",
-     "eurusd"
+    "assets": [],
+    "companies": [
+     "ROBI"
     ],
-    "companies": [],
-    "topics": [
-     "regulation",
-     "flows"
-    ],
-    "tone": 0.05,
-    "tone_words": [
-     "concerns",
-     "gains"
-    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.371,
+    "importance": 0.352,
     "card": {
      "en": {
-      "news": "Cointelegraph: Crypto Biz: Bitcoin’s quantum threat is becoming an economic problem",
+      "news": "Prothom Alo Business: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’",
       "impact": "Mostly neutral.",
-      "watch": "The market's reaction in the next session."
+      "watch": "Follow-up statements from officials."
      },
      "bn": {
-      "news": "Cointelegraph: Crypto Biz: Bitcoin’s quantum threat is becoming an economic problem",
+      "news": "Prothom Alo Business: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’",
       "impact": "মোটামুটি নিরপেক্ষ।",
       "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
      },
-     "confidence": 0.37
+     "confidence": 0.35
     },
-    "time_dhaka": "Fri 30 Oct, 11:09 PM"
+    "time_dhaka": "Sat 31 Oct, 6:00 PM"
    },
    {
     "title": "Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
@@ -1635,294 +1810,64 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.369,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
-      "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "Cointelegraph: Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.37
-    },
-    "time_dhaka": "Fri 30 Oct, 5:24 AM"
-   },
-   {
-    "title": "Has the tech bubble burst? Why the Nasdaq’s rough ride looks eerily like 2000.",
-    "link": "https://www.marketwatch.com/story/has-the-tech-bubble-burst-why-the-nasdaqs-rough-ride-looks-eerily-like-2000-5bcefcb2?mod=mw_rss_topstories",
-    "ts": 1793402040,
-    "summary": "Friday’s big plunge raises disturbing parallels with the top of the dot-com bubble",
-    "source": "MarketWatch",
-    "source_id": "marketwatch",
-    "weight": 0.85,
-    "lang": "en",
-    "markets": [
-     "us"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "us_stocks"
-    ],
-    "companies": [],
-    "topics": [],
-    "tone": -0.462,
-    "tone_words": [
-     "plunge"
-    ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.367,
-    "card": {
-     "en": {
-      "news": "MarketWatch: Has the tech bubble burst? Why the Nasdaq’s rough ride looks eerily like 2000.",
-      "impact": "Leans negative in tone.",
-      "watch": "Whether other outlets confirm the story."
-     },
-     "bn": {
-      "news": "MarketWatch: Has the tech bubble burst? Why the Nasdaq’s rough ride looks eerily like 2000.",
-      "impact": "সুর নেতিবাচক।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
-     },
-     "confidence": 0.37
-    },
-    "time_dhaka": "Sat 31 Oct, 5:14 AM"
-   },
-   {
-    "title": "Binance hacker’s Bitcoin haul tops Coinbase’s corporate treasury",
-    "link": "https://cointelegraph.com/news/binance-hacker-bitcoin-holdings-exceed-coinbase-btc-treasury?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793357670,
-    "summary": "The attackers held 18,270 BTC early Friday, topping Coinbase’s reported corporate holdings, and an Ether stash exceeding 500,000 ETH.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "security"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     },
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.362,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance hacker’s Bitcoin haul tops Coinbase’s corporate treasury",
-      "impact": "Negative for Bitcoin and negative for Ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
-     },
-     "bn": {
-      "news": "Cointelegraph: Binance hacker’s Bitcoin haul tops Coinbase’s corporate treasury",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
-     },
-     "confidence": 0.36
-    },
-    "time_dhaka": "Fri 30 Oct, 4:54 PM"
-   },
-   {
-    "title": "OpenAI reportedly cuts fundraising and valuation targets amid AI jitters",
-    "link": "https://www.coindesk.com/business/2026/10/30/openai-reportedly-cuts-fundraising-target-amid-ai-jitters",
-    "ts": 1793407736,
-    "summary": "Anxiety about the AI boom has sent the Nasdaq 100 slumping by about 10% in just three weeks since hitting a record high on October 6, including a 4.5% drop on Friday.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "us_stocks"
-    ],
-    "companies": [],
-    "topics": [],
-    "tone": 0.0,
-    "tone_words": [
-     "record",
-     "drop"
-    ],
-    "impact": {},
-    "rules": [],
-    "importance": 0.356,
-    "card": {
-     "en": {
-      "news": "CoinDesk: OpenAI reportedly cuts fundraising and valuation targets amid AI jitters",
-      "impact": "Mostly neutral.",
-      "watch": "The market's reaction in the next session."
-     },
-     "bn": {
-      "news": "CoinDesk: OpenAI reportedly cuts fundraising and valuation targets amid AI jitters",
-      "impact": "মোটামুটি নিরপেক্ষ।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
-     },
-     "confidence": 0.36
-    },
-    "time_dhaka": "Sat 31 Oct, 6:48 AM"
-   },
-   {
-    "title": "৩০ হাজার টাকা বেতনের দাবিতে মিরপুর ১০ নম্বরে আবারও পোশাকশ্রমিকদের অবরোধ",
-    "link": "https://www.prothomalo.com/bangladesh/capital/63nxta7nmm",
-    "ts": 1793428057,
-    "summary": "ন্যূনতম মাসিক বেতন ৩০ হাজার টাকা করার দাবিতে মিরপুরের কয়েকটি কারখানার শ্রমিকেরা এই অবরোধে যোগ দিয়েছেন। এতে ওই এলাকায় যান চলাচলে বিঘ্ন সৃষ্টি হয়।",
-    "source": "Prothom Alo Business",
-    "source_id": "prothomalo-biz",
-    "weight": 0.75,
-    "lang": "bn",
-    "markets": [
-     "dse"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "bd_macro"
-    ],
-    "companies": [],
-    "topics": [],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {},
-    "rules": [],
     "importance": 0.351,
     "card": {
      "en": {
-      "news": "Prothom Alo Business: ৩০ হাজার টাকা বেতনের দাবিতে মিরপুর ১০ নম্বরে আবারও পোশাকশ্রমিকদের অবরোধ",
-      "impact": "Mostly neutral.",
-      "watch": "The market's reaction in the next session."
-     },
-     "bn": {
-      "news": "Prothom Alo Business: ৩০ হাজার টাকা বেতনের দাবিতে মিরপুর ১০ নম্বরে আবারও পোশাকশ্রমিকদের অবরোধ",
-      "impact": "মোটামুটি নিরপেক্ষ।",
-      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
-     },
-     "confidence": 0.35
-    },
-    "time_dhaka": "Sat 31 Oct, 12:27 PM"
-   },
-   {
-    "title": "Binance hit by $6.3B hack, the largest in cryptocurrency history",
-    "link": "https://cointelegraph.com/news/binance-linked-wallet-faces-possible-exploit-blockchain-researcher-warns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793309076,
-    "summary": "Binance pledged to cover all losses after a $6.3 billion hack, with about $3 billion in assets frozen by the exchange and its partners.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.941,
-    "tone_words": [
-     "hack",
-     "hack",
-     "losses",
-     "hack"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     },
-     {
-      "rule": "company_profit_down",
-      "why": "Lower earnings weigh on the share price."
-     }
-    ],
-    "importance": 0.35,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance hit by $6.3B hack, the largest in cryptocurrency history",
+      "news": "Cointelegraph: Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
       "impact": "Negative for Bitcoin and negative for Ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on Bitcoin at 77,073–77,155 and support on Ether at 2,233.00–2,237.00."
+      "watch": "Support on Bitcoin at 77,079–77,149 and support on Ether at 2,233.00–2,238.57."
      },
      "bn": {
-      "news": "Cointelegraph: Binance hit by $6.3B hack, the largest in cryptocurrency history",
+      "news": "Cointelegraph: Binance hack rattles markets as BNB falls 8%, Bitcoin nears $77K",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,073–77,155 ও ইথার-এর সাপোর্ট 2,233.00–2,237.00।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,079–77,149 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.35
     },
-    "time_dhaka": "Fri 30 Oct, 3:24 AM"
+    "time_dhaka": "Fri 30 Oct, 5:24 AM"
    }
   ],
   "by_asset": {
    "btcusd": [
+    "https://www.coindesk.com/markets/2026/10/31/a-nasdaq-listed-company-may-sell-usd450-million-bitcoin-citing-binance-hack-and-quantum-fears",
+    "https://www.coindesk.com/business/2026/10/31/the-usd6-3-billion-binance-hack-paradox-centralization-made-the-hack-possible-but-also-saved-usd3-billion",
     "https://www.coindesk.com/markets/2026/10/31/bitcoin-stolen-from-binance-tops-tesla-s-holdings-and-is-over-twice-el-salvador-s-reserve",
     "https://www.coindesk.com/business/2026/10/30/experts-divided-over-binance-hack-asset-freezes-warn-recovery-is-another-matter",
+    "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/texas-brothers-sentenced-to-15-years-in-prison-for-armed-crypto-robbery-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://www.coindesk.com/markets/2026/10/30/wall-street-analysts-urge-investors-to-buy-crypto-stocks-on-weakness-after-usd6-3-billion-binance-hack",
+    "https://www.coindesk.com/business/2026/10/30/binance-arranges-usd6-34-billion-to-cover-losses-from-record-crypto-hack"
+   ],
+   "us_stocks": [
+    "https://www.coindesk.com/markets/2026/10/31/a-nasdaq-listed-company-may-sell-usd450-million-bitcoin-citing-binance-hack-and-quantum-fears",
+    "https://www.marketwatch.com/story/the-stock-markets-front-runners-stumbled-in-october-heres-where-the-smart-money-is-moving-now-f901472a?mod=mw_rss_topstories",
+    "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories",
+    "https://www.coindesk.com/markets/2026/10/30/wall-street-analysts-urge-investors-to-buy-crypto-stocks-on-weakness-after-usd6-3-billion-binance-hack",
+    "https://www.coindesk.com/markets/2026/10/30/live-news-binance-hack-rattles-crypto-as-intel-plunges-and-ai-spending-fears-hit-tech",
+    "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo"
+   ],
+   "ethusd": [
+    "https://www.coindesk.com/business/2026/10/31/the-usd6-3-billion-binance-hack-paradox-centralization-made-the-hack-possible-but-also-saved-usd3-billion",
+    "https://www.coindesk.com/business/2026/10/30/experts-divided-over-binance-hack-asset-freezes-warn-recovery-is-another-matter",
+    "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://cointelegraph.com/news/texas-brothers-sentenced-to-15-years-in-prison-for-armed-crypto-robbery-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.coindesk.com/markets/2026/10/30/wall-street-analysts-urge-investors-to-buy-crypto-stocks-on-weakness-after-usd6-3-billion-binance-hack",
     "https://www.coindesk.com/business/2026/10/30/binance-arranges-usd6-34-billion-to-cover-losses-from-record-crypto-hack",
     "https://www.coindesk.com/markets/2026/10/30/live-news-binance-hack-rattles-crypto-as-intel-plunges-and-ai-spending-fears-hit-tech",
-    "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart",
     "https://www.coindesk.com/tech/2026/10/30/here-s-how-one-ethereum-permission-let-an-attacker-drain-usd2-5-billion-from-binance"
    ],
    "TSLA": [
     "https://www.coindesk.com/markets/2026/10/31/bitcoin-stolen-from-binance-tops-tesla-s-holdings-and-is-over-twice-el-salvador-s-reserve"
    ],
-   "ethusd": [
-    "https://www.coindesk.com/business/2026/10/30/experts-divided-over-binance-hack-asset-freezes-warn-recovery-is-another-matter",
-    "https://www.coindesk.com/markets/2026/10/30/wall-street-analysts-urge-investors-to-buy-crypto-stocks-on-weakness-after-usd6-3-billion-binance-hack",
-    "https://www.coindesk.com/business/2026/10/30/binance-arranges-usd6-34-billion-to-cover-losses-from-record-crypto-hack",
-    "https://www.coindesk.com/markets/2026/10/30/live-news-binance-hack-rattles-crypto-as-intel-plunges-and-ai-spending-fears-hit-tech",
-    "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://www.coindesk.com/tech/2026/10/30/here-s-how-one-ethereum-permission-let-an-attacker-drain-usd2-5-billion-from-binance",
-    "https://www.coindesk.com/markets/2026/10/30/institutional-crypto-investors-rush-to-pull-funds-from-exchanges-after-binance-hack",
-    "https://www.coindesk.com/markets/2026/10/30/crypto-liquidations-jump-to-usd1-57-billion-as-binance-hack-sends-bitcoin-ether-lower"
+   "dse": [
+    "https://www.marketwatch.com/story/the-stock-markets-front-runners-stumbled-in-october-heres-where-the-smart-money-is-moving-now-f901472a?mod=mw_rss_topstories",
+    "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo"
    ],
-   "us_stocks": [
-    "https://www.coindesk.com/markets/2026/10/30/wall-street-analysts-urge-investors-to-buy-crypto-stocks-on-weakness-after-usd6-3-billion-binance-hack",
-    "https://www.marketwatch.com/story/microsoft-is-winning-the-cloud-wars-and-becoming-wall-streets-new-golden-child-62eecbbd?mod=mw_rss_topstories",
-    "https://www.coindesk.com/markets/2026/10/30/live-news-binance-hack-rattles-crypto-as-intel-plunges-and-ai-spending-fears-hit-tech",
-    "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo",
-    "https://www.marketwatch.com/story/has-the-tech-bubble-burst-why-the-nasdaqs-rough-ride-looks-eerily-like-2000-5bcefcb2?mod=mw_rss_topstories",
-    "https://www.coindesk.com/business/2026/10/30/openai-reportedly-cuts-fundraising-target-amid-ai-jitters"
+   "GOOGL": [
+    "https://www.marketwatch.com/story/google-taught-the-world-how-to-search-now-it-faces-a-revolution-it-cant-afford-to-lose-b7a01394?mod=mw_rss_topstories"
    ],
    "eurusd": [
-    "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749",
-    "https://cointelegraph.com/news/bitcoin-quantum-threat-ripple-bank-usdc-vaneck-crypto-biz?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+    "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749"
    ],
    "usdjpy": [
     "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749"
@@ -1931,27 +1876,21 @@
     "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-yen-steadies-ahead-of-boj-decision-4985749",
     "https://cointelegraph.com/magazine/binance-hackers-raced-to-move-billions-before-could-be-frozen?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "https://www.coindesk.com/markets/2026/10/30/institutional-crypto-investors-rush-to-pull-funds-from-exchanges-after-binance-hack",
-    "https://www.marketwatch.com/story/the-fed-held-interest-rates-steady-but-these-officials-see-more-hikes-coming-soon-2098bbd8?mod=mw_rss_topstories",
     "https://cointelegraph.com/markets/binance-hack-rattles-crypto-markets-bnb-bitcoin-slide?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-   ],
-   "xauusd": [
-    "https://www.marketwatch.com/story/microsoft-is-winning-the-cloud-wars-and-becoming-wall-streets-new-golden-child-62eecbbd?mod=mw_rss_topstories",
-    "https://www.prothomalo.com/business/industry/tf7sijmdam",
-    "https://www.marketwatch.com/story/why-gold-plunged-to-its-lowest-price-in-a-year-despite-renewed-iran-jitters-365be0e2?mod=mw_rss_topstories",
-    "https://cointelegraph.com/markets/bitcoin-risks-worst-october-in-12-years-as-tech-sell-off-spreads-to-gold?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-   ],
-   "MSFT": [
-    "https://www.marketwatch.com/story/microsoft-is-winning-the-cloud-wars-and-becoming-wall-streets-new-golden-child-62eecbbd?mod=mw_rss_topstories"
    ],
    "bd_macro": [
     "https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart",
-    "https://www.prothomalo.com/business/industry/tf7sijmdam",
     "https://cointelegraph.com/news/binance-5-billion-replacement-crypto-in-custody?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://cointelegraph.com/news/tethers-excess-reserves-nearly-double-to-8b-as-q3-profit-hits-15b?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "https://www.prothomalo.com/bangladesh/capital/63nxta7nmm"
+    "https://cointelegraph.com/news/tethers-excess-reserves-nearly-double-to-8b-as-q3-profit-hits-15b?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
    ],
-   "dse": [
-    "https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo"
+   "NVDA": [
+    "https://www.marketwatch.com/story/nvidias-megaspeed-ties-show-potential-blind-spots-in-the-u-s-effort-to-block-china-from-accessing-advanced-chips-e75d541a?mod=mw_rss_topstories"
+   ],
+   "xauusd": [
+    "https://www.marketwatch.com/story/why-gold-plunged-to-its-lowest-price-in-a-year-despite-renewed-iran-jitters-365be0e2?mod=mw_rss_topstories"
+   ],
+   "ROBI": [
+    "https://www.prothomalo.com/technology/freelancing/cfm9u2t31p"
    ]
   },
   "feeds": {
@@ -2001,7 +1940,7 @@
    },
    "prothomalo-biz": {
     "ok": true,
-    "items": 96
+    "items": 101
    },
    "dse-news": {
     "ok": false,

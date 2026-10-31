@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T08:28:20+00:00",
+ "generated_at": "2026-10-31T13:54:39+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -160,10 +160,16 @@
     "source": null,
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Latest: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’ (Prothom Alo Business)."
+     ],
+     "bn": [
+      "সর্বশেষ: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’ (Prothom Alo Business)।"
+     ]
     },
-    "news": []
+    "news": [
+     "https://www.prothomalo.com/technology/freelancing/cfm9u2t31p"
+    ]
    },
    "WALTONHIL": {
     "code": "WALTONHIL",

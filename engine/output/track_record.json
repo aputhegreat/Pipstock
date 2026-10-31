@@ -1,11 +1,80 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T08:28:04+00:00",
+ "generated_at": "2026-10-31T13:54:22+00:00",
  "sources": [
   "Pipstock signal log"
  ],
  "data": {
   "signals": [
+   {
+    "id": "PS-1031-BTC",
+    "key": "btcusd",
+    "tf": "1H",
+    "setup": "pullback",
+    "direction": "SELL",
+    "entry": [
+     77661.36373308323,
+     77869.42493233291
+    ],
+    "sl": 78112.16299812421,
+    "tps": [
+     77183.36373308323,
+     76666.67686654162,
+     76551.70400375154
+    ],
+    "conviction": "A",
+    "score": 0.747,
+    "rr1": 1.678440579186558,
+    "valid_until": 1793498052,
+    "created": 1793454852,
+    "published_at": 1793454852,
+    "state": "PENDING",
+    "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+    "invalidation": "1H close above 78112",
+    "why": [
+     "higher-timeframe downtrend",
+     "nearest resistance has 1 touches"
+    ],
+    "checks": [
+     {
+      "id": "no_trade_zone",
+      "ok": true,
+      "text": "Entry outside no-trade zone"
+     },
+     {
+      "id": "conflict",
+      "ok": true,
+      "text": "No conflicting plan"
+     },
+     {
+      "id": "rr",
+      "ok": true,
+      "text": "R:R to TP1 is 1:1.7"
+     },
+     {
+      "id": "stop_atr",
+      "ok": true,
+      "text": "Stop is 1.0× ATR away"
+     },
+     {
+      "id": "price_check",
+      "ok": true,
+      "warn": false,
+      "text": "Two-source price"
+     },
+     {
+      "id": "events",
+      "ok": true,
+      "warn": false,
+      "text": "No high-impact event in the entry window"
+     }
+    ],
+    "hit": 0,
+    "realised": 0.0,
+    "events": [],
+    "closed": false,
+    "r": null
+   },
    {
     "id": "PS-1031-USD",
     "key": "usdjpy",
@@ -28,7 +97,7 @@
     "valid_until": 1793450350,
     "created": 1793407150,
     "published_at": 1793407150,
-    "state": "PENDING",
+    "state": "EXPIRED",
     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
     "invalidation": "1H close above 157.92",
     "why": [
@@ -71,10 +140,15 @@
     ],
     "hit": 0,
     "realised": 0.0,
-    "events": [],
-    "closed": false,
+    "events": [
+     {
+      "t": 1793451600,
+      "state": "EXPIRED"
+     }
+    ],
+    "closed": true,
     "r": null,
-    "last_t": 1793433600
+    "last_t": 1793451600
    },
    {
     "id": "PS-1030-GBP",
@@ -310,7 +384,7 @@
    }
   ],
   "stats": {
-   "published": 4,
+   "published": 5,
    "closed": 1,
    "win_rate": 0.0,
    "avg_win_r": 0,
@@ -321,7 +395,7 @@
    "longest_losing_streak": 1,
    "total_r": -1.0,
    "enough_for_claims": false,
-   "fill_rate": 0.25
+   "fill_rate": 0.2
   },
   "text": {
    "en": "1 closed signals: win rate 0%, expectancy -1.00R per trade, maximum drawdown 1.0R. Too few signals to judge the method yet.",
