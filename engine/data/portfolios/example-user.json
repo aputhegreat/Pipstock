@@ -1,3 +1,3 @@
 {"profile": "balanced", "fee_pct": 0.4, "limits": {"stock": 20},
  "holdings": [{"code": "GP", "qty": 200, "cost": 252}, {"code": "SQURPHARMA", "qty": 150, "cost": 205},
-              {"code": "BRACBANK", "qty": 1000, "cost": 44}, {"code": "LHBL", "qty": 400, "cost": 61}]}
+              {"code": "BRACBANK", "qty": 1000, "cost": 44}, {"code": "LHB", "qty": 400, "cost": 61}]}

@@ -111,7 +111,7 @@
     "ROBI",
     "WALTONHIL",
     "RENATA",
-    "LHBL",
+    "LHB",
     "BXPHARMA",
     "OLYMPIC",
     "ISLAMIBANK",
@@ -124,7 +124,7 @@
     "BSRMLTD",
     "SUMITPOWER",
     "UNILEVERCL",
-    "BSCCL",
+    "BSCPLC",
     "SINGERBD",
     "EBL",
     "PRIMEBANK",
@@ -165,7 +165,7 @@
     "RENATA": [
       "renata"
     ],
-    "LHBL": [
+    "LHB": [
       "lafargeholcim",
       "lafarge holcim"
     ],
@@ -207,9 +207,10 @@
     "UNILEVERCL": [
       "unilever consumer care"
     ],
-    "BSCCL": [
+    "BSCPLC": [
       "bangladesh submarine cable",
-      "bsccl"
+      "bsccl",
+      "bscplc"
     ],
     "SINGERBD": [
       "singer bangladesh"

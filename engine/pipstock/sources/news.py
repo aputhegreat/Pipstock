@@ -207,6 +207,9 @@ def collect():
                    parse_dse_news_json(text, feed) if kind == "json_dse_news" else parse_feed(text, feed))
             items.extend(got)
             status[feed["id"]] = {"ok": True, "items": len(got)}
+            stamps = [x["ts"] for x in got if x.get("ts")]
+            if stamps:
+                status[feed["id"]]["newest"] = datetime.fromtimestamp(max(stamps), timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         except (FetchError, FileNotFoundError) as e:
             status[feed["id"]] = {"ok": False, "error": str(e)[:160]}
     return items, status
