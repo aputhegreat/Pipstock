@@ -252,6 +252,7 @@ def job_dse(news=None):
     if len(codes) < 50:  # feed down: keep the companies we already know
         codes = sorted(set(codes) | set((store.read("dse", {}) or {}).get("companies", {}).keys()) | set(UNI["dse_coverage"]))
     docs = {c: _dse_doc(c) for c in codes}
+    status["known_at_start"] = sum(1 for c in codes if docs[c].get("profile_at"))  # 0 here on a later run = the last output was not restored
     now_s = int(_t.time())
     # refresh order: never fetched, then no history, then oldest company page; history re-read every 2 weeks
     def due(c):

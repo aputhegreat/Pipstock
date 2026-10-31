@@ -46,7 +46,8 @@ jobs:
           if git ls-remote --exit-code "$url" refs/heads/data >/dev/null 2>&1; then
             git fetch -q --depth 1 "$url" data
             git archive FETCH_HEAD | tar -x -C output
-            echo "restored $(find output -type f | wc -l) files from the data branch"
+            n=$(find output/dse -name '*.json' 2>/dev/null | wc -l)
+            echo "restored $(find output -type f | wc -l) files from the data branch ($n DSE company files)" | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "no data branch yet: starting from what main has"
           fi
