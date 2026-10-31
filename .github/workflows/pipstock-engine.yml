@@ -36,6 +36,19 @@ jobs:
           path: engine/cache
           key: pipstock-cache-${{ github.run_id }}
           restore-keys: pipstock-cache-
+      - name: Restore the last output from the data branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p output
+          if git ls-remote --exit-code "$url" refs/heads/data >/dev/null 2>&1; then
+            git fetch -q --depth 1 "$url" data
+            git archive FETCH_HEAD | tar -x -C output
+            echo "restored $(find output -type f | wc -l) files from the data branch"
+          else
+            echo "no data branch yet: starting from what main has"
+          fi
       - name: Tests
         run: python -m unittest discover -s tests
       - name: Run engine
@@ -70,9 +83,14 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
+          # Output goes to the "data" branch as a single commit that replaces the previous one,
+          # so the repository does not grow by megabytes a day. main holds code only.
+          pub="$RUNNER_TEMP/pub"
+          rm -rf "$pub" && mkdir -p "$pub" && cp -a output/. "$pub/"
+          cd "$pub"
+          git init -q -b data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A output
-          git diff --cached --quiet && exit 0
-          git commit -m "data: engine run $(date -u +%FT%TZ)"
-          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          git add -A
+          git commit -q -m "data: engine run $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
