@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:17:52+00:00",
+ "generated_at": "2026-10-31T15:22:45+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -10,11 +10,11 @@
    "GP": {
     "code": "GP",
     "price": 237.3,
-    "score": 84,
+    "score": 83,
     "parts": {
      "valuation": 0.88,
      "income": 0.86,
-     "liquidity": 0.74
+     "liquidity": 0.72
     },
     "flags": [
      {
@@ -46,13 +46,13 @@
       "Grameenphone (GP) closed at ৳237.30, 3% of the way up its 52-week range.",
       "The last cash dividend works out to ৳21.50 a share, a 8.2% yield after tax, paid 5 years in a row.",
       "Only 10% free float: small trades can move the price.",
-      "Quality score 84/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 83/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Grameenphone (GP) ৳237.30-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
       "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳21.50, কর বাদে ইল্ড 8.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 84/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 83/100।"
      ]
     },
     "news": [],
@@ -2919,6 +2919,7 @@
        "body": "The auditor of the company has given Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/184.%20Grameenphone%20Ltd_2025.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -6106,12 +6107,6 @@
      "insider": [
       {
        "type": "Notice",
-       "date": "29 Jun 2026",
-       "title": "Contract Manufacturing Agreement with M/s C2C Pharma Ltd.",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on 28 June 2026 has approved agreements with M/s C2C Pharma Ltd., Dhaka, Bangladesh for contract manufacturing of some products on behalf of Square Pharmaceuticals PLC. to meet increased demand of existing products and to introduce new products. It is mentionable that DSE has requested the company to provide copy of the agreement; however, DSE is yet to receive the copy of the agreement."
-      },
-      {
-       "type": "Notice",
        "date": "23 Feb 2026",
        "title": "Buy Confirmation of Chairman",
        "body": "Mr. Samuel S Chowdhury, Chairman of the Company, has further informed that he has completed his buying of 2,000,000 shares of the company at prevailing market price through Dhaka Stock Exchange PLC. as per declaration disseminated on 20.01.2026."
@@ -6191,6 +6186,7 @@
      ],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -6325,6 +6321,12 @@
        "date": "27 Oct 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (27.10.2026) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "29 Jun 2026",
+       "title": "Contract Manufacturing Agreement with M/s C2C Pharma Ltd.",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on 28 June 2026 has approved agreements with M/s C2C Pharma Ltd., Dhaka, Bangladesh for contract manufacturing of some products on behalf of Square Pharmaceuticals PLC. to meet increased demand of existing products and to introduce new products. It is mentionable that DSE has requested the company to provide copy of the agreement; however, DSE is yet to receive the copy of the agreement."
       },
       {
        "type": "Rating",
@@ -9360,44 +9362,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "26 Apr 2026",
-       "title": "Appointment of Managing Director",
-       "body": "The Company has informed that the Board of Directors has decided to appoint Mr. Kakhaber Benidze as the Managing Director of the Company with effect from May 01, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "02 Nov 2025",
-       "title": "Approval for transitioning Kushtia GLTP to regular operations",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on October 30, 2025 approved the proposal for transitioning Green Leaf Threshing Plant (GLTP) in Kushtia from Seasonal to regular operation in order to cater to the increasing leaf export need subject to necessary legal and regulatory approvals."
-      },
-      {
-       "type": "Notice",
-       "date": "26 Jun 2025",
-       "title": "Regarding investment in Savar factory to increase the current capacity",
-       "body": "The Board of Directors of the company in its meeting dated 25th June 2025 approved the investment of BDT 297 Crore (equivalent to approximately GBP 20 million) to increase the current capacity of its Savar factory in response to its Dhaka factory closure. The investment will be funded from internal sources and bank financing based on the cash flow of the Company."
-      },
-      {
-       "type": "Notice",
-       "date": "19 Jun 2025",
-       "title": "Change of Registered office address & closure of Dhaka factory operations",
-       "body": "The Board of Directors of the company has decided to change the registered Office address of the Company from New DOHS Road, Mohakhali, Dhaka-1206 to the following address effective from July 01, 2025: British American Tobacco Bangladesh Company Limited, Dehora, Dhamsona, Balibhadra Bazar, Ashulia, Dhaka-1349. The Board also approved the closure of Dhaka Factory Operations effective from July 01, 2025."
-      },
-      {
-       "type": "Notice",
-       "date": "25 Feb 2025",
-       "title": "Board approved investment for purchasing & installing laser jet printer",
-       "body": "The company has informed that the Board of Directors of the company in its meeting dated 24th February 2025 approved the investment of BDT 24.90 crore for purchasing & installing laser jet printer in 36 SMD packing lines in both Dhaka & Savar factory. The investment will be funded from internal sources and bank financing based on the cash flow of the Company. The details are as follows: Printer cost: BDT 14.55 crore, Printer installation cost: BDT 10.35 crore and Total Estimated Cost: BDT 24.90 crore."
-      },
-      {
-       "type": "Notice",
-       "date": "26 Dec 2024",
-       "title": "Board approval of investment that is required to increase capacity",
-       "body": "The company has informed that the Board of Directors of the company in its meeting dated 24th December 2024 approved the investment of BDT 28.38 Crore that is required to increase the capacity. The investment will be funded from internal sources and bank financing based on the cash flow of the Company. To view the details, please visit the following link: https://www.dsebd.org/Annexure/2024/BAT%20Bangladesh%20PSI_2024.pdf"
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [
       {
@@ -9407,6 +9372,7 @@
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the audited financial statements as at and for the year ended on 31 December 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/BATBC_2025.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -9425,6 +9391,12 @@
        "date": "10 May 2026",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on May 13, 2026 at 5:00 pm to consider, among others, Financial Statements for the First Quarter (Q1) period ended March 31, 2026."
+      },
+      {
+       "type": "Notice",
+       "date": "26 Apr 2026",
+       "title": "Appointment of Managing Director",
+       "body": "The Company has informed that the Board of Directors has decided to appoint Mr. Kakhaber Benidze as the Managing Director of the Company with effect from May 01, 2026."
       },
       {
        "type": "Notice",
@@ -9574,6 +9546,24 @@
       },
       {
        "type": "Notice",
+       "date": "02 Nov 2025",
+       "title": "Approval for transitioning Kushtia GLTP to regular operations",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on October 30, 2025 approved the proposal for transitioning Green Leaf Threshing Plant (GLTP) in Kushtia from Seasonal to regular operation in order to cater to the increasing leaf export need subject to necessary legal and regulatory approvals."
+      },
+      {
+       "type": "Notice",
+       "date": "26 Jun 2025",
+       "title": "Regarding investment in Savar factory to increase the current capacity",
+       "body": "The Board of Directors of the company in its meeting dated 25th June 2025 approved the investment of BDT 297 Crore (equivalent to approximately GBP 20 million) to increase the current capacity of its Savar factory in response to its Dhaka factory closure. The investment will be funded from internal sources and bank financing based on the cash flow of the Company."
+      },
+      {
+       "type": "Notice",
+       "date": "19 Jun 2025",
+       "title": "Change of Registered office address & closure of Dhaka factory operations",
+       "body": "The Board of Directors of the company has decided to change the registered Office address of the Company from New DOHS Road, Mohakhali, Dhaka-1206 to the following address effective from July 01, 2025: British American Tobacco Bangladesh Company Limited, Dehora, Dhamsona, Balibhadra Bazar, Ashulia, Dhaka-1349. The Board also approved the closure of Dhaka Factory Operations effective from July 01, 2025."
+      },
+      {
+       "type": "Notice",
        "date": "19 Mar 2025",
        "title": "Clarification on recent news published in newspaper",
        "body": "In response to a DSE query letter to the company regarding a news published in a newspaper titled \"BATB may face legal action over labour law violations\" on March 16, 2025, in response the company has informed DSE, among others, the following: \"As a responsible company, British American Tobacco Bangladesh (BATB) is committed to full compliance with the local laws and regulations. (cont.) (Cont. news of BATBC): We have noted all the regulatory observations by DIFE and are engaging with the relevant authorities as appropriate. We have outlined the measures we have undertaken as well as those…"
@@ -9583,6 +9573,12 @@
        "date": "02 Mar 2025",
        "title": "Update of Information",
        "body": "The company has requested all the Stock Brokerage Houses who are holding Company's shares to provide with the list of margin holders' names, shareholdings, e-TIN as of 26th February 2025 (the record date for Final Cash Dividend) by 6th March 2025 positively for processing the dividend. The contact information is given below: E-mail address: atiqur_rahman@bat.com, batbshareoffice@bat.com, syed_afzal_hossain@bat.com. (cont.) (Cont. News of BATBC): Mailing Address: Share Department, BAT Bangladesh, New DOHS Road Mohakhali, Dhaka-1206. Contact Number: 01313701925; 01755532753. (end)"
+      },
+      {
+       "type": "Notice",
+       "date": "25 Feb 2025",
+       "title": "Board approved investment for purchasing & installing laser jet printer",
+       "body": "The company has informed that the Board of Directors of the company in its meeting dated 24th February 2025 approved the investment of BDT 24.90 crore for purchasing & installing laser jet printer in 36 SMD packing lines in both Dhaka & Savar factory. The investment will be funded from internal sources and bank financing based on the cash flow of the Company. The details are as follows: Printer cost: BDT 14.55 crore, Printer installation cost: BDT 10.35 crore and Total Estimated Cost: BDT 24.90 crore."
       },
       {
        "type": "Notice",
@@ -9601,6 +9597,12 @@
        "date": "06 Feb 2025",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (06.02.2025) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "26 Dec 2024",
+       "title": "Board approval of investment that is required to increase capacity",
+       "body": "The company has informed that the Board of Directors of the company in its meeting dated 24th December 2024 approved the investment of BDT 28.38 Crore that is required to increase the capacity. The investment will be funded from internal sources and bank financing based on the cash flow of the Company. To view the details, please visit the following link: https://www.dsebd.org/Annexure/2024/BAT%20Bangladesh%20PSI_2024.pdf"
       }
      ]
     },
@@ -12541,18 +12543,6 @@
     "events": {
      "insider": [
       {
-       "type": "Notice",
-       "date": "23 May 2026",
-       "title": "Board approval to issue BRAC Bank Green Bond",
-       "body": "The company has informed that the Board of Directors of the company in its 395th Board meeting, held on May 21, 2026, has approved to issue \"BRAC Bank Green Bond\". The proposed bond will be Non-Convertible, Unsecured, Fully Redeemable, Green Bond of up to BDT 1,000 Crore (Taka One Thousand Crore) at face value, with a tenure of maximum 03 years through private placement. It will be issued to support green financing initiatives of BRAC Bank PLC., subject to approvals of the Regulatory Authorities."
-      },
-      {
-       "type": "Notice",
-       "date": "04 Sep 2025",
-       "title": "Appointment of Managing Director and CEO",
-       "body": "The company has informed that Mr. Tareq Refat Ullah Khan has been appointed as the Managing Director and CEO of the company effective from 02 September, 2025."
-      },
-      {
        "type": "Rating",
        "date": "20 Jul 2025",
        "title": "Sale declaration by Chairman of National Credit Ratings Limited",
@@ -12568,6 +12558,7 @@
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/Brac%20Bank%20Plc_25.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -12598,6 +12589,12 @@
        "date": "20 Oct 2025",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on October 23, 2025 at 3:00 PM to consider, among others, Un-audited financial statements of the Company for the Third Quarter (Q3) period ended September 30, 2025."
+      },
+      {
+       "type": "Notice",
+       "date": "04 Sep 2025",
+       "title": "Appointment of Managing Director and CEO",
+       "body": "The company has informed that Mr. Tareq Refat Ullah Khan has been appointed as the Managing Director and CEO of the company effective from 02 September, 2025."
       },
       {
        "type": "Notice",
@@ -12702,6 +12699,12 @@
        "date": "01 Oct 2026",
        "title": "BSEC's Consent for Issuance of BRAC Bank Green Bond",
        "body": "Refer to the earlier news disseminated by DSE on 23.05.2026 regarding Board approval to issue BRAC Bank Green Bond, the company has further informed that Bangladesh Securities and Exchange Commission (BSEC) has accorded its consent for the issuance of the Bond. (cont.) (Cont. News of BRACBANK): The approved instrument is an Unsecured, Non-Convertible, Fully Redeemable, Zero-Coupon Green Bond worth BDT 1,000 Crore (Taka One Thousand Crore only) in face value, with a tenure of up to Three (03) years to be issued through private placement. Proceeds from the Bond will be utilized to provide…"
+      },
+      {
+       "type": "Notice",
+       "date": "23 May 2026",
+       "title": "Board approval to issue BRAC Bank Green Bond",
+       "body": "The company has informed that the Board of Directors of the company in its 395th Board meeting, held on May 21, 2026, has approved to issue \"BRAC Bank Green Bond\". The proposed bond will be Non-Convertible, Unsecured, Fully Redeemable, Green Bond of up to BDT 1,000 Crore (Taka One Thousand Crore) at face value, with a tenure of maximum 03 years through private placement. It will be issued to support green financing initiatives of BRAC Bank PLC., subject to approvals of the Regulatory Authorities."
       },
       {
        "type": "Rating",
@@ -15777,22 +15780,17 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "17 Aug 2026",
-       "title": "Board approval regarding the launch of Cirkle as a new sub-brand",
-       "body": "The company has informed that the Board of Directors of Robi Axiata PLC approved the launch of \"Cirkle\" as a new sub-brand of the Company. The commercial use of the \"Airtel\" brand in connection with the relevant products and services will be discontinued as part of the transition. The launch of Cirkle or discontinuation of Airtel will have no impact on existing customers, products, services or customer arrangements."
-      },
-      {
-       "type": "Notice",
-       "date": "23 Jun 2025",
-       "title": "Appointment of Managing Director and CEO",
-       "body": "The company has informed that the Board of Directors has approved the appointment of Mr. Ziad Shatara as the Managing Director and Chief Executive Officer of the company with effect from September 01, 2025."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "14 Oct 2025",
+       "title": "Receipt of PSP NOC by SmartPay Limited (a subsidiary of the company)",
+       "body": "The company has informed that SmartPay Limited, a fully owned subsidiary of Robi Axiata PLC., is a private company limited by shares incorporated under the Bangladesh Companies Act, 1994. The principal activity of SmartPay is to provide fintech-driven electronic payment services such as bill payments and other related services. Bangladesh Bank has issued a No Objection Certificate (NOC) in favour of SmartPay Limited to operate as a Payment Service Provider (PSP)."
+      }
+     ],
      "board": [
       {
        "type": "Notice",
@@ -15829,6 +15827,12 @@
        "date": "23 Jul 2025",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on July 28, 2025 at 2:30 PM to consider, among others, un-audited financial statements of the Company for the Second Quarter (Q2) period ended June 30, 2025."
+      },
+      {
+       "type": "Notice",
+       "date": "23 Jun 2025",
+       "title": "Appointment of Managing Director and CEO",
+       "body": "The company has informed that the Board of Directors has approved the appointment of Mr. Ziad Shatara as the Managing Director and Chief Executive Officer of the company with effect from September 01, 2025."
       },
       {
        "type": "Notice",
@@ -15965,6 +15969,12 @@
        "body": "Emerging Credit Rating Limited (ECRL) has assigned surveillance rating of the Company as \"AAA\" in the long term and \"ST-1\" in the short term along with a Stable outlook based on the first half-yearly (January, 2026 to June, 2026) management financial statements. (FYE: December), along with other relevant quantitative and qualitative information available up to the rating date."
       },
       {
+       "type": "Notice",
+       "date": "17 Aug 2026",
+       "title": "Board approval regarding the launch of Cirkle as a new sub-brand",
+       "body": "The company has informed that the Board of Directors of Robi Axiata PLC approved the launch of \"Cirkle\" as a new sub-brand of the Company. The commercial use of the \"Airtel\" brand in connection with the relevant products and services will be discontinued as part of the transition. The launch of Cirkle or discontinuation of Airtel will have no impact on existing customers, products, services or customer arrangements."
+      },
+      {
        "type": "Rating",
        "date": "05 May 2026",
        "title": "Credit Rating Result",
@@ -15987,12 +15997,6 @@
        "date": "22 Feb 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (22.02.2026) following its corporate declaration."
-      },
-      {
-       "type": "Notice",
-       "date": "14 Oct 2025",
-       "title": "Receipt of PSP NOC by SmartPay Limited (a subsidiary of the company)",
-       "body": "The company has informed that SmartPay Limited, a fully owned subsidiary of Robi Axiata PLC., is a private company limited by shares incorporated under the Bangladesh Companies Act, 1994. The principal activity of SmartPay is to provide fintech-driven electronic payment services such as bill payments and other related services. Bangladesh Bank has issued a No Objection Certificate (NOC) in favour of SmartPay Limited to operate as a Payment Service Provider (PSP)."
       },
       {
        "type": "Rating",
@@ -18968,16 +18972,11 @@
        "date": "15 Sep 2026",
        "title": "Declaration of Share Receipt by a Director",
        "body": "Mr. Shadman Sakib Dipro, a Director of the Company will receive 1,753 shares of the Company from his Mother, Ms. Zakia Sultana, a General Shareholder of the Company, by way of gift outside the trading system of the Exchange within the next thirty working days with effect from September 6, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "25 Jan 2026",
-       "title": "Board approval for the proposed merger scheme",
-       "body": "Refer to the earlier news disseminated by DSE on 04.09.2025, the company has further informed that the Board of Directors of the company in its meeting held on 22 January 2026 has approved the proposed merger scheme, subject to obtaining approval from the Bangladesh Securities and Exchange Commission (BSEC), the Honorable High Court Division of the Supreme Court of Bangladesh, other relevant regulatory authorities, consent from General Shareholders and Creditors."
       }
      ],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -19154,6 +19153,12 @@
        "date": "15 Mar 2026",
        "title": "No Objection of BSEC regarding proposed merger",
        "body": "Referring to their earlier news disseminated by DSE on 25.01.2026 regarding Board approval of the Scheme of the proposed Merger of Walton Digi-Tech Industries Ltd. (WDIL) (Acquiree) with Walton Hi-Tech Industries PLC. (WHIPLC) (Acquirer), the company has further informed that the Bangladesh Securities and Exchange Commission (BSEC) has issued No Objection dated: 15 March 2026 regarding the proposed Merger. (cont.) (Cont. news of WALTONHIL): The proposed Merger shall be effective subject to obtaining approval from the Honorable High Court Division of the Supreme Court of Bangladesh, consent…"
+      },
+      {
+       "type": "Notice",
+       "date": "25 Jan 2026",
+       "title": "Board approval for the proposed merger scheme",
+       "body": "Refer to the earlier news disseminated by DSE on 04.09.2025, the company has further informed that the Board of Directors of the company in its meeting held on 22 January 2026 has approved the proposed merger scheme, subject to obtaining approval from the Bangladesh Securities and Exchange Commission (BSEC), the Honorable High Court Division of the Supreme Court of Bangladesh, other relevant regulatory authorities, consent from General Shareholders and Creditors."
       },
       {
        "type": "Rating",
@@ -22123,16 +22128,10 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "28 Jul 2025",
-       "title": "Receipt of BSEC Consent regarding Issuance of Preference Shares",
-       "body": "The company has informed that they have received the consent letter from the Bangladesh Securities and Exchange Commission (BSEC) for the issuance of Non-Cumulative, Non-Participative and fully convertible preference shares vide letter no. BSEC/CI/CPLC (Public)-1098/2024/49 dated 27 July 2025, subject to approval from the shareholders in Extra-Ordinary General Meeting. In light of this development, the Board of Directors of Renata PLC (cont.1) (Cont. news of RENATA): will convene an immediate meeting to finalize and approve the record date for eligibility of shareholders to attend the EGM…"
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -22345,6 +22344,12 @@
        "date": "17 Aug 2025",
        "title": "Spot News",
        "body": "Trading of the shares of the company will be allowed only in the Spot Market and Block transaction will also be settled as per spot settlement cycle from 18.08.2025 to 19.08.2025 and trading of the shares will remain suspended on record date i.e., 20.08.2025 for EGM."
+      },
+      {
+       "type": "Notice",
+       "date": "28 Jul 2025",
+       "title": "Receipt of BSEC Consent regarding Issuance of Preference Shares",
+       "body": "The company has informed that they have received the consent letter from the Bangladesh Securities and Exchange Commission (BSEC) for the issuance of Non-Cumulative, Non-Participative and fully convertible preference shares vide letter no. BSEC/CI/CPLC (Public)-1098/2024/49 dated 27 July 2025, subject to approval from the shareholders in Extra-Ordinary General Meeting. In light of this development, the Board of Directors of Renata PLC (cont.1) (Cont. news of RENATA): will convene an immediate meeting to finalize and approve the record date for eligibility of shareholders to attend the EGM…"
       },
       {
        "type": "Notice",
@@ -25311,18 +25316,6 @@
       },
       {
        "type": "Notice",
-       "date": "25 Jun 2025",
-       "title": "Company signs Gas Sales Agreements with JGTDS for 10 years",
-       "body": "The company has informed that the Board of Directors of the company has approved two (02) Gas Sales Agreements (GSAs) to be executed between the Company and Jalalabad Gas Transmission and Distribution System Limited (JGTDS) for supply of natural gas to the company's plant located at Noarai, Chhatak, Sunamganj. The GSAs are effective for a term of ten (10) years from January 18, 2026 with a provision for successive renewal. This will ensure continuous energy security for the company."
-      },
-      {
-       "type": "Notice",
-       "date": "08 May 2025",
-       "title": "Board Approval to install a Mill at Surma plant in Chhatak, Sunamganj",
-       "body": "The Company has informed that the Board of Directors of the Company in its meeting held on May 7, 2025 has approved that the Company shall install a Mill for industrial use to improve energy efficiency and reliability at Surma plant in Chhatak, Sunamganj with an estimated investment of 1,800 mBDT (one thousand eight hundred million Bangladeshi Taka) only."
-      },
-      {
-       "type": "Notice",
        "date": "24 Apr 2025",
        "title": "Sale confirmation of a Corporate Sponsor",
        "body": "Sinha Fashions Limited, a Corporate Sponsor of the Company, has further informed that it has sold 26,27,000 shares of the Company at prevailing market price through Dhaka Stock Exchange PLC. (DSE) as per declaration disseminated by DSE on 19.03.2025."
@@ -25337,6 +25330,7 @@
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraphs in the Auditor's Report of the company for the year ended December 31, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/LHB_2024.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -25549,6 +25543,18 @@
        "date": "22 Oct 2025",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (22.10.2025) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "25 Jun 2025",
+       "title": "Company signs Gas Sales Agreements with JGTDS for 10 years",
+       "body": "The company has informed that the Board of Directors of the company has approved two (02) Gas Sales Agreements (GSAs) to be executed between the Company and Jalalabad Gas Transmission and Distribution System Limited (JGTDS) for supply of natural gas to the company's plant located at Noarai, Chhatak, Sunamganj. The GSAs are effective for a term of ten (10) years from January 18, 2026 with a provision for successive renewal. This will ensure continuous energy security for the company."
+      },
+      {
+       "type": "Notice",
+       "date": "08 May 2025",
+       "title": "Board Approval to install a Mill at Surma plant in Chhatak, Sunamganj",
+       "body": "The Company has informed that the Board of Directors of the Company in its meeting held on May 7, 2025 has approved that the Company shall install a Mill for industrial use to improve energy efficiency and reliability at Surma plant in Chhatak, Sunamganj with an estimated investment of 1,800 mBDT (one thousand eight hundred million Bangladeshi Taka) only."
       }
      ]
     },
@@ -28492,22 +28498,17 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "08 Jan 2025",
-       "title": "Regarding nomination or appointment of Independent Directors",
-       "body": "Bangladesh Securities and Exchange Commission (BSEC) has appointed Independent Directors in the Board of the company. To view the information, please visit the following link: https://www.dsebd.org/Annexure/2024/BEXIMCO_BXPHARMA%20_SPCERAMICS_2025.pdf"
-      },
-      {
-       "type": "Notice",
-       "date": "04 Mar 2024",
-       "title": "Appointment of Managing Director",
-       "body": "The Board of Directors of the Company has appointed the existing Director Mr. Iqbal Ahmed as the Managing Director of the Company for a period of 5 (Five) years effective from 03.03.2024 to 02.03.2029, subject to the approval of the Shareholders in the next Annual General Meeting (AGM) of the Company."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [
+      {
+       "type": "Dividend",
+       "date": "14 Nov 2024",
+       "title": "Regarding dividend declaration of subsidiary companies",
+       "body": "The company has informed that the Board of Directors of Nuvista Pharma Limited (NPL) recommended 50% cash dividend and the Board of Directors of Synovia Pharma PLC (SPP) recommended 10% cash dividend, two subsidiary companies of Beximco Pharmaceuticals Ltd., for the year 2023-24. The proposed dividends are subject to approval of the shareholders of the respective companies in the forthcoming annual general meeting."
+      }
+     ],
      "board": [
       {
        "type": "Notice",
@@ -28541,6 +28542,12 @@
       },
       {
        "type": "Notice",
+       "date": "08 Jan 2025",
+       "title": "Regarding nomination or appointment of Independent Directors",
+       "body": "Bangladesh Securities and Exchange Commission (BSEC) has appointed Independent Directors in the Board of the company. To view the information, please visit the following link: https://www.dsebd.org/Annexure/2024/BEXIMCO_BXPHARMA%20_SPCERAMICS_2025.pdf"
+      },
+      {
+       "type": "Notice",
        "date": "07 Nov 2024",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on November 13, 2024 at 4:00 PM to consider, among others, un-audited financial statements of the Company for the First Quarter (Q1) period ended September 30, 2024."
@@ -28556,6 +28563,12 @@
        "date": "22 Apr 2024",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on April 29, 2024 at 03:30 PM to consider, among others, un-audited financial statements of the Company for the Third Quarter (Q3) period ended March 31, 2024."
+      },
+      {
+       "type": "Notice",
+       "date": "04 Mar 2024",
+       "title": "Appointment of Managing Director",
+       "body": "The Board of Directors of the Company has appointed the existing Director Mr. Iqbal Ahmed as the Managing Director of the Company for a period of 5 (Five) years effective from 03.03.2024 to 02.03.2029, subject to the approval of the Shareholders in the next Annual General Meeting (AGM) of the Company."
       },
       {
        "type": "Notice",
@@ -28608,12 +28621,6 @@
        "date": "09 Feb 2025",
        "title": "Dividend Disbursement",
        "body": "The Company has informed that it has disbursed the Cash Dividend for the year ended June 30, 2024 to the respective shareholders."
-      },
-      {
-       "type": "Dividend",
-       "date": "14 Nov 2024",
-       "title": "Regarding dividend declaration of subsidiary companies",
-       "body": "The company has informed that the Board of Directors of Nuvista Pharma Limited (NPL) recommended 50% cash dividend and the Board of Directors of Synovia Pharma PLC (SPP) recommended 10% cash dividend, two subsidiary companies of Beximco Pharmaceuticals Ltd., for the year 2023-24. The proposed dividends are subject to approval of the shareholders of the respective companies in the forthcoming annual general meeting."
       },
       {
        "type": "Dividend",
@@ -31701,67 +31708,20 @@
       },
       {
        "type": "Notice",
-       "date": "13 Oct 2026",
-       "title": "Board decision to purchase land for future expansion of operation",
-       "body": "The Board of Directors of the company in its meeting held on Monday, October 12, 2026 has decided to purchase total 32.87 decimals land under Mouza: Changain, Kanchpur, Police Station: Sonargoan and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 1,15,04,500/- (Taka one crore fifteen lac four thousand five hundred) (cont.) (Cont. News of OLYMPIC): to undertake construction to accommodate future expansion of operation from (i) Mr. Jamal Uddin Sikder, (ii) Mr. Golap Hossen gong and (iii) Mrs. Hamidun Begum gong, Kanchpur Sonargoan, Narayangonj. The…"
-      },
-      {
-       "type": "Notice",
-       "date": "11 Oct 2026",
-       "title": "Board decision to purchase lands for future expansion of operation",
-       "body": "The company has informed that the Board of Directors has taken decision to purchase the following lands for undertaking construction to accommodate future expansion of operation: a) To purchase total 68.50 decimals land under Mouza: Madanpur, Police Station: Bondar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 1,64,40,000.00 (Taka one crore sixty-four lac forty thousand) from Mr. Anower Hossain and Mr. Ibrahim Prodhan (cont.1) (Cont. News of OLYMPIC): son of Late Mr. Md. Abdul Aziz and Mst. Asma Begum, Sonapur, Kanchpur, Sonargoan,…"
-      },
-      {
-       "type": "Notice",
-       "date": "11 Aug 2026",
-       "title": "Board decision to purchase land",
-       "body": "The Board of Directors of the company in its meeting held on Monday, August 10, 2026 has decided to purchase total 102.00 decimals land under Mouza: Branmondi -37, Police Station: Araihazar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 2,29,50,000/- (Taka two crore twenty nine lac fifty thousand) (cont.) (Cont. News of OLYMPIC): from Mr. Jaman Miah and Mr. Md. Moniruzzaman Bhuiya & Gong for undertaking construction to accommodate future expansion of operation. The purchaser, Olympic Industries PLC. shall also bear the total registration…"
-      },
-      {
-       "type": "Notice",
        "date": "31 Mar 2026",
        "title": "Buy Confirmation of the Chairman of the Company",
        "body": "Mr. Aziz Mohammad Bhai, a Sponsor Director and Chairman of the company, has completed his buying of 10,000,000 shares of the company at prevailing market price through Dhaka Stock Exchange PLC. as per declaration disseminated on 19.02.2026."
       },
       {
        "type": "Notice",
-       "date": "15 Mar 2026",
-       "title": "Decision to purchase & import machinery and Rooftop Solar Power Plant",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 14, 2026 has taken the following decisions: 1. To purchase and import 10 (ten) sets of Brand New Capital Machinery for single carton making production Plant with standard accessories having total production capacity of 394.20 million Square Meter (SQMT) Corrugated Board per annum for 3 ply & 5 ply carton (2500mm * 100 Meter) from M/S. HEBEI SHENGLI PAPER (cont.1) (Cont. news of OLYMPIC): CHEST EQUIPMENT MANUFACTURING CO. LTD., 600 Meter Road East and 272 Kilometer, 105 Country Road, South Town,…"
-      },
-      {
-       "type": "Notice",
-       "date": "08 Mar 2026",
-       "title": "Board decision to purchase and import 3 sets of Machinery",
-       "body": "The Board of Directors of Olympic Industries PLC. in its meeting held on March 07, 2026 has taken the following decisions: 1. To purchase and import of 2 (two) sets of Brand-New Capital Machinery for making Carton Production Plant with Standard Accessories having total Production Capacity of 315.36 million pieces per annum for 2 (two) sets (per set 157.68 million pieces per annum with maximum printing area 900 x 2050 mm) from (cont.1) (Cont. news of OLYMPIC): M/s. CANGZHOU RUPALI IMPORT AND EXPORT CO. LTD., Dingyi Capital Residential Quarter, Dongguang Country, Cangzhou City, Hebei Province…"
-      },
-      {
-       "type": "Notice",
        "date": "19 Feb 2026",
        "title": "Buy Declaration of Chairman of the Company",
        "body": "Mr. Aziz Mohammad Bhai, a Sponsor Director and Chairman of the company, has expressed his intention to buy 10,000,000 shares of the company at prevailing market price (in the Block Market) through Dhaka Stock Exchange PLC. within next 30 working days pursuant to the Regulation 34(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, as well as Rule 4 of the BSEC (Ullekhzogyo Sonkhyok Share Orjon, Odhigrohon o Kortritto Grohon) Bidhimala, 2018."
-      },
-      {
-       "type": "Notice",
-       "date": "29 Jan 2026",
-       "title": "Decision to purchase land",
-       "body": "The Board of Directors of Olympic Industries PLC. has decided to purchase the following land to undertake future expansion: Decision taken to purchase total 159 decimals land adjacent Lolati Factory of the company under Mouza: Lolati, Union: Kanchpur, Police Station: Sonargaon and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 23,00,00,000/- (Taka twenty-three crore) (cont.) (Cont. news of OLYMPIC): to undertake construction to accommodate future expansion of operation, from Mr. Lutfuzzamzn Shamim son of late Abu Bakar Siddiq & late Ferdous Ara…"
-      },
-      {
-       "type": "Notice",
-       "date": "20 Jan 2026",
-       "title": "Decision to purchase land & invest in a company as Sponsor Shareholder",
-       "body": "The company has informed that the Board of Directors of Olympic Industries PLC. in its meeting held on January 19, 2026 has taken the following decisions: 1. Decision taken to purchase total 19.25 decimals land under Mouza: Madanpur-6, Police Station: Bondar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 57,75,000/- (Taka fifty-seven lac seventy-five thousand) to undertake construction to accommodate future expansion of (cont.1) (Cont. news of OLYMPIC): operation from Mr. Mujibur Rahaman and Mrs. Ferdousi Begum having address Baitush Salam…"
-      },
-      {
-       "type": "Notice",
-       "date": "28 Oct 2025",
-       "title": "Board decision to purchase lands to accommodate future expansion",
-       "body": "The company has informed that the Board of Directors in its meeting held on October 27, 2025 has taken the decision to purchase lands for undertaking construction to accommodate future expansion. To view the details, please visit the following link: https://www.dsebd.org/Annexure/2025/Price%20Sensitive%20Information_Olympic25.pdf"
       }
      ],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -31857,6 +31817,12 @@
      "other": [
       {
        "type": "Notice",
+       "date": "13 Oct 2026",
+       "title": "Board decision to purchase land for future expansion of operation",
+       "body": "The Board of Directors of the company in its meeting held on Monday, October 12, 2026 has decided to purchase total 32.87 decimals land under Mouza: Changain, Kanchpur, Police Station: Sonargoan and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 1,15,04,500/- (Taka one crore fifteen lac four thousand five hundred) (cont.) (Cont. News of OLYMPIC): to undertake construction to accommodate future expansion of operation from (i) Mr. Jamal Uddin Sikder, (ii) Mr. Golap Hossen gong and (iii) Mrs. Hamidun Begum gong, Kanchpur Sonargoan, Narayangonj. The…"
+      },
+      {
+       "type": "Notice",
        "date": "11 Oct 2026",
        "title": "Update of Information",
        "body": "The company has requested the Shareholders to update their BOID's Bank A/C details along with Routing Number to get Dividend through BEFTN System as well as mailing address, mobile phone number, 12 digits e-TIN through their DP before the Record Date."
@@ -31864,8 +31830,44 @@
       {
        "type": "Notice",
        "date": "11 Oct 2026",
+       "title": "Board decision to purchase lands for future expansion of operation",
+       "body": "The company has informed that the Board of Directors has taken decision to purchase the following lands for undertaking construction to accommodate future expansion of operation: a) To purchase total 68.50 decimals land under Mouza: Madanpur, Police Station: Bondar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 1,64,40,000.00 (Taka one crore sixty-four lac forty thousand) from Mr. Anower Hossain and Mr. Ibrahim Prodhan (cont.1) (Cont. News of OLYMPIC): son of Late Mr. Md. Abdul Aziz and Mst. Asma Begum, Sonapur, Kanchpur, Sonargoan,…"
+      },
+      {
+       "type": "Notice",
+       "date": "11 Oct 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (11.10.2026) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "11 Aug 2026",
+       "title": "Board decision to purchase land",
+       "body": "The Board of Directors of the company in its meeting held on Monday, August 10, 2026 has decided to purchase total 102.00 decimals land under Mouza: Branmondi -37, Police Station: Araihazar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 2,29,50,000/- (Taka two crore twenty nine lac fifty thousand) (cont.) (Cont. News of OLYMPIC): from Mr. Jaman Miah and Mr. Md. Moniruzzaman Bhuiya & Gong for undertaking construction to accommodate future expansion of operation. The purchaser, Olympic Industries PLC. shall also bear the total registration…"
+      },
+      {
+       "type": "Notice",
+       "date": "15 Mar 2026",
+       "title": "Decision to purchase & import machinery and Rooftop Solar Power Plant",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 14, 2026 has taken the following decisions: 1. To purchase and import 10 (ten) sets of Brand New Capital Machinery for single carton making production Plant with standard accessories having total production capacity of 394.20 million Square Meter (SQMT) Corrugated Board per annum for 3 ply & 5 ply carton (2500mm * 100 Meter) from M/S. HEBEI SHENGLI PAPER (cont.1) (Cont. news of OLYMPIC): CHEST EQUIPMENT MANUFACTURING CO. LTD., 600 Meter Road East and 272 Kilometer, 105 Country Road, South Town,…"
+      },
+      {
+       "type": "Notice",
+       "date": "08 Mar 2026",
+       "title": "Board decision to purchase and import 3 sets of Machinery",
+       "body": "The Board of Directors of Olympic Industries PLC. in its meeting held on March 07, 2026 has taken the following decisions: 1. To purchase and import of 2 (two) sets of Brand-New Capital Machinery for making Carton Production Plant with Standard Accessories having total Production Capacity of 315.36 million pieces per annum for 2 (two) sets (per set 157.68 million pieces per annum with maximum printing area 900 x 2050 mm) from (cont.1) (Cont. news of OLYMPIC): M/s. CANGZHOU RUPALI IMPORT AND EXPORT CO. LTD., Dingyi Capital Residential Quarter, Dongguang Country, Cangzhou City, Hebei Province…"
+      },
+      {
+       "type": "Notice",
+       "date": "29 Jan 2026",
+       "title": "Decision to purchase land",
+       "body": "The Board of Directors of Olympic Industries PLC. has decided to purchase the following land to undertake future expansion: Decision taken to purchase total 159 decimals land adjacent Lolati Factory of the company under Mouza: Lolati, Union: Kanchpur, Police Station: Sonargaon and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 23,00,00,000/- (Taka twenty-three crore) (cont.) (Cont. news of OLYMPIC): to undertake construction to accommodate future expansion of operation, from Mr. Lutfuzzamzn Shamim son of late Abu Bakar Siddiq & late Ferdous Ara…"
+      },
+      {
+       "type": "Notice",
+       "date": "20 Jan 2026",
+       "title": "Decision to purchase land & invest in a company as Sponsor Shareholder",
+       "body": "The company has informed that the Board of Directors of Olympic Industries PLC. in its meeting held on January 19, 2026 has taken the following decisions: 1. Decision taken to purchase total 19.25 decimals land under Mouza: Madanpur-6, Police Station: Bondar and District: Narayangonj in the name of Olympic Industries PLC. at an agreed total price of Tk. 57,75,000/- (Taka fifty-seven lac seventy-five thousand) to undertake construction to accommodate future expansion of (cont.1) (Cont. news of OLYMPIC): operation from Mr. Mujibur Rahaman and Mrs. Ferdousi Begum having address Baitush Salam…"
       },
       {
        "type": "Rating",
@@ -31878,6 +31880,12 @@
        "date": "12 Nov 2025",
        "title": "Spot News",
        "body": "Trading of the shares of the company will be allowed only in the Spot Market and Block transaction will also be settled as per spot settlement cycle with cum benefit from 13.11.2025 to 16.11.2025 and trading of the shares will remain suspended on record date i.e., 17.11.2025."
+      },
+      {
+       "type": "Notice",
+       "date": "28 Oct 2025",
+       "title": "Board decision to purchase lands to accommodate future expansion",
+       "body": "The company has informed that the Board of Directors in its meeting held on October 27, 2025 has taken the decision to purchase lands for undertaking construction to accommodate future expansion. To view the details, please visit the following link: https://www.dsebd.org/Annexure/2025/Price%20Sensitive%20Information_Olympic25.pdf"
       },
       {
        "type": "Notice",
@@ -34867,36 +34875,6 @@
      "insider": [
       {
        "type": "Notice",
-       "date": "28 Jun 2026",
-       "title": "Appointment of Managing Director (Acting)",
-       "body": "The Company has informed that the Board of Directors in its meeting held on June 01, 2026 has appointed Mr. Md. Altaf Hossain as the Managing Director (Acting) of the Company."
-      },
-      {
-       "type": "Notice",
-       "date": "22 Jun 2026",
-       "title": "BB cancels appointment of 5 Independent Directors & Appoints new ED",
-       "body": "The company has informed that Bangladesh Bank cancelled the appointment of Independent Directors of the Board of Directors of the company vide its Letter No. BRPD-2(BMMA) 651/9(6)DA/2026-2320 dated 14.06.2026. Subsequently, Bangladesh Bank vide its Letter No. BRPD-2(BMMA)651/9(6)DA/2026-2321 dated 24.05.2026 appointed Mr. Mohammad Zahir Hussain, Executive Director, Bangladesh Bank to exercise all the powers and duties of the Board of Directors of the company."
-      },
-      {
-       "type": "Notice",
-       "date": "15 Mar 2026",
-       "title": "Postponement of decision on onboarding a investor in mCash Ltd.",
-       "body": "Referring to their earlier news disseminated by DSE on 09.03.2026 regarding board approval for onboarding a Strategic Investor in mCash Ltd., the company has further informed that the Board of Directors of Islami Bank Bangladesh PLC (IBBPLC) in its 396th meeting held on March 12, 2026 at 02:00 P.M. has reviewed the progress of the proposed strategic investment relating to onboarding of B100 Holdings LLC, USA as Strategic Equity Investor in mCash Ltd., (cont.) (Cont. News of ISLAMIBANK): a subsidiary company of Islami Bank Bangladesh PLC formed for operating Mobile Financial Services (MFS).…"
-      },
-      {
-       "type": "Notice",
-       "date": "09 Mar 2026",
-       "title": "Board approval for onboarding a Strategic Investor in mCash Ltd.",
-       "body": "The company has informed that the Board of Directors of the company in its 395th Meeting held on 08th March, 2026 took the following Price Sensitive decisions: The Board of Directors of Islami Bank Bangladesh PLC. (IBBPLC) has approved the proposal for onboarding B100 Holdings LLC, USA, as a Strategic Investor in mCash Ltd., a subsidiary company of Islami Bank Bangladesh PLC formed for (cont.1) (Cont. news of ISLAMIBANK): operating Mobile Financial Services (MFS), subject to compliance with applicable legal and regulatory requirements. In this regard, it has also been decided that the…"
-      },
-      {
-       "type": "Notice",
-       "date": "25 Jan 2026",
-       "title": "Regarding formation of a Subsidiary Company",
-       "body": "The company has informed that the Board of Directors of the Bank in its 389th Meeting held on 22nd January, 2026 has decided to form a Subsidiary Company of IBBPLC aiming to provide Mobile Financial Services (MFS) subject to completion of all regulatory formalities. Authorized Capital of this Subsidiary Company will be Tk. 1,000 (One Thousand) crore, while the initial Paid-up Capital (cont.) (cont. news of ISLAMIBANK): will be Tk. 50 (Fifty) crore which shall be increased from time to time as per the investment requirement. IBBPLC will hold at least 51% shares of the Subsidiary Company and…"
-      },
-      {
-       "type": "Notice",
        "date": "08 Sep 2025",
        "title": "Sale Confirmation of an Independent Director",
        "body": "Mr. M. Zubaidur Rahman, an Independent Director of the company, has further informed that he has completed his sale of 149,622 shares of the company at prevailing market price through Dhaka Stock Exchange PLC. as per declaration disseminated by DSE on 03.09.2025."
@@ -34923,6 +34901,14 @@
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraph in the Auditor's Report of the company for the year ended December 31, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/IslamiBank31122024.pdf"
       }
      ],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "25 Jan 2026",
+       "title": "Regarding formation of a Subsidiary Company",
+       "body": "The company has informed that the Board of Directors of the Bank in its 389th Meeting held on 22nd January, 2026 has decided to form a Subsidiary Company of IBBPLC aiming to provide Mobile Financial Services (MFS) subject to completion of all regulatory formalities. Authorized Capital of this Subsidiary Company will be Tk. 1,000 (One Thousand) crore, while the initial Paid-up Capital (cont.) (cont. news of ISLAMIBANK): will be Tk. 50 (Fifty) crore which shall be increased from time to time as per the investment requirement. IBBPLC will hold at least 51% shares of the Subsidiary Company and…"
+      }
+     ],
      "board": [
       {
        "type": "Notice",
@@ -34935,6 +34921,18 @@
        "date": "26 Jul 2026",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on July 29, 2026 at 3:30 pm to consider, among others, Un-Audited Financial Statements for the Second Quarter (Q2) period ended June 30, 2026."
+      },
+      {
+       "type": "Notice",
+       "date": "28 Jun 2026",
+       "title": "Appointment of Managing Director (Acting)",
+       "body": "The Company has informed that the Board of Directors in its meeting held on June 01, 2026 has appointed Mr. Md. Altaf Hossain as the Managing Director (Acting) of the Company."
+      },
+      {
+       "type": "Notice",
+       "date": "22 Jun 2026",
+       "title": "BB cancels appointment of 5 Independent Directors & Appoints new ED",
+       "body": "The company has informed that Bangladesh Bank cancelled the appointment of Independent Directors of the Board of Directors of the company vide its Letter No. BRPD-2(BMMA) 651/9(6)DA/2026-2320 dated 14.06.2026. Subsequently, Bangladesh Bank vide its Letter No. BRPD-2(BMMA)651/9(6)DA/2026-2321 dated 24.05.2026 appointed Mr. Mohammad Zahir Hussain, Executive Director, Bangladesh Bank to exercise all the powers and duties of the Board of Directors of the company."
       },
       {
        "type": "Notice",
@@ -35099,6 +35097,18 @@
        "date": "30 Apr 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (30.04.2026) following its corporate declaration. However, the floor price shall be applicable accordingly."
+      },
+      {
+       "type": "Notice",
+       "date": "15 Mar 2026",
+       "title": "Postponement of decision on onboarding a investor in mCash Ltd.",
+       "body": "Referring to their earlier news disseminated by DSE on 09.03.2026 regarding board approval for onboarding a Strategic Investor in mCash Ltd., the company has further informed that the Board of Directors of Islami Bank Bangladesh PLC (IBBPLC) in its 396th meeting held on March 12, 2026 at 02:00 P.M. has reviewed the progress of the proposed strategic investment relating to onboarding of B100 Holdings LLC, USA as Strategic Equity Investor in mCash Ltd., (cont.) (Cont. News of ISLAMIBANK): a subsidiary company of Islami Bank Bangladesh PLC formed for operating Mobile Financial Services (MFS).…"
+      },
+      {
+       "type": "Notice",
+       "date": "09 Mar 2026",
+       "title": "Board approval for onboarding a Strategic Investor in mCash Ltd.",
+       "body": "The company has informed that the Board of Directors of the company in its 395th Meeting held on 08th March, 2026 took the following Price Sensitive decisions: The Board of Directors of Islami Bank Bangladesh PLC. (IBBPLC) has approved the proposal for onboarding B100 Holdings LLC, USA, as a Strategic Investor in mCash Ltd., a subsidiary company of Islami Bank Bangladesh PLC formed for (cont.1) (Cont. news of ISLAMIBANK): operating Mobile Financial Services (MFS), subject to compliance with applicable legal and regulatory requirements. In this regard, it has also been decided that the…"
       },
       {
        "type": "Rating",
@@ -37955,26 +37965,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "08 Jan 2025",
-       "title": "Regarding nomination or appointment of Independent Directors",
-       "body": "Bangladesh Securities and Exchange Commission (BSEC) has appointed Independent Directors in the Board of the company. To view the information, please visit the following link: https://www.dsebd.org/Annexure/2024/BEXIMCO_BXPHARMA%20_SPCERAMICS_2025.pdf"
-      },
-      {
-       "type": "Notice",
-       "date": "11 Mar 2024",
-       "title": "Board decision to enter into a joint venture development agreement",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 10, 2024 took the following decision: That Beximco Ltd will enter into a joint venture development agreement and invest with Sreepur Township Ltd for the development of \"Mayanagar\" a mixed use, multipurpose affordable real estate project. Mayanagar will be developed on a 100 acre (approx.) land situated on the Nabinagar-Chandra Highway. (cont.1) (Continuation news of BEXIMCO): The development will be a fully secured, gated and self contained township comprising of 18,000 apartments. Facilities…"
-      },
-      {
-       "type": "Notice",
-       "date": "11 Mar 2024",
-       "title": "Initiating process of issuance of \"Beximco 1st Zero Coupon Bond\"",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 10, 2024 took the following decisions: The Board of Directors has considered and approved the initiation of the process of issuance of \"Beximco 1st Zero Coupon Bond\" for BDT 15,000,000,000 (Taka fifteen billion only) for the purpose of repayment of existing loans of the Company and for investment with Sreepur Township Limited as Joint Venture partner (cont.1) (Continuation news of BEXIMCO): for development of \"Mayanagar\" a mixed use, multipurpose affordable real estate project. Subject to the…"
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [
       {
@@ -37984,12 +37975,26 @@
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraph in the audited financial statement of the company for the year ended June 30, 2024. To view the details please visit: https://www.dsebd.org/Auditors_opinion/2024/November/BEXIMCO_2024.pdf"
       }
      ],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "11 Mar 2024",
+       "title": "Board decision to enter into a joint venture development agreement",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 10, 2024 took the following decision: That Beximco Ltd will enter into a joint venture development agreement and invest with Sreepur Township Ltd for the development of \"Mayanagar\" a mixed use, multipurpose affordable real estate project. Mayanagar will be developed on a 100 acre (approx.) land situated on the Nabinagar-Chandra Highway. (cont.1) (Continuation news of BEXIMCO): The development will be a fully secured, gated and self contained township comprising of 18,000 apartments. Facilities…"
+      }
+     ],
      "board": [
       {
        "type": "Notice",
        "date": "23 Jan 2025",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on January 28, 2025 at 5:00 PM to consider, among others, un-audited financial statements of the Company for the Second Quarter (Q2) period ended December 31, 2024."
+      },
+      {
+       "type": "Notice",
+       "date": "08 Jan 2025",
+       "title": "Regarding nomination or appointment of Independent Directors",
+       "body": "Bangladesh Securities and Exchange Commission (BSEC) has appointed Independent Directors in the Board of the company. To view the information, please visit the following link: https://www.dsebd.org/Annexure/2024/BEXIMCO_BXPHARMA%20_SPCERAMICS_2025.pdf"
       },
       {
        "type": "Notice",
@@ -38172,6 +38177,12 @@
        "date": "04 Apr 2024",
        "title": "BSEC Consent to issue Beximco 1st Unsecured Zero-Coupon Bond",
        "body": "The company has informed that Bangladesh Securities and Exchange Commission gave its consent to Bangladesh Export Import Company Limited (\"Beximco Ltd.\") on 03rd April 2024 for issuance of Unsecured, Non-Convertible, Redeemable Beximco 1st Unsecured Zero-Coupon Bond of BDT 26,250,000,000. Name of the bond shall be Beximco 1st Unsecured Zero-Coupon Bond. (cont.) (Continuation news of BEXIMCO): It is further informed that the purpose of issuance of Beximco 1st Unsecured Zero-Coupon Bond is (a) to repay the existing bank loans of Beximco Ltd.; and (b) to provide loan to the Developer i.e.…"
+      },
+      {
+       "type": "Notice",
+       "date": "11 Mar 2024",
+       "title": "Initiating process of issuance of \"Beximco 1st Zero Coupon Bond\"",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on March 10, 2024 took the following decisions: The Board of Directors has considered and approved the initiation of the process of issuance of \"Beximco 1st Zero Coupon Bond\" for BDT 15,000,000,000 (Taka fifteen billion only) for the purpose of repayment of existing loans of the Company and for investment with Sreepur Township Limited as Joint Venture partner (cont.1) (Continuation news of BEXIMCO): for development of \"Mayanagar\" a mixed use, multipurpose affordable real estate project. Subject to the…"
       },
       {
        "type": "Notice",
@@ -41134,20 +41145,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "04 May 2025",
-       "title": "Disruption of Gas Supply to DEPZ Plant and Ongoing Resolution Efforts",
-       "body": "The company has informed that the Board of Directors of the Company, in its meeting held on April 30, 2025, has decided to disclose the following information to the shareholders: United Power Generation & Distribution Company Ltd. (Company) entered into Power Supply Agreement (PSA) dated 06 May 2007 and 16 May 2007 with Bangladesh Export Processing Zones Authority (BEPZA) for installation of a dedicated power plant in each of Dhaka EPZ and Chattogram EPZ, respectively. (cont.1) (Cont. news of UPGDCL): Bangladesh Energy Regulatory Commission (BERC) issued license to the Company as Independent…"
-      },
-      {
-       "type": "Notice",
-       "date": "04 Feb 2025",
-       "title": "Appointment of Managing Director",
-       "body": "The company has informed that the Board has approved the appointment of Mr. Kutubuddin Akhter Rashid as the Managing Director of the company."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [
       {
@@ -41161,6 +41159,20 @@
        "date": "21 Nov 2024",
        "title": "Emphasis of Matter",
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraphs in the Auditor's Report of the company for the year ended June 30, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/November/UPGDCL_2024.pdf"
+      }
+     ],
+     "subsidiary": [
+      {
+       "type": "Dividend",
+       "date": "25 Oct 2026",
+       "title": "Dividend declaration of a Subsidiary",
+       "body": "The company has informed that the Board of Directors of United Ashuganj Energy Ltd. (UAEL), which is a 92.407% (37,00,40,901 number of shares) owned subsidiary of United Power Generation & Distribution Company Ltd. (UPGDCL) has declared Cash Dividend @60% or Tk. 6.00 per share, based on the audited Financial Statements for the year ended June 30, 2026."
+      },
+      {
+       "type": "Dividend",
+       "date": "29 Oct 2025",
+       "title": "Dividend declaration of a subsidiary",
+       "body": "The company has informed that the Board of Directors of United Ashuganj Energy Ltd. (UAEL), which is a 92.407% owned subsidiary of United Power Generation & Distribution Company Ltd. (UPGDCL) has declared Cash Dividend @15% or Tk. 1.50 per share, based on the audited Financial Statements for the year ended June 30, 2025."
       }
      ],
      "board": [
@@ -41208,6 +41220,12 @@
       },
       {
        "type": "Notice",
+       "date": "04 Feb 2025",
+       "title": "Appointment of Managing Director",
+       "body": "The company has informed that the Board has approved the appointment of Mr. Kutubuddin Akhter Rashid as the Managing Director of the company."
+      },
+      {
+       "type": "Notice",
        "date": "27 Jan 2025",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on January 30, 2025 at 4:00 PM to consider, among others, un-audited financial statements of the Company for the Second Quarter (Q2) period ended December 31, 2024."
@@ -41248,21 +41266,9 @@
       },
       {
        "type": "Dividend",
-       "date": "25 Oct 2026",
-       "title": "Dividend declaration of a Subsidiary",
-       "body": "The company has informed that the Board of Directors of United Ashuganj Energy Ltd. (UAEL), which is a 92.407% (37,00,40,901 number of shares) owned subsidiary of United Power Generation & Distribution Company Ltd. (UPGDCL) has declared Cash Dividend @60% or Tk. 6.00 per share, based on the audited Financial Statements for the year ended June 30, 2026."
-      },
-      {
-       "type": "Dividend",
        "date": "27 Jan 2026",
        "title": "Dividend Disbursement",
        "body": "The Company has informed that it has disbursed the Cash Dividend for the year ended June 30, 2025 to the respective shareholders."
-      },
-      {
-       "type": "Dividend",
-       "date": "29 Oct 2025",
-       "title": "Dividend declaration of a subsidiary",
-       "body": "The company has informed that the Board of Directors of United Ashuganj Energy Ltd. (UAEL), which is a 92.407% owned subsidiary of United Power Generation & Distribution Company Ltd. (UPGDCL) has declared Cash Dividend @15% or Tk. 1.50 per share, based on the audited Financial Statements for the year ended June 30, 2025."
       },
       {
        "type": "Dividend",
@@ -41351,6 +41357,12 @@
        "date": "12 May 2025",
        "title": "Gas supply of the 82 MW power plant located in Dhaka EPZ restored",
        "body": "Referring to their earlier news disseminated by DSE on 04.05.2025 regarding disruption of Gas Supply to DEPZ Plant and Ongoing Resolution Efforts, the company has further informed that the gas supply of the 82 MW power plant located in Dhaka EPZ has been restored and the plant is fully operational."
+      },
+      {
+       "type": "Notice",
+       "date": "04 May 2025",
+       "title": "Disruption of Gas Supply to DEPZ Plant and Ongoing Resolution Efforts",
+       "body": "The company has informed that the Board of Directors of the Company, in its meeting held on April 30, 2025, has decided to disclose the following information to the shareholders: United Power Generation & Distribution Company Ltd. (Company) entered into Power Supply Agreement (PSA) dated 06 May 2007 and 16 May 2007 with Bangladesh Export Processing Zones Authority (BEPZA) for installation of a dedicated power plant in each of Dhaka EPZ and Chattogram EPZ, respectively. (cont.1) (Cont. news of UPGDCL): Bangladesh Energy Regulatory Commission (BERC) issued license to the Company as Independent…"
       },
       {
        "type": "Rating",
@@ -44331,32 +44343,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "29 Oct 2026",
-       "title": "Regarding Changes in the Third Factory Project",
-       "body": "The company has informed that the Board of Directors of the Company has approved a revision of the project budget for the Company's Third Factory Project at the National Special Economic Zone, Mirsarai, to BDT 11.84 billion. The revised budget reflects the incorporation of upgraded safety systems and enhancing digitalization and automation features, which are expected to enhance operational efficiency, product quality, traceability, and workplace safety. (cont.1) (Cont. News of BERGERPBL): The budget adjustment also takes into account the impact of inflation and foreign exchange volatility…"
-      },
-      {
-       "type": "Notice",
-       "date": "29 Jul 2026",
-       "title": "Regarding investment in wholly owned subsidiary company",
-       "body": "The company has informed that the Board of Directors of the Company has decided to invest BDT 200 million in the ordinary share capital of wholly owned subsidiary Jenson & Nicholson (Bangladesh) Limited, which manufactures metal cans for paints, food and other industries."
-      },
-      {
-       "type": "Notice",
-       "date": "30 Apr 2026",
-       "title": "Appointment of Managing Director",
-       "body": "The Company has informed that the Board of Directors in its meeting held on April 29, 2026 resolved to appoint Mr. Mohsin Habib Chowdhury as the Chief Executive Officer and Managing Director of the Company with effect from August 01, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "02 Nov 2025",
-       "title": "Approval of revised investment for establishment of third factory",
-       "body": "The Board of Directors has approved the revised investment of BDT 9.8 billion, instead of previously declared investment of BDT 8.13 billion for establishment of the third factory at National Special Economic Zone. The investment amount has increased due to changes in design for higher efficiency through enhanced automation, instrumentation and manufacturing execution system (MES) and escalation of construction material cost resulting from inflation. (cont.) (cont. news of BERGERPBL): The Board of Directors has also approved the revised date of commercial production from 1 April 2027 to…"
-      }
-     ],
+     "insider": [],
      "rights": [
       {
        "type": "Rights",
@@ -44391,6 +44378,20 @@
        "body": "Berger Paints Bangladesh Limited submitted auditor's report regarding Right Share Issue Proceeds utilization statement for the quarter ended September 30, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/BERGER-Paints-2025.pdf"
       }
      ],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "29 Jul 2026",
+       "title": "Regarding investment in wholly owned subsidiary company",
+       "body": "The company has informed that the Board of Directors of the Company has decided to invest BDT 200 million in the ordinary share capital of wholly owned subsidiary Jenson & Nicholson (Bangladesh) Limited, which manufactures metal cans for paints, food and other industries."
+      },
+      {
+       "type": "Notice",
+       "date": "16 Jun 2026",
+       "title": "Regarding investment in subsidiary company",
+       "body": "The company has informed that it will invest additional BDT 51 million in the ordinary share capital of subsidiary company Jenson & Nicholson Packaging Limited (JNPL). Jenson & Nicholson (Bangladesh) Limited, a wholly owned subsidiary of Berger Paints Bangladesh Limited, will also invest BDT 49 million in the ordinary share capital of JNPL. Berger Paints Bangladesh Limited holds 51% equity share in JNPL and the rest 49% shares are held by Jenson & Nicholson (Bangladesh) Limited."
+      }
+     ],
      "board": [
       {
        "type": "Notice",
@@ -44409,6 +44410,12 @@
        "date": "08 Jun 2026",
        "title": "Board Meeting schedule under LR 19(1)",
        "body": "As per Regulation 19(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on June 15, 2026 at 3:15 PM to consider, among others, audited financial statements of the Company for the year ended March 31, 2026."
+      },
+      {
+       "type": "Notice",
+       "date": "30 Apr 2026",
+       "title": "Appointment of Managing Director",
+       "body": "The Company has informed that the Board of Directors in its meeting held on April 29, 2026 resolved to appoint Mr. Mohsin Habib Chowdhury as the Chief Executive Officer and Managing Director of the Company with effect from August 01, 2026."
       },
       {
        "type": "Notice",
@@ -44527,6 +44534,12 @@
      ],
      "other": [
       {
+       "type": "Notice",
+       "date": "29 Oct 2026",
+       "title": "Regarding Changes in the Third Factory Project",
+       "body": "The company has informed that the Board of Directors of the Company has approved a revision of the project budget for the Company's Third Factory Project at the National Special Economic Zone, Mirsarai, to BDT 11.84 billion. The revised budget reflects the incorporation of upgraded safety systems and enhancing digitalization and automation features, which are expected to enhance operational efficiency, product quality, traceability, and workplace safety. (cont.1) (Cont. News of BERGERPBL): The budget adjustment also takes into account the impact of inflation and foreign exchange volatility…"
+      },
+      {
        "type": "Rating",
        "date": "30 Sep 2026",
        "title": "Credit Rating Result",
@@ -44547,14 +44560,14 @@
       {
        "type": "Notice",
        "date": "16 Jun 2026",
-       "title": "Regarding investment in subsidiary company",
-       "body": "The company has informed that it will invest additional BDT 51 million in the ordinary share capital of subsidiary company Jenson & Nicholson Packaging Limited (JNPL). Jenson & Nicholson (Bangladesh) Limited, a wholly owned subsidiary of Berger Paints Bangladesh Limited, will also invest BDT 49 million in the ordinary share capital of JNPL. Berger Paints Bangladesh Limited holds 51% equity share in JNPL and the rest 49% shares are held by Jenson & Nicholson (Bangladesh) Limited."
+       "title": "Price Limit Open",
+       "body": "There will be no price limit on the trading of the shares of the Company today (16.06.2026) following its corporate declaration."
       },
       {
        "type": "Notice",
-       "date": "16 Jun 2026",
-       "title": "Price Limit Open",
-       "body": "There will be no price limit on the trading of the shares of the Company today (16.06.2026) following its corporate declaration."
+       "date": "02 Nov 2025",
+       "title": "Approval of revised investment for establishment of third factory",
+       "body": "The Board of Directors has approved the revised investment of BDT 9.8 billion, instead of previously declared investment of BDT 8.13 billion for establishment of the third factory at National Special Economic Zone. The investment amount has increased due to changes in design for higher efficiency through enhanced automation, instrumentation and manufacturing execution system (MES) and escalation of construction material cost resulting from inflation. (cont.) (cont. news of BERGERPBL): The Board of Directors has also approved the revised date of commercial production from 1 April 2027 to…"
       },
       {
        "type": "Rating",
@@ -47540,17 +47553,17 @@
      ]
     ],
     "events": {
-     "insider": [
+     "insider": [],
+     "rights": [],
+     "auditor": [],
+     "subsidiary": [],
+     "board": [
       {
        "type": "Notice",
        "date": "29 Oct 2026",
        "title": "Reappointment & Appointment of Managing Director",
        "body": "The Board of Directors has approved the reappointment of Mr. Sumitava Basu as Managing Director of the Company for a further period from December 31, 2026 up to January 31, 2027, subject to the approval of the shareholders at the ensuing Annual General Meeting. The Board has also appointed Mr. Siddhartha Vachaspati as Managing Director of the Company for the term of three (3) years commencing from February 1, 2027, subject to the approval of the shareholders at the ensuing Annual General Meeting."
-      }
-     ],
-     "rights": [],
-     "auditor": [],
-     "board": [
+      },
       {
        "type": "Notice",
        "date": "25 Oct 2026",
@@ -50812,9 +50825,15 @@
       },
       {
        "type": "Notice",
-       "date": "08 Jan 2026",
-       "title": "Decision to purchase land",
-       "body": "The company has informed that the Board of Directors in their Meeting held on 7th January, 2026, among others, has decided, based on the approval that obtained from Bangladesh Bank on 6th January 2026, to purchase a land (approx. 20 Katha) located at Plot# 09, Block# CEN(C), Gulshan Avenue, Gulshan-2, Dhaka, adjacent to bank's own land (approx. 20 Katha) at Plot# 11, Block# CEN(C), Gulshan Avenue, Gulshan-2, Dhaka, at a purchase price of taka 345.00 (Three Hundred Forty-Five) Crore (cont.) (Cont. news of CITYBANK): which includes all related expenses and construct a multi-storied building on…"
+       "date": "11 Dec 2025",
+       "title": "Confirmation of share transmission of Late Mr. Deen Mohammad",
+       "body": "Ms. Meherun Haque, daughter of Late Mr. Deen Mohammad and a General Shareholder of the company, has informed that she has received 1,758,014 shares as her entitled portion of the 2024 stock dividend, as per the earlier news disseminated by DSE on 19.11.2025."
+      },
+      {
+       "type": "Notice",
+       "date": "08 Dec 2025",
+       "title": "Confirmation of share transmission of Late Mr. Deen Mohammad",
+       "body": "The successors of Late Mr. Deen Mohammad have confirmed that 6,278,623 shares out of total 8,036,638 bonus shares from the 2024 stock dividend of Late Mr. Deen Mohammad have been transmitted among the three successors (Mst. Rokshana Begum, Mr. Mohammed Shoeb and Mrs. Evana Fahmida Mohammad) as per news disseminated by DSE on 26.10.2025."
       },
       {
        "type": "Notice",
@@ -50827,18 +50846,6 @@
        "date": "26 Oct 2025",
        "title": "Transmission of Deceased Sponsor's Bonus Shares to Successors",
        "body": "Late Mr. Deen Mohammad, a Sponsor of City Bank PLC, held 72,329,749 shares of the company (current holding). He passed away on April 27, 2021. The company has informed that 6,278,623 shares out of total 8,036,638 bonus shares from the 2024 stock dividend of Late Mr. Deen Mohammad will be transmitted to the accounts of his legal successors as per Succession Certificate of the Honorable Court. The company has further informed that since Mrs. Meherun Haque, one of the four (cont.) (Continuation news of CITYBANK): legal heirs, did not apply for the transmission, her portion of the shares will…"
-      },
-      {
-       "type": "Notice",
-       "date": "28 Sep 2025",
-       "title": "Board approves the establishment of a new subsidiary",
-       "body": "The Board of Directors of City Bank PLC in its meeting held on September 25, 2025 has approved the establishment of a new subsidiary under the proposed name \"City Credit Bureau\". This initiative aims to support the Bank's continuous business growth."
-      },
-      {
-       "type": "Notice",
-       "date": "14 Sep 2025",
-       "title": "Updated Bond features & approval of Tk. 1,200 Crore Subordinated Debt",
-       "body": "In reference to the PSI circulated on 9th February, 2025 (disseminated by DSE on 10th February, 2025), the Board of Directors in their 676th Meeting, among others, decided to issue Subordinated Debt (Bond) worth taka 800.00 (Eight Hundred) Crore of Purchase Value. However, considering current market conditions and recommendations, few features of the bond have been modified. Accordingly, by circular resolution dated 11th September 2025, the Board of Directors (cont.) (Cont. news of CITYBANK): consented to the updated features and approved the issuance of Subordinated Debt (Bond) worth taka…"
       }
      ],
      "rights": [],
@@ -50848,6 +50855,14 @@
        "date": "17 May 2026",
        "title": "Emphasis of Matter",
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/204.%20City%20Bank%20PLC2025.pdf"
+      }
+     ],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "28 Sep 2025",
+       "title": "Board approves the establishment of a new subsidiary",
+       "body": "The Board of Directors of City Bank PLC in its meeting held on September 25, 2025 has approved the establishment of a new subsidiary under the proposed name \"City Credit Bureau\". This initiative aims to support the Bank's continuous business growth."
       }
      ],
      "board": [
@@ -51023,15 +51038,15 @@
       },
       {
        "type": "Notice",
-       "date": "11 Dec 2025",
-       "title": "Confirmation of share transmission of Late Mr. Deen Mohammad",
-       "body": "Ms. Meherun Haque, daughter of Late Mr. Deen Mohammad and a General Shareholder of the company, has informed that she has received 1,758,014 shares as her entitled portion of the 2024 stock dividend, as per the earlier news disseminated by DSE on 19.11.2025."
+       "date": "08 Jan 2026",
+       "title": "Decision to purchase land",
+       "body": "The company has informed that the Board of Directors in their Meeting held on 7th January, 2026, among others, has decided, based on the approval that obtained from Bangladesh Bank on 6th January 2026, to purchase a land (approx. 20 Katha) located at Plot# 09, Block# CEN(C), Gulshan Avenue, Gulshan-2, Dhaka, adjacent to bank's own land (approx. 20 Katha) at Plot# 11, Block# CEN(C), Gulshan Avenue, Gulshan-2, Dhaka, at a purchase price of taka 345.00 (Three Hundred Forty-Five) Crore (cont.) (Cont. news of CITYBANK): which includes all related expenses and construct a multi-storied building on…"
       },
       {
        "type": "Notice",
-       "date": "08 Dec 2025",
-       "title": "Confirmation of share transmission of Late Mr. Deen Mohammad",
-       "body": "The successors of Late Mr. Deen Mohammad have confirmed that 6,278,623 shares out of total 8,036,638 bonus shares from the 2024 stock dividend of Late Mr. Deen Mohammad have been transmitted among the three successors (Mst. Rokshana Begum, Mr. Mohammed Shoeb and Mrs. Evana Fahmida Mohammad) as per news disseminated by DSE on 26.10.2025."
+       "date": "14 Sep 2025",
+       "title": "Updated Bond features & approval of Tk. 1,200 Crore Subordinated Debt",
+       "body": "In reference to the PSI circulated on 9th February, 2025 (disseminated by DSE on 10th February, 2025), the Board of Directors in their 676th Meeting, among others, decided to issue Subordinated Debt (Bond) worth taka 800.00 (Eight Hundred) Crore of Purchase Value. However, considering current market conditions and recommendations, few features of the bond have been modified. Accordingly, by circular resolution dated 11th September 2025, the Board of Directors (cont.) (Cont. news of CITYBANK): consented to the updated features and approved the issuance of Subordinated Debt (Bond) worth taka…"
       }
      ]
     },
@@ -54013,24 +54028,6 @@
        "date": "09 Sep 2026",
        "title": "Buy Intimation",
        "body": "Trouser Line Limited (where Ms. Rana Laila Hafiz is a Director of Pubali Bank PLC. and also the Managing Director of Trouser Line Limited) has expressed its intention to buy 2,350,000 shares of Pubali Bank PLC. at the prevailing market price through the Dhaka Stock Exchange PLC."
-      },
-      {
-       "type": "Notice",
-       "date": "23 Jul 2026",
-       "title": "Board decision to purchase land",
-       "body": "The company has informed that the Board of Directors in its meeting held on 22 July 2026 has decided to purchase a land measuring 95.10 decimal/57.64 Katha along with a 26 (Twenty-Six) storied under-construction building, including 03 (three) basement floors, namely \"Swiss Tower\", situated at 208, Bir Uttam Mir Showkat Sarak (Tejgaon Link Road), Dhaka for establishing the Corporate Head Office of the Bank at a total cost of BDT 800 Crore (Taka Eight Hundred Crore) only (cont.) (Cont. News of PUBALIBANK): including Income Taxes and excluding VAT, subject to approval of Bangladesh Bank & all…"
-      },
-      {
-       "type": "Notice",
-       "date": "14 May 2026",
-       "title": "Decision to amend clause of AOA for increasing number of Directors",
-       "body": "The company has informed that the Board of Directors of the company in its 1517th Board Meeting held on 13.05.2026 has taken decision to amend the clause 80 (a) of the Articles of Association (AOA) of the Bank for increasing the number of Directors subject to approval from the Regulatory Authorities and Shareholders in the upcoming 43rd Annual General Meeting to be held on the 16th June, 2026 at 11.00 AM or any adjournment there on as well as completion of necessary regulatory formalities."
-      },
-      {
-       "type": "Notice",
-       "date": "12 Mar 2026",
-       "title": "Board decision to raise USD 100M through issuance of Green Bond",
-       "body": "The company has informed that the Board of Directors in its meeting held on 11 March 2026 have decided to raise USD 100 Million through issuance of Green Bond with a tenor of 05 (Five) years as a part of Sustainable and Green Finance initiative in line with Green Bond Principles (ICMA), IFC guidelines, and Bangladesh Bank's Sustainable Finance Policy subject to approval from concerned authorities and complying with regulatory requirements."
       }
      ],
      "rights": [],
@@ -54042,6 +54039,7 @@
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/240.Pubali%20Bank%20plc25.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -54166,6 +54164,12 @@
        "body": "Trading of the shares of the company will be allowed only in the Spot Market and Block transaction will also be settled as per spot settlement cycle from 27.09.2026 to 28.09.2026 and trading of the shares will remain suspended on record date i.e., 29.09.2026 for EGM."
       },
       {
+       "type": "Notice",
+       "date": "23 Jul 2026",
+       "title": "Board decision to purchase land",
+       "body": "The company has informed that the Board of Directors in its meeting held on 22 July 2026 has decided to purchase a land measuring 95.10 decimal/57.64 Katha along with a 26 (Twenty-Six) storied under-construction building, including 03 (three) basement floors, namely \"Swiss Tower\", situated at 208, Bir Uttam Mir Showkat Sarak (Tejgaon Link Road), Dhaka for establishing the Corporate Head Office of the Bank at a total cost of BDT 800 Crore (Taka Eight Hundred Crore) only (cont.) (Cont. News of PUBALIBANK): including Income Taxes and excluding VAT, subject to approval of Bangladesh Bank & all…"
+      },
+      {
        "type": "Rating",
        "date": "01 Jun 2026",
        "title": "Credit Rating Result",
@@ -54179,9 +54183,21 @@
       },
       {
        "type": "Notice",
+       "date": "14 May 2026",
+       "title": "Decision to amend clause of AOA for increasing number of Directors",
+       "body": "The company has informed that the Board of Directors of the company in its 1517th Board Meeting held on 13.05.2026 has taken decision to amend the clause 80 (a) of the Articles of Association (AOA) of the Bank for increasing the number of Directors subject to approval from the Regulatory Authorities and Shareholders in the upcoming 43rd Annual General Meeting to be held on the 16th June, 2026 at 11.00 AM or any adjournment there on as well as completion of necessary regulatory formalities."
+      },
+      {
+       "type": "Notice",
        "date": "30 Apr 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (30.04.2026) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "12 Mar 2026",
+       "title": "Board decision to raise USD 100M through issuance of Green Bond",
+       "body": "The company has informed that the Board of Directors in its meeting held on 11 March 2026 have decided to raise USD 100 Million through issuance of Green Bond with a tenor of 05 (Five) years as a part of Sustainable and Green Finance initiative in line with Green Bond Principles (ICMA), IFC guidelines, and Bangladesh Bank's Sustainable Finance Policy subject to approval from concerned authorities and complying with regulatory requirements."
       },
       {
        "type": "Notice",
@@ -57212,16 +57228,10 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "19 Oct 2025",
-       "title": "Investment in BSRM Wires Ltd. & Enhancement of CSR Activities",
-       "body": "The company has informed that the Board of Directors has approved an investment of BDT 200 Crore in BSRM Wires Limited through subscription to its shares. This strategic investment aims to enhance shareholder value by diversifying the groups portfolio into the production of high-quality wire products such as LRPC, Electrodes, ACSR Core Wires, Chain-Link Fence and others. (cont.1) (Cont. news of BSRMLTD): It is also proposed to set up a large wire rods picking station and a state of art quality fastener and bolts nuts producing plant in the country. The Board has also resolved to increase the…"
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -57416,6 +57426,12 @@
        "date": "05 Nov 2025",
        "title": "Spot News",
        "body": "Trading of the shares of the company will be allowed only in the Spot Market and Block transaction will also be settled as per spot settlement cycle with cum benefit from 06.11.2025 to 09.11.2025 and trading of the shares will remain suspended on record date i.e., 10.11.2025."
+      },
+      {
+       "type": "Notice",
+       "date": "19 Oct 2025",
+       "title": "Investment in BSRM Wires Ltd. & Enhancement of CSR Activities",
+       "body": "The company has informed that the Board of Directors has approved an investment of BDT 200 Crore in BSRM Wires Limited through subscription to its shares. This strategic investment aims to enhance shareholder value by diversifying the groups portfolio into the production of high-quality wire products such as LRPC, Electrodes, ACSR Core Wires, Chain-Link Fence and others. (cont.1) (Cont. news of BSRMLTD): It is also proposed to set up a large wire rods picking station and a state of art quality fastener and bolts nuts producing plant in the country. The Board has also resolved to increase the…"
       },
       {
        "type": "Notice",
@@ -60439,14 +60455,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "01 Jan 2025",
-       "title": "Appointment of Managing Director",
-       "body": "The company has informed that the Board of Directors has appointed Major General (Retd.) Dr. Monirul Islam Akhand, ndc, psc, PhD as the Managing Director of the company with effect from January 01, 2025."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [
       {
@@ -60462,6 +60471,7 @@
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraphs in the Auditor's Report of the company for the year ended June 30, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/Summit%20Power%20Limited_2024.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -60510,6 +60520,12 @@
        "date": "11 Feb 2025",
        "title": "Board Meeting schedule under LR 19(1)",
        "body": "As per Regulation 19(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on February 17, 2025 at 3:00 PM to consider, among others, audited financial statements of the Company for the year ended June 30, 2024."
+      },
+      {
+       "type": "Notice",
+       "date": "01 Jan 2025",
+       "title": "Appointment of Managing Director",
+       "body": "The company has informed that the Board of Directors has appointed Major General (Retd.) Dr. Monirul Islam Akhand, ndc, psc, PhD as the Managing Director of the company with effect from January 01, 2025."
       }
      ],
      "agm": [
@@ -63632,22 +63648,10 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "29 Jul 2026",
-       "title": "Intercompany Loan Facility",
-       "body": "The Board of Directors has approved, in principle, an unsecured intercompany loan facility of up to BDT 150 crore in favor of Unilever Bangladesh Limited (UBL), a related party, for working capital support. The facility will be available for 24 months, with individual drawdowns of up to 6 months, and will be extended on arm's-length terms."
-      },
-      {
-       "type": "Notice",
-       "date": "27 Jul 2025",
-       "title": "Appointment of Managing Director",
-       "body": "The Company has informed that the Board of Directors has resolved to appoint Mr. Mohammad Naharul Islam Molla as the Managing Director of the company for a tenure of five years with effect from July 24, 2025."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -63690,6 +63694,12 @@
        "date": "06 Aug 2025",
        "title": "Appointment of Company Secretary (Acting)",
        "body": "The Company has informed that as per the decision taken at the Board of Director's meeting, Ms. Sharmin Akter, Deputy Company Secretary, has taken the charge as the Acting Company Secretary of the company with immediate effect."
+      },
+      {
+       "type": "Notice",
+       "date": "27 Jul 2025",
+       "title": "Appointment of Managing Director",
+       "body": "The Company has informed that the Board of Directors has resolved to appoint Mr. Mohammad Naharul Islam Molla as the Managing Director of the company for a tenure of five years with effect from July 24, 2025."
       },
       {
        "type": "Notice",
@@ -63813,6 +63823,12 @@
       }
      ],
      "other": [
+      {
+       "type": "Notice",
+       "date": "29 Jul 2026",
+       "title": "Intercompany Loan Facility",
+       "body": "The Board of Directors has approved, in principle, an unsecured intercompany loan facility of up to BDT 150 crore in favor of Unilever Bangladesh Limited (UBL), a related party, for working capital support. The facility will be available for 24 months, with individual drawdowns of up to 6 months, and will be extended on arm's-length terms."
+      },
       {
        "type": "Rating",
        "date": "20 Apr 2026",
@@ -66786,7 +66802,24 @@
      ]
     ],
     "events": {
-     "insider": [
+     "insider": [],
+     "rights": [],
+     "auditor": [
+      {
+       "type": "Notice",
+       "date": "30 Sep 2025",
+       "title": "Qualified Opinion & Emphasis of Matter",
+       "body": "The auditor of the company has given the \"Qualified Opinion\" and \"Emphasis of Matter\" paragraph in the Auditor's Report of the company for the year ended June 30, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/BangladeshSubmarineCablesPLC2025.pdf"
+      }
+     ],
+     "subsidiary": [],
+     "board": [
+      {
+       "type": "Notice",
+       "date": "07 Oct 2026",
+       "title": "Board Meeting schedule under LR 19(1)",
+       "body": "As per Regulation 19(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on October 15, 2026 at 3:30 PM to consider, among others, audited financial statements of the Company for the year ended June 30, 2026."
+      },
       {
        "type": "Notice",
        "date": "04 Oct 2026",
@@ -66798,29 +66831,18 @@
        "date": "07 Jul 2026",
        "title": "Regarding Managing Director (Additional Charge)",
        "body": "The company has informed that Mr. Md. Sajjad Bin Moustainoor Rahman, General Manager (Admin & Finance), BSCPLC, has been entrusted with the responsibility of Managing Director (Additional Charge) of the company. The appointment was approved at the 254th meeting of the Board of Directors of the company."
-      }
-     ],
-     "rights": [],
-     "auditor": [
-      {
-       "type": "Notice",
-       "date": "30 Sep 2025",
-       "title": "Qualified Opinion & Emphasis of Matter",
-       "body": "The auditor of the company has given the \"Qualified Opinion\" and \"Emphasis of Matter\" paragraph in the Auditor's Report of the company for the year ended June 30, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/BangladeshSubmarineCablesPLC2025.pdf"
-      }
-     ],
-     "board": [
-      {
-       "type": "Notice",
-       "date": "07 Oct 2026",
-       "title": "Board Meeting schedule under LR 19(1)",
-       "body": "As per Regulation 19(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on October 15, 2026 at 3:30 PM to consider, among others, audited financial statements of the Company for the year ended June 30, 2026."
       },
       {
        "type": "Notice",
        "date": "20 Apr 2026",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on April 23, 2026 at 3:30 pm to consider, among others, Un-Audited Financial Statements for the Third Quarter (Q3) period ended March 31, 2026."
+      },
+      {
+       "type": "Notice",
+       "date": "22 Jan 2026",
+       "title": "Regarding change of Company Secretary",
+       "body": "The Company has informed that Mr. Muhammad Shakawat Hussain, Manager (Customer Care) has been appointed as the Company Secretary (Additional Charge) of the company with effect from January 04, 2026."
       },
       {
        "type": "Notice",
@@ -66955,12 +66977,6 @@
        "date": "17 Oct 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (17.10.2026) following its corporate declaration."
-      },
-      {
-       "type": "Notice",
-       "date": "22 Jan 2026",
-       "title": "Regarding change of Company Secretary",
-       "body": "The Company has informed that Mr. Muhammad Shakawat Hussain, Manager (Customer Care) has been appointed as the Company Secretary (Additional Charge) of the company with effect from January 04, 2026."
       },
       {
        "type": "Rating",
@@ -69717,22 +69733,10 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "27 Oct 2026",
-       "title": "Regarding Increase of Share Capital",
-       "body": "The Board of Directors has recommended increasing share capital, subject to the approval of the shareholders in the Extraordinary General Meeting (EGM) and necessary regulatory approvals. The Board of Directors has recommended increasing the Company's Authorized Share Capital from Tk. 2,500.00 million to Tk. 5,000.00 million, subject to shareholders' approval in the Extraordinary General Meeting (EGM). (cont.1) (Cont. news of SINGERBD): The Board of Directors has also recommended raising capital through the issuance of perpetual, non-cumulative, non-convertible, non-voting preference shares…"
-      },
-      {
-       "type": "Notice",
-       "date": "27 Jul 2025",
-       "title": "Regarding export of first trial consignment",
-       "body": "The Board of Directors of the company has approved the export of a trial consignment of Wire Harness to Beko Romania, a subsidiary of Arcelik A.S., Turkey (the company's ultimate parent). This significant milestone was achieved following the recent commercial operation of company's new, state-of-the-art home appliances plant, which highlights the company's new manufacturing capacity and marks the official launch of exports."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -69846,6 +69850,12 @@
      "other": [
       {
        "type": "Notice",
+       "date": "27 Oct 2026",
+       "title": "Regarding Increase of Share Capital",
+       "body": "The Board of Directors has recommended increasing share capital, subject to the approval of the shareholders in the Extraordinary General Meeting (EGM) and necessary regulatory approvals. The Board of Directors has recommended increasing the Company's Authorized Share Capital from Tk. 2,500.00 million to Tk. 5,000.00 million, subject to shareholders' approval in the Extraordinary General Meeting (EGM). (cont.1) (Cont. news of SINGERBD): The Board of Directors has also recommended raising capital through the issuance of perpetual, non-cumulative, non-convertible, non-voting preference shares…"
+      },
+      {
+       "type": "Notice",
        "date": "08 Jul 2026",
        "title": "Prohibition on providing loan facilities to purchase securities",
        "body": "The Stock Brokers and Merchant Bankers are requested to abstain from providing loan facilities to purchase securities of Singer Bangladesh Limited with effect from today i.e., July 08, 2026 as per rule 11(8) of Bangladesh Securities and Exchange Commission (Margin) Rules, 2025."
@@ -69873,6 +69883,12 @@
        "date": "01 Feb 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (01.02.2026) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "27 Jul 2025",
+       "title": "Regarding export of first trial consignment",
+       "body": "The Board of Directors of the company has approved the export of a trial consignment of Wire Harness to Beko Romania, a subsidiary of Arcelik A.S., Turkey (the company's ultimate parent). This significant milestone was achieved following the recent commercial operation of company's new, state-of-the-art home appliances plant, which highlights the company's new manufacturing capacity and marks the official launch of exports."
       },
       {
        "type": "Rating",
@@ -72872,36 +72888,6 @@
        "date": "23 Sep 2026",
        "title": "Declaration of Share Receipt by a Director",
        "body": "Mr. Anis Ahmed, a Director of the Company will receive 16,436,878 shares of the Company from his Father, Mr. M. Ghaziul Haque, a General Shareholder of the Company, by way of gift outside the trading system of the Exchange within October 29, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "21 Apr 2026",
-       "title": "Appointment of Managing Director",
-       "body": "The Company has informed that Mr. Hassan O. Rashid has been appointed as Managing Director of the Company with effect from April 19, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "25 Sep 2025",
-       "title": "Board approves the issuance of Unsecured, Non-convertible Subordinated Bond",
-       "body": "The company has informed that the Board of Directors in its meeting held on September 24, 2025 has approved the issuance of an Unsecured, Non-convertible, Fully Redeemable, Floating Rate, Coupon bearing Subordinated Bond (sub-debt). This bond will be issued through private placement worth BDT 800.00 (Taka Eight Hundred) Crore, with a tenure of 7 (Seven) years, to strengthen the Tier-II capital of the company. The issuance of the bond is subject to approval from the concerned regulatory authorities."
-      },
-      {
-       "type": "Notice",
-       "date": "10 Jul 2025",
-       "title": "Board decision to establish a not-for-profit organization",
-       "body": "The company has informed that the Board of Directors has decided to establish a not-for-profit organization under the name and style of 'EBL Foundation', in accordance with the provisions of the Societies Registration Act, 1860."
-      },
-      {
-       "type": "Notice",
-       "date": "10 Jul 2025",
-       "title": "Board approval for issuance of Zero Coupon Subordinated Bond",
-       "body": "Refer to their earlier news disseminated by DSE on 13.05.2025 regarding Board approval for issuance of Subordinated Bond of BDT 800.00 Crore, the company has further informed that Board of Directors has approved the issuance of Zero-Coupon Subordinated Bond, replacing the Board's earlier decision regarding a Floating Rate Subordinated Bond. The bond will be issued through private placement worth BDT 800.00 Crore (Taka Eight Hundred Crore) (cont.) (cont. news of EBL): of purchase value to strengthen the Tier-II Capital of the Bank under Basel-III. The issuance of the bond is subject to…"
-      },
-      {
-       "type": "Notice",
-       "date": "13 May 2025",
-       "title": "Board approval for issuance of Subordinated Bond of BDT 800.00 Crore",
-       "body": "The bank has informed that the Board of Directors of the bank in the Board Meeting held on May 12, 2025 approved the issuance of an Unsecured, Non-convertible, Fully Redeemable, Floating Rate Subordinated Bond amounting to BDT 800.00 (Taka Eight Hundred) Crore, with a tenure of 7 (Seven) years, to strengthen the Tier-II capital of the bank. The issuance is subject to approval from the concerned regulatory authorities."
       }
      ],
      "rights": [],
@@ -72919,6 +72905,7 @@
        "body": "The auditor of the company has given the \"Emphasis of Matter\" paragraphs in the Auditor's Report of the company for the year ended December 31, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/EBL2024.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -72943,6 +72930,12 @@
        "date": "10 May 2026",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on May 13, 2026 at 2:30 pm to consider, among others, Un-Audited Financial Statements for the First Quarter (Q1) period ended March 31, 2026."
+      },
+      {
+       "type": "Notice",
+       "date": "21 Apr 2026",
+       "title": "Appointment of Managing Director",
+       "body": "The Company has informed that Mr. Hassan O. Rashid has been appointed as Managing Director of the Company with effect from April 19, 2026."
       },
       {
        "type": "Notice",
@@ -73097,10 +73090,34 @@
        "body": "Refer to the earlier news disseminated by DSE on 25.09.2025 regarding Board approves the issuance of Unsecured, Non-convertible Subordinated Bond, the company has further informed that Bangladesh Securities and Exchange Commission (BSEC) vide its letter dated December 21, 2025, has accorded its consent for raising Tier-II capital of the Bank under Basel III amounting to BDT 800.00 crore with a face value of BDT 10,00,000.00 each, issued at par for a tenure of 7 years. (cont.1) (Cont. News of EBL): The capital will be raised through the issuance of Unsecured, Non-Convertible, Fully…"
       },
       {
+       "type": "Notice",
+       "date": "25 Sep 2025",
+       "title": "Board approves the issuance of Unsecured, Non-convertible Subordinated Bond",
+       "body": "The company has informed that the Board of Directors in its meeting held on September 24, 2025 has approved the issuance of an Unsecured, Non-convertible, Fully Redeemable, Floating Rate, Coupon bearing Subordinated Bond (sub-debt). This bond will be issued through private placement worth BDT 800.00 (Taka Eight Hundred) Crore, with a tenure of 7 (Seven) years, to strengthen the Tier-II capital of the company. The issuance of the bond is subject to approval from the concerned regulatory authorities."
+      },
+      {
+       "type": "Notice",
+       "date": "10 Jul 2025",
+       "title": "Board decision to establish a not-for-profit organization",
+       "body": "The company has informed that the Board of Directors has decided to establish a not-for-profit organization under the name and style of 'EBL Foundation', in accordance with the provisions of the Societies Registration Act, 1860."
+      },
+      {
+       "type": "Notice",
+       "date": "10 Jul 2025",
+       "title": "Board approval for issuance of Zero Coupon Subordinated Bond",
+       "body": "Refer to their earlier news disseminated by DSE on 13.05.2025 regarding Board approval for issuance of Subordinated Bond of BDT 800.00 Crore, the company has further informed that Board of Directors has approved the issuance of Zero-Coupon Subordinated Bond, replacing the Board's earlier decision regarding a Floating Rate Subordinated Bond. The bond will be issued through private placement worth BDT 800.00 Crore (Taka Eight Hundred Crore) (cont.) (cont. news of EBL): of purchase value to strengthen the Tier-II Capital of the Bank under Basel-III. The issuance of the bond is subject to…"
+      },
+      {
        "type": "Rating",
        "date": "29 May 2025",
        "title": "Credit Rating Result",
        "body": "Credit Rating Agency of Bangladesh Limited (CRAB) has announced the rating of the Company as \"AAA\" in the long term and \"ST-1\" in the short term along with Stable outlook based on audited financial statements up to December 31, 2024 and other relevant quantitative as well as qualitative information up to the date of rating declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "13 May 2025",
+       "title": "Board approval for issuance of Subordinated Bond of BDT 800.00 Crore",
+       "body": "The bank has informed that the Board of Directors of the bank in the Board Meeting held on May 12, 2025 approved the issuance of an Unsecured, Non-convertible, Fully Redeemable, Floating Rate Subordinated Bond amounting to BDT 800.00 (Taka Eight Hundred) Crore, with a tenure of 7 (Seven) years, to strengthen the Tier-II capital of the bank. The issuance is subject to approval from the concerned regulatory authorities."
       },
       {
        "type": "Notice",
@@ -76245,6 +76262,7 @@
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/203.%20Prime%20Bank%20PLC2025.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -79364,26 +79382,7 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "27 Aug 2026",
-       "title": "Board decision to purchase land",
-       "body": "The Board of Directors of the company in its 311th meeting held on August 25, 2026 has decided to purchase 16.60 (Sixteen point six zero) decimals land at Mouza: Baipail, Police Station & Sub-registry Office: Savar, District: Dhaka at a total cost of Tk.34.86 million only (Taka thirty four million eight hundred sixty thousand) (cont.) (Cont. News of DUTCHBANGL): plus Govt. registration fees & others relevant expenses for smooth operations and expansion of the ongoing DEPZ Data Center Project of the Bank subject to obtaining approval from Bangladesh Bank. (end)"
-      },
-      {
-       "type": "Notice",
-       "date": "08 Feb 2026",
-       "title": "Appointment of Managing Director and CEO",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on December 29, 2025 approved the appointment of Mr. Md. Ahteshamul Haque Khan as the MD and CEO of the company. Bangladesh Bank also approved the appointment of Mr. Md. Ahteshamul Haque Khan on January 28, 2026. Accordingly, Mr. Md. Ahteshamul Haque Khan has assumed the office of the Managing Director and Chief Executive Officer of the company with effect from February 07, 2026."
-      },
-      {
-       "type": "Notice",
-       "date": "27 Aug 2025",
-       "title": "Decision to purchase a commercial building for Corporate Head office",
-       "body": "The company has informed that the Board of Directors of the company in its meeting held on August 26, 2025 among others, has decided to purchase a 21.5 storied commercial building at 47 Motijheel Commercial Area having total space of around 207,340 sft (176,300 sft floor space and 31,040 sft basement) at a total cost of Tk. 10,162.10 million (approx.) for Corporate Head office of the Bank subject to obtaining necessary approval from Bangladesh Bank."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [
       {
@@ -79393,6 +79392,7 @@
        "body": "The auditor of the company has given the Emphasis of Matter paragraph in the auditor's report for the year ended December 31, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/DBBL25.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -79417,6 +79417,12 @@
        "date": "22 Apr 2026",
        "title": "Board Meeting schedule under LR 19(1)",
        "body": "As per Regulation 19(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on April 28, 2026 at 3:00 PM to consider, among others, audited financial statements of the Company for the year ended December 31, 2025."
+      },
+      {
+       "type": "Notice",
+       "date": "08 Feb 2026",
+       "title": "Appointment of Managing Director and CEO",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on December 29, 2025 approved the appointment of Mr. Md. Ahteshamul Haque Khan as the MD and CEO of the company. Bangladesh Bank also approved the appointment of Mr. Md. Ahteshamul Haque Khan on January 28, 2026. Accordingly, Mr. Md. Ahteshamul Haque Khan has assumed the office of the Managing Director and Chief Executive Officer of the company with effect from February 07, 2026."
       },
       {
        "type": "Notice",
@@ -79571,6 +79577,12 @@
        "body": "Trading of the shares of the company will be allowed only in the Spot Market and Block transaction will also be settled as per spot settlement cycle from 16.09.2026 to 17.09.2026 and trading of the shares will remain suspended on record date i.e., 20.09.2026 for EGM."
       },
       {
+       "type": "Notice",
+       "date": "27 Aug 2026",
+       "title": "Board decision to purchase land",
+       "body": "The Board of Directors of the company in its 311th meeting held on August 25, 2026 has decided to purchase 16.60 (Sixteen point six zero) decimals land at Mouza: Baipail, Police Station & Sub-registry Office: Savar, District: Dhaka at a total cost of Tk.34.86 million only (Taka thirty four million eight hundred sixty thousand) (cont.) (Cont. News of DUTCHBANGL): plus Govt. registration fees & others relevant expenses for smooth operations and expansion of the ongoing DEPZ Data Center Project of the Bank subject to obtaining approval from Bangladesh Bank. (end)"
+      },
+      {
        "type": "Rating",
        "date": "24 Jun 2026",
        "title": "Credit Rating Result",
@@ -79593,6 +79605,12 @@
        "date": "22 Sep 2025",
        "title": "Clarification on recent news published in newspaper",
        "body": "In response to a DSE query to the company regarding a news published in a newspaper titled \"The company's brazen attempt at building purchase and sale\" (translated from Bangla title) on September 18, 2025, the company has submitted clarification vide its letter dated September 21, 2025. To view the details, please visit: https://www.dsebd.org/Annexure/2025/dutchbanglabank_2025.pdf"
+      },
+      {
+       "type": "Notice",
+       "date": "27 Aug 2025",
+       "title": "Decision to purchase a commercial building for Corporate Head office",
+       "body": "The company has informed that the Board of Directors of the company in its meeting held on August 26, 2025 among others, has decided to purchase a 21.5 storied commercial building at 47 Motijheel Commercial Area having total space of around 207,340 sft (176,300 sft floor space and 31,040 sft basement) at a total cost of Tk. 10,162.10 million (approx.) for Corporate Head office of the Bank subject to obtaining necessary approval from Bangladesh Bank."
       },
       {
        "type": "Rating",
@@ -82480,7 +82498,14 @@
        "body": "Bengal Vacation Club Ltd. (where there are common directors of both Sea Pearl Beach Resort & Spa Limited as well as Bengal Vacation Club Ltd.) has expressed its intention to sell 51,23,436 shares of Sea Pearl Beach Resort & Spa Limited."
       }
      ],
-     "rights": [
+     "rights": [],
+     "auditor": [
+      {
+       "type": "Notice",
+       "date": "21 Dec 2025",
+       "title": "Qualified Opinion and Emphasis of Matters",
+       "body": "The auditor of the company has given the Qualified Opinion and Emphasis of Matters paragraph in the audited financial statements of the company for the year ended June 30, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/Sea%20Pearl%20Beach2025.pdf"
+      },
       {
        "type": "Notice",
        "date": "21 Nov 2024",
@@ -82488,14 +82513,7 @@
        "body": "The auditor of the company has given the \"Qualified Opinion\" and \"Emphasis of Matter\" paragraphs in the Auditor's Report of the company for the year ended June 30, 2024. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2024/November/SEAPEARL_2024.pdf"
       }
      ],
-     "auditor": [
-      {
-       "type": "Notice",
-       "date": "21 Dec 2025",
-       "title": "Qualified Opinion and Emphasis of Matters",
-       "body": "The auditor of the company has given the Qualified Opinion and Emphasis of Matters paragraph in the audited financial statements of the company for the year ended June 30, 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/Sea%20Pearl%20Beach2025.pdf"
-      }
-     ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -85666,22 +85684,10 @@
      ]
     ],
     "events": {
-     "insider": [
-      {
-       "type": "Notice",
-       "date": "17 Dec 2025",
-       "title": "Appointment of Managing Director",
-       "body": "The Company has informed that Mr. Ulfat Karim, Existing Chief Operating Offer (COO) and Director has been appointed as Managing Director of the Company effective from December 14, 2025."
-      },
-      {
-       "type": "Notice",
-       "date": "05 Feb 2025",
-       "title": "Category Change",
-       "body": "The Company will be placed in 'A' category from existing 'Z' category with effect from February 06, 2025 as the Company has reported disbursement of 20% Cash Dividend to General Shareholder and 10% Cash Dividend to Sponsor Shareholder and Directors for the year ended June 30, 2024."
-      }
-     ],
+     "insider": [],
      "rights": [],
      "auditor": [],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
@@ -85712,6 +85718,12 @@
        "date": "22 Jan 2026",
        "title": "Board Meeting schedule under LR 16(1)",
        "body": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on January 28, 2026 at 3:15 PM to consider, among others, un-audited financial statements of the Company for the Second Quarter (Q2) period ended December 31, 2025."
+      },
+      {
+       "type": "Notice",
+       "date": "17 Dec 2025",
+       "title": "Appointment of Managing Director",
+       "body": "The Company has informed that Mr. Ulfat Karim, Existing Chief Operating Offer (COO) and Director has been appointed as Managing Director of the Company effective from December 14, 2025."
       },
       {
        "type": "Notice",
@@ -85888,6 +85900,12 @@
        "date": "05 Feb 2025",
        "title": "Prohibition on providing loan facilities to purchase securities",
        "body": "The Stock Brokers and Merchant Bankers are requested to abstain from providing loan facilities to purchase the securities of Beacon Pharmaceuticals PLC in between 1st to 7th trading days following the change of categorization, with effect from February 06, 2025 as per BSEC Directive No. BSEC/CMRRCD/2009-193/32 dated December 26, 2021."
+      },
+      {
+       "type": "Notice",
+       "date": "05 Feb 2025",
+       "title": "Category Change",
+       "body": "The Company will be placed in 'A' category from existing 'Z' category with effect from February 06, 2025 as the Company has reported disbursement of 20% Cash Dividend to General Shareholder and 10% Cash Dividend to Sponsor Shareholder and Directors for the year ended June 30, 2024."
       },
       {
        "type": "Notice",
@@ -88789,42 +88807,6 @@
      "insider": [
       {
        "type": "Notice",
-       "date": "29 Oct 2026",
-       "title": "Board approval for the formation of a new subsidiary company",
-       "body": "The company has informed that the Board of Directors at its meeting held on 28 October 2026 approved the formation of a new subsidiary company under the title of \"ACI Renewable Energy Limited\" having an authorized capital of BDT 50 (Fifty Crore) and a paid up capital of BDT 10 (Ten Crore) wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
-      },
-      {
-       "type": "Notice",
-       "date": "29 Sep 2026",
-       "title": "Board approval for additional equity investment in ACI CO-RO BANGLADESH LTD.",
-       "body": "The company has informed that the Board of Directors of the Company, at its 232nd Board Meeting held on Monday, 28 September 2026 at 4:00 pm through Hybrid system, has approved an additional equity investment of BDT 600 million in ACI CO-RO BANGLADESH LTD., an existing Joint Venture of the Company. The said investment will be made subject to the approval of the concerned regulatory authority."
-      },
-      {
-       "type": "Notice",
-       "date": "29 Sep 2026",
-       "title": "Board approval for the formation of a joint-venture company",
-       "body": "The company has informed that the Board of Directors of the Company, at its 232nd Board meeting held on Monday, 28 September 2026 at 4:00 pm through Hybrid system, approved the formation of a joint-venture company under the title of \"ACI-ICHINEN BANGLADESH LTD.\" having an authorized capital of BDT 500,000,000 (Five Hundred Million) (cont.) (Cont. News of ACI): and a paid up capital of BDT 150,000,000 (One Hundred Fifty Million) wherein Advanced Chemical Industries PLC shall hold 60% shares, subject to the approval of the concerned authority. (end)"
-      },
-      {
-       "type": "Notice",
-       "date": "29 Jul 2026",
-       "title": "Board approval for the formation of a new subsidiary company",
-       "body": "The company has informed that the Board of Directors of the Company in its meeting held on 28 July 2026 approved the formation of a new subsidiary company under the title of \"ACI Global Scientific Standards Limited\" having an authorized capital of BDT 50 (Fifty) Crore and a paid up capital of BDT 3 (Three) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authorities."
-      },
-      {
-       "type": "Notice",
-       "date": "15 Jul 2026",
-       "title": "Approval of investment in ACI Logistics Limited, a subsidiary of the Company",
-       "body": "The Board of Directors of the Company, at its 230th Board meeting held on 14 July 2026 has approved an investment of BDT 700 Crore in ACI Logistics Limited, a subsidiary of the Company. The investment will be made through the subscription of 7,000,000 (Seven Million) Convertible Preference Shares of BDT 1,000/- (BDT One Thousand) each, to be issued by ACI Logistics Limited. The investment will be made on or before 15 October 2026, subject to the approval of the concerned authorities."
-      },
-      {
-       "type": "Notice",
-       "date": "30 Apr 2026",
-       "title": "Board approval for the formation of a joint-venture company",
-       "body": "The company has informed that the Board of Directors of the Company in its meeting held on 29 April 2026 approved the formation of a joint-venture company under the title of \"Deli ACI Bangladesh Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 27 (Twenty-Seven) Crore wherein Advanced Chemical Industries PLC shall hold 50% shares, subject to the approval of the concerned authority."
-      },
-      {
-       "type": "Notice",
        "date": "21 Apr 2026",
        "title": "Buy Confirmation of Managing Director",
        "body": "Dr. Arif Dowla, Managing Director of the company, has further informed that he has completed his buying of 302,000 shares of the company at prevailing market price through Dhaka Stock Exchange PLC. as per declaration disseminated on 09.04.2026."
@@ -88834,30 +88816,6 @@
        "date": "09 Apr 2026",
        "title": "Buy Declaration of Managing Director",
        "body": "Dr. Arif Dowla, Managing Director of the company, has expressed his intention to buy 302,000 shares of the company at prevailing market price (in the Block Market) through Dhaka Stock Exchange PLC. within April 30, 2026 pursuant to the Regulation 34(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, as well as Rule 4 of the BSEC (Ullekhzogyo Sonkhyok Share Orjon, Odhigrohon o Kortritto Grohon) Bidhimala, 2018."
-      },
-      {
-       "type": "Notice",
-       "date": "01 Feb 2026",
-       "title": "Board approval for an investment of BDT 640 Crore in ACI Logistics Limited",
-       "body": "The company has informed that the Board of Directors of the Company, at its meeting held on 29 January 2026 has approved an investment of BDT 640 Crore in ACI Logistics Limited, a subsidiary of the Company. The investment will be made through the subscription of 6,400,000 (Six Million Four Hundred Thousand) convertible preference shares of BDT 1,000/- (BDT One Thousand) each, to be issued by ACI Logistics Limited. (cont.) (Cont. News of ACI): The investment will be made on or before 31 March 2026, subject to the approval of the concerned authorities. (end)"
-      },
-      {
-       "type": "Notice",
-       "date": "01 Feb 2026",
-       "title": "Board approval for the formation and establishment of an institution",
-       "body": "The company has informed that the Board of Directors of the Company, at its meeting held on 29 January 2026 approved the formation and establishment of an institution under the name and title \"ACI Institution of Artificial Intelligence\" with an initial investment of BDT 5 (Five) Crore, subject to the approval of the concerned authorities."
-      },
-      {
-       "type": "Notice",
-       "date": "18 Jan 2026",
-       "title": "Board approval for formation of a new subsidiary 'ACI Semiconductor Ltd.'",
-       "body": "The company has informed that the Board of Directors of the Company, at its 227th Board meeting held on 15 January 2026, approved the formation of a new subsidiary company under the title of \"ACI Semiconductor Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 10 (Ten) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
-      },
-      {
-       "type": "Notice",
-       "date": "18 Jan 2026",
-       "title": "Board approval for formation of a new subsidiary 'ACI Properties Ltd.'",
-       "body": "The company has informed that the Board of Directors of the Company, at its 227th Board meeting held on 15 January 2026, approved the formation of a new subsidiary company under the title of \"ACI Properties Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 10 (Ten) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
       },
       {
        "type": "Notice",
@@ -88894,6 +88852,46 @@
        "date": "30 Oct 2025",
        "title": "Buy Declaration of Chairman",
        "body": "Mr. M. Anis Ud Dowla, Chairman of the company, has expressed his intention to buy 500,000 shares of the company at prevailing market price (in the Block Market) through Dhaka Stock Exchange PLC. within next 30 (thirty) working days as per Rule-4 of the BSEC (Ullekhzogyo Sonkhyok Share Orjon, Odhigrohon o Kortritto Grohon) Bidhimala, 2018."
+      }
+     ],
+     "rights": [],
+     "auditor": [],
+     "subsidiary": [
+      {
+       "type": "Notice",
+       "date": "29 Oct 2026",
+       "title": "Board approval for the formation of a new subsidiary company",
+       "body": "The company has informed that the Board of Directors at its meeting held on 28 October 2026 approved the formation of a new subsidiary company under the title of \"ACI Renewable Energy Limited\" having an authorized capital of BDT 50 (Fifty Crore) and a paid up capital of BDT 10 (Ten Crore) wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
+      },
+      {
+       "type": "Notice",
+       "date": "29 Sep 2026",
+       "title": "Board approval for additional equity investment in ACI CO-RO BANGLADESH LTD.",
+       "body": "The company has informed that the Board of Directors of the Company, at its 232nd Board Meeting held on Monday, 28 September 2026 at 4:00 pm through Hybrid system, has approved an additional equity investment of BDT 600 million in ACI CO-RO BANGLADESH LTD., an existing Joint Venture of the Company. The said investment will be made subject to the approval of the concerned regulatory authority."
+      },
+      {
+       "type": "Notice",
+       "date": "29 Jul 2026",
+       "title": "Board approval for the formation of a new subsidiary company",
+       "body": "The company has informed that the Board of Directors of the Company in its meeting held on 28 July 2026 approved the formation of a new subsidiary company under the title of \"ACI Global Scientific Standards Limited\" having an authorized capital of BDT 50 (Fifty) Crore and a paid up capital of BDT 3 (Three) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authorities."
+      },
+      {
+       "type": "Notice",
+       "date": "15 Jul 2026",
+       "title": "Approval of investment in ACI Logistics Limited, a subsidiary of the Company",
+       "body": "The Board of Directors of the Company, at its 230th Board meeting held on 14 July 2026 has approved an investment of BDT 700 Crore in ACI Logistics Limited, a subsidiary of the Company. The investment will be made through the subscription of 7,000,000 (Seven Million) Convertible Preference Shares of BDT 1,000/- (BDT One Thousand) each, to be issued by ACI Logistics Limited. The investment will be made on or before 15 October 2026, subject to the approval of the concerned authorities."
+      },
+      {
+       "type": "Notice",
+       "date": "18 Jan 2026",
+       "title": "Board approval for formation of a new subsidiary 'ACI Semiconductor Ltd.'",
+       "body": "The company has informed that the Board of Directors of the Company, at its 227th Board meeting held on 15 January 2026, approved the formation of a new subsidiary company under the title of \"ACI Semiconductor Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 10 (Ten) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
+      },
+      {
+       "type": "Notice",
+       "date": "18 Jan 2026",
+       "title": "Board approval for formation of a new subsidiary 'ACI Properties Ltd.'",
+       "body": "The company has informed that the Board of Directors of the Company, at its 227th Board meeting held on 15 January 2026, approved the formation of a new subsidiary company under the title of \"ACI Properties Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 10 (Ten) Crore wherein Advanced Chemical Industries PLC shall hold 85% shares, subject to the approval of the concerned authority."
       },
       {
        "type": "Notice",
@@ -88902,8 +88900,6 @@
        "body": "The company has informed that the Board of Directors of the Company at its 224th Board meeting held on 28 July 2025 approved the formation of a new subsidiary company under the name of \"ACI Biosciences Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 25 (Twenty Five) Crore wherein Advanced Chemical Industries PLC shall hold 90% shares, at the earliest convenience, subject to the approval of the concerned authority."
       }
      ],
-     "rights": [],
-     "auditor": [],
      "board": [
       {
        "type": "Notice",
@@ -89014,6 +89010,30 @@
        "date": "29 Oct 2026",
        "title": "Price Limit Open",
        "body": "There will be no price limit on the trading of the shares of the Company today (29.10.2026) following its corporate declaration."
+      },
+      {
+       "type": "Notice",
+       "date": "29 Sep 2026",
+       "title": "Board approval for the formation of a joint-venture company",
+       "body": "The company has informed that the Board of Directors of the Company, at its 232nd Board meeting held on Monday, 28 September 2026 at 4:00 pm through Hybrid system, approved the formation of a joint-venture company under the title of \"ACI-ICHINEN BANGLADESH LTD.\" having an authorized capital of BDT 500,000,000 (Five Hundred Million) (cont.) (Cont. News of ACI): and a paid up capital of BDT 150,000,000 (One Hundred Fifty Million) wherein Advanced Chemical Industries PLC shall hold 60% shares, subject to the approval of the concerned authority. (end)"
+      },
+      {
+       "type": "Notice",
+       "date": "30 Apr 2026",
+       "title": "Board approval for the formation of a joint-venture company",
+       "body": "The company has informed that the Board of Directors of the Company in its meeting held on 29 April 2026 approved the formation of a joint-venture company under the title of \"Deli ACI Bangladesh Limited\" having an authorized capital of BDT 100 (One Hundred) Crore and a paid up capital of BDT 27 (Twenty-Seven) Crore wherein Advanced Chemical Industries PLC shall hold 50% shares, subject to the approval of the concerned authority."
+      },
+      {
+       "type": "Notice",
+       "date": "01 Feb 2026",
+       "title": "Board approval for an investment of BDT 640 Crore in ACI Logistics Limited",
+       "body": "The company has informed that the Board of Directors of the Company, at its meeting held on 29 January 2026 has approved an investment of BDT 640 Crore in ACI Logistics Limited, a subsidiary of the Company. The investment will be made through the subscription of 6,400,000 (Six Million Four Hundred Thousand) convertible preference shares of BDT 1,000/- (BDT One Thousand) each, to be issued by ACI Logistics Limited. (cont.) (Cont. News of ACI): The investment will be made on or before 31 March 2026, subject to the approval of the concerned authorities. (end)"
+      },
+      {
+       "type": "Notice",
+       "date": "01 Feb 2026",
+       "title": "Board approval for the formation and establishment of an institution",
+       "body": "The company has informed that the Board of Directors of the Company, at its meeting held on 29 January 2026 approved the formation and establishment of an institution under the name and title \"ACI Institution of Artificial Intelligence\" with an initial investment of BDT 5 (Five) Crore, subject to the approval of the concerned authorities."
       },
       {
        "type": "Rating",
@@ -92049,7 +92069,14 @@
        "body": "Mr. Syed Ali Jowher Rizvi, a Director of the company, has expressed his intention to transfer 2,813,616 shares of the company to his daughter Ms. Fatema Hossain Rizvi (a general shareholder of the company) by way of gift outside the trading system of the Exchange within next 30 working days."
       }
      ],
-     "rights": [
+     "rights": [],
+     "auditor": [
+      {
+       "type": "Notice",
+       "date": "14 Dec 2025",
+       "title": "Emphasis of Matter",
+       "body": "The auditor of the company has given the Emphasis of Matters paragraph in the audited financial statement for the year ended on 30 June 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/Summit%20Alliance%20Port%20Ltd_2025.pdf"
+      },
       {
        "type": "Notice",
        "date": "13 Nov 2024",
@@ -92057,12 +92084,18 @@
        "body": "The auditor of the company has given the \"Emphasis of Matters\" paragraph in the audited financial statement of the company for the year ended June 30, 2024. To view the details please visit: https://www.dsebd.org/Auditors_opinion/2024/November/SAPL_2024.pdf"
       }
      ],
-     "auditor": [
+     "subsidiary": [
       {
        "type": "Notice",
-       "date": "14 Dec 2025",
-       "title": "Emphasis of Matter",
-       "body": "The auditor of the company has given the Emphasis of Matters paragraph in the audited financial statement for the year ended on 30 June 2025. To view the details, please visit: https://www.dsebd.org/Auditors_opinion/2025/Summit%20Alliance%20Port%20Ltd_2025.pdf"
+       "date": "03 May 2026",
+       "title": "Regarding ratification of Strike-Off of a subsidiary of the company",
+       "body": "The company has informed that Summit Alliance Port Pte. Limited, a wholly owned dormant subsidiary of Summit Alliance Port Limited with an investment value of SGD 1, had applied for strike-off with the Accounting and Corporate Regulatory Authority (ACRA), Singapore, as part of the administrative rationalization of the Group structure. (cont.1) (Cont. News of SAPORTL): It should be noted that the subsidiary company had no regular operational activities since 2019 and therefore, does not have any significant or material financial or operational impact on the consolidated financial statements…"
+      },
+      {
+       "type": "Notice",
+       "date": "20 Jan 2025",
+       "title": "Freight Forwarding and Shipping Agency business by the subsidiary",
+       "body": "The company has informed that Container Transportation Services Limited (CTSL), a subsidiary Company of SAPL, has started Freight Forwarding and Shipping Agency business in July 2024 as the Local Agent of Hellmann Worldwide Logistics (Hellmann). A positive reflection of this new business was visible in the last reported Consolidated Financial Statement of the Company, for the quarter ended September 30, 2024. (cont.1) (Cont. news of SAPORTL): With the aim of strengthening their business activities and establishing direct presence in Bangladesh, Hellmann Worldwide Logistics International GmbH…"
       }
      ],
      "board": [
@@ -92225,12 +92258,6 @@
        "body": "There will be no price limit on the trading of the shares of the Company today (29.10.2026) following its corporate declaration."
       },
       {
-       "type": "Notice",
-       "date": "03 May 2026",
-       "title": "Regarding ratification of Strike-Off of a subsidiary of the company",
-       "body": "The company has informed that Summit Alliance Port Pte. Limited, a wholly owned dormant subsidiary of Summit Alliance Port Limited with an investment value of SGD 1, had applied for strike-off with the Accounting and Corporate Regulatory Authority (ACRA), Singapore, as part of the administrative rationalization of the Group structure. (cont.1) (Cont. News of SAPORTL): It should be noted that the subsidiary company had no regular operational activities since 2019 and therefore, does not have any significant or material financial or operational impact on the consolidated financial statements…"
-      },
-      {
        "type": "Rating",
        "date": "01 Apr 2026",
        "title": "Credit Rating Result",
@@ -92259,12 +92286,6 @@
        "date": "25 Mar 2025",
        "title": "Credit Rating Result",
        "body": "Credit Rating Agency of Bangladesh Limited (CRAB) has announced the Surveillance entity rating of the Company as \"AA2\" in the long term and \"ST-2\" in the short term along with Stable outlook based on audited financial statements as of June 30, 2024, unaudited 03 (three) months management prepared financial statements as of September 30, 2024, bank liability positions up to January 31, 2025, and other relevant quantitative and qualitative information up to the date of rating declaration."
-      },
-      {
-       "type": "Notice",
-       "date": "20 Jan 2025",
-       "title": "Freight Forwarding and Shipping Agency business by the subsidiary",
-       "body": "The company has informed that Container Transportation Services Limited (CTSL), a subsidiary Company of SAPL, has started Freight Forwarding and Shipping Agency business in July 2024 as the Local Agent of Hellmann Worldwide Logistics (Hellmann). A positive reflection of this new business was visible in the last reported Consolidated Financial Statement of the Company, for the quarter ended September 30, 2024. (cont.1) (Cont. news of SAPORTL): With the aim of strengthening their business activities and establishing direct presence in Bangladesh, Hellmann Worldwide Logistics International GmbH…"
       },
       {
        "type": "Notice",
@@ -95090,6 +95111,7 @@
        "body": "The auditor of the company has given the \"Qualified Opinion\" and \"Emphasis of Matter\" paragraphs in the auditor's report of the company for the year ended June 30, 2024. To view the details please visit: https://www.dsebd.org/Auditors_opinion/2024/PowerGrid_2024.pdf"
       }
      ],
+     "subsidiary": [],
      "board": [
       {
        "type": "Notice",
