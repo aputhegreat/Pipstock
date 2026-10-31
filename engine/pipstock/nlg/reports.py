@@ -246,6 +246,17 @@ def drivers_for(key, macro, cot, fng):
 # ---------------------------------------------------------------- news card
 OTHER_LABELS = {"usd": ("the US dollar", "মার্কিন ডলার"), "us_stocks": ("US stocks", "মার্কিন শেয়ারবাজার"),
                 "dse": ("DSE shares", "DSE-র শেয়ার"), "bd_macro": ("the taka", "টাকা")}
+# How an instrument is named inside a sentence ("negative for gold", not "negative for Gold").
+SHORT_LABELS = {"xauusd": "gold", "btcusd": "bitcoin", "ethusd": "ether",
+                "eurusd": "EUR/USD", "gbpusd": "GBP/USD", "usdjpy": "USD/JPY"}
+
+
+def _inline_label(asset, metas):
+    if asset in SHORT_LABELS:
+        return SHORT_LABELS[asset]
+    if asset in metas:
+        return metas[asset]["name"]
+    return OTHER_LABELS.get(asset, (asset, asset))[0]
 
 
 def news_card(s, contexts, metas):
@@ -258,7 +269,7 @@ def news_card(s, contexts, metas):
     order = direct + [a for a in s["impact"] if a not in direct]
     for asset in order[:4]:
         dirn = s["impact"][asset]
-        label = metas[asset]["name"] if asset in metas else OTHER_LABELS.get(asset, (asset, asset))[0]
+        label = _inline_label(asset, metas)
         lbn = metas[asset]["name_bn"] if asset in metas else OTHER_LABELS.get(asset, (asset, asset))[1]
         word = "positive" if dirn > 0 else "negative"
         imp_en.append(f"{word} for {label}")

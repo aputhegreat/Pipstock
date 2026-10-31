@@ -148,6 +148,15 @@ class Writing(unittest.TestCase):
         self.assertEqual(realizer.ordinal(3), "3rd")
         self.assertEqual(realizer.ordinal(11), "11th")
 
+    def test_news_card_lowercase_instruments(self):
+        metas = {"xauusd": {"name": "Gold", "name_bn": "সোনা", "dec": 2}, "eurusd": {"name": "Euro / US Dollar", "name_bn": "ইউরো", "dec": 4}}
+        s = {"title": "Fed signals hike", "source": "X", "outlets": 1, "impact": {"usd": 1, "eurusd": -1, "xauusd": -1},
+             "assets": ["usd", "eurusd", "xauusd"], "companies": [], "rules": [], "tone": 0, "topics": [], "importance": 0.8}
+        text = reports.news_card(s, {}, metas)["en"]["impact"]
+        self.assertIn("negative for gold", text)
+        self.assertIn("negative for EUR/USD", text)
+        self.assertNotIn("for Gold", text)
+
     def test_dividend_taka(self):
         self.assertEqual(dse_company.dividend_taka(15), 1.5)
 
