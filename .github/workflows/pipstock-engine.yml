@@ -21,6 +21,8 @@ jobs:
         working-directory: engine
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, pinned to a commit
+        with:
+          persist-credentials: false   # the write token is not on disk while tests and the engine run
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: {python-version: "3.12"}
       - name: Restore response cache (keeps API calls inside free daily limits)
@@ -53,14 +55,18 @@ jobs:
           for k in "$K1" "$K2" "$K3"; do
             if [ -n "$k" ] && grep -rqF -- "$k" output; then echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
           done
-          if grep -rqiE '(api_?key|apikey|token)=[A-Za-z0-9]{8,}' output; then echo "::error::Something that looks like a key was found in output/. Not publishing."; exit 1; fi
+          # pattern check only where our own error messages go; news text could contain such a string by chance
+          if grep -qiE '(api_?key|apikey|token)=[A-Za-z0-9]{8,}' output/status.json; then echo "::error::Something that looks like a key was found in output/status.json. Not publishing."; exit 1; fi
           if [ -e output/portfolio_reviews.json ] || [ -d output/private ]; then echo "::error::Personal portfolio data found in output/. Not publishing."; exit 1; fi
           echo "output/ is clean"
       - name: Publish output
         if: always() && steps.guard.outcome == 'success'   # never publish if the check failed
+        env:
+          TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A output
-          git diff --cached --quiet || git commit -m "data: engine run $(date -u +%FT%TZ)"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "data: engine run $(date -u +%FT%TZ)"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

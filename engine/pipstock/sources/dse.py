@@ -13,15 +13,16 @@ from html.parser import HTMLParser
 
 from .. import load_config, path
 from ..http import fetch, FetchError
+from .news import clean
 
 CFG = load_config("sources")["dse"]
-NUM = re.compile(r"-?[\d,]*\.?\d+")
+NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")  # linear-time; the old pattern backtracked on long comma runs
 
 
 def num(s):
     if s is None:
         return None
-    m = NUM.search(str(s).replace("−", "-"))
+    m = NUM.search(str(s)[:64].replace("−", "-"))
     return float(m.group().replace(",", "")) if m else None
 
 
@@ -132,7 +133,7 @@ def company(code):
             out[f] = num(flat[f])
     for f in ("sector", "category", "last_agm", "credit_rating"):
         if f in flat:
-            out[f] = flat[f].strip()
+            out[f] = clean(flat[f], 80)
     if "w52" in flat:
         a = [num(x) for x in flat["w52"].split("-") if num(x) is not None]
         if len(a) == 2:

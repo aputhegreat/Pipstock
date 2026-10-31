@@ -2,6 +2,7 @@
 carries generated_at, the sources used and a schema version."""
 
 import json
+import math
 import os
 import tempfile
 from datetime import datetime, timezone
@@ -15,14 +16,25 @@ def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def _finite(x):
+    """NaN and Infinity are not valid JSON; write them as null."""
+    if isinstance(x, float):
+        return x if math.isfinite(x) else None
+    if isinstance(x, dict):
+        return {k: _finite(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_finite(v) for v in x]
+    return x
+
+
 def write(name, payload, sources=None):
     """Atomically write output/<name>.json with a standard envelope."""
     out = path("output")
     os.makedirs(out, exist_ok=True)
-    doc = {"schema": SCHEMA, "generated_at": now_iso(), "sources": sorted(set(sources or [])), "data": payload}
+    doc = _finite({"schema": SCHEMA, "generated_at": now_iso(), "sources": sorted(set(sources or [])), "data": payload})
     fd, tmp = tempfile.mkstemp(dir=out, suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=1, default=str)
+        json.dump(doc, f, ensure_ascii=False, indent=1, default=str, allow_nan=False)
     os.replace(tmp, os.path.join(out, name + ".json"))
     return doc
 

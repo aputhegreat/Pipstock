@@ -160,7 +160,7 @@ def job_analysis(candles=None, quotes=None, events=None, news=None, macro=None):
         contexts[key] = ctx
         daily = cs.get("1D") or cs["4H"]
         price = q.get("price") or cs["1H"][-1]["c"]
-        chg = 100 * (price - daily[-2]["c"]) / daily[-2]["c"] if len(daily) > 1 else None
+        chg = 100 * (price - daily[-2]["c"]) / daily[-2]["c"] if len(daily) > 1 and daily[-2]["c"] else None
         drv = reports.drivers_for(key, m.get("fred", {}), (m.get("cot") or {}).get(key), m.get("fear_greed"))
         inews = [s for s in news if key in s.get("impact", {})][:3]
         win = [e for e in relevant if now <= e["ts"] <= now + 24 * 3600 and e["impact"] >= 3]

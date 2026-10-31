@@ -6,6 +6,7 @@ Quote:  {"price": float, "ts": unix seconds of the source's own timestamp, "sour
 """
 
 import csv
+import math
 import io
 import os
 import time
@@ -19,6 +20,19 @@ UNI = load_config("universe")["instruments"]
 
 TD_INTERVAL = {"15m": "15min", "1H": "1h", "4H": "4h", "1D": "1day"}
 BN_INTERVAL = {"15m": "15m", "1H": "1h", "4H": "4h", "1D": "1d"}
+
+
+def px(x):
+    """A price must be a finite number above zero; anything else is a broken response."""
+    v = float(x)
+    if not math.isfinite(v) or v <= 0:
+        raise ValueError(f"bad price {x!r}")
+    return v
+
+
+def vol(x):
+    v = float(x)
+    return v if math.isfinite(v) and v >= 0 else 0.0
 
 
 def _key(env):
@@ -39,15 +53,15 @@ def twelvedata_candles(key, tf, n=400):
     js = fetch_json(url, ttl={"15m": 300, "1H": 1500, "4H": 7200, "1D": 43200}[tf], fixture=f"twelvedata_{key}_{tf}.json")
     if js.get("status") == "error":
         raise FetchError(js.get("message", "twelvedata error"))
-    rows = [{"t": _ts(v["datetime"]), "o": float(v["open"]), "h": float(v["high"]), "l": float(v["low"]),
-             "c": float(v["close"]), "v": float(v.get("volume") or 0)} for v in js["values"]]
+    rows = [{"t": _ts(v["datetime"]), "o": px(v["open"]), "h": px(v["high"]), "l": px(v["low"]),
+             "c": px(v["close"]), "v": vol(v.get("volume") or 0)} for v in js["values"]]
     return sorted(rows, key=lambda r: r["t"])
 
 
 def twelvedata_quote(key):
     cfg, sym = SRC["twelvedata"], UNI[key]["twelvedata"]
     js = fetch_json(f"{cfg['base']}/quote?symbol={sym}&apikey={_key(cfg['key_env'])}", ttl=20, fixture=f"twelvedata_quote_{key}.json")
-    return {"price": float(js["close"]), "ts": int(js.get("last_quote_at") or js.get("timestamp") or time.time()), "source": "Twelve Data"}
+    return {"price": px(js["close"]), "ts": int(js.get("last_quote_at") or js.get("timestamp") or time.time()), "source": "Twelve Data"}
 
 
 # ---------- Alpha Vantage (cross-check, small daily budget) ----------
@@ -61,7 +75,7 @@ def alphavantage_quote(key):
     js = fetch_json(f"{cfg['base']}?{q}&apikey={_key(cfg['key_env'])}", ttl=8 * 3600, fixture=f"alphavantage_{key}.json")  # 4 pairs x 3 a day fits the free 25-call budget
     if "Realtime Currency Exchange Rate" in js:
         r = js["Realtime Currency Exchange Rate"]
-        return {"price": float(r["5. Exchange Rate"]), "ts": _ts(r["6. Last Refreshed"]), "source": "Alpha Vantage"}
+        return {"price": px(r["5. Exchange Rate"]), "ts": _ts(r["6. Last Refreshed"]), "source": "Alpha Vantage"}
     # spot endpoints differ in shape: take the first numeric price field found
     flat = js.get("data", js)
     if isinstance(flat, list):
@@ -69,7 +83,7 @@ def alphavantage_quote(key):
     for k, v in flat.items():
         if "price" in k.lower():
             ts = flat.get("timestamp") or flat.get("last_refreshed") or time.time()
-            return {"price": float(v), "ts": _ts(ts) if isinstance(ts, str) else int(ts), "source": "Alpha Vantage"}
+            return {"price": px(v), "ts": _ts(ts) if isinstance(ts, str) else int(ts), "source": "Alpha Vantage"}
     raise FetchError("alphavantage: no price field")
 
 
@@ -78,12 +92,12 @@ def binance_candles(key, tf, n=500):
     sym = UNI[key]["binance"]
     rows = fetch_json(f"{SRC['binance']['base']}/api/v3/klines?symbol={sym}&interval={BN_INTERVAL[tf]}&limit={n}",
                       ttl=30, fixture=f"binance_{key}_{tf}.json")
-    return [{"t": int(r[0]) // 1000, "o": float(r[1]), "h": float(r[2]), "l": float(r[3]), "c": float(r[4]), "v": float(r[5])} for r in rows]
+    return [{"t": int(r[0]) // 1000, "o": px(r[1]), "h": px(r[2]), "l": px(r[3]), "c": px(r[4]), "v": vol(r[5])} for r in rows]
 
 
 def binance_quote(key):
     js = fetch_json(f"{SRC['binance']['base']}/api/v3/ticker/price?symbol={UNI[key]['binance']}", ttl=10, fixture=f"binance_quote_{key}.json")
-    return {"price": float(js["price"]), "ts": int(time.time()), "source": "Binance"}
+    return {"price": px(js["price"]), "ts": int(time.time()), "source": "Binance"}
 
 
 # ---------- CoinGecko (crypto cross-check) ----------
@@ -93,7 +107,7 @@ def coingecko_quote(key):
     js = fetch_json(f"{cfg['base']}/simple/price?ids={cid}&vs_currencies=usd&include_last_updated_at=true&include_24hr_change=true",
                     ttl=60, fixture=f"coingecko_{key}.json", headers=hdr)
     r = js[cid]
-    return {"price": float(r["usd"]), "ts": int(r.get("last_updated_at", time.time())), "source": "CoinGecko", "chg24": r.get("usd_24h_change")}
+    return {"price": px(r["usd"]), "ts": int(r.get("last_updated_at", time.time())), "source": "CoinGecko", "chg24": r.get("usd_24h_change")}
 
 
 # ---------- Stooq daily CSV (free long history backup) ----------
@@ -105,7 +119,7 @@ def stooq_daily(key):
     out = []
     for r in csv.DictReader(io.StringIO(text)):
         try:
-            out.append({"t": _ts(r["Date"]), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"]), "v": float(r.get("Volume") or 0)})
+            out.append({"t": _ts(r["Date"]), "o": px(r["Open"]), "h": px(r["High"]), "l": px(r["Low"]), "c": px(r["Close"]), "v": vol(r.get("Volume") or 0)})
         except (ValueError, KeyError):
             continue
     return out

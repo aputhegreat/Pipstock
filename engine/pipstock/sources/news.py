@@ -3,6 +3,7 @@ Keeps only headline, link, time, source and the feed's own short summary
 (stripped of HTML and cut to 300 characters). Article text is never copied."""
 
 import html
+import xml.parsers.expat
 import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -52,10 +53,31 @@ def safe_link(u):
     return u if re.match(r"^https?://[^\s<>\"']+$", u) else ""
 
 
+class _DTD(Exception):
+    pass
+
+
+def _has_dtd(xml_text):
+    """Ask the XML parser itself (so any encoding and position is covered) whether the
+    document declares a DOCTYPE or entities."""
+    p = xml.parsers.expat.ParserCreate()
+
+    def stop(*_a):
+        raise _DTD()
+    p.StartDoctypeDeclHandler = stop
+    p.EntityDeclHandler = stop
+    try:
+        p.Parse(xml_text.encode("utf-8") if isinstance(xml_text, str) else (xml_text or b""), True)
+    except _DTD:
+        return True
+    except xml.parsers.expat.ExpatError:
+        return False  # malformed: ElementTree will reject it too
+    return False
+
+
 def parse_feed(xml_text, feed):
     items = []
-    head = (xml_text or "")[:4096].upper()
-    if "<!DOCTYPE" in head or "<!ENTITY" in (xml_text or "").upper():
+    if _has_dtd(xml_text):
         return items  # no feed needs a DTD; refusing it blocks entity-expansion attacks
     try:
         root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)

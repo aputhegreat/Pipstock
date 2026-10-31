@@ -226,6 +226,66 @@ class Security(unittest.TestCase):
         self.assertTrue(os.path.exists(path("private", "portfolio_reviews.json")))
 
 
+class SecurityAudit2(unittest.TestCase):
+    """Findings from the independent review on 31 Oct 2026."""
+
+    def _redirect(self, frm, to, hdrs):
+        import urllib.request
+        from pipstock import http
+        req = urllib.request.Request(frm, headers=hdrs)
+        return http._SafeRedirect().redirect_request(req, None, 302, "Found", {}, to)
+
+    def test_redirect_to_http_refused(self):
+        from pipstock import http
+        with self.assertRaises(http.FetchError):
+            self._redirect("https://api.coingecko.com/a", "http://api.coingecko.com/b", {"x-cg-demo-api-key": "K"})
+
+    def test_key_header_dropped_on_other_host(self):
+        new = self._redirect("https://api.coingecko.com/a", "https://evil.example/b", {"x-cg-demo-api-key": "K"})
+        self.assertNotIn("x-cg-demo-api-key", {k.lower() for k in new.headers})
+        same = self._redirect("https://api.coingecko.com/a", "https://api.coingecko.com/b", {"x-cg-demo-api-key": "K"})
+        self.assertIn("x-cg-demo-api-key", {k.lower() for k in same.headers})
+
+    def test_utf16_and_late_doctype_refused(self):
+        from pipstock.sources.news import parse_feed
+        feed = {"name": "T", "id": "t", "weight": 1, "lang": "en", "markets": []}
+        body = '<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "x">]><rss><channel><item><title>&a;</title><link>https://x.y/1</link></item></channel></rss>'
+        self.assertEqual(parse_feed(body.encode("utf-16").decode("latin-1"), feed), [])
+        late = '<?xml version="1.0"?><!--' + "x" * 5000 + '--><!DOCTYPE r [<!ENTITY a "x">]><rss><channel><item><title>&a;</title><link>https://x.y/1</link></item></channel></rss>'
+        self.assertEqual(parse_feed(late, feed), [])
+
+    def test_bad_prices_rejected(self):
+        from pipstock.sources.prices import px
+        for bad in ("NaN", "inf", "-1", "0"):
+            with self.assertRaises(ValueError):
+                px(bad)
+
+    def test_output_never_contains_nan(self):
+        from pipstock import store, path
+        import json
+        store.write("_nan_test", {"a": float("nan"), "b": [float("inf"), 1.0]})
+        p = path("output", "_nan_test.json")
+        try:
+            with open(p) as f:
+                doc = json.load(f)
+            self.assertIsNone(doc["data"]["a"])
+            self.assertEqual(doc["data"]["b"], [None, 1.0])
+        finally:
+            os.remove(p)
+
+    def test_future_timestamp_is_stale(self):
+        now = time.time()
+        r = crosscheck.verify("xauusd", {"price": 4000.0, "ts": now + 3600, "source": "A"}, None, now)
+        self.assertEqual(r["status"], "Stale")
+
+    def test_dse_number_parser_is_fast(self):
+        from pipstock.sources.dse import num
+        t0 = time.time()
+        self.assertIsNone(num("," * 200000))
+        self.assertEqual(num("1,234.50"), 1234.5)
+        self.assertLess(time.time() - t0, 0.5)
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

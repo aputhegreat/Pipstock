@@ -22,6 +22,10 @@ def verify(key, a, b, now=None):
         return {"status": "Unavailable", "price": None, "sources": []}
     main = srcs[0]
     res = {"price": main["price"], "ts": main["ts"], "sources": [q["source"] for q in srcs]}
+    if main["ts"] > now + 300:  # a clock in the future is as untrustworthy as an old one
+        res["status"] = "Stale"
+        res["note"] = "source timestamp is in the future"
+        return res
     if now - main["ts"] > CC["stale_after_s"]:
         res["status"] = "Stale"
         res["age_s"] = int(now - main["ts"])

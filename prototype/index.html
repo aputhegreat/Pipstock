@@ -915,7 +915,7 @@ V.markets=()=>`<div class="pagehead"><div><div class="eyebrow"><span class="asof
   <div class="g g3">${Object.entries(INSTR).filter(([k])=>instMkt(k)==='fx').map(([k,I])=>`<a class="card" href="#inst-${k}" style="text-decoration:none;color:var(--ink)"><div class="card-h"><h2>${I.sym}</h2><span class="badge ${I.xc==='Verified'?'b-ok':'b-warn'}">${I.xc}</span></div><div class="row between"><span class="num" style="font-size:1.4rem">${f(I.price,I.dec)}</span><span class="num ${cls(I.chg)}">${pct(I.chg)}</span></div><p class="note">${I.name} · ${I.regime}</p></a>`).join('')}</div>`;
 
 function instView(k){
-  const I=INSTR[k];if(!I)return V.notfound();const sig=SIGNALS.find(s=>s.inst===k);const locked=!isPro()&&k!=='xauusd';
+  const I=Object.prototype.hasOwnProperty.call(INSTR,k)?INSTR[k]:null;if(!I)return V.notfound();const sig=SIGNALS.find(s=>s.inst===k);const locked=!isPro()&&k!=='xauusd';
   return `<div class="pagehead"><div><div class="eyebrow"><a href="#${MKT[instMkt(k)].route}">${MKT[instMkt(k)].en}</a> / ${I.name}</div><h1>${I.sym} <span class="num" style="font-weight:500">${f(I.price,I.dec)}</span> <span class="num ${cls(I.chg)}" style="font-size:1rem">${pct(I.chg)}</span></h1><p>Data ${ASOF} · ${I.src}${I.src2!=='—'?' + '+I.src2:''} · <span class="badge ${I.xc==='Verified'?'b-ok':'b-warn'}">${I.xc}</span></p></div><div class="row"><span class="sample">Sample data</span><button class="btn sm" data-watch="${I.sym}">${S.watch.includes(I.sym)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button></div></div>
   <div class="sc-host" data-sym="${k}" data-h="460"></div>
   <div class="g g-side">
@@ -1183,7 +1183,7 @@ V.brokers=()=>`<div class="pagehead"><div><div class="eyebrow">Your choice sets 
  <div class="g g3">
   ${[['dse','1 · DSE / CSE stock broker','Commission is charged on both buy and sell. BO account: ৳150 a year (BSEC, from Sep 2025).'],['cfd','2 · Forex & gold (CFD) broker','Cent accounts show balance in US cents; 1 cent lot = 1/100 standard lot.'],['crypto','3 · Crypto exchange','Spot and futures fees differ.']].map(([m,t,n])=>`<div class="card"><h2>${t}</h2><div class="g" style="gap:8px">${BROKERS[m].map(b=>`<label class="sugg" style="cursor:pointer;align-items:flex-start"><input type="radio" name="br-${m}" value="${b.id}" ${S.broker[m]===b.id?'checked':''} style="margin-top:4px"><div style="flex:1"><b>${b.name}</b><div class="note">${b.note}${b.src?` · source: ${b.src}`:''}</div></div></label>`).join('')}</div><p class="note">${n}</p>${m==='dse'?`<div class="field"><label for="br-custom">Your commission % (used when not published)</label><input id="br-custom" type="number" value="${dseFee()}" step="0.05"></div>`:''}</div>`).join('')}
  </div>
- <div class="card"><h2>4 · Platform</h2><div class="row">${PLATFORMS.map(p=>`<button class="chip" data-platform="${p}" style="${S.broker.platform===p?'border-color:var(--accent);color:var(--accent);font-weight:600':''}">${p}</button>`).join('')}</div></div>
+ <div class="card"><h2>4 · Platform</h2><div class="row">${PLATFORMS.map(p=>`<button class="chip" data-platform="${esc(p)}" style="${S.broker.platform===p?'border-color:var(--accent);color:var(--accent);font-weight:600':''}">${p}</button>`).join('')}</div></div>
  <div class="card"><h2>Fee table</h2><div class="tbl-wrap"><table><thead><tr><th>Broker or platform</th><th>Market</th><th>Fees (approximate)</th><th>Last checked</th></tr></thead><tbody>
   ${BROKERS.dse.filter(b=>!b.custom).map(b=>`<tr><td>${b.name}</td><td>DSE, CSE</td><td>${b.fee!=null?f(b.fee,2)+'%':'Not published — typical range 0.25–0.50%'}</td><td>30 Oct 2026</td></tr>`).join('')}
   ${BROKERS.cfd.filter(b=>!b.custom).map(b=>`<tr><td>${b.name}</td><td>Forex, gold</td><td>${b.note}</td><td>30 Oct 2026 · third-party</td></tr>`).join('')}
@@ -1256,7 +1256,7 @@ const TOOLS=[
   ['erase','Eraser: click a drawing to delete it','<path d="M15 4l5 5-10 10H6l-2-2z"/><path d="M9 19h11"/>']
 ];
 function symMeta(k){
-  if(INSTR[k]){const I=INSTR[k],s=SIGNALS.find(x=>x.inst===k&&['Pending','Triggered'].includes(x.status));
+  if(Object.prototype.hasOwnProperty.call(INSTR,k)){const I=INSTR[k],s=SIGNALS.find(x=>x.inst===k&&['Pending','Triggered'].includes(x.status));
     return{key:k,label:I.sym,name:I.name,price:I.price,dec:I.dec,market:instMkt(k),vol:{xauusd:.012,btcusd:.03,ethusd:.04}[k]||.005,seed:I.seed,lv:s&&(isPro()||k==='xauusd')?{entry:s.entry,sl:s.sl,tps:s.tps}:null}}
   const u=Object.keys(US).find(x=>x.toLowerCase()===k);if(u){const o=US[u];return{key:k,label:u,name:o.name,price:o.price,dec:2,market:'us',vol:.02,seed:[...u].reduce((a,ch)=>a+ch.charCodeAt(0),7),lv:null}}
   const c=Object.keys(CO).find(x=>x.toLowerCase()===k);if(!c)return null;const o=CO[c];
@@ -1531,7 +1531,7 @@ function route(){return (location.hash||'#home').slice(1)||'home'}
 function render(keepScroll){
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
   SCH.forEach(c=>c.destroy());SCH=[];
-  let html;if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else html=(V[r]||V.notfound)();
+  let html;if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();
   rail(r);topbar();$('#view').innerHTML=html;document.body.classList.remove('nav-open');
   document.querySelectorAll('.sc-host').forEach(h=>SCH.push(superChart(h)));
   if(!keepScroll)window.scrollTo(0,0);
@@ -1590,7 +1590,7 @@ document.addEventListener('click',e=>{
   if(d.remind){toast(`Reminder set 30 minutes before: ${d.remind}`);return}
   if(d.report!==undefined){modal(`<h2>Report a fee change</h2><div class="field"><label for="rep-b">Broker</label><input id="rep-b" placeholder="e.g. UCB Stock Brokerage"></div><div class="field"><label for="rep-f">New fee and where you saw it</label><textarea id="rep-f" rows="3"></textarea></div><div class="row"><button class="btn pri" data-sent>Send report</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.sent!==undefined){closeModal();toast('Thanks. We check reports within 3 days.');return}
-  if(d.platform){S.broker.platform=d.platform;save();render(true);toast(`Platform set to ${d.platform}`);return}
+  if(d.platform&&PLATFORMS.includes(d.platform)){S.broker.platform=d.platform;save();render(true);toast(`Platform set to ${d.platform}`);return}
   if(d.addp){location.hash='portfolio';setTimeout(()=>{const c=$('#pf-code');if(c){c.value=d.addp;$('#pf-qty').focus()}},50);return}
   if(d.rm!==undefined){const h=S.portfolio.splice(+d.rm,1)[0];save();render(true);toast(`${h.code} removed`);return}
   if(t.id==='pf-reset'){S.portfolio=defaultPortfolio();save();render(true);toast('Example portfolio restored');return}
@@ -1666,6 +1666,14 @@ window.addEventListener('hashchange',()=>{if(S._preset&&route()==='calculator'){
 /* Values read back from browser storage are untrusted: keep only known symbols and real numbers. */
 S.portfolio=(Array.isArray(S.portfolio)?S.portfolio:[]).filter(h=>h&&CO[h.code]&&+h.qty>0&&+h.cost>0).map(h=>({code:h.code,qty:+h.qty,cost:+h.cost}));
 S.watch=(Array.isArray(S.watch)?S.watch:[]).filter(w=>typeof w==='string'&&wlItem(w));
+{const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),num=(v,d,lo,hi)=>{v=+v;return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d},b=S.broker&&typeof S.broker==='object'?S.broker:{};
+ S.broker={market:['cfd','dse','crypto'].includes(b.market)?b.market:'cfd',cfd:BROKERS.cfd.some(x=>x.id===b.cfd)?b.cfd:'exness-cent',dse:BROKERS.dse.some(x=>x.id===b.dse)?b.dse:'midway',crypto:BROKERS.crypto.some(x=>x.id===b.crypto)?b.crypto:'binance-spot',platform:PLATFORMS.includes(b.platform)?b.platform:'MT5'};
+ const pr=S.profile&&typeof S.profile==='object'?S.profile:{};
+ S.profile={name:String(pr.name||'Rahim A.').slice(0,60),risk:['careful','balanced','aggressive'].includes(pr.risk)?pr.risk:'balanced',maxStock:num(pr.maxStock,20,1,100),maxSector:num(pr.maxSector,35,1,100),riskPct:num(pr.riskPct,1,0.1,10),tg:!!pr.tg};
+ const al={};if(S.alerts&&typeof S.alerts==='object')for(const k of Object.keys(S.alerts)){const a=S.alerts[k];if(!wlItem(k)||!a||typeof a!=='object')continue;const up=Number.isFinite(+a.above)&&a.above!==null?+a.above:null,dn=Number.isFinite(+a.below)&&a.below!==null?+a.below:null;if(up!==null||dn!==null)al[k]={above:up,below:dn}}S.alerts=al;
+ const mk=S.markets&&typeof S.markets==='object'?S.markets:{};S.markets={fx:mk.fx!==false,crypto:mk.crypto!==false,dse:mk.dse!==false,us:mk.us!==false};if(!Object.values(S.markets).some(Boolean))S.markets.dse=true;
+ if(!own(MKT,S.mainMarket)||!S.markets[S.mainMarket])S.mainMarket=Object.keys(MKT).find(m=>S.markets[m]);
+ if(!['light','dark','system'].includes(S.theme))S.theme='system';if(!['en','bn'].includes(S.lang))S.lang='en';if(!['free','premium'].includes(S.plan))S.plan='free';}
 S.journal=(Array.isArray(S.journal)?S.journal:[]).filter(j=>j&&typeof j==='object').map(j=>({d:String(j.d||''),sym:String(j.sym||''),side:j.side==='SELL'?'SELL':'BUY',plan:String(j.plan||''),r:+j.r||0,rule:!!j.rule,note:String(j.note||'')}));
 applyTheme();
 render();

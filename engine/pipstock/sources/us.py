@@ -11,7 +11,8 @@ from datetime import date
 
 from .. import load_config
 from ..http import fetch, fetch_json, FetchError
-from .prices import _ts, _key
+from .prices import _ts, _key, px, vol
+from .news import clean
 
 CFG = load_config("sources")
 PX = CFG["prices"]
@@ -27,15 +28,15 @@ TAGS = {
 
 def quote(sym):
     js = fetch_json(f"{PX['twelvedata']['base']}/quote?symbol={sym}&apikey={_key(PX['twelvedata']['key_env'])}", ttl=6 * 3600, fixture=f"twelvedata_quote_{sym}.json")
-    return {"price": float(js["close"]), "ts": int(js.get("last_quote_at") or js.get("timestamp")), "source": "Twelve Data",
-            "prev_close": float(js["previous_close"]) if js.get("previous_close") else None}
+    return {"price": px(js["close"]), "ts": int(js.get("last_quote_at") or js.get("timestamp")), "source": "Twelve Data",
+            "prev_close": px(js["previous_close"]) if js.get("previous_close") else None}
 
 
 def quote_check(sym):
     js = fetch_json(f"{PX['alphavantage']['base']}?function=GLOBAL_QUOTE&symbol={sym}&apikey={_key(PX['alphavantage']['key_env'])}",
                     ttl=20 * 3600, fixture=f"alphavantage_us_{sym}.json")  # once a day per stock, after the close
     g = js["Global Quote"]
-    return {"price": float(g["05. price"]), "ts": _ts(g["07. latest trading day"]) + 20 * 3600, "source": "Alpha Vantage"}  # close ≈ 20:00 UTC
+    return {"price": px(g["05. price"]), "ts": _ts(g["07. latest trading day"]) + 20 * 3600, "source": "Alpha Vantage"}  # close ≈ 20:00 UTC
 
 
 def daily(sym, n=300):
@@ -44,15 +45,15 @@ def daily(sym, n=300):
                         ttl=43200, fixture=f"twelvedata_{sym}_1D.json")
         if js.get("status") == "error":
             raise FetchError(js.get("message"))
-        rows = [{"t": _ts(v["datetime"]), "o": float(v["open"]), "h": float(v["high"]), "l": float(v["low"]), "c": float(v["close"]),
-                 "v": float(v.get("volume") or 0)} for v in js["values"]]
+        rows = [{"t": _ts(v["datetime"]), "o": px(v["open"]), "h": px(v["high"]), "l": px(v["low"]), "c": px(v["close"]),
+                 "v": vol(v.get("volume") or 0)} for v in js["values"]]
         return sorted(rows, key=lambda r: r["t"]), "Twelve Data"
     except (FetchError, KeyError):
         if not PX["stooq"].get("enabled", True):
             raise FetchError(f"no daily candles for {sym}: Twelve Data failed and Stooq is disabled")
         text = fetch(f"{PX['stooq']['base']}?s={sym.lower()}.us&i=d", ttl=3600, fixture=f"stooq_{sym}.csv")
-        rows = [{"t": _ts(r["Date"]), "o": float(r["Open"]), "h": float(r["High"]), "l": float(r["Low"]), "c": float(r["Close"]),
-                 "v": float(r.get("Volume") or 0)} for r in csv.DictReader(io.StringIO(text))]
+        rows = [{"t": _ts(r["Date"]), "o": px(r["Open"]), "h": px(r["High"]), "l": px(r["Low"]), "c": px(r["Close"]),
+                 "v": vol(r.get("Volume") or 0)} for r in csv.DictReader(io.StringIO(text))]
         return rows[-n:], "Stooq"
 
 
@@ -89,6 +90,6 @@ def fundamentals(sym, ciks=None):
     if not cik:
         raise FetchError(f"no CIK for {sym}")
     facts = fetch_json(SEC["facts"].format(cik=cik), ttl=86400, fixture=f"sec_facts_{cik}.json", min_interval=SEC["min_interval_s"])
-    return {"cik": cik, "entity": facts.get("entityName"),
+    return {"cik": cik, "entity": clean(facts.get("entityName"), 120),
             "eps": _annual(facts, TAGS["eps"], "USD/shares"), "dps": _annual(facts, TAGS["dps"], "USD/shares"),
             "revenue": _annual(facts, TAGS["revenue"], "USD"), "net_income": _annual(facts, TAGS["net_income"], "USD")}

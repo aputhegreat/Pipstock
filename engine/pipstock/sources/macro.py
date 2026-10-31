@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 from .. import load_config
 from ..http import fetch, fetch_json, FetchError
+from .news import clean
 
 CFG = load_config("sources")
 
@@ -70,7 +71,7 @@ def cftc_positioning(market_name, weeks=156):
 def fear_greed():
     js = fetch_json(CFG["sentiment"]["fear_greed"]["url"], ttl=3600, fixture="fear_greed.json")
     d = js["data"]
-    return {"value": int(d[0]["value"]), "label": d[0]["value_classification"],
+    return {"value": int(d[0]["value"]), "label": clean(d[0]["value_classification"], 40),
             "prev": int(d[1]["value"]) if len(d) > 1 else None,
             "week_ago": int(d[7]["value"]) if len(d) > 7 else None,
             "ts": int(d[0]["timestamp"])}
@@ -85,7 +86,7 @@ def economic_calendar():
         if e.get("impact") not in imp:
             continue
         dt = datetime.fromisoformat(e["date"]).astimezone(timezone.utc)
-        out.append({"ts": int(dt.timestamp()), "country": e.get("country"), "title": e.get("title"),
+        out.append({"ts": int(dt.timestamp()), "country": clean(e.get("country"), 8), "title": clean(e.get("title"), 160),
                     "impact": imp[e["impact"]], "forecast": e.get("forecast") or None, "previous": e.get("previous") or None,
                     "actual": e.get("actual") or None})
     return sorted(out, key=lambda x: x["ts"])

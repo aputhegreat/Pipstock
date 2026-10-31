@@ -47,6 +47,24 @@ def _cache_file(url):
     return os.path.join(d, h)
 
 
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow redirects only to https, and never carry key headers to another host."""
+    KEY_HEADERS = {"x-cg-demo-api-key", "x-api-key", "authorization", "apikey"}
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.lower().startswith("https://"):
+            raise FetchError(f"{req.full_url}: redirect to non-HTTPS address refused")
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None and urllib.parse.urlsplit(newurl).netloc != urllib.parse.urlsplit(req.full_url).netloc:
+            for store in (new.headers, new.unredirected_hdrs):
+                for h in [k for k in store if k.lower() in self.KEY_HEADERS]:
+                    del store[h]
+        return new
+
+
+_OPENER = urllib.request.build_opener(_SafeRedirect)
+
+
 def _allowed(url):
     """robots.txt governs crawling web pages; documented APIs we hold keys for are exempt."""
     if not _cfg.get("respect_robots", True):
@@ -61,8 +79,10 @@ def _allowed(url):
         rp.set_url(base + "/robots.txt")
         try:
             req = urllib.request.Request(base + "/robots.txt", headers={"User-Agent": _cfg["user_agent"]})
-            with urllib.request.urlopen(req, timeout=8) as r:
-                rp.parse(r.read().decode("utf-8", "replace").splitlines())
+            if not base.startswith("https://"):
+                raise FetchError("robots.txt over plain HTTP refused")
+            with _OPENER.open(req, timeout=8) as r:
+                rp.parse(r.read(512 * 1024).decode("utf-8", "replace").splitlines())
         except Exception:
             rp.allow_all = True  # no robots.txt reachable: treat as allowed
         _robots[base] = rp
@@ -104,7 +124,7 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
         _throttle(url, min_interval)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": _cfg["user_agent"], "Accept": "*/*", **(headers or {})})
-            with urllib.request.urlopen(req, timeout=_cfg["timeout_s"]) as r:
+            with _OPENER.open(req, timeout=_cfg["timeout_s"]) as r:
                 if not r.geturl().startswith("https://"):
                     raise FetchError(f"{url} redirected to a non-HTTPS address")
                 raw = r.read(MAX_BYTES + 1)

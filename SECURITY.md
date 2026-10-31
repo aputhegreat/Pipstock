@@ -15,6 +15,21 @@ Review date: 30 Oct 2026. Covers `engine/`, `.github/workflows/` and `prototype/
 | Prototype | Chart library loaded without an integrity check; some values from browser storage were inserted unescaped | Subresource Integrity (sha384) on the library and its fallback; stored portfolio, watchlist and journal entries are validated on load and escaped on output |
 | Privacy | No way to remove locally stored data | Profile & settings → "Delete my data from this device" |
 
+### Second, independent review (31 Oct 2026)
+
+An independent review agent re-checked everything above with proof-of-concept scripts. It found nothing critical; every finding below was reproduced, fixed and re-tested.
+
+| Severity | Finding | Fix |
+| --- | --- | --- |
+| Medium | HTTPS-only could be bypassed through an https→http→https redirect chain, and the CoinGecko key header was sent along to every redirect target | A redirect handler refuses any non-HTTPS target and drops key headers when the host changes; robots.txt uses the same rules and a 512 KB cap |
+| Low | Broker, platform, profile limits and price alerts read back from browser storage reached the page unescaped (stored XSS on Brokers, Profile and Home) | Every stored value is checked against allowed lists or coerced to a bounded number on load; routing ignores names such as `__proto__` |
+| Low | The DOCTYPE check could be bypassed with a UTF-16 body or a DOCTYPE after 4 KB | The XML parser itself is asked for any DOCTYPE or entity declaration, anywhere, in any encoding |
+| Low | `NaN`/`Infinity` could reach the JSON output (invalid JSON); a zero price stopped the analysis job; a future timestamp was never marked stale | Prices must be finite and above zero; output writes non-finite numbers as `null`; future timestamps count as stale |
+| Low | Calendar, DSE company and SEC text fields were not cleaned like news text | The same `clean()` is applied to every external string |
+| Low | A news headline containing text like `token=ABCDEFGH` would block publishing | The pattern check runs only on `status.json`; exact secret values are still checked across all output |
+| Low | The DSE number reader could take minutes on a malicious page | Linear-time pattern and a 64-character cap |
+| Info | The write token sat on disk while tests and the engine ran | `persist-credentials: false`; the token is used only in the publish step |
+
 Tests: `engine/tests/test_engine.py` (`Security`, `Redaction`, `Http`) and an injection test of the prototype (a script planted in browser storage did not run).
 
 ## Owner actions
