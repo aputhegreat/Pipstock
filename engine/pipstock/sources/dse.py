@@ -251,12 +251,15 @@ def company_new(code):
     if code == "GP":  # TEMPORARY: record the payload layout once, to map every section
         def shape(v, d=0):
             if isinstance(v, dict):
-                return {k: shape(x, d + 1) for k, x in list(v.items())[:40]} if d < 4 else "{...}"
+                items = list(v.items())
+                if d == 0:
+                    items = items[40:]
+                return {k: shape(x, d + 1) for k, x in items[:60]} if d < 5 else "{...}"
             if isinstance(v, list):
                 return [shape(x, d + 1) for x in v[:2]] + ([f"... {len(v)} items"] if len(v) > 2 else [])
             return v[:160] if isinstance(v, str) else v
         out["_shape"] = shape(c)
-        out["_others"] = sorted({k for r in rows.values() if isinstance(r, dict) for k in r.keys()})[:300]
+        out["_others"] = []
     for f, names in (("sector", ("sector", "sectorName")), ("category", ("marketCategory", "category")),
                      ("last_agm", ("lastAgmDate", "lastAgm", "agmDate")), ("credit_rating", ("creditRating",))):
         v = _pick(c, *names)
