@@ -318,6 +318,12 @@ class DSESource(unittest.TestCase):
         self.assertTrue(status["dse_page"]["ok"])
         self.assertIn("GP", data)
 
+    def test_old_manual_entry_does_not_override_feed(self):
+        from pipstock.sources import dse
+        data, status = dse.dayend()
+        self.assertEqual(data["GP"]["source"], "DSE (dse.com.bd)")  # the manual row is dated 2026-10-29
+        self.assertEqual(status["manual"]["used"], 0)
+
     def test_bad_shape_is_a_fetch_error(self):
         from pipstock.sources import dse
         from pipstock.http import FetchError

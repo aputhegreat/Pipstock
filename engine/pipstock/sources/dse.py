@@ -1,7 +1,7 @@
 """Dhaka Stock Exchange collector.
 
 Order of preference for day-end prices:
-  1. data/manual/dse_dayend.csv when present for that date (hand-entered, wins every time)
+  1. data/manual/dse_dayend.csv for today's date (hand-entered corrections win; older rows only fill gaps)
   2. DSE's own price feed on dse.com.bd (JSON, main PUBLIC board)
   3. the legacy DSE latest-price page on old.dsebd.org, fetched slowly with attribution
 Company fundamentals come from the DSE company page. Every value records
@@ -127,12 +127,18 @@ def dayend():
         except (FetchError, FileNotFoundError) as e:
             status[name] = {"ok": False, "error": str(e)[:160]}
     man = manual_dayend()
+    from datetime import datetime, timedelta, timezone
+    today = datetime.now(timezone(timedelta(hours=6))).strftime("%Y-%m-%d")
+    used = 0
     for code, rec in man.items():
         prev = data.get(code, {})
+        if prev and rec.get("date", "") < today:
+            continue  # a hand entry from an earlier day never overrides the live feed
+        used += 1
         if prev and abs(prev.get("close", rec["close"]) - rec["close"]) > 1e-9:
             rec["mismatch"] = {"dse": prev.get("close"), "manual": rec["close"]}
         data[code] = {**prev, **rec}
-    status["manual"] = {"rows": len(man)}
+    status["manual"] = {"rows": len(man), "used": used}
     return data, status
 
 
