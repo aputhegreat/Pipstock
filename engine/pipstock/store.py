@@ -30,13 +30,29 @@ def _finite(x):
 def write(name, payload, sources=None):
     """Atomically write output/<name>.json with a standard envelope."""
     out = path("output")
-    os.makedirs(out, exist_ok=True)
+    target = os.path.join(out, name + ".json")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
     doc = _finite({"schema": SCHEMA, "generated_at": now_iso(), "sources": sorted(set(sources or [])), "data": payload})
-    fd, tmp = tempfile.mkstemp(dir=out, suffix=".tmp")
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(target), suffix=".tmp")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1, default=str, allow_nan=False)
-    os.replace(tmp, os.path.join(out, name + ".json"))
+    os.replace(tmp, target)
     return doc
+
+
+def write_if_changed(name, payload, sources=None):
+    """write(), but leave the file alone when the data is unchanged (keeps git history small)."""
+    p = path("output", name + ".json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as f:
+                old = json.load(f).get("data")
+            if json.dumps(old, sort_keys=True, default=str) == json.dumps(_finite(json.loads(json.dumps(payload, default=str))), sort_keys=True, default=str):
+                return None
+        except (OSError, ValueError):
+            pass
+    return write(name, payload, sources)
 
 
 def write_private(name, payload):

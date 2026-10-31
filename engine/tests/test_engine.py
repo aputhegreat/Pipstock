@@ -422,6 +422,38 @@ class DSECompanyExtras(unittest.TestCase):
         self.assertTrue(p[0]["self"])
 
 
+class DSEAllCompanies(unittest.TestCase):
+    def test_session_bar(self):
+        from pipstock import pipeline
+        from datetime import datetime, timedelta, timezone
+        dh = timezone(timedelta(hours=6))
+        sun = datetime(2026, 11, 1, 15, 0, tzinfo=dh)
+        t = int(datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp())
+        old = [[t - 3 * 86400, 238, 238.5, 237, 237.3, 67443]]
+        feed = {"close": 240.0, "ycp": 237.3, "high": 241, "low": 237.5, "volume": 90000}
+        self.assertEqual(pipeline._dse_session_bar(old, feed, sun), [t, 237.3, 241, 237.3, 240.0, 90000])
+        same = {"close": 237.3, "volume": 67443}
+        self.assertIsNone(pipeline._dse_session_bar(old, same, sun))  # holiday: nothing new
+        self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 10, 31, 15, 0, tzinfo=dh)))  # Saturday
+        self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 11, 1, 9, 0, tzinfo=dh)))  # before the open
+
+    def test_write_if_changed(self):
+        import tempfile, json
+        from pipstock import store
+        import pipstock
+        d = tempfile.mkdtemp()
+        orig = store.path
+        store.path = lambda *a: os.path.join(d, *a)
+        try:
+            self.assertIsNotNone(store.write_if_changed("dse/XYZ", {"a": 1}))
+            self.assertIsNone(store.write_if_changed("dse/XYZ", {"a": 1}))
+            self.assertIsNotNone(store.write_if_changed("dse/XYZ", {"a": 2}))
+            with open(os.path.join(d, "output", "dse", "XYZ.json")) as f:
+                self.assertEqual(json.load(f)["data"], {"a": 2})
+        finally:
+            store.path = orig
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

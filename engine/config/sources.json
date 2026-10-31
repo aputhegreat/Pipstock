@@ -112,6 +112,8 @@
       "index": "/index.php"
     },
     "min_interval_s": 4,
+    "refresh_per_run": 70,
+    "refresh_seconds": 540,
     "manual_csv": "data/manual/dse_dayend.csv",
     "note": "DSE moved to dse.com.bd (JSON API) in Oct 2026; www.dsebd.org pages answer 410 Gone and the old pages live on at old.dsebd.org. DSE asserts copyright on its data: fetch slowly, keep attribution, and prefer the manual CSV if DSE objects."
   },

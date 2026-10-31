@@ -6,6 +6,11 @@ on:
     - cron: "45 7 * * *"       # daily brief, 1:45 PM Dhaka
     - cron: "30 21 * * 1-5"    # US stocks after the New York close (3:30 AM Dhaka)
   workflow_dispatch:
+    inputs:
+      dse_refresh:
+        description: "DSE companies to refresh this run (default 70; use up to 150 to load all companies faster)"
+        required: false
+        default: "70"
 concurrency: pipstock-engine
 permissions:
   contents: read          # default for every job; the run job below asks for write only to publish output
@@ -15,7 +20,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: engine
@@ -38,6 +43,7 @@ jobs:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          PIPSTOCK_DSE_REFRESH: ${{ inputs.dse_refresh }}
         run: python run.py all
       - name: Source status
         if: always()

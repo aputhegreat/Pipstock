@@ -2,8 +2,10 @@
 A failing source never stops a job: it is logged in output/status.json and
 the site shows the last good value with its age."""
 
+import os
+import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import load_config, store
 from .http import FetchError
@@ -215,54 +217,129 @@ def job_track(candles=None):
 
 
 # ------------------------------------------------------------------ DSE
+CODE_RE = re.compile(r"[A-Z0-9&.\-]{1,20}")
+
+
+def _dse_doc(code):
+    return store.read(f"dse/{code}", {}) or {}
+
+
+def _dse_session_bar(old, feed, now_dhaka):
+    """Today's daily bar from the price feed, if DSE traded today (feed has no date of its own)."""
+    days = UNI["dse_settings"].get("trading_days", ["Sun", "Mon", "Tue", "Wed", "Thu"])
+    if now_dhaka.strftime("%a") not in days or now_dhaka.strftime("%H:%M") < UNI["dse_settings"]["session_dhaka"][0]:
+        return None
+    c, v = feed.get("close") or feed.get("ltp"), feed.get("volume") or 0
+    if not c or not v:
+        return None
+    t = int(datetime(now_dhaka.year, now_dhaka.month, now_dhaka.day, tzinfo=timezone.utc).timestamp())
+    last = old[-1] if old else None
+    if last and last[0] < t and abs(last[4] - c) < 1e-9 and last[5] == v:
+        return None  # unchanged since the last stored session: a holiday
+    o = feed.get("open") or feed.get("ycp") or c
+    return [t, o, max(feed.get("high") or c, o, c), min(feed.get("low") or c, o, c), c, v]
+
+
 def job_dse(news=None):
+    """Every company on DSE's main board. The price feed covers all of them each run; company pages and
+    price history are refreshed in batches (stalest first), so each company is at most about a day old."""
+    import time as _t
+    cfg = load_config("sources")["dse"]
+    t0 = _t.time()
     prices_, status = dse_src.dayend()
-    missing = [c for c in UNI["dse_coverage"] if c not in prices_]
-    if missing and len(prices_) > 50:  # the feed worked but these codes are not in it: renamed or delisted?
-        status["not_in_feed"] = {c: sorted(k for k in prices_ if k[:3] == c[:3])[:5] for c in missing}
-    companies = {}
-    for code in UNI["dse_coverage"]:
-        rec = dict(prices_.get(code, {}))
-        try:
-            rec.update(dse_src.company(code))
-        except (FetchError, FileNotFoundError):
-            pass
-        hist = [h for h in store.read_history("dse_dayend") if h.get("code") == code][-20:]
-        vols = [h["volume"] for h in hist if h.get("volume")]
-        vals = [h["value_mn"] for h in hist if h.get("value_mn")]
-        if rec.get("volume"):
-            vols.append(rec["volume"])
-        if rec.get("value_mn"):
-            vals.append(rec["value_mn"])
-        rec["avg_volume_20"] = sum(vols) / len(vols) if vols else None
-        rec["avg_value_mn_20"] = sum(vals) / len(vals) if vals else None
-        try:
-            rec["_candles"] = dse_src.history(code)
-        except (FetchError, FileNotFoundError, ValueError):
-            rec["_candles"] = []
+    now_dhaka = datetime.now(timezone(timedelta(hours=6)))
+    codes = sorted(c for c in prices_ if CODE_RE.fullmatch(c))
+    if len(codes) < 50:  # feed down: keep the companies we already know
+        codes = sorted(set(codes) | set((store.read("dse", {}) or {}).get("companies", {}).keys()) | set(UNI["dse_coverage"]))
+    docs = {c: _dse_doc(c) for c in codes}
+    now_s = int(_t.time())
+    # refresh order: never fetched, then no history, then oldest company page; history re-read every 2 weeks
+    def due(c):
+        d = docs[c]
+        if not d.get("profile_at"):
+            return (0, 0)
+        if not d.get("candles"):
+            return (1, d.get("profile_at", 0))
+        return (2, d.get("profile_at", 0))
+    queue = sorted(codes, key=due)
+    budget, limit_s = cfg.get("refresh_per_run", 70), cfg.get("refresh_seconds", 540)
+    try:  # a manual run may ask for a bigger batch (whole number, 1-150); ~8 s per company
+        b = int(os.environ.get("PIPSTOCK_DSE_REFRESH") or budget)
+        if 1 <= b <= 150:
+            budget, limit_s = b, max(limit_s, b * 9)
+    except ValueError:
+        pass
+    refreshed = 0
+    companies, summaries = {}, {}
+    for code in queue:
+        d = dict(docs[code])
+        feed = prices_.get(code, {})
+        stale = now_s - d.get("profile_at", 0) > 20 * 3600
+        if stale and refreshed < budget and _t.time() - t0 < limit_s:
+            refreshed += 1
+            try:
+                info = dse_src.company(code)
+                d["profile"], d["company"] = info.pop("profile", d.get("profile") or {}), info
+                d["profile_at"] = now_s
+            except (FetchError, FileNotFoundError, ValueError) as e:
+                d.setdefault("errors", {})["profile"] = str(e)[:120]
+            if not d.get("candles") or now_s - d.get("history_at", 0) > 14 * 86400:
+                try:
+                    h = dse_src.history(code)
+                    if h:
+                        d["candles"] = [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"]] for x in h][-400:]
+                        d["history_at"] = now_s
+                except (FetchError, FileNotFoundError, ValueError) as e:
+                    d.setdefault("errors", {})["history"] = str(e)[:120]
+        bar = _dse_session_bar(d.get("candles") or [], feed, now_dhaka)
+        if bar:
+            cs = [x for x in (d.get("candles") or []) if x[0] != bar[0]]
+            d["candles"] = (cs + [bar])[-400:]
+        rec = {**(d.get("company") or {}), **feed}
+        rec["avg_volume_20"] = (sum(x[5] for x in (d.get("candles") or [])[-20:]) / min(20, len(d["candles"]))) if d.get("candles") else None
         companies[code] = rec
-        if rec.get("close"):
-            store.append_history("dse_dayend", {"date": rec.get("date") or store.now_iso()[:10], "code": code, "close": rec["close"],
-                                                "volume": rec.get("volume"), "value_mn": rec.get("value_mn")})
+        docs[code] = d
+    status["refreshed"] = refreshed
+    status["companies"] = len(codes)
+    status["with_profile"] = sum(1 for c in codes if docs[c].get("profile"))
+    status["with_history"] = sum(1 for c in codes if docs[c].get("candles"))
     med = dse_company.sector_medians(companies)
     news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
-    out = {}
-    for code, rec in companies.items():
+    full = {}
+    for code in codes:
+        d, rec = docs[code], companies[code]
+        pr = d.get("profile") or {}
         a = dse_company.analyse(code, rec, med)
-        cn = [s for s in news if code in s.get("companies", [])]
-        nm = rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
-        pr = rec.get("profile") or {}
-        cd = rec.get("_candles") or []
-        out[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
-                     "mismatch": rec.get("mismatch"), "note": reports.company_note(code, nm, a, cn),
-                     "news": [s["link"] for s in cn[:5]], "profile": pr, "technicals": technicals.summary(cd),
-                     "candles": [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"]] for x in cd[-260:]],
-                     "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
-    for code, v in out.items():
-        v["peers"] = dse_company.peers(code, out)
-    store.write("dse", {"companies": out, "sector_pe_median": med, "sources_status": status}, ["DSE", "Manual entry"])
-    _ok("dse", companies=len(out), with_price=sum(1 for v in out.values() if v["price"]))
-    return out, companies
+        cn = [s for s in news if code in s.get("companies", []) or s.get("code") == code]
+        nm = (pr.get("basic") or {}).get("name") or rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
+        cd = [{"t": x[0], "o": x[1], "h": x[2], "l": x[3], "c": x[4], "v": x[5]} for x in d.get("candles") or []]
+        full[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
+                      "type": (pr.get("basic") or {}).get("type"), "mismatch": rec.get("mismatch"),
+                      "note": reports.company_note(code, nm, a, cn), "news": [s["link"] for s in cn[:5]], "profile": pr,
+                      "technicals": technicals.summary(cd), "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
+    for code, v in full.items():
+        v["peers"] = dse_company.peers(code, full)
+    summary = {}
+    for code, v in full.items():
+        d, pr = docs[code], v["profile"] or {}
+        st_, ra = pr.get("stats") or {}, pr.get("ratios") or {}
+        feed = prices_.get(code, {})
+        chg = round(100 * (feed["close"] - feed["ycp"]) / feed["ycp"], 2) if feed.get("close") and feed.get("ycp") else st_.get("change_pct")
+        summary[code] = {"name": v["name"], "sector": v["sector"], "category": v["category"], "type": v["type"], "price": v["price"],
+                         "change_pct": chg, "volume": feed.get("volume"), "value_mn": feed.get("value_mn"),
+                         "pe": ra.get("pe") or v["metrics"].get("pe"), "eps": ra.get("eps"), "nav": ra.get("nav"),
+                         "dividend_yield": ra.get("dividend_yield"), "market_cap": st_.get("market_cap"),
+                         "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
+                         "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr)}
+        detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
+                                    "profile", "technicals", "events", "peers", "mismatch")}
+        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"),
+                       "history_at": d.get("history_at"), "errors": d.get("errors")})
+        store.write_if_changed(f"dse/{code}", detail, ["DSE"])
+    store.write("dse", {"companies": summary, "sector_pe_median": med, "sources_status": status}, ["DSE", "Manual entry"])
+    _ok("dse", companies=len(summary), with_price=sum(1 for v in summary.values() if v["price"]), refreshed=refreshed,
+        with_profile=status["with_profile"], with_history=status["with_history"])
+    return summary, companies
 
 
 def job_portfolio_reviews(companies):
