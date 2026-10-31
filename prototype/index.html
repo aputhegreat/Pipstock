@@ -165,10 +165,10 @@ tbody tr.link{cursor:pointer} tbody tr.link:hover{background:var(--surface-2)}
 td b{font-weight:600}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field label{font-size:.76rem;color:var(--ink-2);font-weight:500}
-.field input,.field select,.field textarea,.sc-top select,#ar-inst,#ar-setup,#gl-q{min-height:38px;padding:7px 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);width:100%;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
+.field input,.field select,.field textarea,.sc-top select,#ar-inst,#ar-setup,#gl-q,.dse-filters input,.dse-filters select{min-height:38px;padding:7px 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);width:100%;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
 #ar-inst,#ar-setup,#gl-q{width:auto;min-height:34px}
 .field input[type=number],.field input[type=date]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.field input:focus,.field select:focus,.field textarea:focus,#gl-q:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field input:focus,.field select:focus,.field textarea:focus,#gl-q:focus,.dse-filters input:focus,.dse-filters select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .list{display:flex;flex-direction:column}
 .list>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -430,6 +430,8 @@ body.focus .top .menu-btn{display:none}
 @media (max-width:640px){.top .plan-seg{display:none}.rail-plan{display:flex;flex-direction:column;gap:6px;padding:4px 10px}.rail-plan .lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}.rail-plan .seg{align-self:flex-start}}
 .cf-nav{position:sticky;top:57px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:var(--bg)}
 .cf-nav .chip{flex:none;cursor:pointer}
+.dse-filters{margin-bottom:10px}
+@media (max-width:640px){.dse-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dse-kpi .card{padding:12px}.dse-kpi .num{font-size:1.15rem!important}}.dse-filters select{width:auto;flex:0 1 auto}
 .cf-kv{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .card h3{font-size:.92rem;margin:14px 0 6px}
 .cf-bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:4px 0 0;overflow-x:auto}
@@ -962,7 +964,40 @@ function instView(k){
    </div></div>`;
 }
 
-V.dse=()=>{const list=Object.entries(CO).filter(([c,o])=>!o.notDS30);
+let dseQ='',dseSec='',dseCat='',dseSort='value',dseShow=50;
+function dseLive(){const xs=Object.entries(CO),up=xs.filter(([,o])=>o.chg>0).length,dn=xs.filter(([,o])=>o.chg<0).length,val=xs.reduce((a,[,o])=>a+(o.turn||0),0);
+ const secs=[...new Set(xs.map(([,o])=>o.sector).filter(x=>x&&x!=='—'))].sort(),cats=[...new Set(xs.map(([,o])=>o.cat).filter(x=>x&&x!=='—'))].sort();
+ const top=(arr,k,dir)=>arr.filter(([,o])=>o[k]!=null).sort((a,b)=>(b[1][k]-a[1][k])*dir).slice(0,5).map(([c,o])=>`<div class="link" data-go="company-${esc(c.toLowerCase())}"><span><b>${esc(c)}</b></span><span class="num ${cls(o.chg)}">${pct(o.chg)}</span></div>`).join('');
+ return `<div class="pagehead"><div><div class="eyebrow"><span class="asof">${ASOF}</span></div><h1>${L('DSE market','ঢাকা স্টক এক্সচেঞ্জ')}</h1><p>${L(`All ${xs.length} companies on DSE's main board, with prices from DSE's own feed.`,`DSE-র মূল বোর্ডের সব ${xs.length}টি কোম্পানি, দাম DSE-র নিজস্ব ফিড থেকে।`)}</p></div>${dataBadge()}</div>
+  <div class="g g4 dse-kpi">
+   <div class="card"><span class="eyebrow">${L('Companies','কোম্পানি')}</span><span class="num" style="font-size:1.5rem">${xs.length}</span><span class="muted">${L(`${xs.filter(([,o])=>o.detail).length} with full details so far`,`এখন পর্যন্ত ${xs.filter(([,o])=>o.detail).length}টির পূর্ণ তথ্য`)}</span></div>
+   <div class="card"><span class="eyebrow">${L('Value traded','লেনদেনের মূল্য')}</span><span class="num" style="font-size:1.5rem">৳${f(val/10,0)} ${L('cr','কোটি')}</span><span class="muted">${L('last session','শেষ সেশন')}</span></div>
+   <div class="card"><span class="eyebrow">${L('Breadth','বাজারের প্রসার')}</span><span class="num" style="font-size:1.5rem"><span class="up">${up}</span> / <span class="down">${dn}</span></span><span class="muted">${L(`gainers / losers · ${xs.length-up-dn} unchanged`,`বেড়েছে / কমেছে · ${xs.length-up-dn}টি অপরিবর্তিত`)}</span></div>
+   <div class="card"><span class="eyebrow">${L('Sector median P/E','খাতের মিডিয়ান পি/ই')}</span><span class="num" style="font-size:1.5rem">${f(Object.values(LIVE.dse_sector_pe||{}).filter(x=>x).sort((a,b)=>a-b)[Math.floor(Object.values(LIVE.dse_sector_pe||{}).filter(x=>x).length/2)],1)}</span><span class="muted">${L('middle of all sectors','সব খাতের মাঝামাঝি')}</span></div>
+  </div>
+  <div class="g g-side">
+   <div class="card"><div class="card-h"><h2>${L('All companies','সব কোম্পানি')}</h2><a class="btn sm" href="#screener">${L('Screener','স্ক্রিনার')}</a></div>
+    <div class="row dse-filters" style="gap:8px;flex-wrap:wrap">
+     <input id="dse-q" type="search" placeholder="${L('Code or name','কোড বা নাম')}" value="${esc(dseQ)}" aria-label="${L('Search companies','কোম্পানি খুঁজুন')}" style="flex:1 1 160px">
+     <select id="dse-sec" aria-label="${L('Sector','খাত')}"><option value="">${L('All sectors','সব খাত')}</option>${secs.map(x=>`<option ${x===dseSec?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select>
+     <select id="dse-cat" aria-label="${L('Category','ক্যাটাগরি')}"><option value="">${L('All categories','সব ক্যাটাগরি')}</option>${cats.map(x=>`<option ${x===dseCat?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select>
+     <select id="dse-sort" aria-label="${L('Sort by','সাজান')}">${[['value',L('Value traded','লেনদেনের মূল্য')],['chg',L('Change','পরিবর্তন')],['mcap',L('Market cap','বাজার মূলধন')],['pe',L('P/E (low first)','পি/ই (কম আগে)')],['yld',L('Dividend yield','ডিভিডেন্ড ইল্ড')],['code',L('Code','কোড')]].map(([v,l])=>`<option value="${v}" ${v===dseSort?'selected':''}>${l}</option>`).join('')}</select>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>${L('Code','কোড')}</th><th>${L('Sector','খাত')}</th><th>${L('Cat.','ক্যাট.')}</th><th class="r">${L('Close ৳','ক্লোজ ৳')}</th><th class="r">${L('Change','পরিবর্তন')}</th><th class="r">P/E</th><th class="r">${L('Yield','ইল্ড')}</th><th class="r">${L('Value ৳ mn','মূল্য ৳ মি.')}</th></tr></thead><tbody id="dse-body"></tbody></table></div>
+    <div class="row between"><span class="note" id="dse-count"></span><button class="btn sm" data-dsemore id="dse-more">${L('Show more','আরও দেখুন')}</button></div></div>
+   <div class="g" style="align-content:start">
+    <div class="card"><h2>${L('Top gainers','সবচেয়ে বেশি বেড়েছে')}</h2><div class="list">${top(xs,'chg',1)}</div></div>
+    <div class="card"><h2>${L('Top losers','সবচেয়ে বেশি কমেছে')}</h2><div class="list">${top(xs,'chg',-1)}</div></div>
+    <div class="card"><h2>${L('Most traded','সবচেয়ে বেশি লেনদেন')}</h2><div class="list">${xs.filter(([,o])=>o.turn).sort((a,b)=>b[1].turn-a[1].turn).slice(0,5).map(([c,o])=>`<div class="link" data-go="company-${esc(c.toLowerCase())}"><span><b>${esc(c)}</b></span><span class="num">৳${f(o.turn,1)} mn</span></div>`).join('')}</div></div>
+    ${adSlot()}
+   </div></div>`}
+function runDseList(){const b=$('#dse-body');if(!b)return;const q=dseQ.trim().toLowerCase();
+ let xs=Object.entries(CO).filter(([c,o])=>(!q||c.toLowerCase().includes(q)||(o.name||'').toLowerCase().includes(q))&&(!dseSec||o.sector===dseSec)&&(!dseCat||o.cat===dseCat));
+ const key={value:'turn',chg:'chg',mcap:'mcap',pe:'pe',yld:'yld'}[dseSort];
+ xs.sort(dseSort==='code'?(a,b)=>a[0].localeCompare(b[0]):dseSort==='pe'?(a,b)=>((a[1].pe>0?a[1].pe:1e9)-(b[1].pe>0?b[1].pe:1e9)):(a,b)=>(b[1][key]??-1e18)-(a[1][key]??-1e18));
+ b.innerHTML=xs.slice(0,dseShow).map(([c,o])=>`<tr class="link" data-go="company-${esc(c.toLowerCase())}"><td><b>${esc(c)}</b><br><span class="note">${esc(o.name||'')}</span></td><td>${esc(o.sector||'—')}</td><td>${esc(o.cat||'—')}</td><td class="r num">${f(o.price,1)}</td><td class="r num ${cls(o.chg)}">${pct(o.chg)}</td><td class="r num">${f(o.pe,1)}</td><td class="r num">${o.yld==null?'—':f(o.yld,1)+'%'}</td><td class="r num">${f(o.turn,1)}</td></tr>`).join('')||`<tr><td colspan="8" class="muted">${L('No company matches.','কোনো কোম্পানি মেলেনি।')}</td></tr>`;
+ $('#dse-count').textContent=L(`Showing ${Math.min(dseShow,xs.length)} of ${xs.length}`,`${xs.length}টির মধ্যে ${Math.min(dseShow,xs.length)}টি দেখানো হচ্ছে`);$('#dse-more').hidden=dseShow>=xs.length}
+V.dse=()=>{if(LIVE&&LIVE.dse&&Object.keys(LIVE.dse).length>50)return dseLive();const list=Object.entries(CO).filter(([c,o])=>!o.notDS30);
   return `<div class="pagehead"><div><div class="eyebrow">Last session Thu 29 Oct 2026 · Next session Sun 1 Nov, 10:00 AM</div><h1>${L('DSE market','ঢাকা স্টক এক্সচেঞ্জ')}</h1><p>DSEX is weak and sideways with no new catalyst. Support near 5,380, resistance 5,440 then 5,525.</p></div><span class="sample">Sample data</span></div>
   <div class="g g4">
    <div class="card"><span class="eyebrow">DSEX</span><span class="num" style="font-size:1.5rem">5,417.44</span><span class="down num">−0.29% · 1 month −2.0%</span><span class="badge b-warn" style="align-self:start">Single-source</span></div>
@@ -991,7 +1026,17 @@ const cfTbl=(head,rows,cls2='')=>`<div class="tbl-wrap"><table class="${cls2}"><
 const cfNone=(en,bn)=>`<p class="note">${L(en,bn)}</p>`;
 function cfBars(pts,dec=2){const vs=pts.map(p=>p[1]).filter(v=>v!=null);if(vs.length<2)return '';const mx=Math.max(...vs.map(Math.abs))||1;
  return `<div class="cf-bars" role="img" aria-label="${esc(pts.map(p=>p[0]+': '+f(p[1],dec)).join(', '))}">${pts.map(([k,v])=>`<div class="cf-bar"><i class="${v<0?'neg':''}" style="height:${v==null?0:Math.max(3,Math.round(Math.abs(v)/mx*100))}%"></i><b>${f(v,dec)}</b><span>${esc(k)}</span></div>`).join('')}</div>`}
-function companyFull(c){const d=LIVE.dse[c],p=d.profile||{},st=p.stats||{},ra=p.ratios||{},b=p.basic||{},cap=p.capital||{},ct=p.contact||{},t=d.technicals,ev=d.events||{},m=d.metrics||{};
+const DSE_DETAIL={},DSE_LOADING={};
+function loadDse(c){if(DSE_DETAIL[c]||DSE_LOADING[c])return;DSE_LOADING[c]=1;
+ fetch('dse/'+encodeURIComponent(c)+'.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  if(!d||typeof d!=='object'||Array.isArray(d))throw 'bad';DSE_DETAIL[c]=d;
+  if(Array.isArray(d.candles)&&d.candles.length)LIVE.candles[c.toLowerCase()]={'1D':d.candles.filter(x=>Array.isArray(x)&&x.length===6&&x.every(n=>typeof n==='number'))};
+  if(route()==='company-'+c.toLowerCase())render(true)}).catch(()=>{DSE_DETAIL[c]={failed:1};if(route()==='company-'+c.toLowerCase())render(true)}).finally(()=>{delete DSE_LOADING[c]})}
+function companyLoading(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div>${dataBadge()}</div>
+ <div class="card"><p class="note">${L('Loading company details…','কোম্পানির বিস্তারিত তথ্য লোড হচ্ছে…')}</p></div>`}
+function companyNoDetail(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div><div class="row">${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button></div></div>
+ <div class="card"><h2>${L('Details not loaded yet','বিস্তারিত তথ্য এখনো আসেনি')}</h2><p class="note">${L('The engine refreshes about 70 companies every two hours, so every company is updated within a day. Today’s price above is already live.','ইঞ্জিন প্রতি দুই ঘণ্টায় প্রায় ৭০টি কোম্পানির তথ্য হালনাগাদ করে, তাই একদিনের মধ্যে সব কোম্পানি আপডেট হয়। ওপরের আজকের দাম লাইভ।')}</p>${cfKv([[L('P/E','পি/ই'),f(o.pe,1)],[L('Dividend yield','ডিভিডেন্ড ইল্ড'),o.yld==null?'—':f(o.yld,2)+'%'],[L('Value traded','লেনদেনের মূল্য'),o.turn==null?'—':'৳'+f(o.turn,1)+' mn'],[L('Category','ক্যাটাগরি'),esc(o.cat)]])}</div>`}
+function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=p.ratios||{},b=p.basic||{},cap=p.capital||{},ct=p.contact||{},t=d.technicals,ev=d.events||{},m=d.metrics||{};
  const price=d.price??st.price,face=st.face_value||10,pos=st.high_52w&&st.low_52w?Math.round(100*(price-st.low_52w)/((st.high_52w-st.low_52w)||1)):null;
  const nav=CF_SECTIONS.map(([id,en,bn])=>`<button class="chip" data-jump="${id}">${L(en,bn)}</button>`).join('');
  // 1 overview
@@ -1076,7 +1121,7 @@ function companyFull(c){const d=LIVE.dse[c],p=d.profile||{},st=p.stats||{},ra=p.
 }
 function companyView(code){
   const c=Object.keys(CO).find(x=>x.toLowerCase()===code);const o=CO[c];if(!o)return V.notfound();
-  if(LIVE&&LIVE.dse&&LIVE.dse[c])return companyFull(c);
+  if(LIVE&&LIVE.dse&&LIVE.dse[c]){if(!o.detail)return companyNoDetail(c);const dd=DSE_DETAIL[c];if(!dd){loadDse(c);return companyLoading(c)}return dd.failed?companyNoDetail(c):companyFull(c)}
   const pos=(o.price-o.lo)/(o.hi-o.lo)*100;
   const full=`<div class="g g2">
      <div class="card"><h2>Shareholding (monthly)</h2>${[['Sponsor / director',o.spon],['Institutional',Math.round((100-o.spon)*.55)],['Foreign',Math.round((100-o.spon)*.15)],['Public',100-o.spon-Math.round((100-o.spon)*.55)-Math.round((100-o.spon)*.15)]].map(([k,v])=>`<div class="row between"><span>${k}</span><span class="num">${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div>`).join('')}</div>
@@ -1838,6 +1883,7 @@ function render(keepScroll){
   document.querySelectorAll('.sc-host').forEach(h=>SCH.push(superChart(h)));
   if(!keepScroll)window.scrollTo(0,0);
   if(r==='screener'&&isPro())runScreener();
+  if(r==='dse')runDseList();
   if(r==='archive')runArchive();
   if(r==='calendar')calRender();
   if(r==='calculator')runCalc();
@@ -1894,6 +1940,7 @@ document.addEventListener('click',e=>{
   if(d.report!==undefined){modal(`<h2>Report a fee change</h2><div class="field"><label for="rep-b">Broker</label><input id="rep-b" placeholder="e.g. UCB Stock Brokerage"></div><div class="field"><label for="rep-f">New fee and where you saw it</label><textarea id="rep-f" rows="3"></textarea></div><div class="row"><button class="btn pri" data-sent>Send report</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.sent!==undefined){closeModal();toast('Thanks. We check reports within 3 days.');return}
   if(d.platform&&PLATFORMS.includes(d.platform)){S.broker.platform=d.platform;save();render(true);toast(`Platform set to ${d.platform}`);return}
+  if(d.dsemore!==undefined){dseShow+=50;runDseList();return}
   if(d.jump){const el=document.getElementById(d.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.addp){location.hash='portfolio';setTimeout(()=>{const c=$('#pf-code');if(c){c.value=d.addp;$('#pf-qty').focus()}},50);return}
   if(d.rm!==undefined){const h=S.portfolio.splice(+d.rm,1)[0];save();render(true);toast(`${h.code} removed`);return}
@@ -1919,6 +1966,7 @@ document.addEventListener('click',e=>{
   if(t.closest('.sresults')&&t.tagName==='A'){$('#sres').hidden=true;$('#q').value=''}
 });
 document.addEventListener('change',e=>{
+  if(['dse-sec','dse-cat','dse-sort'].includes(e.target.id)){const t=e.target;if(t.id==='dse-sec')dseSec=t.value;else if(t.id==='dse-cat')dseCat=t.value;else dseSort=t.value;dseShow=50;runDseList();return}
   const t=e.target;
   if(t.name&&t.name.startsWith('br-')){S.broker[t.name.slice(3)]=t.value;save();render(true);toast('Broker saved — fees and lot sizes updated');return}
   if(t.id==='br-custom'){const b=BROKERS.dse.find(x=>x.id==='other-dse');b.fee=Math.min(5,Math.max(0,+t.value||0));S.broker.dse='other-dse';save();render(true);toast(`Using ${b.fee}% commission`);return}
@@ -1939,6 +1987,7 @@ document.addEventListener('change',e=>{
   if(t.closest('.card')&&t.id&&t.id.startsWith('sc-'))runScreener();
 });
 document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='dse-q'){dseQ=t.value;dseShow=50;runDseList();return}
   if(t.closest('#calcForm'))runCalc();
   if(t.closest('#fxCalc'))runFx();
   if(t.closest('#dseCalc'))runDse2();
@@ -1967,6 +2016,7 @@ function search(q){const r=$('#sres');q=q.trim().toLowerCase();if(!q){r.hidden=t
   r.innerHTML=items.map(i=>`<a href="#${i[2]}"><b>${i[0]}</b><span class="note">${i[1]}</span></a>`).join('')||'<div class="note" style="padding:10px">No match</div>';r.hidden=false}
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sres').hidden=true},true);
 window.addEventListener('hashchange',()=>{if(S._preset&&route()==='calculator'){const p=S._preset;S._preset=null;setTimeout(()=>applyPreset(p),0)}});
+applyLive();
 /* Values read back from browser storage are untrusted: keep only known symbols and real numbers. */
 S.portfolio=(Array.isArray(S.portfolio)?S.portfolio:[]).filter(h=>h&&CO[h.code]&&+h.qty>0&&+h.cost>0).map(h=>({code:h.code,qty:+h.qty,cost:+h.cost}));
 S.watch=(Array.isArray(S.watch)?S.watch:[]).filter(w=>typeof w==='string'&&wlItem(w));
@@ -2008,11 +2058,11 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
  if(Array.isArray(LIVE.news)&&LIVE.news.length)NEWS_DATA=LIVE.news.filter(x=>x&&x.card&&x.card.en&&Array.isArray(x.tabs));
  if(Array.isArray(LIVE.cal)&&LIVE.cal.length){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].m==='eco'&&CAL[i].k!=='mkt')CAL.splice(i,1);CAL.push(...LIVE.cal)}
  if(Array.isArray(LIVE.signals))SIGNALS=LIVE.signals.filter(x=>INSTR[x.inst]);
- Object.entries(LIVE.dse||{}).forEach(([k,d])=>{if(!/^[A-Z0-9&.-]{1,20}$/.test(k)||!(d.price>0))return;const p=d.profile||{},st=p.stats||{},ra=p.ratios||{},sh=(p.shareholding||[]).slice(-1)[0]||{};
-  CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',price:d.price,chg:st.change_pct??0,pe:ra.pe,pnav:ra.nav?d.price/ra.nav:null,yld:ra.dividend_yield,
-   turn:st.value_mn,ff:st.free_float_pct!=null?Math.round(st.free_float_pct):null,spon:sh.sponsor??null,lo:st.low_52w??d.price,hi:st.high_52w??d.price,live:true,real:false})});
+ if(LIVE.dse&&Object.keys(LIVE.dse).length>50)Object.keys(CO).forEach(k=>{if(!LIVE.dse[k])delete CO[k]});  // the full list replaces the samples
+ Object.entries(LIVE.dse||{}).forEach(([k,d])=>{if(!/^[A-Z0-9&.-]{1,20}$/.test(k)||!(d.price>0))return;
+  CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',type:d.type,price:d.price,chg:d.change_pct??0,pe:d.pe,pnav:d.nav?d.price/d.nav:null,yld:d.dividend_yield,
+   turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail})});
 }
-applyLive();
 applyTheme();
 render();
 bnObserver.observe(document.body,{childList:true,subtree:true});

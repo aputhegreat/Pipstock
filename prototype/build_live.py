@@ -201,14 +201,20 @@ def build(folder):
             return v
         return num(v)
 
+    live["_dse_detail"] = {}
+    summary_keys = ("name", "sector", "category", "type", "price", "change_pct", "volume", "value_mn", "pe", "eps", "nav",
+                    "dividend_yield", "market_cap", "free_float_pct", "score", "has_detail")
     for code, c in ((dse or {}).get("companies") or {}).items():
         if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code) or not num(c.get("price")):
             continue
-        live["dse"][code] = clean_tree({k: c.get(k) for k in ("name", "sector", "category", "price", "score", "flags", "metrics", "note",
-                                                                 "profile", "technicals", "events", "peers")})
-        cd = bars([{"t": r[0], "o": r[1], "h": r[2], "l": r[3], "c": r[4], "v": r[5]} for r in c.get("candles") or [] if isinstance(r, list) and len(r) == 6], 260)
-        if cd:
-            live["candles"][code.lower()] = {"1D": cd}
+        live["dse"][code] = clean_tree({k: c.get(k) for k in summary_keys})
+        det, _ = load(os.path.join(folder, "dse"), code) if c.get("has_detail") else (None, None)
+        if det:
+            d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
+                                                    "profile", "technicals", "events", "peers")})
+            d["candles"] = bars([{"t": r[0], "o": r[1], "h": r[2], "l": r[3], "c": r[4], "v": r[5]}
+                                 for r in det.get("candles") or [] if isinstance(r, list) and len(r) == 6], 260)
+            live["_dse_detail"][code] = d
     live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in ((dse or {}).get("sector_pe_median") or {}).items()}
     for k, v in (status or {}).items():
         if isinstance(v, dict):
@@ -220,6 +226,7 @@ def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "engine", "output")
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "live", "index.html")
     live = build(folder)
+    details = live.pop("_dse_detail")
     # Safe inside <script>: no "</script>", "<!--" or line separators can appear.
     blob = json.dumps(live, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     blob = blob.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -231,8 +238,17 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
+    # one file per DSE company, loaded when its page opens
+    ddir = os.path.join(os.path.dirname(os.path.abspath(out)), "dse")
+    os.makedirs(ddir, exist_ok=True)
+    for old in os.listdir(ddir):
+        if old.endswith(".json") and old[:-5] not in details:
+            os.remove(os.path.join(ddir, old))
+    for code, d in details.items():
+        with open(os.path.join(ddir, code + ".json"), "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     print(f"{out}: data as of {live['asof']}; {len(live['inst'])} instruments, {len(live['news'])} stories, "
-          f"{len(live['cal'])} calendar events, {len(live['us'])} US stocks, {len(live['signals'])} open signals, {len(live['dse'])} DSE companies, {len(blob) // 1024} KB")
+          f"{len(live['cal'])} calendar events, {len(live['us'])} US stocks, {len(live['signals'])} open signals, {len(live['dse'])} DSE companies ({len(details)} with detail files), page {len(blob) // 1024} KB")
 
 
 if __name__ == "__main__":

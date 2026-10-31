@@ -7,7 +7,7 @@ const lwd=path.dirname(require.resolve('lightweight-charts'));const lw=[path.joi
 const routes=['home','brief','news','markets','crypto','inst-xauusd','inst-btcusd','inst-eurusd','dse','us','us-aapl','signals','archive','calendar','portfolio','calculators','calculator','profile'];
 (async()=>{const b=await chromium.launch();
  for(const w of [1440,390]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://proto.local'))return r.fulfill({body:html,contentType:'text/html; charset=utf-8'});
+  await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://proto.local')){const pth=decodeURIComponent(new URL(u).pathname);if(pth.startsWith('/dse/')){const fp=path.join(path.dirname(process.env.LIVE_HTML||path.join(__dirname,'..','live','index.html')),pth);return fs.existsSync(fp)?r.fulfill({body:fs.readFileSync(fp),contentType:'application/json'}):r.fulfill({status:404,body:''})}return r.fulfill({body:html,contentType:'text/html; charset=utf-8'})}
    if(u.includes('lightweight-charts'))return r.fulfill({body:fs.readFileSync(lw),contentType:'application/javascript'});return r.abort()});
   await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.setItem('ps_plan','"premium"')});await p.reload();await p.waitForTimeout(500);
   const over=[];for(const r of routes){await p.evaluate(r=>location.hash=r,r);await p.waitForTimeout(250);
