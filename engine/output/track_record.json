@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:26:03+00:00",
+ "generated_at": "2026-10-31T08:28:04+00:00",
  "sources": [
   "Pipstock signal log"
  ],
@@ -74,7 +74,7 @@
     "events": [],
     "closed": false,
     "r": null,
-    "last_t": 1793408400
+    "last_t": 1793433600
    },
    {
     "id": "PS-1030-GBP",
@@ -98,7 +98,7 @@
     "valid_until": 1793440394,
     "created": 1793397194,
     "published_at": 1793397194,
-    "state": "TRIGGERED",
+    "state": "STOPPED",
     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
     "invalidation": "1H close below 1.3371",
     "why": [
@@ -141,17 +141,22 @@
     ],
     "fill": 1.33905,
     "hit": 0,
-    "realised": 0.0,
+    "realised": -1.0,
     "events": [
      {
       "t": 1793397600,
       "state": "TRIGGERED",
       "price": 1.33905
+     },
+     {
+      "t": 1793412000,
+      "state": "STOPPED",
+      "price": 1.3371043027185607
      }
     ],
-    "closed": false,
-    "r": 0.0,
-    "last_t": 1793408400
+    "closed": true,
+    "r": -1.0,
+    "last_t": 1793412000
    },
    {
     "id": "PS-1030-BTC",
@@ -175,7 +180,7 @@
     "valid_until": 1793430391,
     "created": 1793387191,
     "published_at": 1793387191,
-    "state": "PENDING",
+    "state": "EXPIRED",
     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
     "invalidation": "1H close above 78856",
     "why": [
@@ -218,10 +223,15 @@
     ],
     "hit": 0,
     "realised": 0.0,
-    "events": [],
-    "closed": false,
+    "events": [
+     {
+      "t": 1793433600,
+      "state": "EXPIRED"
+     }
+    ],
+    "closed": true,
     "r": null,
-    "last_t": 1793408400
+    "last_t": 1793433600
    },
    {
     "id": "PS-1030-ETH",
@@ -245,7 +255,7 @@
     "valid_until": 1793429171,
     "created": 1793385971,
     "published_at": 1793385971,
-    "state": "PENDING",
+    "state": "EXPIRED",
     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
     "invalidation": "1H close above 2285.31",
     "why": [
@@ -288,29 +298,34 @@
     ],
     "hit": 0,
     "realised": 0.0,
-    "events": [],
-    "closed": false,
+    "events": [
+     {
+      "t": 1793430000,
+      "state": "EXPIRED"
+     }
+    ],
+    "closed": true,
     "r": null,
-    "last_t": 1793408400
+    "last_t": 1793430000
    }
   ],
   "stats": {
    "published": 4,
-   "closed": 0,
-   "win_rate": 0,
+   "closed": 1,
+   "win_rate": 0.0,
    "avg_win_r": 0,
-   "avg_loss_r": 0,
-   "expectancy_r": 0,
-   "profit_factor": null,
-   "max_drawdown_r": 0.0,
-   "longest_losing_streak": 0,
-   "total_r": 0.0,
+   "avg_loss_r": 1.0,
+   "expectancy_r": -1.0,
+   "profit_factor": 0.0,
+   "max_drawdown_r": 1.0,
+   "longest_losing_streak": 1,
+   "total_r": -1.0,
    "enough_for_claims": false,
    "fill_rate": 0.25
   },
   "text": {
-   "en": "No closed signals yet.",
-   "bn": "এখনো কোনো সিগন্যাল শেষ হয়নি।"
+   "en": "1 closed signals: win rate 0%, expectancy -1.00R per trade, maximum drawdown 1.0R. Too few signals to judge the method yet.",
+   "bn": "1টি সিগন্যাল শেষ হয়েছে: জয়ের হার 0%, প্রতি ট্রেডে গড় -1.00R, সর্বোচ্চ ড্রডাউন 1.0R। পদ্ধতি বিচার করার মতো যথেষ্ট সিগন্যাল এখনো হয়নি।"
   }
  }
 }

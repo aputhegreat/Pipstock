@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:26:20+00:00",
+ "generated_at": "2026-10-31T08:28:20+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -280,16 +280,10 @@
     "source": null,
     "mismatch": null,
     "note": {
-     "en": [
-      "Latest: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)."
-     ],
-     "bn": [
-      "সর্বশেষ: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)।"
-     ]
+     "en": [],
+     "bn": []
     },
-    "news": [
-     "https://www.tbsnews.net/economy/stocks/beximco-pharma-posts-record-tk916-crore-profit-fy26-1586456"
-    ]
+    "news": []
    },
    "OLYMPIC": {
     "code": "OLYMPIC",
@@ -376,16 +370,10 @@
     "source": null,
     "mismatch": null,
     "note": {
-     "en": [
-      "Latest: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)."
-     ],
-     "bn": [
-      "সর্বশেষ: Beximco Pharma posts record Tk916 crore profit in FY26 (The Business Standard)।"
-     ]
+     "en": [],
+     "bn": []
     },
-    "news": [
-     "https://www.tbsnews.net/economy/stocks/beximco-pharma-posts-record-tk916-crore-profit-fy26-1586456"
-    ]
+    "news": []
    },
    "UPGDCL": {
     "code": "UPGDCL",

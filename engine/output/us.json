@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:27:36+00:00",
+ "generated_at": "2026-10-31T08:31:02+00:00",
  "sources": [
   "Alpha Vantage",
   "SEC EDGAR",
@@ -24,8 +24,8 @@
      "adx": 19.6,
      "bb_width_rank": 10,
      "squeeze": true,
-     "ema_fast": 342.1072894083762,
-     "ema_slow": 334.1516991290065,
+     "ema_fast": 342.24443226551904,
+     "ema_slow": 334.2081697172418,
      "reasons": [
       "price above the 20 and 50 averages",
       "higher highs and higher lows",
@@ -34,15 +34,15 @@
      ]
     },
     "momentum": {
-     "rsi": 53.6,
-     "state": "neutral",
+     "rsi": 55.3,
+     "state": "positive",
      "macd_turn": null,
-     "stoch_k": 51,
+     "stoch_k": 59,
      "divergence": null
     },
-    "vs_200d": 15.7,
-    "range_pos": 94,
-    "chg_1d": -1.64,
+    "vs_200d": 16.2,
+    "range_pos": 96,
+    "chg_1d": -1.23,
     "score": 81,
     "parts": {
      "valuation": 0.24,
@@ -67,15 +67,15 @@
     },
     "note": {
      "en": [
-      "Apple (AAPL) fell 1.64% to $344.63, 94% of the way up its 52-week range.",
-      "The share is edging higher and is 15.7% above its 200-day average.",
+      "Apple (AAPL) fell 1.23% to $344.63, 96% of the way up its 52-week range.",
+      "The share is edging higher and is 16.2% above its 200-day average.",
       "Fundamentals: a P/E of 46.2, earnings per share up 23% in the last fiscal year and a 42% net margin.",
       "The dividend yields 0.30%, 14% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 81/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Apple (AAPL) $344.63; দিনের পরিবর্তন −1.64%, ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
-      "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 15.7% ওপরে।",
+      "Apple (AAPL) $344.63; দিনের পরিবর্তন −1.23%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
+      "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 16.2% ওপরে।",
       "P/E 46.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 23% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.30%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 81/100।"
@@ -2153,15 +2153,15 @@
       "h": 351.42999,
       "l": 347.29999,
       "c": 348.91,
-      "v": 42382900.0
+      "v": 42582100.0
      },
      {
       "t": 1793318400,
-      "o": 346.715,
+      "o": 346.72,
       "h": 349.19,
-      "l": 334.35,
-      "c": 343.19,
-      "v": 1556843.0
+      "l": 334.35001,
+      "c": 344.63,
+      "v": 67797500.0
      }
     ]
    },
@@ -2181,23 +2181,23 @@
      "adx": 22.6,
      "bb_width_rank": 1,
      "squeeze": true,
-     "ema_fast": 526.3049287062457,
-     "ema_slow": 509.35271005171063,
+     "ema_fast": 526.4173068014838,
+     "ema_slow": 509.39898338504395,
      "reasons": [
       "Bollinger Bands are unusually narrow, so a breakout may be near",
       "ADX 23 is high, but the direction keeps changing"
      ]
     },
     "momentum": {
-     "rsi": 48.2,
+     "rsi": 49.0,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 17,
+     "stoch_k": 21,
      "divergence": null
     },
-    "vs_200d": 18.9,
-    "range_pos": 88,
-    "chg_1d": -1.78,
+    "vs_200d": 19.2,
+    "range_pos": 89,
+    "chg_1d": -1.55,
     "score": 92,
     "parts": {
      "valuation": 0.67,
@@ -2222,16 +2222,16 @@
     },
     "note": {
      "en": [
-      "Microsoft (MSFT) fell 1.78% to $521.91, 88% of the way up its 52-week range.",
-      "The share is moving sideways and is 18.9% above its 200-day average.",
+      "Microsoft (MSFT) fell 1.55% to $521.91, 89% of the way up its 52-week range.",
+      "The share is moving sideways and is 19.2% above its 200-day average.",
       "Fundamentals: a P/E of 29.1, earnings per share up 32% in the last fiscal year and a 214% net margin.",
       "The dividend yields 0.70%, 20% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "In the news: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch).",
       "Quality score 92/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Microsoft (MSFT) $521.91; দিনের পরিবর্তন −1.78%, ৫২ সপ্তাহের রেঞ্জের 88% উচ্চতায়।",
-      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 18.9% ওপরে।",
+      "Microsoft (MSFT) $521.91; দিনের পরিবর্তন −1.55%, ৫২ সপ্তাহের রেঞ্জের 89% উচ্চতায়।",
+      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 19.2% ওপরে।",
       "P/E 29.1; শেষ অর্থবছরে শেয়ারপ্রতি আয় 32% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.70%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "খবরে: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch)।",
@@ -4312,15 +4312,15 @@
       "h": 541.28998,
       "l": 519.56,
       "c": 530.14001,
-      "v": 39213000.0
+      "v": 39333200.0
      },
      {
       "t": 1793318400,
-      "o": 526.0,
+      "o": 525.27002,
       "h": 526.0,
-      "l": 514.41,
-      "c": 520.73,
-      "v": 668152.0
+      "l": 514.34998,
+      "c": 521.90997,
+      "v": 35618300.0
      }
     ]
    },
@@ -4340,8 +4340,8 @@
      "adx": 19.8,
      "bb_width_rank": 82,
      "squeeze": false,
-     "ema_fast": 218.06066657193108,
-     "ema_slow": 219.46940798685205,
+     "ema_fast": 218.17876181002632,
+     "ema_slow": 219.51803543783245,
      "reasons": [
       "price below the 20 and 50 averages",
       "lower highs and lower lows",
@@ -4349,21 +4349,21 @@
      ]
     },
     "momentum": {
-     "rsi": 34.3,
+     "rsi": 35.1,
      "state": "negative",
      "macd_turn": null,
-     "stoch_k": 9,
+     "stoch_k": 13,
      "divergence": null
     },
-    "vs_200d": -0.5,
-    "range_pos": 52,
-    "chg_1d": -4.8,
+    "vs_200d": 0.1,
+    "range_pos": 53,
+    "chg_1d": -4.22,
     "score": 71,
     "parts": {
      "valuation": 0.35,
      "growth": 1,
      "profitability": 1,
-     "trend": 0.48
+     "trend": 0.5
     },
     "flags": [],
     "name": "NVIDIA",
@@ -4382,15 +4382,15 @@
     },
     "note": {
      "en": [
-      "NVIDIA (NVDA) fell 4.80% to $204.64, 52% of the way up its 52-week range.",
-      "The share is drifting lower and is 0.5% below its 200-day average.",
+      "NVIDIA (NVDA) fell 4.22% to $204.64, 53% of the way up its 52-week range.",
+      "The share is drifting lower and is 0.1% above its 200-day average.",
       "On the numbers, a P/E of 41.8, earnings per share up 67% in the last fiscal year and a 56% net margin.",
       "It pays only a token dividend (0.02% yield); returns depend on the share price.",
       "Quality score 71/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "NVIDIA (NVDA) $204.64; দিনের পরিবর্তন −4.80%, ৫২ সপ্তাহের রেঞ্জের 52% উচ্চতায়।",
-      "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 0.5% নিচে।",
+      "NVIDIA (NVDA) $204.64; দিনের পরিবর্তন −4.22%, ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
+      "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 0.1% ওপরে।",
       "P/E 41.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 67% বেড়েছে।",
       "নামমাত্র ডিভিডেন্ড দেয় (0.02%); রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 71/100।"
@@ -6468,15 +6468,15 @@
       "h": 215.33,
       "l": 212.080002,
       "c": 213.66,
-      "v": 76216000.0
+      "v": 77568100.0
      },
      {
       "t": 1793318400,
-      "o": 208.93,
-      "h": 209.06,
+      "o": 208.94,
+      "h": 209.059998,
       "l": 200.92,
-      "c": 203.4,
-      "v": 3871965.0
+      "c": 204.64,
+      "v": 168039400.0
      }
     ]
    },
@@ -6494,31 +6494,31 @@
      "label": "weak downtrend",
      "score": -1.5,
      "adx": 15.3,
-     "bb_width_rank": 55,
+     "bb_width_rank": 52,
      "squeeze": false,
-     "ema_fast": 252.0295973918645,
-     "ema_slow": 253.4472966554195,
+     "ema_fast": 252.16007453472167,
+     "ema_slow": 253.50102253777246,
      "reasons": [
       "price below the 20 and 50 averages",
       "ADX 15 shows no strong trend"
      ]
     },
     "momentum": {
-     "rsi": 37.4,
+     "rsi": 38.3,
      "state": "negative",
      "macd_turn": null,
-     "stoch_k": 27,
+     "stoch_k": 31,
      "divergence": null
     },
-    "vs_200d": -1.8,
-    "range_pos": 47,
-    "chg_1d": -1.97,
+    "vs_200d": -1.3,
+    "range_pos": 49,
+    "chg_1d": -1.41,
     "score": 59,
     "parts": {
      "valuation": 0.56,
      "growth": 1,
      "profitability": 0.36,
-     "trend": 0.44
+     "trend": 0.46
     },
     "flags": [],
     "name": "Amazon",
@@ -6537,15 +6537,15 @@
     },
     "note": {
      "en": [
-      "Amazon (AMZN) fell 1.97% to $240.35, 47% of the way up its 52-week range.",
-      "The share is drifting lower and is 1.8% below its 200-day average.",
+      "Amazon (AMZN) fell 1.41% to $240.35, 49% of the way up its 52-week range.",
+      "The share is drifting lower and is 1.3% below its 200-day average.",
       "On the numbers, a P/E of 33.5, earnings per share up 30% in the last fiscal year and a 11% net margin.",
       "It pays no regular dividend, so returns depend on the share price.",
       "Quality score 59/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Amazon (AMZN) $240.35; দিনের পরিবর্তন −1.97%, ৫২ সপ্তাহের রেঞ্জের 47% উচ্চতায়।",
-      "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 1.8% নিচে।",
+      "Amazon (AMZN) $240.35; দিনের পরিবর্তন −1.41%, ৫২ সপ্তাহের রেঞ্জের 49% উচ্চতায়।",
+      "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 1.3% নিচে।",
       "P/E 33.5; শেষ অর্থবছরে শেয়ারপ্রতি আয় 30% বেড়েছে।",
       "নিয়মিত ডিভিডেন্ড দেয় না; রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 59/100।"
@@ -8623,15 +8623,15 @@
       "h": 249.14,
       "l": 241.24001,
       "c": 243.78999,
-      "v": 83559600.0
+      "v": 85234400.0
      },
      {
       "t": 1793318400,
-      "o": 232.54,
+      "o": 232.53999,
       "h": 241.55,
-      "l": 229.37,
-      "c": 238.98,
-      "v": 3830383.0
+      "l": 229.36,
+      "c": 240.35001,
+      "v": 104775800.0
      }
     ]
    },
@@ -8651,23 +8651,23 @@
      "adx": 26.1,
      "bb_width_rank": 96,
      "squeeze": false,
-     "ema_fast": 325.5995138420169,
-     "ema_slow": 336.6183264251131,
+     "ema_fast": 325.77951384201685,
+     "ema_slow": 336.69244407217195,
      "reasons": [
       "price below the 20 and 50 averages",
       "ADX 26 shows a trend"
      ]
     },
     "momentum": {
-     "rsi": 21.0,
+     "rsi": 21.4,
      "state": "oversold",
      "macd_turn": null,
-     "stoch_k": 1,
+     "stoch_k": 4,
      "divergence": null
     },
-    "vs_200d": -18.4,
-    "range_pos": 3,
-    "chg_1d": -2.07,
+    "vs_200d": -17.9,
+    "range_pos": 5,
+    "chg_1d": -1.4,
     "score": 69,
     "parts": {
      "valuation": 0.75,
@@ -8692,15 +8692,15 @@
     },
     "note": {
      "en": [
-      "Alphabet (GOOGL) fell 2.07% to $279.84, 3% of the way up its 52-week range.",
-      "The share is in a downtrend and is 18.4% below its 200-day average.",
+      "Alphabet (GOOGL) fell 1.40% to $279.84, 5% of the way up its 52-week range.",
+      "The share is in a downtrend and is 17.9% below its 200-day average.",
       "On the numbers, a P/E of 25.9, earnings per share up 34% in the last fiscal year and a 33% net margin.",
       "The dividend yields 0.30%, 8% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 69/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Alphabet (GOOGL) $279.84; দিনের পরিবর্তন −2.07%, ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
-      "শেয়ারটি নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 18.4% নিচে।",
+      "Alphabet (GOOGL) $279.84; দিনের পরিবর্তন −1.40%, ৫২ সপ্তাহের রেঞ্জের 5% উচ্চতায়।",
+      "শেয়ারটি নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 17.9% নিচে।",
       "P/E 25.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 34% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.30%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 69/100।"
@@ -10778,15 +10778,15 @@
       "h": 288.32999,
       "l": 280.35999,
       "c": 283.82001,
-      "v": 138898500.0
+      "v": 139738300.0
      },
      {
       "t": 1793318400,
-      "o": 281.06,
-      "h": 283.125,
-      "l": 276.93,
-      "c": 277.95,
-      "v": 1641596.0
+      "o": 281.12,
+      "h": 283.14001,
+      "l": 276.92001,
+      "c": 279.84,
+      "v": 65520500.0
      }
     ]
    },
@@ -10804,30 +10804,30 @@
      "label": "range",
      "score": -0.5,
      "adx": 27.5,
-     "bb_width_rank": 89,
+     "bb_width_rank": 88,
      "squeeze": false,
-     "ema_fast": 669.4232084939964,
-     "ema_slow": 667.9418393123942,
+     "ema_fast": 669.5498742082822,
+     "ema_slow": 667.9939957829826,
      "reasons": [
       "ADX 28 is high, but the direction keeps changing"
      ]
     },
     "momentum": {
-     "rsi": 33.0,
+     "rsi": 33.2,
      "state": "negative",
      "macd_turn": null,
-     "stoch_k": 3,
+     "stoch_k": 4,
      "divergence": "bullish divergence: price made a new low but RSI did not"
     },
-    "vs_200d": -2.9,
+    "vs_200d": -2.7,
     "range_pos": 35,
-    "chg_1d": -1.74,
+    "chg_1d": -1.53,
     "score": 65,
     "parts": {
      "valuation": 0.74,
      "growth": 0.46,
      "profitability": 1,
-     "trend": 0.4
+     "trend": 0.41
     },
     "flags": [],
     "name": "Meta Platforms",
@@ -10846,15 +10846,15 @@
     },
     "note": {
      "en": [
-      "Meta Platforms (META) fell 1.74% to $614.99, 35% of the way up its 52-week range.",
-      "The share is moving sideways and is 2.9% below its 200-day average.",
+      "Meta Platforms (META) fell 1.53% to $614.99, 35% of the way up its 52-week range.",
+      "The share is moving sideways and is 2.7% below its 200-day average.",
       "It trades on a P/E of 26.2, earnings per share down 2% in the last fiscal year and a 149% net margin.",
       "The dividend yields 0.34%, 9% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 65/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Meta Platforms (META) $614.99; দিনের পরিবর্তন −1.74%, ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
-      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 2.9% নিচে।",
+      "Meta Platforms (META) $614.99; দিনের পরিবর্তন −1.53%, ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
+      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 2.7% নিচে।",
       "P/E 26.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 2% কমেছে।",
       "ডিভিডেন্ড ইল্ড 0.34%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 65/100।"
@@ -12932,15 +12932,15 @@
       "h": 634.67999,
       "l": 616.79999,
       "c": 624.52002,
-      "v": 31162500.0
+      "v": 31276200.0
      },
      {
       "t": 1793318400,
-      "o": 614.505,
-      "h": 626.34,
+      "o": 614.51001,
+      "h": 626.37,
       "l": 610.13,
-      "c": 613.66,
-      "v": 757023.0
+      "c": 614.98999,
+      "v": 25295900.0
      }
     ]
    },
@@ -12958,10 +12958,10 @@
      "label": "weak uptrend",
      "score": 2.5,
      "adx": 15.3,
-     "bb_width_rank": 46,
+     "bb_width_rank": 48,
      "squeeze": false,
-     "ema_fast": 382.85619780134135,
-     "ema_slow": 373.30463225852685,
+     "ema_fast": 382.9195311346747,
+     "ema_slow": 373.33071068989943,
      "reasons": [
       "price above the 20 and 50 averages",
       "higher highs and higher lows",
@@ -12969,21 +12969,21 @@
      ]
     },
     "momentum": {
-     "rsi": 60.5,
+     "rsi": 60.9,
      "state": "positive",
      "macd_turn": null,
-     "stoch_k": 81,
+     "stoch_k": 82,
      "divergence": null
     },
-    "vs_200d": 3.6,
+    "vs_200d": 3.8,
     "range_pos": 53,
-    "chg_1d": -1.03,
+    "chg_1d": -0.87,
     "score": 11,
     "parts": {
      "valuation": 0,
      "growth": 0,
      "profitability": 0.13,
-     "trend": 0.62
+     "trend": 0.63
     },
     "flags": [
      {
@@ -13013,23 +13013,27 @@
     },
     "note": {
      "en": [
-      "Tesla (TSLA) fell 1.03% to $399.81, 53% of the way up its 52-week range.",
-      "The share is edging higher and is 3.6% above its 200-day average.",
+      "Tesla (TSLA) fell 0.87% to $399.81, 53% of the way up its 52-week range.",
+      "The share is edging higher and is 3.8% above its 200-day average.",
       "It trades on a P/E of 370.2, earnings per share down 47% in the last fiscal year and a 4% net margin.",
       "It pays no regular dividend, so returns depend on the share price.",
       "Earnings per share fell 47% in the last fiscal year.",
       "P/E of 370 prices in strong future growth.",
+      "In the news: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve (CoinDesk).",
       "Quality score 11/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Tesla (TSLA) $399.81; দিনের পরিবর্তন −1.03%, ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
-      "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 3.6% ওপরে।",
+      "Tesla (TSLA) $399.81; দিনের পরিবর্তন −0.87%, ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
+      "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 3.8% ওপরে।",
       "P/E 370.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 47% কমেছে।",
       "নিয়মিত ডিভিডেন্ড দেয় না; রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
+      "খবরে: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve (CoinDesk)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 11/100।"
      ]
     },
-    "news": [],
+    "news": [
+     "https://www.coindesk.com/markets/2026/10/31/bitcoin-stolen-from-binance-tops-tesla-s-holdings-and-is-over-twice-el-salvador-s-reserve"
+    ],
     "candles": [
      {
       "t": 1760918400,
@@ -15101,15 +15105,15 @@
       "h": 406.98001,
       "l": 400.5,
       "c": 403.29999,
-      "v": 22602100.0
+      "v": 22858300.0
      },
      {
       "t": 1793318400,
-      "o": 392.95,
-      "h": 404.12,
-      "l": 387.6,
-      "c": 399.145,
-      "v": 965425.0
+      "o": 393.22,
+      "h": 404.22,
+      "l": 387.51999,
+      "c": 399.81,
+      "v": 41644400.0
      }
     ]
    },
@@ -15124,35 +15128,34 @@
     "revenue_growth": 2.8,
     "margin": 31.3,
     "regime": {
-     "label": "weak downtrend",
-     "score": -1.5,
+     "label": "range",
+     "score": -0.5,
      "adx": 14.3,
-     "bb_width_rank": 12,
+     "bb_width_rank": 13,
      "squeeze": true,
-     "ema_fast": 336.84656595311304,
-     "ema_slow": 339.82292904725557,
+     "ema_fast": 336.94847157216066,
+     "ema_slow": 339.86489018451044,
      "reasons": [
-      "price below the 20 and 50 averages",
       "ADX 14 shows no strong trend",
       "Bollinger Bands are unusually narrow, so a breakout may be near"
      ]
     },
     "momentum": {
-     "rsi": 47.8,
+     "rsi": 49.0,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 49,
+     "stoch_k": 55,
      "divergence": null
     },
-    "vs_200d": 4.0,
-    "range_pos": 65,
-    "chg_1d": -2.21,
+    "vs_200d": 4.4,
+    "range_pos": 66,
+    "chg_1d": -1.9,
     "score": 79,
     "parts": {
      "valuation": 0.98,
      "growth": 0.54,
      "profitability": 1,
-     "trend": 0.63
+     "trend": 0.65
     },
     "flags": [],
     "name": "JPMorgan Chase",
@@ -15171,15 +15174,15 @@
     },
     "note": {
      "en": [
-      "JPMorgan Chase (JPM) fell 2.21% to $337.04, 65% of the way up its 52-week range.",
-      "The share is drifting lower and is 4.0% above its 200-day average.",
+      "JPMorgan Chase (JPM) fell 1.90% to $337.04, 66% of the way up its 52-week range.",
+      "The share is moving sideways and is 4.4% above its 200-day average.",
       "It trades on a P/E of 16.8, earnings per share up 1% in the last fiscal year and a 31% net margin.",
       "The dividend yields 1.72%, 29% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 79/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "JPMorgan Chase (JPM) $337.04; দিনের পরিবর্তন −2.21%, ৫২ সপ্তাহের রেঞ্জের 65% উচ্চতায়।",
-      "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 4.0% ওপরে।",
+      "JPMorgan Chase (JPM) $337.04; দিনের পরিবর্তন −1.90%, ৫২ সপ্তাহের রেঞ্জের 66% উচ্চতায়।",
+      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 4.4% ওপরে।",
       "P/E 16.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 1% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 1.72%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 79/100।"
@@ -17261,11 +17264,11 @@
      },
      {
       "t": 1793318400,
-      "o": 344.125,
-      "h": 344.125,
-      "l": 335.18,
-      "c": 335.97,
-      "v": 201025.0
+      "o": 345.29001,
+      "h": 345.29001,
+      "l": 335.12,
+      "c": 337.040009,
+      "v": 7904700.0
      }
     ]
    },
@@ -17283,31 +17286,31 @@
      "label": "uptrend",
      "score": 1.5,
      "adx": 27.9,
-     "bb_width_rank": 93,
+     "bb_width_rank": 92,
      "squeeze": false,
-     "ema_fast": 91.52277305763249,
-     "ema_slow": 89.51908922108787,
+     "ema_fast": 91.50372562906107,
+     "ema_slow": 89.51124616226433,
      "reasons": [
       "price above the 20 and 50 averages",
       "ADX 28 shows a trend"
      ]
     },
     "momentum": {
-     "rsi": 63.0,
+     "rsi": 62.5,
      "state": "positive",
      "macd_turn": null,
-     "stoch_k": 81,
+     "stoch_k": 77,
      "divergence": null
     },
-    "vs_200d": 14.8,
-    "range_pos": 96,
-    "chg_1d": 1.57,
+    "vs_200d": 14.5,
+    "range_pos": 95,
+    "chg_1d": 1.36,
     "score": 88,
     "parts": {
      "valuation": 0.63,
      "growth": 1,
      "profitability": 0.91,
-     "trend": 0.99
+     "trend": 0.98
     },
     "flags": [],
     "name": "Coca-Cola",
@@ -17326,15 +17329,15 @@
     },
     "note": {
      "en": [
-      "Coca-Cola (KO) rose 1.57% to $94.08, 96% of the way up its 52-week range.",
-      "The share is in an uptrend and is 14.8% above its 200-day average.",
+      "Coca-Cola (KO) rose 1.36% to $94.08, 95% of the way up its 52-week range.",
+      "The share is in an uptrend and is 14.5% above its 200-day average.",
       "Fundamentals: a P/E of 30.9, earnings per share up 24% in the last fiscal year and a 27% net margin.",
       "The dividend yields 2.17%, 67% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 88/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Coca-Cola (KO) $94.08; দিনের পরিবর্তন +1.57%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
-      "শেয়ারটি ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 14.8% ওপরে।",
+      "Coca-Cola (KO) $94.08; দিনের পরিবর্তন +1.36%, ৫২ সপ্তাহের রেঞ্জের 95% উচ্চতায়।",
+      "শেয়ারটি ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 14.5% ওপরে।",
       "P/E 30.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 24% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 2.17%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 88/100।"
@@ -19412,15 +19415,15 @@
       "h": 93.16,
       "l": 92.029999,
       "c": 92.82,
-      "v": 15837100.0
+      "v": 15872100.0
      },
      {
       "t": 1793318400,
       "o": 94.52,
-      "h": 95.06,
-      "l": 94.0,
-      "c": 94.28,
-      "v": 858017.0
+      "h": 95.080002,
+      "l": 93.95,
+      "c": 94.080002,
+      "v": 18364600.0
      }
     ]
    },
@@ -19440,8 +19443,8 @@
      "adx": 20.4,
      "bb_width_rank": 87,
      "squeeze": false,
-     "ema_fast": 264.71095055316,
-     "ema_slow": 263.02697369039595,
+     "ema_fast": 264.58285626744566,
+     "ema_slow": 262.97422898451356,
      "reasons": [
       "price above the 20 and 50 averages",
       "lower highs and lower lows",
@@ -19449,21 +19452,21 @@
      ]
     },
     "momentum": {
-     "rsi": 62.1,
+     "rsi": 60.3,
      "state": "positive",
      "macd_turn": null,
-     "stoch_k": 80,
+     "stoch_k": 76,
      "divergence": null
     },
-    "vs_200d": 11.2,
-    "range_pos": 96,
-    "chg_1d": -0.24,
+    "vs_200d": 10.6,
+    "range_pos": 94,
+    "chg_1d": -0.73,
     "score": 90,
     "parts": {
      "valuation": 0.78,
      "growth": 1,
      "profitability": 0.95,
-     "trend": 0.87
+     "trend": 0.85
     },
     "flags": [],
     "name": "Johnson & Johnson",
@@ -19482,15 +19485,15 @@
     },
     "note": {
      "en": [
-      "Johnson & Johnson (JNJ) fell 0.24% to $273.20, 96% of the way up its 52-week range.",
-      "The share is moving sideways and is 11.2% above its 200-day average.",
+      "Johnson & Johnson (JNJ) fell 0.73% to $273.20, 94% of the way up its 52-week range.",
+      "The share is moving sideways and is 10.6% above its 200-day average.",
       "On the numbers, a P/E of 24.8, earnings per share up 90% in the last fiscal year and a 28% net margin.",
       "The dividend yields 1.88%, 47% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 90/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Johnson & Johnson (JNJ) $273.20; দিনের পরিবর্তন −0.24%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
-      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 11.2% ওপরে।",
+      "Johnson & Johnson (JNJ) $273.20; দিনের পরিবর্তন −0.73%, ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
+      "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 10.6% ওপরে।",
       "P/E 24.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 90% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 1.88%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 90/100।"
@@ -21568,15 +21571,15 @@
       "h": 278.049988,
       "l": 273.60001,
       "c": 275.20001,
-      "v": 6013200.0
+      "v": 6023600.0
      },
      {
       "t": 1793318400,
-      "o": 279.25,
-      "h": 282.0,
-      "l": 274.3,
-      "c": 274.545,
-      "v": 267658.0
+      "o": 280.0,
+      "h": 282.019989,
+      "l": 273.13,
+      "c": 273.20001,
+      "v": 8969000.0
      }
     ]
    }

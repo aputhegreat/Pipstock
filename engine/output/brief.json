@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:27:36+00:00",
+ "generated_at": "2026-10-31T08:31:02+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -29,17 +29,17 @@
    {
     "key": "xauusd",
     "label": "XAUUSD",
-    "price": 3875.42917,
-    "bias": "sideways",
+    "price": 3875.42877,
+    "bias": "bearish",
     "plan": {
-     "en": "Sideways bias. No trade plan right now.",
-     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     }
    },
    {
     "key": "btcusd",
     "label": "BTCUSD",
-    "price": 77504.84,
+    "price": 77404.0,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -49,7 +49,7 @@
    {
     "key": "eurusd",
     "label": "EURUSD",
-    "price": 1.11622,
+    "price": 1.11801,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -59,17 +59,17 @@
    {
     "key": "gbpusd",
     "label": "GBPUSD",
-    "price": 1.33887,
-    "bias": "sideways",
+    "price": 1.33921,
+    "bias": "bullish",
     "plan": {
-     "en": "Sideways bias. No trade plan right now.",
-     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     }
    },
    {
     "key": "usdjpy",
     "label": "USDJPY",
-    "price": 157.57703,
+    "price": 157.56803,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -79,7 +79,7 @@
    {
     "key": "ethusd",
     "label": "ETHUSD",
-    "price": 2246.39,
+    "price": 2243.01,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -91,7 +91,9 @@
    "en": null,
    "bn": null
   },
-  "results": [],
+  "results": [
+   "PS-1030-GBP GBPUSD buy: Stopped (-1.0R)"
+  ],
   "sessions": {
    "tokyo": [
     "6:00 AM",
@@ -110,7 +112,7 @@
     "10:30 PM"
    ]
   },
-  "weekly_close": "Sat 31 Oct, 3:00 AM",
+  "weekly_close": "Sat 07 Nov, 4:00 AM",
   "next_dse_open": "Sun 01 Nov, 10:00 AM",
   "clock_changes": [
    {

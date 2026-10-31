@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:26:03+00:00",
+ "generated_at": "2026-10-31T08:28:04+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -8,154 +8,18 @@
   "instruments": {
    "xauusd": {
     "label": "XAUUSD",
-    "price": 3875.42917,
-    "change_pct": -3.65,
+    "price": 3875.42877,
+    "change_pct": -0.21,
     "check": {
-     "price": 3875.42917,
-     "ts": 1793409840,
+     "price": 3875.42877,
+     "ts": 1793435100,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 3878.8826645752,
-     "gap": 3.4534945752002386,
-     "tolerance": 1.937714585,
-     "status": "Single-source",
-     "note": "second source too old to compare"
-    },
-    "bias": "sideways",
-    "summary": {
-     "en": "Sideways bias. No trade plan right now.",
-     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
-    },
-    "headline": {
-     "en": "Gold slid 3.65% to 3,875.43, its lowest close in more than a year.",
-     "bn": "গোল্ড 3.65% নেমেছে, দাম এখন 3,875.43; এক বছরেরও বেশি সময়ের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
-    },
-    "body": {
-     "en": [
-      "On the higher timeframe, the picture is a sideways range (price below the 20 and 50 averages and higher highs and higher lows), while the shorter chart shows a downtrend.",
-      "Sellers have defended 3,964.70–3,967.09 once, while buyers have stepped in near 3,869.99–3,872.38.",
-      "RSI is 17 (oversold) and bullish divergence: price made a new low but RSI did not.",
-      "Gold's own volatility gauge (GVZ 22.7) is low for the last three months, so moves may stay contained.",
-      "In the news: Investing.com Forex says “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
-      "In the news: MarketWatch reports “Microsoft is winning the cloud wars and becoming Wall Street’s new golden child”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "No trade plan right now: no setup passes all checks. Waiting is a position too."
-     ],
-     "bn": [
-      "বড় টাইমফ্রেমে বাজার নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে (দাম ২০ ও ৫০ গড়ের নিচে ও উঁচু হাই ও উঁচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য নিম্নমুখী প্রবণতা।",
-      "ওপরে রেজিস্ট্যান্স 3,964.70–3,967.09 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 3,869.99–3,872.38।",
-      "RSI 17 (ওভারসোল্ড অবস্থা) ও বুলিশ ডাইভারজেন্স: দাম নতুন লো করলেও RSI করেনি।",
-      "গোল্ডের ভোলাটিলিটি সূচক GVZ 22.7, গত তিন মাসের তুলনায় কম; মুভ সীমিত থাকতে পারে।",
-      "খবরে: Investing.com Forex জানিয়েছে “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”। এর প্রভাব গোল্ড-এর জন্য নেতিবাচক।",
-      "খবরে: MarketWatch জানিয়েছে “Microsoft is winning the cloud wars and becoming Wall Street’s new golden child”। এর প্রভাব গোল্ড-এর জন্য ইতিবাচক।",
-      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: কোনো সেটআপ সব যাচাই পার হয়নি। অপেক্ষা করাও একটি সিদ্ধান্ত।"
-     ]
-    },
-    "regime": {
-     "label": "downtrend",
-     "score": -2.5,
-     "adx": 48.0,
-     "bb_width_rank": 96,
-     "squeeze": false,
-     "ema_fast": 3913.095899678207,
-     "ema_slow": 3960.928549025098,
-     "reasons": [
-      "price below the 20 and 50 averages",
-      "lower highs and lower lows",
-      "ADX 48 shows a strong trend"
-     ]
-    },
-    "htf_regime": {
-     "label": "range",
-     "score": -0.5,
-     "adx": 34.6,
-     "bb_width_rank": 100,
-     "squeeze": false,
-     "ema_fast": 3972.027680670178,
-     "ema_slow": 4013.0552989977773,
-     "reasons": [
-      "price below the 20 and 50 averages",
-      "higher highs and higher lows",
-      "ADX 35 is high, but the direction keeps changing"
-     ]
-    },
-    "momentum": {
-     "rsi": 17.4,
-     "state": "oversold",
-     "macd_turn": null,
-     "stoch_k": 4,
-     "divergence": "bullish divergence: price made a new low but RSI did not"
-    },
-    "zones": {
-     "resistance": [
-      {
-       "lo": 3964.696851810766,
-       "hi": 3967.0897881892342,
-       "mid": 3965.89332,
-       "touches": 1,
-       "strength": 0.86,
-       "kind": "resistance"
-      },
-      {
-       "lo": 3975.5092918107657,
-       "hi": 3977.902228189234,
-       "mid": 3976.70576,
-       "touches": 2,
-       "strength": 1.0,
-       "kind": "resistance"
-      },
-      {
-       "lo": 3987.71783,
-       "hi": 3993.7995,
-       "mid": 3990.7586650000003,
-       "touches": 7,
-       "strength": 1.0,
-       "kind": "resistance"
-      }
-     ],
-     "support": [
-      {
-       "lo": 3869.9887518107657,
-       "hi": 3872.381688189234,
-       "mid": 3871.18522,
-       "touches": 1,
-       "strength": 0.7,
-       "kind": "support"
-      }
-     ],
-     "inside": []
-    },
-    "no_trade_zone": null,
-    "atr": 11.964681892342313,
-    "patterns": [
-     {
-      "name": "inside bar",
-      "bias": 0,
-      "bars_ago": 2
-     },
-     {
-      "name": "inside bar",
-      "bias": 0,
-      "bars_ago": 0
-     }
-    ],
-    "plan": null
-   },
-   "btcusd": {
-    "label": "BTCUSD",
-    "price": 77504.84,
-    "change_pct": 0.18,
-    "check": {
-     "price": 77504.84,
-     "ts": 1793409878,
-     "sources": [
-      "Binance",
-      "CoinGecko"
-     ],
-     "other": 77492.0,
-     "gap": 12.839999999996508,
-     "tolerance": 310.01936,
+     "other": 3875.3576470689,
+     "gap": 0.0711229311000352,
+     "tolerance": 1.9377143850000003,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -164,91 +28,233 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Bitcoin firmed 0.18% to 77,505.",
-     "bn": "বিটকয়েন 0.18% কিছুটা উঠেছে, দাম এখন 77,505।"
+     "en": "Gold slipped 0.21% to 3,875.43, its lowest close in more than a year.",
+     "bn": "গোল্ড 0.21% কিছুটা নেমেছে, দাম এখন 3,875.43; এক বছরেরও বেশি সময়ের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
     },
     "body": {
      "en": [
-      "On the higher timeframe, the picture is a downtrend (price below the 20 and 50 averages and ADX 27 shows a trend), and the 1-hour chart agrees.",
-      "Price sits between resistance at 78,056–78,164 and support at 76,326–76,632.",
-      "RSI is 46 (neutral).",
-      "Crypto sentiment reads 30 (fear) from 51 a week ago.",
-      "In the news: CoinDesk writes “Experts divided over Binance hack asset freezes, warn recovery is another matter”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "In the news: CoinDesk reports “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”. Security incidents tend to hurt crypto sentiment.",
+      "On the higher timeframe, the picture is a downtrend (price below the 20 and 50 averages and ADX 39 shows a strong trend), and the 1-hour chart agrees.",
+      "Sellers have defended 3,965.17–3,966.62 once, while buyers have stepped in near 3,871.19–3,875.29.",
+      "RSI is 18 (oversold).",
+      "Gold's own volatility gauge (GVZ 22.7) is low for the last three months, so moves may stay contained.",
+      "In the news: Investing.com Forex says “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "In the news: MarketWatch reports “Microsoft is winning the cloud wars and becoming Wall Street’s new golden child”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
       "No trade plan right now: no setup passes all checks. Waiting is a position too."
      ],
      "bn": [
-      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও ADX 27, প্রবণতা আছে); ছোট চার্টও একই কথা বলছে।",
-      "ওপরে রেজিস্ট্যান্স 78,056–78,164 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 76,326–76,632।",
-      "RSI 46 (নিরপেক্ষ)।",
-      "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 51।",
-      "খবরে: CoinDesk জানিয়েছে “Experts divided over Binance hack asset freezes, warn recovery is another matter”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
-      "খবরে: CoinDesk জানিয়েছে “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও ADX 39, জোরালো প্রবণতা); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 3,965.17–3,966.62 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 3,871.19–3,875.29।",
+      "RSI 18 (ওভারসোল্ড অবস্থা)।",
+      "গোল্ডের ভোলাটিলিটি সূচক GVZ 22.7, গত তিন মাসের তুলনায় কম; মুভ সীমিত থাকতে পারে।",
+      "খবরে: Investing.com Forex জানিয়েছে “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”। এর প্রভাব গোল্ড-এর জন্য নেতিবাচক।",
+      "খবরে: MarketWatch জানিয়েছে “Microsoft is winning the cloud wars and becoming Wall Street’s new golden child”। এর প্রভাব গোল্ড-এর জন্য ইতিবাচক।",
       "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: কোনো সেটআপ সব যাচাই পার হয়নি। অপেক্ষা করাও একটি সিদ্ধান্ত।"
      ]
     },
     "regime": {
      "label": "downtrend",
-     "score": -2.5,
-     "adx": 29.3,
-     "bb_width_rank": 62,
+     "score": -1.5,
+     "adx": 55.7,
+     "bb_width_rank": 61,
      "squeeze": false,
-     "ema_fast": 77529.05980444778,
-     "ema_slow": 78465.35179255647,
+     "ema_fast": 3894.099113186454,
+     "ema_slow": 3940.034663071134,
      "reasons": [
       "price below the 20 and 50 averages",
-      "lower highs and lower lows",
-      "ADX 29 shows a trend"
+      "ADX 56 shows a strong trend"
      ]
     },
     "htf_regime": {
      "label": "downtrend",
      "score": -1.5,
-     "adx": 27.5,
+     "adx": 38.9,
      "bb_width_rank": 100,
      "squeeze": false,
-     "ema_fast": 78993.31697537043,
-     "ema_slow": 80079.07695933648,
+     "ema_fast": 3954.4963194968814,
+     "ema_slow": 4002.469443343449,
      "reasons": [
       "price below the 20 and 50 averages",
-      "ADX 27 shows a trend"
+      "ADX 39 shows a strong trend"
      ]
     },
     "momentum": {
-     "rsi": 46.1,
-     "state": "neutral",
+     "rsi": 17.5,
+     "state": "oversold",
      "macd_turn": null,
-     "stoch_k": 65,
+     "stoch_k": 26,
      "divergence": null
     },
     "zones": {
      "resistance": [
       {
-       "lo": 78056.3258294239,
-       "hi": 78163.6741705761,
-       "mid": 78110.0,
+       "lo": 3965.1713851380305,
+       "hi": 3966.61525486197,
+       "mid": 3965.89332,
        "touches": 1,
-       "strength": 0.86,
+       "strength": 0.98,
        "kind": "resistance"
       },
       {
-       "lo": 78750.3358294239,
-       "hi": 78857.68417057609,
-       "mid": 78804.01,
-       "touches": 1,
-       "strength": 0.85,
+       "lo": 3975.82697,
+       "hi": 3977.58455,
+       "mid": 3976.70576,
+       "touches": 2,
+       "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 79220.74,
-       "hi": 79728.57,
-       "mid": 79474.655,
-       "touches": 8,
+       "lo": 3987.71783,
+       "hi": 3988.99039,
+       "mid": 3988.35411,
+       "touches": 3,
        "strength": 1.0,
        "kind": "resistance"
       }
      ],
      "support": [
+      {
+       "lo": 3871.18522,
+       "hi": 3875.2861,
+       "mid": 3873.23566,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": null,
+    "atr": 7.219348619695284,
+    "patterns": [
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 2
+     }
+    ],
+    "plan": null
+   },
+   "btcusd": {
+    "label": "BTCUSD",
+    "price": 77404.0,
+    "change_pct": 0.05,
+    "check": {
+     "price": 77404.0,
+     "ts": 1793435118,
+     "sources": [
+      "Binance",
+      "CoinGecko"
+     ],
+     "other": 77333.0,
+     "gap": 71.0,
+     "tolerance": 309.61600000000004,
+     "status": "Verified"
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Bitcoin held steady at 77,404.",
+     "bn": "বিটকয়েন প্রায় অপরিবর্তিত, দাম 77,404।"
+    },
+    "body": {
+     "en": [
+      "On the higher timeframe, the picture is a downtrend (price below the 20 and 50 averages and ADX 29 shows a trend), and the 1-hour chart agrees.",
+      "The nearest resistance is 77,613–77,696 (once tested) and the first support is 77,073–77,155.",
+      "The 77,155–77,613 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 46 (neutral) and the last candle formed a bullish engulfing.",
+      "Volatility is compressed, so the next move may be fast.",
+      "Large speculators are heavily long (net 2,720 contracts, 81st percentile of three years), which leaves room for a squeeze the other way.",
+      "Crypto sentiment reads 30 (fear) from 51 a week ago.",
+      "In the news: CoinDesk says “Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "In the news: CoinDesk writes “Experts divided over Binance hack asset freezes, warn recovery is another matter”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও ADX 29, প্রবণতা আছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 77,613–77,696 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 77,073–77,155।",
+      "মাঝের 77,155–77,613 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 46 (নিরপেক্ষ) ও শেষ ক্যান্ডেলে বুলিশ এনগালফিং তৈরি হয়েছে।",
+      "ভোলাটিলিটি অনেক কমে আছে, তাই পরের মুভ দ্রুত হতে পারে।",
+      "বড় স্পেকুলেটররা অনেক বেশি লং (নেট 2,720 কন্ট্রাক্ট, তিন বছরের 81 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
+      "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 51।",
+      "খবরে: CoinDesk জানিয়েছে “Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "খবরে: CoinDesk জানিয়েছে “Experts divided over Binance hack asset freezes, warn recovery is another matter”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 23.7,
+     "bb_width_rank": 17,
+     "squeeze": true,
+     "ema_fast": 77422.19203589113,
+     "ema_slow": 78183.25501907569,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 24 shows a trend",
+      "Bollinger Bands are unusually narrow, so a breakout may be near"
+     ]
+    },
+    "htf_regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 28.6,
+     "bb_width_rank": 100,
+     "squeeze": false,
+     "ema_fast": 78675.20440020335,
+     "ema_slow": 79859.6908240513,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 29 shows a trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 46.4,
+     "state": "neutral",
+     "macd_turn": null,
+     "stoch_k": 80,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 77612.954742303,
+       "hi": 77695.925257697,
+       "mid": 77654.44,
+       "touches": 1,
+       "strength": 0.71,
+       "kind": "resistance"
+      },
+      {
+       "lo": 78068.514742303,
+       "hi": 78151.485257697,
+       "mid": 78110.0,
+       "touches": 1,
+       "strength": 0.93,
+       "kind": "resistance"
+      },
+      {
+       "lo": 78762.524742303,
+       "hi": 78845.495257697,
+       "mid": 78804.01,
+       "touches": 1,
+       "strength": 0.92,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 77072.524742303,
+       "hi": 77155.495257697,
+       "mid": 77114.01,
+       "touches": 1,
+       "strength": 0.66,
+       "kind": "support"
+      },
       {
        "lo": 76325.98,
        "hi": 76632.0,
@@ -260,9 +266,23 @@
      ],
      "inside": []
     },
-    "no_trade_zone": null,
-    "atr": 536.7417057609243,
-    "patterns": [],
+    "no_trade_zone": [
+     77155.495257697,
+     77612.954742303
+    ],
+    "atr": 414.85257696995143,
+    "patterns": [
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 1
+     },
+     {
+      "name": "bullish engulfing",
+      "bias": 1,
+      "bars_ago": 0
+     }
+    ],
     "plan": {
      "id": "PS-1030-BTC",
      "key": "btcusd",
@@ -330,20 +350,20 @@
    },
    "eurusd": {
     "label": "EURUSD",
-    "price": 1.11622,
-    "change_pct": 0.0,
+    "price": 1.11801,
+    "change_pct": 0.11,
     "check": {
-     "price": 1.11622,
-     "ts": 1793409840,
+     "price": 1.11801,
+     "ts": 1793435100,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 1.11715348,
-     "gap": 0.000933480000000042,
+     "other": 1.11665642,
+     "gap": 0.0013535799999999654,
      "tolerance": 0.0005,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Mismatch",
+     "note": "sources differ by 0.0013536, above the 0.0005 limit"
     },
     "bias": "sideways",
     "summary": {
@@ -351,26 +371,26 @@
      "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Euro / US Dollar barely moved at 1.1162.",
-     "bn": "ইউরো / ডলার প্রায় অপরিবর্তিত, দাম 1.1162।"
+     "en": "Euro / US Dollar rose 0.11% to 1.1180, its highest close in 6 sessions.",
+     "bn": "ইউরো / ডলার 0.11% কিছুটা উঠেছে, দাম এখন 1.1180; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
     },
     "body": {
      "en": [
-      "Structurally, the market is a sideways range (price below the 20 and 50 averages and higher highs and higher lows), and the 1-hour chart agrees.",
-      "Sellers have defended 1.1188–1.1214 21 times, while buyers have stepped in near 1.1133–1.1138.",
-      "The 1.1138–1.1188 area in between is too narrow to trade with a sensible stop.",
-      "RSI is 45 (neutral), MACD crossed below its signal line and the last candle formed a doji.",
-      "Large speculators are heavily short (net -134,524 contracts, 1st percentile of three years), which leaves room for a squeeze the other way.",
-      "In the news: Investing.com Forex says “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
-      "In the news: MarketWatch reports “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "The bigger picture is a sideways range (ADX 18 shows no strong trend), and the 1-hour chart agrees.",
+      "Price sits between resistance at 1.1208–1.1242 and support at 1.1107–1.1137.",
+      "The 1.1137–1.1208 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 54 (neutral) and the last candle formed a doji.",
+      "Large speculators are heavily short (net -143,894 contracts, 0th percentile of three years), which leaves room for a squeeze the other way.",
+      "In the news: Investing.com Forex reports “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "In the news: MarketWatch says “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
       "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
      ],
      "bn": [
-      "বড় টাইমফ্রেমে বাজার নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে (দাম ২০ ও ৫০ গড়ের নিচে ও উঁচু হাই ও উঁচু লো তৈরি হচ্ছে); ছোট চার্টও একই কথা বলছে।",
-      "ওপরে রেজিস্ট্যান্স 1.1188–1.1214 (এখানে 21 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.1133–1.1138।",
-      "মাঝের 1.1138–1.1188 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
-      "RSI 45 (নিরপেক্ষ), MACD সিগন্যাল লাইনের নিচে নেমেছে ও শেষ ক্যান্ডেলে দোজি তৈরি হয়েছে।",
-      "বড় স্পেকুলেটররা অনেক বেশি শর্ট (নেট -134,524 কন্ট্রাক্ট, তিন বছরের 1 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
+      "বড় টাইমফ্রেমে বাজার নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে (ADX 18, প্রবণতা জোরালো নয়); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 1.1208–1.1242 (এখানে 34 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.1107–1.1137।",
+      "মাঝের 1.1137–1.1208 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 54 (নিরপেক্ষ) ও শেষ ক্যান্ডেলে দোজি তৈরি হয়েছে।",
+      "বড় স্পেকুলেটররা অনেক বেশি শর্ট (নেট -143,894 কন্ট্রাক্ট, তিন বছরের 0 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
       "খবরে: Investing.com Forex জানিয়েছে “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”। এর প্রভাব ইউরো / ডলার-এর জন্য নেতিবাচক।",
       "খবরে: MarketWatch জানিয়েছে “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”। এর প্রভাব ইউরো / ডলার-এর জন্য নেতিবাচক।",
       "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
@@ -378,79 +398,61 @@
     },
     "regime": {
      "label": "range",
-     "score": -0.5,
-     "adx": 19.6,
-     "bb_width_rank": 94,
+     "score": 0.5,
+     "adx": 17.0,
+     "bb_width_rank": 77,
      "squeeze": false,
-     "ema_fast": 1.1176227823934624,
-     "ema_slow": 1.117032350347169,
+     "ema_fast": 1.1171645474368253,
+     "ema_slow": 1.1169454301778459,
      "reasons": [
-      "lower highs and lower lows",
-      "ADX 20 shows no strong trend"
+      "price above the 20 and 50 averages",
+      "ADX 17 shows no strong trend"
      ]
     },
     "htf_regime": {
      "label": "range",
-     "score": 0.5,
-     "adx": 21.9,
-     "bb_width_rank": 77,
+     "score": -0.5,
+     "adx": 18.3,
+     "bb_width_rank": 68,
      "squeeze": false,
-     "ema_fast": 1.1169719959371855,
-     "ema_slow": 1.1178373419834882,
+     "ema_fast": 1.1170292021595727,
+     "ema_slow": 1.1177930954737536,
      "reasons": [
-      "price below the 20 and 50 averages",
-      "higher highs and higher lows",
-      "ADX 22 shows no strong trend"
+      "ADX 18 shows no strong trend"
      ]
     },
     "momentum": {
-     "rsi": 45.2,
+     "rsi": 54.3,
      "state": "neutral",
-     "macd_turn": "MACD crossed below its signal line",
-     "stoch_k": 29,
+     "macd_turn": null,
+     "stoch_k": 57,
      "divergence": null
     },
     "zones": {
      "resistance": [
       {
-       "lo": 1.1188,
-       "hi": 1.12144,
-       "mid": 1.12012,
-       "touches": 21,
+       "lo": 1.12079,
+       "hi": 1.12421,
+       "mid": 1.1225,
+       "touches": 34,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 1.12149,
-       "hi": 1.12412,
-       "mid": 1.122805,
-       "touches": 26,
-       "strength": 1.0,
-       "kind": "resistance"
-      },
-      {
-       "lo": 1.12419,
-       "hi": 1.12638,
-       "mid": 1.1252849999999999,
-       "touches": 6,
+       "lo": 1.12551,
+       "hi": 1.12694,
+       "mid": 1.126225,
+       "touches": 5,
        "strength": 1.0,
        "kind": "resistance"
       }
      ],
      "support": [
       {
-       "lo": 1.113261411310353,
-       "hi": 1.1137985886896469,
-       "mid": 1.11353,
-       "touches": 3,
-       "strength": 1.0,
-       "kind": "support"
-      },
-      {
        "lo": 1.11068,
-       "hi": 1.11321,
-       "mid": 1.111945,
-       "touches": 7,
+       "hi": 1.11366,
+       "mid": 1.1121699999999999,
+       "touches": 10,
        "strength": 1.0,
        "kind": "support"
       }
@@ -458,176 +460,189 @@
      "inside": [
       {
        "lo": 1.11604,
-       "hi": 1.11856,
-       "mid": 1.1173,
-       "touches": 9,
+       "hi": 1.12057,
+       "mid": 1.1183049999999999,
+       "touches": 25,
        "strength": 1.0,
        "kind": "inside"
       }
      ]
     },
     "no_trade_zone": [
-     1.1137985886896469,
-     1.1188
+     1.11366,
+     1.12079
     ],
-    "atr": 0.0026858868964687818,
+    "atr": 0.004566777228590576,
     "patterns": [
      {
       "name": "doji",
       "bias": 0,
-      "bars_ago": 0
+      "bars_ago": 2
+     },
+     {
+      "name": "inverted hammer",
+      "bias": 1,
+      "bars_ago": 1
+     },
+     {
+      "name": "doji",
+      "bias": 0,
+      "bars_ago": 1
      },
      {
       "name": "inside bar",
       "bias": 0,
-      "bars_ago": 0
+      "bars_ago": 1
      }
     ],
     "plan": null
    },
    "gbpusd": {
     "label": "GBPUSD",
-    "price": 1.33887,
-    "change_pct": 0.18,
+    "price": 1.33921,
+    "change_pct": -0.02,
     "check": {
-     "price": 1.33887,
-     "ts": 1793409840,
+     "price": 1.33921,
+     "ts": 1793435100,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 1.33956496,
-     "gap": 0.0006949599999999112,
+     "other": 1.33894882,
+     "gap": 0.000261180000000083,
      "tolerance": 0.0005,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
-    "bias": "sideways",
+    "bias": "bullish",
     "summary": {
-     "en": "Sideways bias. No trade plan right now.",
-     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Pound / US Dollar edged higher 0.18% to 1.3389, its highest close in 8 sessions.",
-     "bn": "পাউন্ড / ডলার 0.18% কিছুটা উঠেছে, দাম এখন 1.3389; গত 8 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
+     "en": "Pound / US Dollar was little changed at 1.3392.",
+     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.3392।"
     },
     "body": {
      "en": [
-      "On the higher timeframe, the picture is an uptrend (price above the 20 and 50 averages and higher highs and higher lows), while the shorter chart shows a weak downtrend.",
-      "The nearest resistance is 1.3396–1.3409 (11 times tested) and the first support is 1.3365–1.3378.",
-      "The 1.3378–1.3396 area in between is too narrow to trade with a sensible stop.",
-      "RSI is 50 (neutral).",
-      "Large speculators are heavily short (net -80,420 contracts, 11th percentile of three years), which leaves room for a squeeze the other way.",
-      "In the news: Investing.com Forex reports “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
-      "In the news: MarketWatch writes “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "Structurally, the market is a weak uptrend (price above the 20 and 50 averages and higher highs and higher lows), while the shorter chart shows a sideways range.",
+      "The nearest resistance is 1.3401–1.3409 (10 times tested) and the first support is 1.3375–1.3383.",
+      "The 1.3383–1.3401 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 52 (neutral).",
+      "Volatility is compressed, so the next move may be fast.",
+      "Large speculators are heavily short (net -79,414 contracts, 11th percentile of three years), which leaves room for a squeeze the other way.",
+      "In the news: Investing.com Forex writes “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "In the news: MarketWatch reports “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
       "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
      ],
      "bn": [
-      "বড় টাইমফ্রেমে বাজার ঊর্ধ্বমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের ওপরে ও উঁচু হাই ও উঁচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য দুর্বল নিম্নমুখী প্রবণতা।",
-      "ওপরে রেজিস্ট্যান্স 1.3396–1.3409 (এখানে 11 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.3365–1.3378।",
-      "মাঝের 1.3378–1.3396 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
-      "RSI 50 (নিরপেক্ষ)।",
-      "বড় স্পেকুলেটররা অনেক বেশি শর্ট (নেট -80,420 কন্ট্রাক্ট, তিন বছরের 11 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
+      "বড় টাইমফ্রেমে বাজার দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের ওপরে ও উঁচু হাই ও উঁচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)।",
+      "ওপরে রেজিস্ট্যান্স 1.3401–1.3409 (এখানে 10 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.3375–1.3383।",
+      "মাঝের 1.3383–1.3401 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 52 (নিরপেক্ষ)।",
+      "ভোলাটিলিটি অনেক কমে আছে, তাই পরের মুভ দ্রুত হতে পারে।",
+      "বড় স্পেকুলেটররা অনেক বেশি শর্ট (নেট -79,414 কন্ট্রাক্ট, তিন বছরের 11 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
       "খবরে: Investing.com Forex জানিয়েছে “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”। এর প্রভাব পাউন্ড / ডলার-এর জন্য নেতিবাচক।",
       "খবরে: MarketWatch জানিয়েছে “Warsh wants the Fed to say less. Two officials are pushing for more transparency.”। এর প্রভাব পাউন্ড / ডলার-এর জন্য নেতিবাচক।",
       "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
      ]
     },
     "regime": {
-     "label": "weak downtrend",
-     "score": -1.5,
-     "adx": 19.2,
-     "bb_width_rank": 58,
-     "squeeze": false,
-     "ema_fast": 1.3392887629315815,
-     "ema_slow": 1.3376112384602807,
+     "label": "range",
+     "score": -0.5,
+     "adx": 22.3,
+     "bb_width_rank": 1,
+     "squeeze": true,
+     "ema_fast": 1.339128697984954,
+     "ema_slow": 1.337941866479689,
      "reasons": [
+      "price above the 20 and 50 averages",
       "lower highs and lower lows",
-      "ADX 19 shows no strong trend"
+      "Bollinger Bands are unusually narrow, so a breakout may be near",
+      "ADX 22 is high, but the direction keeps changing"
      ]
     },
     "htf_regime": {
-     "label": "uptrend",
-     "score": 2.5,
-     "adx": 24.0,
-     "bb_width_rank": 94,
+     "label": "weak uptrend",
+     "score": 1.5,
+     "adx": 20.1,
+     "bb_width_rank": 90,
      "squeeze": false,
-     "ema_fast": 1.3369010218004436,
-     "ema_slow": 1.3356034118133016,
+     "ema_fast": 1.337293770248263,
+     "ema_slow": 1.3358693862741295,
      "reasons": [
       "price above the 20 and 50 averages",
       "higher highs and higher lows",
-      "ADX 24 shows a trend"
+      "ADX 20 shows no strong trend"
      ]
     },
     "momentum": {
-     "rsi": 49.5,
+     "rsi": 52.2,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 25,
+     "stoch_k": 79,
      "divergence": null
     },
     "zones": {
      "resistance": [
       {
-       "lo": 1.33959,
+       "lo": 1.34007,
        "hi": 1.3409,
-       "mid": 1.340245,
-       "touches": 11,
+       "mid": 1.3404850000000001,
+       "touches": 10,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 1.343303948070405,
-       "hi": 1.343576051929595,
+       "lo": 1.3433222108391145,
+       "hi": 1.3435577891608854,
        "mid": 1.34344,
        "touches": 1,
-       "strength": 0.96,
+       "strength": 0.98,
        "kind": "resistance"
       }
      ],
      "support": [
       {
-       "lo": 1.3365,
-       "hi": 1.33785,
-       "mid": 1.337175,
-       "touches": 11,
+       "lo": 1.33746,
+       "hi": 1.33835,
+       "mid": 1.3379050000000001,
+       "touches": 12,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 1.33617,
+       "hi": 1.33722,
+       "mid": 1.3366950000000002,
+       "touches": 9,
        "strength": 1.0,
        "kind": "support"
       },
       {
        "lo": 1.33493,
-       "hi": 1.33617,
-       "mid": 1.33555,
+       "hi": 1.33592,
+       "mid": 1.3354249999999999,
        "touches": 8,
-       "strength": 1.0,
-       "kind": "support"
-      },
-      {
-       "lo": 1.33353,
-       "hi": 1.33412,
-       "mid": 1.333825,
-       "touches": 9,
        "strength": 1.0,
        "kind": "support"
       }
      ],
      "inside": [
       {
-       "lo": 1.33789,
-       "hi": 1.33905,
-       "mid": 1.33847,
-       "touches": 12,
+       "lo": 1.33879,
+       "hi": 1.33959,
+       "mid": 1.3391899999999999,
+       "touches": 5,
        "strength": 1.0,
        "kind": "inside"
       }
      ]
     },
     "no_trade_zone": [
-     1.33785,
-     1.33959
+     1.33835,
+     1.34007
     ],
-    "atr": 0.0013605192959502707,
+    "atr": 0.0011778916088536662,
     "patterns": [
      {
       "name": "inside bar",
@@ -637,7 +652,7 @@
      {
       "name": "inside bar",
       "bias": 0,
-      "bars_ago": 0
+      "bars_ago": 1
      }
     ],
     "plan": {
@@ -720,20 +735,19 @@
    },
    "usdjpy": {
     "label": "USDJPY",
-    "price": 157.57703,
-    "change_pct": -0.25,
+    "price": 157.56803,
+    "change_pct": 0.01,
     "check": {
-     "price": 157.57703,
-     "ts": 1793409900,
+     "price": 157.56803,
+     "ts": 1793435100,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
-     "other": 157.44233873,
-     "gap": 0.1346912700000189,
+     "other": 157.51988626,
+     "gap": 0.048143740000000435,
      "tolerance": 0.05,
-     "status": "Single-source",
-     "note": "second source too old to compare"
+     "status": "Verified"
     },
     "bias": "bearish",
     "summary": {
@@ -741,27 +755,27 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "US Dollar / Yen slipped 0.25% to 157.58, its lowest close in 5 sessions.",
-     "bn": "ডলার / ইয়েন 0.25% কিছুটা নেমেছে, দাম এখন 157.58; গত 5 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+     "en": "US Dollar / Yen held steady at 157.57.",
+     "bn": "ডলার / ইয়েন প্রায় অপরিবর্তিত, দাম 157.57।"
     },
     "body": {
      "en": [
-      "Structurally, the market is a downtrend (lower highs and lower lows and ADX 25 shows a trend), and the 1-hour chart agrees.",
-      "The nearest resistance is 157.60–157.80 (17 times tested) and the first support is 157.36–157.55.",
-      "The 157.55–157.60 area in between is too narrow to trade with a sensible stop.",
-      "RSI is 53 (neutral).",
-      "Speculators added to longs last week (net change +19,671).",
-      "In the news: Investing.com Forex says “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "Structurally, the market is a downtrend (lower highs and lower lows and ADX 24 shows a trend), while the shorter chart shows a sideways range.",
+      "Price sits between resistance at 157.71–157.87 and support at 157.36–157.50.",
+      "The 157.50–157.71 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 52 (neutral) and the last candle formed a bullish engulfing.",
+      "Speculators added to longs last week (net change +31,713).",
+      "In the news: Investing.com Forex writes “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
       "In the news: Cointelegraph says “Binance hackers raced to move billions before it could be frozen”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
       "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too.",
       "Watch: possible Japanese intervention near 158–160."
      ],
      "bn": [
-      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (নিচু হাই ও নিচু লো তৈরি হচ্ছে ও ADX 25, প্রবণতা আছে); ছোট চার্টও একই কথা বলছে।",
-      "ওপরে রেজিস্ট্যান্স 157.60–157.80 (এখানে 17 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 157.36–157.55।",
-      "মাঝের 157.55–157.60 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
-      "RSI 53 (নিরপেক্ষ)।",
-      "গত সপ্তাহে স্পেকুলেটররা লং বাড়িয়েছে (নেট পরিবর্তন +19,671)।",
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (নিচু হাই ও নিচু লো তৈরি হচ্ছে ও ADX 24, প্রবণতা আছে); ছোট চার্টে অবশ্য নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)।",
+      "ওপরে রেজিস্ট্যান্স 157.71–157.87 (এখানে 9 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 157.36–157.50।",
+      "মাঝের 157.50–157.71 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 52 (নিরপেক্ষ) ও শেষ ক্যান্ডেলে বুলিশ এনগালফিং তৈরি হয়েছে।",
+      "গত সপ্তাহে স্পেকুলেটররা লং বাড়িয়েছে (নেট পরিবর্তন +31,713)।",
       "খবরে: Investing.com Forex জানিয়েছে “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”। এর প্রভাব ডলার / ইয়েন-এর জন্য ইতিবাচক।",
       "খবরে: Cointelegraph জানিয়েছে “Binance hackers raced to move billions before it could be frozen”। এর প্রভাব ডলার / ইয়েন-এর জন্য নেতিবাচক।",
       "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।",
@@ -769,61 +783,60 @@
      ]
     },
     "regime": {
-     "label": "downtrend",
-     "score": -1.5,
-     "adx": 22.3,
-     "bb_width_rank": 72,
+     "label": "range",
+     "score": -0.5,
+     "adx": 19.3,
+     "bb_width_rank": 20,
      "squeeze": false,
-     "ema_fast": 157.4838908074079,
-     "ema_slow": 157.5743536823146,
+     "ema_fast": 157.53257517924322,
+     "ema_slow": 157.57589388875678,
      "reasons": [
-      "lower highs and lower lows",
-      "ADX 22 shows a trend"
+      "ADX 19 shows no strong trend"
      ]
     },
     "htf_regime": {
      "label": "downtrend",
      "score": -1.5,
-     "adx": 24.9,
-     "bb_width_rank": 71,
+     "adx": 24.5,
+     "bb_width_rank": 67,
      "squeeze": false,
-     "ema_fast": 157.61888512651157,
-     "ema_slow": 157.59596951944062,
+     "ema_fast": 157.611670798411,
+     "ema_slow": 157.5946721921616,
      "reasons": [
       "lower highs and lower lows",
-      "ADX 25 shows a trend"
+      "ADX 24 shows a trend"
      ]
     },
     "momentum": {
-     "rsi": 52.9,
+     "rsi": 52.2,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 88,
+     "stoch_k": 72,
      "divergence": null
     },
     "zones": {
      "resistance": [
       {
-       "lo": 157.59625,
-       "hi": 157.80163,
-       "mid": 157.69894,
-       "touches": 17,
+       "lo": 157.71421,
+       "hi": 157.87084,
+       "mid": 157.792525,
+       "touches": 9,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 157.82229,
-       "hi": 158.03597,
-       "mid": 157.92913,
-       "touches": 15,
+       "lo": 157.88737,
+       "hi": 158.0444,
+       "mid": 157.96588500000001,
+       "touches": 16,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 158.03813,
-       "hi": 158.24979,
-       "mid": 158.14396,
-       "touches": 17,
+       "lo": 158.05233,
+       "hi": 158.19717,
+       "mid": 158.12475,
+       "touches": 10,
        "strength": 1.0,
        "kind": "resistance"
       }
@@ -831,36 +844,45 @@
      "support": [
       {
        "lo": 157.35919,
-       "hi": 157.55372,
-       "mid": 157.456455,
+       "hi": 157.5012,
+       "mid": 157.43019500000003,
        "touches": 5,
        "strength": 1.0,
        "kind": "support"
       },
       {
-       "lo": 156.9716,
-       "hi": 157.16428,
-       "mid": 157.06794,
+       "lo": 157.08956,
+       "hi": 157.20313,
+       "mid": 157.146345,
        "touches": 6,
        "strength": 1.0,
        "kind": "support"
       },
       {
-       "lo": 156.66118,
-       "hi": 156.86742,
-       "mid": 156.7643,
-       "touches": 16,
-       "strength": 1.0,
+       "lo": 156.9558864667096,
+       "hi": 156.9873135332904,
+       "mid": 156.9716,
+       "touches": 1,
+       "strength": 0.92,
        "kind": "support"
       }
      ],
-     "inside": []
+     "inside": [
+      {
+       "lo": 157.55372,
+       "hi": 157.69325,
+       "mid": 157.62348500000002,
+       "touches": 13,
+       "strength": 1.0,
+       "kind": "inside"
+      }
+     ]
     },
     "no_trade_zone": [
-     157.55372,
-     157.59625
+     157.5012,
+     157.71421
     ],
-    "atr": 0.21572451286110633,
+    "atr": 0.15713533290395426,
     "patterns": [
      {
       "name": "inside bar",
@@ -868,9 +890,9 @@
       "bars_ago": 2
      },
      {
-      "name": "inside bar",
-      "bias": 0,
-      "bars_ago": 0
+      "name": "bullish engulfing",
+      "bias": 1,
+      "bars_ago": 1
      }
     ],
     "plan": {
@@ -940,18 +962,18 @@
    },
    "ethusd": {
     "label": "ETHUSD",
-    "price": 2246.39,
-    "change_pct": 0.04,
+    "price": 2243.01,
+    "change_pct": -0.11,
     "check": {
-     "price": 2246.39,
-     "ts": 1793409903,
+     "price": 2243.01,
+     "ts": 1793435157,
      "sources": [
       "Binance",
       "CoinGecko"
      ],
-     "other": 2244.08,
-     "gap": 2.3099999999999454,
-     "tolerance": 8.98556,
+     "other": 2241.6,
+     "gap": 1.4100000000003092,
+     "tolerance": 8.972040000000002,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -960,26 +982,26 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Ether barely moved at 2,246.39, its lowest close in 74 sessions.",
-     "bn": "ইথার প্রায় অপরিবর্তিত, দাম 2,246.39; গত 74 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+     "en": "Ether edged lower 0.11% to 2,243.01, its lowest close in 74 sessions.",
+     "bn": "ইথার 0.11% সামান্য কমেছে, দাম এখন 2,243.01; গত 74 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
     },
     "body": {
      "en": [
-      "The bigger picture is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), while the shorter chart shows a sideways range.",
-      "Price sits between resistance at 2,252.70–2,262.49 and support at 2,231.05–2,234.95.",
-      "The 2,234.95–2,252.70 area in between is too narrow to trade with a sensible stop.",
-      "RSI is 48 (neutral).",
+      "Structurally, the market is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), while the shorter chart shows a weak downtrend.",
+      "The nearest resistance is 2,252.62–2,262.49 (4 times tested) and the first support is 2,233.00–2,237.00.",
+      "The 2,237.00–2,252.62 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 47 (neutral).",
       "Volatility is compressed, so the next move may be fast.",
       "Crypto sentiment reads 30 (fear) from 51 a week ago.",
       "In the news: CoinDesk writes “Experts divided over Binance hack asset freezes, warn recovery is another matter”. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "In the news: CoinDesk writes “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”. Security incidents tend to hurt crypto sentiment.",
+      "In the news: CoinDesk reports “Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack”. Security incidents tend to hurt crypto sentiment.",
       "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
      ],
      "bn": [
-      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)।",
-      "ওপরে রেজিস্ট্যান্স 2,252.70–2,262.49 (এখানে 3 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 2,231.05–2,234.95।",
-      "মাঝের 2,234.95–2,252.70 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
-      "RSI 48 (নিরপেক্ষ)।",
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য দুর্বল নিম্নমুখী প্রবণতা।",
+      "ওপরে রেজিস্ট্যান্স 2,252.62–2,262.49 (এখানে 4 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 2,233.00–2,237.00।",
+      "মাঝের 2,237.00–2,252.62 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 47 (নিরপেক্ষ)।",
       "ভোলাটিলিটি অনেক কমে আছে, তাই পরের মুভ দ্রুত হতে পারে।",
       "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 51।",
       "খবরে: CoinDesk জানিয়েছে “Experts divided over Binance hack asset freezes, warn recovery is another matter”। এর প্রভাব ইথার-এর জন্য নেতিবাচক।",
@@ -988,61 +1010,62 @@
      ]
     },
     "regime": {
-     "label": "range",
-     "score": -0.5,
-     "adx": 20.4,
-     "bb_width_rank": 10,
+     "label": "weak downtrend",
+     "score": -1.5,
+     "adx": 16.5,
+     "bb_width_rank": 2,
      "squeeze": true,
-     "ema_fast": 2244.5017705667597,
-     "ema_slow": 2268.856688809906,
+     "ema_fast": 2243.793517393032,
+     "ema_slow": 2262.553315812837,
      "reasons": [
-      "ADX 20 shows no strong trend",
+      "price below the 20 and 50 averages",
+      "ADX 17 shows no strong trend",
       "Bollinger Bands are unusually narrow, so a breakout may be near"
      ]
     },
     "htf_regime": {
      "label": "downtrend",
      "score": -2.5,
-     "adx": 30.4,
-     "bb_width_rank": 99,
+     "adx": 32.0,
+     "bb_width_rank": 98,
      "squeeze": false,
-     "ema_fast": 2286.219871087895,
-     "ema_slow": 2329.2135028237003,
+     "ema_fast": 2278.047910886226,
+     "ema_slow": 2322.429482674192,
      "reasons": [
       "price below the 20 and 50 averages",
       "lower highs and lower lows",
-      "ADX 30 shows a strong trend"
+      "ADX 32 shows a strong trend"
      ]
     },
     "momentum": {
-     "rsi": 47.9,
+     "rsi": 47.3,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 68,
+     "stoch_k": 66,
      "divergence": null
     },
     "zones": {
      "resistance": [
       {
-       "lo": 2252.7,
+       "lo": 2252.62,
        "hi": 2262.49,
-       "mid": 2257.595,
-       "touches": 3,
+       "mid": 2257.555,
+       "touches": 4,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 2282.46,
-       "hi": 2297.44,
-       "mid": 2289.95,
-       "touches": 5,
+       "lo": 2293.09,
+       "hi": 2304.44,
+       "mid": 2298.7650000000003,
+       "touches": 6,
        "strength": 1.0,
        "kind": "resistance"
       },
       {
-       "lo": 2302.22,
-       "hi": 2318.0,
-       "mid": 2310.1099999999997,
+       "lo": 2313.65,
+       "hi": 2324.22,
+       "mid": 2318.935,
        "touches": 5,
        "strength": 1.0,
        "kind": "resistance"
@@ -1050,44 +1073,38 @@
      ],
      "support": [
       {
-       "lo": 2231.0475936511193,
-       "hi": 2234.9524063488807,
-       "mid": 2233.0,
-       "touches": 1,
-       "strength": 0.79,
+       "lo": 2233.0,
+       "hi": 2237.0,
+       "mid": 2235.0,
+       "touches": 2,
+       "strength": 1.0,
        "kind": "support"
       },
       {
-       "lo": 2219.3175936511193,
-       "hi": 2223.2224063488807,
+       "lo": 2219.8708159584266,
+       "hi": 2222.6691840415733,
        "mid": 2221.27,
        "touches": 1,
-       "strength": 0.73,
+       "strength": 0.78,
        "kind": "support"
       },
       {
-       "lo": 2206.4475936511194,
-       "hi": 2210.352406348881,
+       "lo": 2207.0008159584268,
+       "hi": 2209.7991840415734,
        "mid": 2208.4,
        "touches": 1,
-       "strength": 0.77,
+       "strength": 0.84,
        "kind": "support"
       }
      ],
      "inside": []
     },
     "no_trade_zone": [
-     2234.9524063488807,
-     2252.7
+     2237.0,
+     2252.62
     ],
-    "atr": 19.52406348880597,
-    "patterns": [
-     {
-      "name": "bullish engulfing",
-      "bias": 1,
-      "bars_ago": 2
-     }
-    ],
+    "atr": 13.991840415734162,
+    "patterns": [],
     "plan": {
      "id": "PS-1030-ETH",
      "key": "ethusd",

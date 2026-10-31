@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T01:25:51+00:00",
+ "generated_at": "2026-10-31T08:27:52+00:00",
  "sources": [
   "CFTC",
   "FRED",
@@ -563,39 +563,39 @@
   },
   "cot": {
    "xauusd": {
-    "date": "2026-10-20",
-    "net": 199865,
-    "chg": -8014,
-    "pctile": 37.0,
-    "open_interest": 402279
+    "date": "2026-10-27",
+    "net": 186451,
+    "chg": -13414,
+    "pctile": 30.0,
+    "open_interest": 396810
    },
    "eurusd": {
-    "date": "2026-10-20",
-    "net": -134524,
-    "chg": 3049,
-    "pctile": 1.0,
-    "open_interest": 877940
+    "date": "2026-10-27",
+    "net": -143894,
+    "chg": -9370,
+    "pctile": 0.0,
+    "open_interest": 868188
    },
    "usdjpy": {
-    "date": "2026-10-20",
-    "net": 69878,
-    "chg": 19671,
-    "pctile": 70.0,
-    "open_interest": 379141
+    "date": "2026-10-27",
+    "net": 101591,
+    "chg": 31713,
+    "pctile": 79.0,
+    "open_interest": 374026
    },
    "gbpusd": {
-    "date": "2026-10-20",
-    "net": -80420,
-    "chg": 26544,
+    "date": "2026-10-27",
+    "net": -79414,
+    "chg": 1006,
     "pctile": 11.0,
-    "open_interest": 254060
+    "open_interest": 253937
    },
    "btcusd": {
-    "date": "2026-10-20",
-    "net": 2418,
-    "chg": -116,
-    "pctile": 77.0,
-    "open_interest": 21040
+    "date": "2026-10-27",
+    "net": 2720,
+    "chg": 302,
+    "pctile": 81.0,
+    "open_interest": 20791
    }
   },
   "fear_greed": {
