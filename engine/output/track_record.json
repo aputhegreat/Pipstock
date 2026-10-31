@@ -1,11 +1,80 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T14:58:52+00:00",
+ "generated_at": "2026-10-31T15:02:45+00:00",
  "sources": [
   "Pipstock signal log"
  ],
  "data": {
   "signals": [
+   {
+    "id": "PS-1031-ETH",
+    "key": "ethusd",
+    "tf": "1H",
+    "setup": "pullback",
+    "direction": "SELL",
+    "entry": [
+     2249.7586092264805,
+     2256.2944369059223
+    ],
+    "sl": 2263.9195691986047,
+    "tps": [
+     2239.6593046132407,
+     2223.448609226481,
+     2210.578609226481
+    ],
+    "conviction": "A",
+    "score": 0.778,
+    "rr1": 1.2271331903385734,
+    "valid_until": 1793502165,
+    "created": 1793458965,
+    "published_at": 1793458965,
+    "state": "PENDING",
+    "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+    "invalidation": "1H close above 2263.92",
+    "why": [
+     "higher-timeframe downtrend",
+     "nearest resistance has 5 touches"
+    ],
+    "checks": [
+     {
+      "id": "no_trade_zone",
+      "ok": true,
+      "text": "Entry outside no-trade zone"
+     },
+     {
+      "id": "conflict",
+      "ok": true,
+      "text": "No conflicting plan"
+     },
+     {
+      "id": "rr",
+      "ok": true,
+      "text": "R:R to TP1 is 1:1.2"
+     },
+     {
+      "id": "stop_atr",
+      "ok": true,
+      "text": "Stop is 1.0× ATR away"
+     },
+     {
+      "id": "price_check",
+      "ok": true,
+      "warn": false,
+      "text": "Two-source price"
+     },
+     {
+      "id": "events",
+      "ok": true,
+      "warn": false,
+      "text": "No high-impact event in the entry window"
+     }
+    ],
+    "hit": 0,
+    "realised": 0.0,
+    "events": [],
+    "closed": false,
+    "r": null
+   },
    {
     "id": "PS-1031-USD",
     "key": "usdjpy",
@@ -143,7 +212,7 @@
     "events": [],
     "closed": false,
     "r": null,
-    "last_t": 1793455200
+    "last_t": 1793458800
    },
    {
     "id": "PS-1030-GBP",
@@ -379,7 +448,7 @@
    }
   ],
   "stats": {
-   "published": 5,
+   "published": 6,
    "closed": 1,
    "win_rate": 0.0,
    "avg_win_r": 0,
@@ -390,7 +459,7 @@
    "longest_losing_streak": 1,
    "total_r": -1.0,
    "enough_for_claims": false,
-   "fill_rate": 0.2
+   "fill_rate": 0.17
   },
   "text": {
    "en": "1 closed signals: win rate 0%, expectancy -1.00R per trade, maximum drawdown 1.0R. Too few signals to judge the method yet.",

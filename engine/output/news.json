@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T14:58:52+00:00",
+ "generated_at": "2026-10-31T15:02:45+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -48,17 +48,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.76,
+    "importance": 0.759,
     "card": {
      "en": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
       "impact": "Negative for bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.76
     },
@@ -104,17 +104,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.751,
+    "importance": 0.749,
     "card": {
      "en": {
       "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.75
     },
@@ -159,17 +159,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.597,
+    "importance": 0.596,
     "card": {
      "en": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
       "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.6
     },
@@ -214,17 +214,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.595,
+    "importance": 0.594,
     "card": {
      "en": {
       "news": "Cointelegraph: Bitcoin turns 18: Has the original rebel grown up?",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: Bitcoin turns 18: Has the original rebel grown up?",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.59
     },
@@ -272,17 +272,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.55,
+    "importance": 0.549,
     "card": {
      "en": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
       "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.55
     },
@@ -314,7 +314,7 @@
     ],
     "impact": {},
     "rules": [],
-    "importance": 0.548,
+    "importance": 0.546,
     "card": {
      "en": {
       "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
@@ -363,17 +363,17 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.54,
+    "importance": 0.539,
     "card": {
      "en": {
       "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
       "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.54
     },
@@ -423,12 +423,12 @@
      "en": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.52
     },
@@ -459,7 +459,7 @@
     "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.522,
+    "importance": 0.521,
     "card": {
      "en": {
       "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
@@ -514,17 +514,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.52,
+    "importance": 0.519,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.52
     },
@@ -564,17 +564,17 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.516,
+    "importance": 0.515,
     "card": {
      "en": {
       "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
       "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.52
     },
@@ -625,17 +625,17 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.498,
+    "importance": 0.497,
     "card": {
      "en": {
       "news": "CoinDesk: Binance arranges $6.34 billion to cover losses from record crypto hack",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Binance arranges $6.34 billion to cover losses from record crypto hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.5
     },
@@ -690,12 +690,12 @@
      "en": {
       "news": "CoinDesk: Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.49
     },
@@ -745,7 +745,7 @@
       "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
      }
     ],
-    "importance": 0.489,
+    "importance": 0.488,
     "card": {
      "en": {
       "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
@@ -811,12 +811,12 @@
      "en": {
       "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
       "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.47
     },
@@ -870,12 +870,12 @@
      "en": {
       "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
       "impact": "Negative for bitcoin, negative for ether, positive for gold and negative for USD/JPY. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক, ইথার-এর জন্য নেতিবাচক, গোল্ড-এর জন্য ইতিবাচক ও ডলার / ইয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.46
     },
@@ -922,12 +922,12 @@
      "en": {
       "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
       "impact": "Negative for bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.46
     },
@@ -976,12 +976,12 @@
      "en": {
       "news": "CoinDesk: Institutional crypto investors rush to pull funds from exchanges after Binance hack",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Institutional crypto investors rush to pull funds from exchanges after Binance hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.45
     },
@@ -1053,7 +1053,7 @@
     "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.422,
+    "importance": 0.421,
     "card": {
      "en": {
       "news": "CoinDesk: 18 years in, what has Bitcoin truly done?",
@@ -1110,17 +1110,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.422,
+    "importance": 0.421,
     "card": {
      "en": {
       "news": "CoinDesk: Crypto liquidations jump to $1.57 billion as Binance hack sends bitcoin, ether lower",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Crypto liquidations jump to $1.57 billion as Binance hack sends bitcoin, ether lower",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.42
     },
@@ -1222,12 +1222,12 @@
      "en": {
       "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.4
     },
@@ -1271,19 +1271,19 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.395,
+    "importance": 0.394,
     "card": {
      "en": {
       "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Crypto's longtime foe, North Korea's Lazarus Group, likely behind Binance hack: blockchain sleuths",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.4
+     "confidence": 0.39
     },
     "time_dhaka": "Fri 30 Oct, 9:36 AM"
    },
@@ -1324,17 +1324,17 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.394,
+    "importance": 0.393,
     "card": {
      "en": {
       "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Binance hack bites India's largest crypto exchange as it curbs futures trading",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.39
     },
@@ -1388,12 +1388,12 @@
      "en": {
       "news": "Cointelegraph: Binance says it holds $5B in matching tokens to cover hack losses",
       "impact": "Negative for bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "Cointelegraph: Binance says it holds $5B in matching tokens to cover hack losses",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.39
     },
@@ -1441,12 +1441,12 @@
      "en": {
       "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "CoinDesk: Binance hack drained wallets backing customer assets, reserve data shows",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.37
     },
@@ -1507,12 +1507,12 @@
      "en": {
       "news": "Cointelegraph: EIP-7702 didn’t cause Binance hack, but may have amplified losses",
       "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: EIP-7702 didn’t cause Binance hack, but may have amplified losses",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.37
     },
@@ -1561,12 +1561,12 @@
      "en": {
       "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.37
     },
@@ -1617,12 +1617,12 @@
      "en": {
       "news": "Cointelegraph: As it happened: Binance’s record $6.3B crypto hack",
       "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147 and support on ether at 2,233.00–2,238.57."
+      "watch": "Support on bitcoin at 77,083–77,145 and support on ether at 2,233.00–2,238.57."
      },
      "bn": {
       "news": "Cointelegraph: As it happened: Binance’s record $6.3B crypto hack",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
      "confidence": 0.36
     },
@@ -1658,7 +1658,7 @@
     ],
     "impact": {},
     "rules": [],
-    "importance": 0.359,
+    "importance": 0.358,
     "card": {
      "en": {
       "news": "Cointelegraph: Tether’s excess reserves nearly double to $8B as Q3 profit hits $1.5B",
@@ -1714,12 +1714,12 @@
      "en": {
       "news": "CoinDesk: Here's how big bitcoin traders responded after the Binance hack hit",
       "impact": "Negative for bitcoin. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,081–77,147."
+      "watch": "Support on bitcoin at 77,083–77,145."
      },
      "bn": {
       "news": "CoinDesk: Here's how big bitcoin traders responded after the Binance hack hit",
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147।"
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,083–77,145।"
      },
      "confidence": 0.35
     },
@@ -1792,11 +1792,13 @@
    },
    "investing-fx": {
     "ok": true,
-    "items": 10
+    "items": 10,
+    "newest": "2026-10-30 20:44 UTC"
    },
    "investing-commod": {
     "ok": true,
-    "items": 10
+    "items": 10,
+    "newest": "2026-10-31 07:58 UTC"
    },
    "kitco": {
     "ok": false,
@@ -1804,23 +1806,28 @@
    },
    "coindesk": {
     "ok": true,
-    "items": 25
+    "items": 25,
+    "newest": "2026-10-31 14:40 UTC"
    },
    "cointelegraph": {
     "ok": true,
-    "items": 30
+    "items": 30,
+    "newest": "2026-10-31 14:27 UTC"
    },
    "fed": {
     "ok": true,
-    "items": 20
+    "items": 20,
+    "newest": "2026-10-29 20:30 UTC"
    },
    "ecb": {
     "ok": true,
-    "items": 15
+    "items": 15,
+    "newest": "2026-10-30 16:10 UTC"
    },
    "tbs-stocks": {
     "ok": true,
-    "items": 20
+    "items": 20,
+    "newest": "2026-10-30 05:45 UTC"
    },
    "dailystar-biz": {
     "ok": true,
@@ -1832,23 +1839,28 @@
    },
    "prothomalo-biz": {
     "ok": true,
-    "items": 81
+    "items": 81,
+    "newest": "2026-10-31 14:30 UTC"
    },
    "dse-news": {
     "ok": true,
-    "items": 300
+    "items": 300,
+    "newest": "2026-10-28 18:00 UTC"
    },
    "marketwatch": {
     "ok": true,
-    "items": 10
+    "items": 10,
+    "newest": "2026-10-31 14:35 UTC"
    },
    "cnbc-markets": {
     "ok": true,
-    "items": 30
+    "items": 30,
+    "newest": "2026-10-30 11:16 UTC"
    },
    "sec-press": {
     "ok": true,
-    "items": 25
+    "items": 25,
+    "newest": "2026-10-30 19:30 UTC"
    }
   }
  }

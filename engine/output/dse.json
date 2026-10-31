@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:01:06+00:00",
+ "generated_at": "2026-10-31T15:02:51+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -10,9 +10,9 @@
    "GP": {
     "code": "GP",
     "price": 238.0,
-    "score": 88,
+    "score": 87,
     "parts": {
-     "valuation": 0.9,
+     "valuation": 0.88,
      "liquidity": 0.85
     },
     "flags": [
@@ -22,9 +22,7 @@
       "text": "Only 3% free float: small trades can move the price"
      }
     ],
-    "notes": [
-     "P/E 10.8 is below the telecom median of 13.7"
-    ],
+    "notes": [],
     "metrics": {
      "pe": 10.835616438356166,
      "nav": 41.49,
@@ -48,14 +46,13 @@
     "note": {
      "en": [
       "Grameenphone (GP) closed at ৳238.00.",
-      "P/E 10.8 is below the telecom median of 13.7",
       "Only 3% free float: small trades can move the price.",
-      "Quality score 88/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 87/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Grameenphone (GP) ৳238.00-এ ক্লোজ করেছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 88/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 87/100।"
      ]
     },
     "news": []
@@ -186,9 +183,9 @@
    "ROBI": {
     "code": "ROBI",
     "price": 29.7,
-    "score": 60,
+    "score": 58,
     "parts": {
-     "valuation": 0.7,
+     "valuation": 0.66,
      "liquidity": 0.46
     },
     "flags": [
@@ -220,12 +217,12 @@
      "en": [
       "Robi Axiata (ROBI) closed at ৳29.70.",
       "Only 7% free float: small trades can move the price.",
-      "Quality score 60/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 58/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Robi Axiata (ROBI) ৳29.70-এ ক্লোজ করেছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 60/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
      ]
     },
     "news": []
@@ -314,33 +311,42 @@
     },
     "news": []
    },
-   "LHBL": {
-    "code": "LHBL",
-    "price": null,
-    "score": null,
-    "parts": {},
+   "LHB": {
+    "code": "LHB",
+    "price": 48.7,
+    "score": 62,
+    "parts": {
+     "valuation": 0.8,
+     "liquidity": 0.36
+    },
     "flags": [],
     "notes": [],
     "metrics": {
-     "pe": null,
-     "nav": null,
-     "eps": null,
+     "pe": 11.068181818181818,
+     "nav": 16.41,
+     "eps": 4.4,
      "nocfps": null,
      "dividend_taka": null,
      "yield_after_tax": null,
      "cash_dividend_streak": null,
-     "free_float_pct": null,
+     "free_float_pct": 14.1,
      "range_pos": null,
      "days_to_exit": null
     },
     "name": "Lafargeholcim",
-    "sector": null,
-    "category": null,
-    "source": null,
+    "sector": "Cement",
+    "category": "A",
+    "source": "DSE company page (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Lafargeholcim (LHB) closed at ৳48.70.",
+      "Quality score 62/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Lafargeholcim (LHB) ৳48.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 62/100।"
+     ]
     },
     "news": []
    },
@@ -879,33 +885,57 @@
     },
     "news": []
    },
-   "BSCCL": {
-    "code": "BSCCL",
-    "price": null,
-    "score": null,
-    "parts": {},
-    "flags": [],
+   "BSCPLC": {
+    "code": "BSCPLC",
+    "price": 142.5,
+    "score": 41,
+    "parts": {
+     "valuation": 0.8,
+     "liquidity": 0.02
+    },
+    "flags": [
+     {
+      "id": "low_float",
+      "level": "info",
+      "text": "Only 5% free float: small trades can move the price"
+     },
+     {
+      "id": "sponsor_below_30",
+      "level": "warn",
+      "text": "Sponsors and directors hold 0.0%, below the 30% minimum"
+     }
+    ],
     "notes": [],
     "metrics": {
-     "pe": null,
-     "nav": null,
-     "eps": null,
+     "pe": 12.98819255222525,
+     "nav": 90.99,
+     "eps": 11.01,
      "nocfps": null,
      "dividend_taka": null,
      "yield_after_tax": null,
      "cash_dividend_streak": null,
-     "free_float_pct": null,
+     "free_float_pct": 5.0,
      "range_pos": null,
      "days_to_exit": null
     },
     "name": "Bangladesh Submarine Cable",
-    "sector": null,
-    "category": null,
-    "source": null,
+    "sector": "Telecom",
+    "category": "A",
+    "source": "DSE company page (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Bangladesh Submarine Cable (BSCPLC) closed at ৳142.50.",
+      "Only 5% free float: small trades can move the price.",
+      "Sponsors and directors hold 0.0%, below the 30% minimum.",
+      "Quality score 41/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Bangladesh Submarine Cable (BSCPLC) ৳142.50-এ ক্লোজ করেছে।",
+      "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "উদ্যোক্তা-পরিচালকদের শেয়ার ৩০%-এর নিচে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 41/100।"
+     ]
     },
     "news": []
    },
@@ -1292,11 +1322,12 @@
    }
   },
   "sector_pe_median": {
-   "Telecom": 13.713897604652942,
+   "Telecom": 12.98819255222525,
    "PharmaChem": 12.822068028531223,
    "FoodAllied": 19.343200740055504,
    "Bank": 4.669338677354709,
    "Engineering": 7.201873998451539,
+   "Cement": 11.068181818181818,
    "FuelPower": 23.373286798797572,
    "Misc": 18.859820382663024,
    "ServRealEst": 20.842105263157894
@@ -1309,15 +1340,75 @@
    "manual": {
     "rows": 1
    },
-   "not_in_feed": {
-    "LHBL": [
-     "LHB"
-    ],
-    "BSCCL": [
-     "BSC",
-     "BSCPLC"
-    ]
-   }
+   "company_page_fields": [
+    "adjustedOpen",
+    "agmDate",
+    "asOfDate",
+    "asOfTime",
+    "authorizedCapital",
+    "board",
+    "bookValue",
+    "category",
+    "change",
+    "changePct",
+    "code",
+    "companySecretary",
+    "creditRating",
+    "description",
+    "disclosuresNextCursor",
+    "dividendHistory",
+    "dividendYield",
+    "electronicShare",
+    "email",
+    "eps",
+    "faceValue",
+    "factoryAddress",
+    "fax",
+    "financialStatementsUrl",
+    "freeFloat",
+    "freeFloatMarketCap",
+    "high",
+    "hq",
+    "instrumentType",
+    "interimFinancials",
+    "isin",
+    "lastPriceUpdate",
+    "listingYear",
+    "loanStatus",
+    "low",
+    "marketCap",
+    "marketLastUpdate",
+    "marketLot",
+    "multiYearFinancials",
+    "name",
+    "nav",
+    "open",
+    "operationalStatus",
+    "otcStatus",
+    "otherComprehensiveIncome",
+    "paidUpCapital",
+    "pe",
+    "peAuditedTable",
+    "peTrend",
+    "peUnauditedTable",
+    "phone",
+    "prevClose",
+    "price",
+    "psiUrl",
+    "recentAnnouncements",
+    "registeredOffice",
+    "reserveWithoutOci",
+    "scripCode",
+    "sector",
+    "sessionQuote",
+    "sharePattern",
+    "trades",
+    "volume",
+    "website",
+    "weekHigh52",
+    "weekLow52",
+    "yearEnd"
+   ]
   }
  }
 }
