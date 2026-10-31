@@ -240,6 +240,9 @@ def job_dse(news=None):
         if rec.get("close"):
             store.append_history("dse_dayend", {"date": rec.get("date") or store.now_iso()[:10], "code": code, "close": rec["close"],
                                                 "volume": rec.get("volume"), "value_mn": rec.get("value_mn")})
+    if (companies.get("GP") or {}).get("_shape"):
+        status["gp_shape"] = companies["GP"]["_shape"]  # TEMPORARY
+        status["gp_other_keys"] = companies["GP"]["_others"]  # TEMPORARY
     med = dse_company.sector_medians(companies)
     news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
     out = {}
