@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-30T21:53:14+00:00",
+ "generated_at": "2026-10-31T00:39:10+00:00",
  "sources": [
   "CFTC",
   "FRED",
@@ -601,9 +601,9 @@
   "fear_greed": {
    "value": 30,
    "label": "Fear",
-   "prev": 51,
-   "week_ago": 50,
-   "ts": 1793318400
+   "prev": 30,
+   "week_ago": 51,
+   "ts": 1793404800
   }
  }
 }
