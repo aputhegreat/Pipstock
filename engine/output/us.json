@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T00:59:08+00:00",
+ "generated_at": "2026-10-31T01:27:36+00:00",
  "sources": [
   "Alpha Vantage",
   "SEC EDGAR",
@@ -10,9 +10,9 @@
   "companies": {
    "AAPL": {
     "symbol": "AAPL",
-    "price": 343.19,
+    "price": 344.63,
     "fiscal_year_end": "2025-09-27",
-    "pe": 46.0,
+    "pe": 46.2,
     "dividend_yield": 0.3,
     "payout_ratio": 14.0,
     "eps_growth": 22.7,
@@ -45,7 +45,7 @@
     "chg_1d": -1.64,
     "score": 81,
     "parts": {
-     "valuation": 0.25,
+     "valuation": 0.24,
      "growth": 1,
      "profitability": 1,
      "trend": 1
@@ -53,30 +53,30 @@
     "flags": [],
     "name": "Apple",
     "check": {
-     "price": 343.19,
-     "ts": 1793387520,
+     "price": 344.63,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 348.91,
-     "gap": 5.720000000000027,
-     "tolerance": 0.34319000000000005,
+     "gap": 4.28000000000003,
+     "tolerance": 0.34463,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Apple (AAPL) fell 1.64% to $343.19, 94% of the way up its 52-week range.",
+      "Apple (AAPL) fell 1.64% to $344.63, 94% of the way up its 52-week range.",
       "The share is edging higher and is 15.7% above its 200-day average.",
-      "Fundamentals: a P/E of 46.0, earnings per share up 23% in the last fiscal year and a 42% net margin.",
+      "Fundamentals: a P/E of 46.2, earnings per share up 23% in the last fiscal year and a 42% net margin.",
       "The dividend yields 0.30%, 14% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 81/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Apple (AAPL) $343.19; দিনের পরিবর্তন −1.64%, ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
+      "Apple (AAPL) $344.63; দিনের পরিবর্তন −1.64%, ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
       "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 15.7% ওপরে।",
-      "P/E 46.0; শেষ অর্থবছরে শেয়ারপ্রতি আয় 23% বেড়েছে।",
+      "P/E 46.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 23% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.30%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 81/100।"
      ]
@@ -2167,9 +2167,9 @@
    },
    "MSFT": {
     "symbol": "MSFT",
-    "price": 520.73,
+    "price": 521.90997,
     "fiscal_year_end": "2026-06-30",
-    "pe": 29.0,
+    "pe": 29.1,
     "dividend_yield": 0.7,
     "payout_ratio": 20.0,
     "eps_growth": 31.6,
@@ -2208,31 +2208,31 @@
     "flags": [],
     "name": "Microsoft",
     "check": {
-     "price": 520.73,
-     "ts": 1793387520,
+     "price": 521.90997,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 530.14,
-     "gap": 9.409999999999968,
-     "tolerance": 0.52073,
+     "gap": 8.230029999999942,
+     "tolerance": 0.5219099700000001,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Microsoft (MSFT) fell 1.78% to $520.73, 88% of the way up its 52-week range.",
+      "Microsoft (MSFT) fell 1.78% to $521.91, 88% of the way up its 52-week range.",
       "The share is moving sideways and is 18.9% above its 200-day average.",
-      "Fundamentals: a P/E of 29.0, earnings per share up 32% in the last fiscal year and a 214% net margin.",
+      "Fundamentals: a P/E of 29.1, earnings per share up 32% in the last fiscal year and a 214% net margin.",
       "The dividend yields 0.70%, 20% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "In the news: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch).",
       "Quality score 92/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Microsoft (MSFT) $520.73; দিনের পরিবর্তন −1.78%, ৫২ সপ্তাহের রেঞ্জের 88% উচ্চতায়।",
+      "Microsoft (MSFT) $521.91; দিনের পরিবর্তন −1.78%, ৫২ সপ্তাহের রেঞ্জের 88% উচ্চতায়।",
       "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 18.9% ওপরে।",
-      "P/E 29.0; শেষ অর্থবছরে শেয়ারপ্রতি আয় 32% বেড়েছে।",
+      "P/E 29.1; শেষ অর্থবছরে শেয়ারপ্রতি আয় 32% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.70%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "খবরে: Microsoft is winning the cloud wars and becoming Wall Street’s new golden child (MarketWatch)।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 92/100।"
@@ -4326,9 +4326,9 @@
    },
    "NVDA": {
     "symbol": "NVDA",
-    "price": 203.4,
+    "price": 204.64,
     "fiscal_year_end": "2026-01-25",
-    "pe": 41.5,
+    "pe": 41.8,
     "dividend_yield": 0.02,
     "payout_ratio": 1.0,
     "eps_growth": 66.7,
@@ -4360,7 +4360,7 @@
     "chg_1d": -4.8,
     "score": 71,
     "parts": {
-     "valuation": 0.36,
+     "valuation": 0.35,
      "growth": 1,
      "profitability": 1,
      "trend": 0.48
@@ -4368,30 +4368,30 @@
     "flags": [],
     "name": "NVIDIA",
     "check": {
-     "price": 203.4,
-     "ts": 1793387520,
+     "price": 204.64,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 213.66,
-     "gap": 10.259999999999991,
-     "tolerance": 0.20340000000000003,
+     "gap": 9.02000000000001,
+     "tolerance": 0.20464,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "NVIDIA (NVDA) fell 4.80% to $203.40, 52% of the way up its 52-week range.",
+      "NVIDIA (NVDA) fell 4.80% to $204.64, 52% of the way up its 52-week range.",
       "The share is drifting lower and is 0.5% below its 200-day average.",
-      "On the numbers, a P/E of 41.5, earnings per share up 67% in the last fiscal year and a 56% net margin.",
+      "On the numbers, a P/E of 41.8, earnings per share up 67% in the last fiscal year and a 56% net margin.",
       "It pays only a token dividend (0.02% yield); returns depend on the share price.",
       "Quality score 71/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "NVIDIA (NVDA) $203.40; দিনের পরিবর্তন −4.80%, ৫২ সপ্তাহের রেঞ্জের 52% উচ্চতায়।",
+      "NVIDIA (NVDA) $204.64; দিনের পরিবর্তন −4.80%, ৫২ সপ্তাহের রেঞ্জের 52% উচ্চতায়।",
       "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 0.5% নিচে।",
-      "P/E 41.5; শেষ অর্থবছরে শেয়ারপ্রতি আয় 67% বেড়েছে।",
+      "P/E 41.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 67% বেড়েছে।",
       "নামমাত্র ডিভিডেন্ড দেয় (0.02%); রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 71/100।"
      ]
@@ -6482,9 +6482,9 @@
    },
    "AMZN": {
     "symbol": "AMZN",
-    "price": 238.98,
+    "price": 240.35001,
     "fiscal_year_end": "2025-12-31",
-    "pe": 33.3,
+    "pe": 33.5,
     "dividend_yield": 0.0,
     "payout_ratio": null,
     "eps_growth": 29.7,
@@ -6515,7 +6515,7 @@
     "chg_1d": -1.97,
     "score": 59,
     "parts": {
-     "valuation": 0.57,
+     "valuation": 0.56,
      "growth": 1,
      "profitability": 0.36,
      "trend": 0.44
@@ -6523,30 +6523,30 @@
     "flags": [],
     "name": "Amazon",
     "check": {
-     "price": 238.98,
-     "ts": 1793387580,
+     "price": 240.35001,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 243.79,
-     "gap": 4.810000000000002,
-     "tolerance": 0.23898,
+     "gap": 3.4399899999999946,
+     "tolerance": 0.24035001,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Amazon (AMZN) fell 1.97% to $238.98, 47% of the way up its 52-week range.",
+      "Amazon (AMZN) fell 1.97% to $240.35, 47% of the way up its 52-week range.",
       "The share is drifting lower and is 1.8% below its 200-day average.",
-      "On the numbers, a P/E of 33.3, earnings per share up 30% in the last fiscal year and a 11% net margin.",
+      "On the numbers, a P/E of 33.5, earnings per share up 30% in the last fiscal year and a 11% net margin.",
       "It pays no regular dividend, so returns depend on the share price.",
       "Quality score 59/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Amazon (AMZN) $238.98; দিনের পরিবর্তন −1.97%, ৫২ সপ্তাহের রেঞ্জের 47% উচ্চতায়।",
+      "Amazon (AMZN) $240.35; দিনের পরিবর্তন −1.97%, ৫২ সপ্তাহের রেঞ্জের 47% উচ্চতায়।",
       "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 1.8% নিচে।",
-      "P/E 33.3; শেষ অর্থবছরে শেয়ারপ্রতি আয় 30% বেড়েছে।",
+      "P/E 33.5; শেষ অর্থবছরে শেয়ারপ্রতি আয় 30% বেড়েছে।",
       "নিয়মিত ডিভিডেন্ড দেয় না; রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 59/100।"
      ]
@@ -8637,9 +8637,9 @@
    },
    "GOOGL": {
     "symbol": "GOOGL",
-    "price": 277.95,
+    "price": 279.84,
     "fiscal_year_end": "2025-12-31",
-    "pe": 25.7,
+    "pe": 25.9,
     "dividend_yield": 0.3,
     "payout_ratio": 8.0,
     "eps_growth": 34.5,
@@ -8670,7 +8670,7 @@
     "chg_1d": -2.07,
     "score": 69,
     "parts": {
-     "valuation": 0.76,
+     "valuation": 0.75,
      "growth": 1,
      "profitability": 1,
      "trend": 0
@@ -8678,30 +8678,30 @@
     "flags": [],
     "name": "Alphabet",
     "check": {
-     "price": 277.95,
-     "ts": 1793387580,
+     "price": 279.84,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 283.82,
-     "gap": 5.8700000000000045,
-     "tolerance": 0.27795000000000003,
+     "gap": 3.980000000000018,
+     "tolerance": 0.27984,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Alphabet (GOOGL) fell 2.07% to $277.95, 3% of the way up its 52-week range.",
+      "Alphabet (GOOGL) fell 2.07% to $279.84, 3% of the way up its 52-week range.",
       "The share is in a downtrend and is 18.4% below its 200-day average.",
-      "On the numbers, a P/E of 25.7, earnings per share up 34% in the last fiscal year and a 33% net margin.",
+      "On the numbers, a P/E of 25.9, earnings per share up 34% in the last fiscal year and a 33% net margin.",
       "The dividend yields 0.30%, 8% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 69/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Alphabet (GOOGL) $277.95; দিনের পরিবর্তন −2.07%, ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
+      "Alphabet (GOOGL) $279.84; দিনের পরিবর্তন −2.07%, ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
       "শেয়ারটি নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 18.4% নিচে।",
-      "P/E 25.7; শেষ অর্থবছরে শেয়ারপ্রতি আয় 34% বেড়েছে।",
+      "P/E 25.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 34% বেড়েছে।",
       "ডিভিডেন্ড ইল্ড 0.30%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 69/100।"
      ]
@@ -10792,9 +10792,9 @@
    },
    "META": {
     "symbol": "META",
-    "price": 613.66,
+    "price": 614.98999,
     "fiscal_year_end": "2025-12-31",
-    "pe": 26.1,
+    "pe": 26.2,
     "dividend_yield": 0.34,
     "payout_ratio": 9.0,
     "eps_growth": -1.6,
@@ -10824,7 +10824,7 @@
     "chg_1d": -1.74,
     "score": 65,
     "parts": {
-     "valuation": 0.75,
+     "valuation": 0.74,
      "growth": 0.46,
      "profitability": 1,
      "trend": 0.4
@@ -10832,30 +10832,30 @@
     "flags": [],
     "name": "Meta Platforms",
     "check": {
-     "price": 613.66,
-     "ts": 1793387580,
+     "price": 614.98999,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 624.52,
-     "gap": 10.860000000000014,
-     "tolerance": 0.61366,
+     "gap": 9.530009999999947,
+     "tolerance": 0.6149899900000001,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Meta Platforms (META) fell 1.74% to $613.66, 35% of the way up its 52-week range.",
+      "Meta Platforms (META) fell 1.74% to $614.99, 35% of the way up its 52-week range.",
       "The share is moving sideways and is 2.9% below its 200-day average.",
-      "It trades on a P/E of 26.1, earnings per share down 2% in the last fiscal year and a 149% net margin.",
+      "It trades on a P/E of 26.2, earnings per share down 2% in the last fiscal year and a 149% net margin.",
       "The dividend yields 0.34%, 9% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 65/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Meta Platforms (META) $613.66; দিনের পরিবর্তন −1.74%, ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
+      "Meta Platforms (META) $614.99; দিনের পরিবর্তন −1.74%, ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
       "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 2.9% নিচে।",
-      "P/E 26.1; শেষ অর্থবছরে শেয়ারপ্রতি আয় 2% কমেছে।",
+      "P/E 26.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 2% কমেছে।",
       "ডিভিডেন্ড ইল্ড 0.34%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 65/100।"
      ]
@@ -12946,9 +12946,9 @@
    },
    "TSLA": {
     "symbol": "TSLA",
-    "price": 399.145,
+    "price": 399.81,
     "fiscal_year_end": "2025-12-31",
-    "pe": 369.6,
+    "pe": 370.2,
     "dividend_yield": 0.0,
     "payout_ratio": null,
     "eps_growth": -47.1,
@@ -12999,32 +12999,32 @@
     ],
     "name": "Tesla",
     "check": {
-     "price": 399.145,
-     "ts": 1793387640,
+     "price": 399.81,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 403.3,
-     "gap": 4.15500000000003,
-     "tolerance": 0.399145,
+     "gap": 3.490000000000009,
+     "tolerance": 0.39981,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Tesla (TSLA) fell 1.03% to $399.14, 53% of the way up its 52-week range.",
+      "Tesla (TSLA) fell 1.03% to $399.81, 53% of the way up its 52-week range.",
       "The share is edging higher and is 3.6% above its 200-day average.",
-      "It trades on a P/E of 369.6, earnings per share down 47% in the last fiscal year and a 4% net margin.",
+      "It trades on a P/E of 370.2, earnings per share down 47% in the last fiscal year and a 4% net margin.",
       "It pays no regular dividend, so returns depend on the share price.",
       "Earnings per share fell 47% in the last fiscal year.",
       "P/E of 370 prices in strong future growth.",
       "Quality score 11/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Tesla (TSLA) $399.14; দিনের পরিবর্তন −1.03%, ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
+      "Tesla (TSLA) $399.81; দিনের পরিবর্তন −1.03%, ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
       "শেয়ারটি দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 3.6% ওপরে।",
-      "P/E 369.6; শেষ অর্থবছরে শেয়ারপ্রতি আয় 47% কমেছে।",
+      "P/E 370.2; শেষ অর্থবছরে শেয়ারপ্রতি আয় 47% কমেছে।",
       "নিয়মিত ডিভিডেন্ড দেয় না; রিটার্ন নির্ভর করে শেয়ারের দামের ওপর।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 11/100।"
      ]
@@ -15115,10 +15115,10 @@
    },
    "JPM": {
     "symbol": "JPM",
-    "price": 335.97,
+    "price": 337.040009,
     "fiscal_year_end": "2025-12-31",
     "pe": 16.8,
-    "dividend_yield": 1.73,
+    "dividend_yield": 1.72,
     "payout_ratio": 29.0,
     "eps_growth": 1.4,
     "revenue_growth": 2.8,
@@ -15157,31 +15157,31 @@
     "flags": [],
     "name": "JPMorgan Chase",
     "check": {
-     "price": 335.97,
-     "ts": 1793387640,
+     "price": 337.040009,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 343.58,
-     "gap": 7.609999999999957,
-     "tolerance": 0.33597,
+     "gap": 6.539990999999986,
+     "tolerance": 0.33704000900000003,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "JPMorgan Chase (JPM) fell 2.21% to $335.97, 65% of the way up its 52-week range.",
+      "JPMorgan Chase (JPM) fell 2.21% to $337.04, 65% of the way up its 52-week range.",
       "The share is drifting lower and is 4.0% above its 200-day average.",
       "It trades on a P/E of 16.8, earnings per share up 1% in the last fiscal year and a 31% net margin.",
-      "The dividend yields 1.73%, 29% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
+      "The dividend yields 1.72%, 29% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 79/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "JPMorgan Chase (JPM) $335.97; দিনের পরিবর্তন −2.21%, ৫২ সপ্তাহের রেঞ্জের 65% উচ্চতায়।",
+      "JPMorgan Chase (JPM) $337.04; দিনের পরিবর্তন −2.21%, ৫২ সপ্তাহের রেঞ্জের 65% উচ্চতায়।",
       "শেয়ারটি দুর্বল নিম্নমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 4.0% ওপরে।",
       "P/E 16.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 1% বেড়েছে।",
-      "ডিভিডেন্ড ইল্ড 1.73%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
+      "ডিভিডেন্ড ইল্ড 1.72%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 79/100।"
      ]
     },
@@ -17271,10 +17271,10 @@
    },
    "KO": {
     "symbol": "KO",
-    "price": 94.28,
+    "price": 94.080002,
     "fiscal_year_end": "2025-12-31",
-    "pe": 31.0,
-    "dividend_yield": 2.16,
+    "pe": 30.9,
+    "dividend_yield": 2.17,
     "payout_ratio": 67.0,
     "eps_growth": 23.6,
     "revenue_growth": 1.9,
@@ -17304,7 +17304,7 @@
     "chg_1d": 1.57,
     "score": 88,
     "parts": {
-     "valuation": 0.62,
+     "valuation": 0.63,
      "growth": 1,
      "profitability": 0.91,
      "trend": 0.99
@@ -17312,31 +17312,31 @@
     "flags": [],
     "name": "Coca-Cola",
     "check": {
-     "price": 94.28,
-     "ts": 1793387640,
+     "price": 94.080002,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 92.82,
-     "gap": 1.460000000000008,
-     "tolerance": 0.09428,
+     "gap": 1.260002,
+     "tolerance": 0.094080002,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Coca-Cola (KO) rose 1.57% to $94.28, 96% of the way up its 52-week range.",
+      "Coca-Cola (KO) rose 1.57% to $94.08, 96% of the way up its 52-week range.",
       "The share is in an uptrend and is 14.8% above its 200-day average.",
-      "Fundamentals: a P/E of 31.0, earnings per share up 24% in the last fiscal year and a 27% net margin.",
-      "The dividend yields 2.16%, 67% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
+      "Fundamentals: a P/E of 30.9, earnings per share up 24% in the last fiscal year and a 27% net margin.",
+      "The dividend yields 2.17%, 67% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 88/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Coca-Cola (KO) $94.28; দিনের পরিবর্তন +1.57%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
+      "Coca-Cola (KO) $94.08; দিনের পরিবর্তন +1.57%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
       "শেয়ারটি ঊর্ধ্বমুখী প্রবণতা-তে; ২০০ দিনের গড়ের 14.8% ওপরে।",
-      "P/E 31.0; শেষ অর্থবছরে শেয়ারপ্রতি আয় 24% বেড়েছে।",
-      "ডিভিডেন্ড ইল্ড 2.16%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
+      "P/E 30.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 24% বেড়েছে।",
+      "ডিভিডেন্ড ইল্ড 2.17%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 88/100।"
      ]
     },
@@ -19426,10 +19426,10 @@
    },
    "JNJ": {
     "symbol": "JNJ",
-    "price": 274.545,
+    "price": 273.20001,
     "fiscal_year_end": "2025-12-28",
-    "pe": 24.9,
-    "dividend_yield": 1.87,
+    "pe": 24.8,
+    "dividend_yield": 1.88,
     "payout_ratio": 47.0,
     "eps_growth": 90.5,
     "revenue_growth": 6.0,
@@ -19468,31 +19468,31 @@
     "flags": [],
     "name": "Johnson & Johnson",
     "check": {
-     "price": 274.545,
-     "ts": 1793387640,
+     "price": 273.20001,
+     "ts": 1793390340,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 275.2,
-     "gap": 0.6549999999999727,
-     "tolerance": 0.27454500000000004,
+     "gap": 1.9999899999999684,
+     "tolerance": 0.27320001000000005,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
     "note": {
      "en": [
-      "Johnson & Johnson (JNJ) fell 0.24% to $274.55, 96% of the way up its 52-week range.",
+      "Johnson & Johnson (JNJ) fell 0.24% to $273.20, 96% of the way up its 52-week range.",
       "The share is moving sideways and is 11.2% above its 200-day average.",
-      "On the numbers, a P/E of 24.9, earnings per share up 90% in the last fiscal year and a 28% net margin.",
-      "The dividend yields 1.87%, 47% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
+      "On the numbers, a P/E of 24.8, earnings per share up 90% in the last fiscal year and a 28% net margin.",
+      "The dividend yields 1.88%, 47% of earnings. Foreign investors usually have 30% withheld unless a tax treaty applies.",
       "Quality score 90/100 from valuation, growth, profitability and trend."
      ],
      "bn": [
-      "Johnson & Johnson (JNJ) $274.55; দিনের পরিবর্তন −0.24%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
+      "Johnson & Johnson (JNJ) $273.20; দিনের পরিবর্তন −0.24%, ৫২ সপ্তাহের রেঞ্জের 96% উচ্চতায়।",
       "শেয়ারটি নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে; ২০০ দিনের গড়ের 11.2% ওপরে।",
-      "P/E 24.9; শেষ অর্থবছরে শেয়ারপ্রতি আয় 90% বেড়েছে।",
-      "ডিভিডেন্ড ইল্ড 1.87%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
+      "P/E 24.8; শেষ অর্থবছরে শেয়ারপ্রতি আয় 90% বেড়েছে।",
+      "ডিভিডেন্ড ইল্ড 1.88%; বিদেশি বিনিয়োগকারীর ডিভিডেন্ড থেকে সাধারণত ৩০% কর কেটে রাখা হয়।",
       "মূল্যায়ন, প্রবৃদ্ধি, মুনাফা ও প্রবণতা মিলিয়ে কোয়ালিটি স্কোর 90/100।"
      ]
     },

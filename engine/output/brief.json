@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T00:59:08+00:00",
+ "generated_at": "2026-10-31T01:27:36+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -11,14 +11,14 @@
   },
   "macro": {
    "en": [
-    "US 10-year yield 5.05% (−8 bp on the week); real yield 2.67%.",
+    "US 10-year yield 4.98% (+2 bp on the week); real yield 2.63%.",
     "The dollar is flat on the week (−0.1%).",
     "Brent crude at $123.1, +7.9 dollars on the week.",
     "Risk mood: steady (VIX 17.2).",
     "No high-impact releases in the next 36 hours."
    ],
    "bn": [
-    "আমেরিকার ১০ বছরের ইল্ড 5.05% (সপ্তাহে −8 bp); রিয়েল ইল্ড 2.67%।",
+    "আমেরিকার ১০ বছরের ইল্ড 4.98% (সপ্তাহে +2 bp); রিয়েল ইল্ড 2.63%।",
     "সপ্তাহে ডলার প্রায় স্থির (−0.1%)।",
     "ব্রেন্ট ক্রুড $123.1।",
     "ঝুঁকির মনোভাব: স্থিতিশীল (VIX 17.2)।",
@@ -29,7 +29,7 @@
    {
     "key": "xauusd",
     "label": "XAUUSD",
-    "price": 3875.38828,
+    "price": 3875.42917,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -39,7 +39,7 @@
    {
     "key": "btcusd",
     "label": "BTCUSD",
-    "price": 77550.01,
+    "price": 77504.84,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -49,7 +49,7 @@
    {
     "key": "eurusd",
     "label": "EURUSD",
-    "price": 1.11633,
+    "price": 1.11622,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -59,7 +59,7 @@
    {
     "key": "gbpusd",
     "label": "GBPUSD",
-    "price": 1.33888,
+    "price": 1.33887,
     "bias": "sideways",
     "plan": {
      "en": "Sideways bias. No trade plan right now.",
@@ -69,7 +69,7 @@
    {
     "key": "usdjpy",
     "label": "USDJPY",
-    "price": 157.58003,
+    "price": 157.57703,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",
@@ -79,7 +79,7 @@
    {
     "key": "ethusd",
     "label": "ETHUSD",
-    "price": 2250.48,
+    "price": 2246.39,
     "bias": "bearish",
     "plan": {
      "en": "Bearish bias. No trade plan right now.",

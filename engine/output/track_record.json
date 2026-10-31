@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T00:58:50+00:00",
+ "generated_at": "2026-10-31T01:26:03+00:00",
  "sources": [
   "Pipstock signal log"
  ],
@@ -73,7 +73,8 @@
     "realised": 0.0,
     "events": [],
     "closed": false,
-    "r": null
+    "r": null,
+    "last_t": 1793408400
    },
    {
     "id": "PS-1030-GBP",
@@ -150,7 +151,7 @@
     ],
     "closed": false,
     "r": 0.0,
-    "last_t": 1793404800
+    "last_t": 1793408400
    },
    {
     "id": "PS-1030-BTC",
@@ -220,7 +221,7 @@
     "events": [],
     "closed": false,
     "r": null,
-    "last_t": 1793404800
+    "last_t": 1793408400
    },
    {
     "id": "PS-1030-ETH",
@@ -290,7 +291,7 @@
     "events": [],
     "closed": false,
     "r": null,
-    "last_t": 1793404800
+    "last_t": 1793408400
    }
   ],
   "stats": {
