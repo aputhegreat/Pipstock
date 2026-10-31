@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:06:32+00:00",
+ "generated_at": "2026-10-31T15:08:08+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -8,18 +8,18 @@
   "instruments": {
    "xauusd": {
     "label": "XAUUSD",
-    "price": 3875.44378,
+    "price": 3875.42675,
     "change_pct": -0.21,
     "check": {
-     "price": 3875.44378,
-     "ts": 1793459100,
+     "price": 3875.42675,
+     "ts": 1793459220,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 3875.3576470689,
-     "gap": 0.08613293110011,
-     "tolerance": 1.9377218900000002,
+     "gap": 0.06910293110013299,
+     "tolerance": 1.9377133750000002,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
@@ -29,8 +29,8 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Gold slipped 0.21% to 3,875.44, its lowest close in more than a year.",
-     "bn": "গোল্ড 0.21% কিছুটা নেমেছে, দাম এখন 3,875.44; এক বছরেরও বেশি সময়ের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+     "en": "Gold slipped 0.21% to 3,875.43, its lowest close in more than a year.",
+     "bn": "গোল্ড 0.21% কিছুটা নেমেছে, দাম এখন 3,875.43; এক বছরেরও বেশি সময়ের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
     },
     "body": {
      "en": [
@@ -159,18 +159,18 @@
    },
    "btcusd": {
     "label": "BTCUSD",
-    "price": 77427.87,
-    "change_pct": 0.08,
+    "price": 77423.27,
+    "change_pct": 0.07,
     "check": {
-     "price": 77427.87,
-     "ts": 1793459156,
+     "price": 77423.27,
+     "ts": 1793459252,
      "sources": [
       "Binance",
       "CoinGecko"
      ],
-     "other": 77357.0,
-     "gap": 70.86999999999534,
-     "tolerance": 309.71148,
+     "other": 77311.0,
+     "gap": 112.27000000000407,
+     "tolerance": 309.69308000000007,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -179,8 +179,8 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Bitcoin held steady at 77,428.",
-     "bn": "বিটকয়েন প্রায় অপরিবর্তিত, দাম 77,428।"
+     "en": "Bitcoin held steady at 77,423.",
+     "bn": "বিটকয়েন প্রায় অপরিবর্তিত, দাম 77,423।"
     },
     "body": {
      "en": [
@@ -211,11 +211,11 @@
     "regime": {
      "label": "range",
      "score": -0.5,
-     "adx": 15.5,
+     "adx": 15.6,
      "bb_width_rank": 13,
      "squeeze": true,
-     "ema_fast": 77455.04503118742,
-     "ema_slow": 78013.71296374135,
+     "ema_fast": 77453.32979309217,
+     "ema_slow": 78013.00668923154,
      "reasons": [
       "price below the 20 and 50 averages",
       "higher highs and higher lows",
@@ -229,18 +229,18 @@
      "adx": 28.6,
      "bb_width_rank": 98,
      "squeeze": false,
-     "ema_fast": 78573.84937796177,
-     "ema_slow": 79771.99398300519,
+     "ema_fast": 78572.13413986652,
+     "ema_slow": 79771.28770849538,
      "reasons": [
       "price below the 20 and 50 averages",
       "ADX 29 shows a trend"
      ]
     },
     "momentum": {
-     "rsi": 46.5,
+     "rsi": 46.1,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 47,
+     "stoch_k": 44,
      "divergence": null
     },
     "zones": {
@@ -254,16 +254,16 @@
        "kind": "resistance"
       },
       {
-       "lo": 78078.44785486972,
-       "hi": 78141.55214513028,
+       "lo": 78078.4209262983,
+       "hi": 78141.5790737017,
        "mid": 78110.0,
        "touches": 1,
        "strength": 0.98,
        "kind": "resistance"
       },
       {
-       "lo": 78772.45785486972,
-       "hi": 78835.56214513027,
+       "lo": 78772.4309262983,
+       "hi": 78835.58907370169,
        "mid": 78804.01,
        "touches": 1,
        "strength": 0.97,
@@ -272,8 +272,8 @@
      ],
      "support": [
       {
-       "lo": 77082.45785486972,
-       "hi": 77145.56214513027,
+       "lo": 77082.4309262983,
+       "hi": 77145.58907370169,
        "mid": 77114.01,
        "touches": 1,
        "strength": 0.7,
@@ -291,10 +291,10 @@
      "inside": []
     },
     "no_trade_zone": [
-     77145.56214513027,
+     77145.58907370169,
      77654.44
     ],
-    "atr": 315.521451302721,
+    "atr": 315.790737017007,
     "patterns": [
      {
       "name": "doji",
@@ -369,17 +369,17 @@
    },
    "eurusd": {
     "label": "EURUSD",
-    "price": 1.11955,
-    "change_pct": 0.25,
+    "price": 1.11907,
+    "change_pct": 0.21,
     "check": {
-     "price": 1.11955,
-     "ts": 1793459160,
+     "price": 1.11907,
+     "ts": 1793459220,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 1.11665642,
-     "gap": 0.002893580000000062,
+     "gap": 0.0024135800000000263,
      "tolerance": 0.0005,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -390,8 +390,8 @@
      "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Euro / US Dollar rose 0.25% to 1.1196, its highest close in 6 sessions.",
-     "bn": "ইউরো / ডলার 0.25% কিছুটা উঠেছে, দাম এখন 1.1196; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
+     "en": "Euro / US Dollar rose 0.21% to 1.1191, its highest close in 6 sessions.",
+     "bn": "ইউরো / ডলার 0.21% কিছুটা উঠেছে, দাম এখন 1.1191; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
     },
     "body": {
      "en": [
@@ -517,17 +517,17 @@
    },
    "gbpusd": {
     "label": "GBPUSD",
-    "price": 1.339,
-    "change_pct": -0.04,
+    "price": 1.33882,
+    "change_pct": -0.05,
     "check": {
-     "price": 1.339,
-     "ts": 1793459160,
+     "price": 1.33882,
+     "ts": 1793459220,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 1.33894882,
-     "gap": 5.118000000003953e-05,
+     "gap": 0.00012882000000002947,
      "tolerance": 0.0005,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -538,8 +538,8 @@
      "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Pound / US Dollar was little changed at 1.3390.",
-     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.3390।"
+     "en": "Pound / US Dollar was little changed at 1.3388.",
+     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.3388।"
     },
     "body": {
      "en": [
@@ -669,17 +669,17 @@
    },
    "usdjpy": {
     "label": "USDJPY",
-    "price": 157.5645,
+    "price": 157.55945,
     "change_pct": 0.0,
     "check": {
-     "price": 157.5645,
-     "ts": 1793459160,
+     "price": 157.55945,
+     "ts": 1793459220,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 157.51988626,
-     "gap": 0.04461374000001683,
+     "gap": 0.03956374000000551,
      "tolerance": 0.05,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -912,18 +912,18 @@
    },
    "ethusd": {
     "label": "ETHUSD",
-    "price": 2246.11,
-    "change_pct": 0.03,
+    "price": 2246.44,
+    "change_pct": 0.04,
     "check": {
-     "price": 2246.11,
-     "ts": 1793459182,
+     "price": 2246.44,
+     "ts": 1793459278,
      "sources": [
       "Binance",
       "CoinGecko"
      ],
-     "other": 2243.76,
-     "gap": 2.349999999999909,
-     "tolerance": 8.984440000000001,
+     "other": 2244.27,
+     "gap": 2.1700000000000728,
+     "tolerance": 8.98576,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -932,8 +932,8 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Ether barely moved at 2,246.11.",
-     "bn": "ইথার প্রায় অপরিবর্তিত, দাম 2,246.11।"
+     "en": "Ether barely moved at 2,246.44.",
+     "bn": "ইথার প্রায় অপরিবর্তিত, দাম 2,246.44।"
     },
     "body": {
      "en": [
@@ -965,8 +965,8 @@
      "adx": 11.6,
      "bb_width_rank": 1,
      "squeeze": true,
-     "ema_fast": 2245.960229248898,
-     "ema_slow": 2259.0091032279774,
+     "ema_fast": 2245.9916578203265,
+     "ema_slow": 2259.022044404448,
      "reasons": [
       "higher highs and higher lows",
       "ADX 12 shows no strong trend",
@@ -979,8 +979,8 @@
      "adx": 32.2,
      "bb_width_rank": 95,
      "squeeze": false,
-     "ema_fast": 2275.5511030467214,
-     "ema_slow": 2319.6740499424063,
+     "ema_fast": 2275.5530078086263,
+     "ema_slow": 2319.674834256132,
      "reasons": [
       "price below the 20 and 50 averages",
       "lower highs and lower lows",
@@ -988,10 +988,10 @@
      ]
     },
     "momentum": {
-     "rsi": 48.9,
+     "rsi": 49.1,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 49,
+     "stoch_k": 51,
      "divergence": null
     },
     "zones": {

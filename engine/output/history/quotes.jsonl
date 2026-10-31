@@ -88,3 +88,9 @@
 {"t": 1793459173, "key": "gbpusd", "price": 1.339, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
 {"t": 1793459181, "key": "usdjpy", "price": 157.5645, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
 {"t": 1793459182, "key": "ethusd", "price": 2246.11, "status": "Verified", "sources": ["Binance", "CoinGecko"]}
+{"t": 1793459252, "key": "xauusd", "price": 3875.42675, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
+{"t": 1793459253, "key": "btcusd", "price": 77423.27, "status": "Verified", "sources": ["Binance", "CoinGecko"]}
+{"t": 1793459260, "key": "eurusd", "price": 1.11907, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
+{"t": 1793459269, "key": "gbpusd", "price": 1.33882, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
+{"t": 1793459277, "key": "usdjpy", "price": 157.55945, "status": "Single-source", "sources": ["Twelve Data", "Alpha Vantage"]}
+{"t": 1793459278, "key": "ethusd", "price": 2246.44, "status": "Verified", "sources": ["Binance", "CoinGecko"]}
