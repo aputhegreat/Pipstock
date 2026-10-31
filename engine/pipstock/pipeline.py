@@ -221,7 +221,12 @@ CODE_RE = re.compile(r"[A-Z0-9&.\-]{1,20}")
 
 
 def _dse_doc(code):
-    return store.read(f"dse/{code}", {}) or {}
+    """A company's saved file, with empty (null) fields replaced by their defaults."""
+    d = store.read(f"dse/{code}", {}) or {}
+    for k, default in (("errors", {}), ("company", {}), ("candles", []), ("profile", {})):
+        if not isinstance(d.get(k), type(default)):
+            d[k] = default
+    return d
 
 
 def _dse_session_bar(old, feed, now_dhaka):

@@ -373,10 +373,11 @@ def company_note(code, name, a, news):
         bn.append(f"{name}{f' ({code})' if name != code else ''} ৳{num(a['price'], 2)}-এ ক্লোজ করেছে" + (f"; ৫২ সপ্তাহের রেঞ্জের {m['range_pos']}% উচ্চতায়।" if m.get("range_pos") is not None else "।"))
     en += a["notes"]
     if m.get("dividend_taka"):
-        en.append(f"The last cash dividend works out to ৳{m['dividend_taka']:.2f} a share, a {m['yield_after_tax']:.1f}% yield after tax"
-                  + (f", paid {m['cash_dividend_streak']} years in a row." if m.get("cash_dividend_streak", 0) > 1 else "."))
-        bn.append(f"শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳{m['dividend_taka']:.2f}, কর বাদে ইল্ড {m['yield_after_tax']:.1f}%"
-                  + (f"; টানা {m['cash_dividend_streak']} বছর ডিভিডেন্ড দিয়েছে।" if m.get("cash_dividend_streak", 0) > 1 else "।"))
+        y, streak = m.get("yield_after_tax"), m.get("cash_dividend_streak") or 0
+        en.append(f"The last cash dividend works out to ৳{m['dividend_taka']:.2f} a share" + (f", a {y:.1f}% yield after tax" if y is not None else "")
+                  + (f", paid {streak} years in a row." if streak > 1 else "."))
+        bn.append(f"শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳{m['dividend_taka']:.2f}" + (f", কর বাদে ইল্ড {y:.1f}%" if y is not None else "")
+                  + (f"; টানা {streak} বছর ডিভিডেন্ড দিয়েছে।" if streak > 1 else "।"))
     FLAG_BN = {"cash_below_eps": "অপারেটিং ক্যাশ ফ্লো EPS-এর চেয়ে অনেক কম", "low_float": "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে",
                "sponsor_below_30": "উদ্যোক্তা-পরিচালকদের শেয়ার ৩০%-এর নিচে", "z_category": "জেড ক্যাটাগরি: উচ্চ ঝুঁকি",
                "thin": "লেনদেন কম, পুরো শেয়ার বিক্রিতে সময় লাগতে পারে"}
