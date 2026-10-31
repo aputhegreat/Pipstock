@@ -530,6 +530,22 @@ class DSEAllCompanies(unittest.TestCase):
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 10, 31, 15, 0, tzinfo=dh)))  # Saturday
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 11, 1, 9, 0, tzinfo=dh)))  # before the open
 
+    def test_saved_docs_with_empty_timestamps(self):
+        # company files written before any fetch carry profile_at/history_at = null; the job must cope
+        import tempfile, json
+        from pipstock import pipeline, store
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "output", "dse"))
+        with open(os.path.join(d, "output", "dse", "GP.json"), "w") as f:
+            json.dump({"data": {"profile_at": None, "history_at": None, "candles": [], "company": {}}}, f)
+        orig = store.path
+        store.path = lambda *a: os.path.join(d, *a)
+        try:
+            summary, _ = pipeline.job_dse(news=[])
+        finally:
+            store.path = orig
+        self.assertIn("GP", summary)
+
     def test_write_if_changed(self):
         import tempfile, json
         from pipstock import store

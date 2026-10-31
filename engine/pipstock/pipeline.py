@@ -260,8 +260,8 @@ def job_dse(news=None):
         if not d.get("profile_at"):
             return (0, 0)
         if not d.get("candles") or len(d["candles"][-1]) < 7:  # no history, or history from before YCP was kept
-            return (1, d.get("profile_at", 0))
-        return (2, d.get("profile_at", 0))
+            return (1, (d.get("profile_at") or 0))
+        return (2, (d.get("profile_at") or 0))
     queue = sorted(codes, key=due)
     budget, limit_s = cfg.get("refresh_per_run", 70), cfg.get("refresh_seconds", 540)
     try:  # a manual run may ask for a bigger batch (whole number, 1-150); ~8 s per company
@@ -276,7 +276,7 @@ def job_dse(news=None):
         d = dict(docs[code])
         feed = prices_.get(code, {})
         old_hist = bool(d.get("candles")) and len(d["candles"][-1]) < 7
-        stale = now_s - d.get("profile_at", 0) > 20 * 3600 or old_hist
+        stale = now_s - (d.get("profile_at") or 0) > 20 * 3600 or old_hist
         if stale and refreshed < budget and _t.time() - t0 < limit_s:
             refreshed += 1
             try:
@@ -285,7 +285,7 @@ def job_dse(news=None):
                 d["profile_at"] = now_s
             except (FetchError, FileNotFoundError, ValueError) as e:
                 d.setdefault("errors", {})["profile"] = str(e)[:120]
-            if not d.get("candles") or old_hist or now_s - d.get("history_at", 0) > 14 * 86400:
+            if not d.get("candles") or old_hist or now_s - (d.get("history_at") or 0) > 14 * 86400:
                 try:
                     h = dse_src.history(code)
                     if h:
