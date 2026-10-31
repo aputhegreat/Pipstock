@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:08:07+00:00",
+ "generated_at": "2026-10-31T15:10:15+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -106,7 +106,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.747,
+    "importance": 0.746,
     "card": {
      "en": {
       "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
@@ -223,7 +223,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.69,
+    "importance": 0.689,
     "card": {
      "en": {
       "news": "CoinDesk: Institutions embrace crypto staking despite shrinking yields",
@@ -960,7 +960,7 @@
     ],
     "impact": {},
     "rules": [],
-    "importance": 0.545,
+    "importance": 0.544,
     "card": {
      "en": {
       "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
@@ -972,7 +972,7 @@
       "impact": "সুর ইতিবাচক।",
       "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
      },
-     "confidence": 0.55
+     "confidence": 0.54
     },
     "time_dhaka": "Sat 31 Oct, 7:01 PM"
    },
@@ -1742,55 +1742,6 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
-    "title": "As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-    "link": "https://www.coindesk.com/tech/2026/10/31/as-big-bitcoin-miners-chase-ai-profits-individuals-get-another-shot-at-the-rewards",
-    "ts": 1793455200,
-    "summary": "Several companies offer access to bitcoin mining without the hassle of running equipment, but high costs and the 2028 reward halving make profits uncertain.",
-    "source": "CoinDesk",
-    "source_id": "coindesk",
-    "weight": 0.9,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics",
-     "earnings"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "btcusd": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.538,
-    "card": {
-     "en": {
-      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-      "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,082–77,146."
-     },
-     "bn": {
-      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146।"
-     },
-     "confidence": 0.54
-    },
-    "time_dhaka": "Sat 31 Oct, 8:00 PM"
-   },
-   {
     "code": "VFSTDL",
     "title": "VFSTDL: Dividend Declaration",
     "summary": "(Cont. News of VFSTDL): Venue/Mode: Hybrid System. Record Date: 22.11.2026. The Company has also reported EPS of Tk. 0.02, NAV per share of Tk. 20.34 and NOCFPS of Tk. 0.04 for the year ended June 30, 2026 as against EPS of Tk. 0.09, NAV per share of Tk. 20.34 and NOCFPS of Tk. (0.01) for the year…",
@@ -2160,6 +2111,55 @@
      "confidence": 0.54
     },
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
+   },
+   {
+    "title": "As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+    "link": "https://www.coindesk.com/tech/2026/10/31/as-big-bitcoin-miners-chase-ai-profits-individuals-get-another-shot-at-the-rewards",
+    "ts": 1793455200,
+    "summary": "Several companies offer access to bitcoin mining without the hassle of running equipment, but high costs and the 2028 reward halving make profits uncertain.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "earnings"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.537,
+    "card": {
+     "en": {
+      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+      "impact": "Negative for bitcoin. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 77,082–77,146."
+     },
+     "bn": {
+      "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146।"
+     },
+     "confidence": 0.54
+    },
+    "time_dhaka": "Sat 31 Oct, 8:00 PM"
    },
    {
     "code": "ISLAMICFIN",
@@ -3734,7 +3734,7 @@
     "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.52,
+    "importance": 0.519,
     "card": {
      "en": {
       "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
@@ -4213,61 +4213,6 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
-    "title": "Binance $6.3B record hack sparks pre-election political clashes",
-    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793440730,
-    "summary": "Some political and administration figures tried to make hay of the biggest-ever crypto heist.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.664,
-    "tone_words": [
-     "record",
-     "hack",
-     "record",
-     "hack"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.518,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
-      "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
-     },
-     "bn": {
-      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
-     },
-     "confidence": 0.52
-    },
-    "time_dhaka": "Sat 31 Oct, 3:58 PM"
-   },
-   {
     "code": "BRACBANK",
     "title": "BRACBANK: Q3 Financials",
     "summary": "(Cont. News of BRACBANK): EPS increased due to higher profits earned during third quarter ended on 2026 compared to the previous period, driven primarily by incremental net interest income and investment income. NOCFPS decreased due to lower customer deposit mobilization compared to the same…",
@@ -4327,6 +4272,61 @@
      "confidence": 0.52
     },
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
+   },
+   {
+    "title": "Binance $6.3B record hack sparks pre-election political clashes",
+    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793440730,
+    "summary": "Some political and administration figures tried to make hay of the biggest-ever crypto heist.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.664,
+    "tone_words": [
+     "record",
+     "hack",
+     "record",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.517,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Sat 31 Oct, 3:58 PM"
    },
    {
     "code": "ACIFORMULA",
@@ -4447,56 +4447,6 @@
      "confidence": 0.51
     },
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
-   },
-   {
-    "title": "Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
-    "link": "https://cointelegraph.com/news/texas-brothers-sentenced-to-15-years-in-prison-for-armed-crypto-robbery-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793453869,
-    "summary": "Home invasions became the most common form of crypto wrench attacks worldwide during the first half of 2026, rising to 20 incidents from one.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "geopolitics"
-    ],
-    "tone": 0.0,
-    "tone_words": [],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "risk_off",
-      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
-     }
-    ],
-    "importance": 0.513,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
-      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
-      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
-     },
-     "bn": {
-      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
-     },
-     "confidence": 0.51
-    },
-    "time_dhaka": "Sat 31 Oct, 7:37 PM"
    },
    {
     "code": "EXCH",
@@ -4716,6 +4666,56 @@
      "confidence": 0.51
     },
     "time_dhaka": "Wed 28 Oct, 12:00 AM"
+   },
+   {
+    "title": "Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+    "link": "https://cointelegraph.com/news/texas-brothers-sentenced-to-15-years-in-prison-for-armed-crypto-robbery-kidnapping?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793453869,
+    "summary": "Home invasions became the most common form of crypto wrench attacks worldwide during the first half of 2026, rising to 20 incidents from one.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Sat 31 Oct, 7:37 PM"
    },
    {
     "code": "BDFINANCE",
@@ -5435,7 +5435,7 @@
       "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
      }
     ],
-    "importance": 0.488,
+    "importance": 0.487,
     "card": {
      "en": {
       "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
@@ -6217,7 +6217,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.46,
+    "importance": 0.459,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",

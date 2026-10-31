@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:07:58+00:00",
+ "generated_at": "2026-10-31T15:10:05+00:00",
  "sources": [
   "Alpha Vantage",
   "Binance",
@@ -9,79 +9,79 @@
  ],
  "data": {
   "xauusd": {
-   "price": 3875.42675,
-   "ts": 1793459220,
+   "price": 3875.39485,
+   "ts": 1793459340,
    "sources": [
     "Twelve Data",
     "Alpha Vantage"
    ],
    "other": 3875.3576470689,
-   "gap": 0.06910293110013299,
-   "tolerance": 1.9377133750000002,
+   "gap": 0.03720293110018247,
+   "tolerance": 1.937697425,
    "status": "Single-source",
    "note": "second source too old to compare"
   },
   "btcusd": {
-   "price": 77423.27,
-   "ts": 1793459252,
+   "price": 77418.0,
+   "ts": 1793459379,
    "sources": [
     "Binance",
     "CoinGecko"
    ],
-   "other": 77311.0,
-   "gap": 112.27000000000407,
-   "tolerance": 309.69308000000007,
+   "other": 77308.0,
+   "gap": 110.0,
+   "tolerance": 309.672,
    "status": "Verified"
   },
   "eurusd": {
-   "price": 1.11907,
-   "ts": 1793459220,
+   "price": 1.11908,
+   "ts": 1793459340,
    "sources": [
     "Twelve Data",
     "Alpha Vantage"
    ],
    "other": 1.11665642,
-   "gap": 0.0024135800000000263,
+   "gap": 0.0024235800000000918,
    "tolerance": 0.0005,
    "status": "Single-source",
    "note": "second source too old to compare"
   },
   "gbpusd": {
-   "price": 1.33882,
-   "ts": 1793459220,
+   "price": 1.33883,
+   "ts": 1793459340,
    "sources": [
     "Twelve Data",
     "Alpha Vantage"
    ],
    "other": 1.33894882,
-   "gap": 0.00012882000000002947,
+   "gap": 0.00011881999999996395,
    "tolerance": 0.0005,
    "status": "Single-source",
    "note": "second source too old to compare"
   },
   "usdjpy": {
-   "price": 157.55945,
-   "ts": 1793459220,
+   "price": 157.5592,
+   "ts": 1793459400,
    "sources": [
     "Twelve Data",
     "Alpha Vantage"
    ],
    "other": 157.51988626,
-   "gap": 0.03956374000000551,
+   "gap": 0.03931374000001142,
    "tolerance": 0.05,
    "status": "Single-source",
    "note": "second source too old to compare"
   },
   "ethusd": {
-   "price": 2246.44,
-   "ts": 1793459278,
+   "price": 2248.28,
+   "ts": 1793459405,
    "sources": [
     "Binance",
     "CoinGecko"
    ],
-   "other": 2244.27,
-   "gap": 2.1700000000000728,
-   "tolerance": 8.98576,
+   "other": 2244.41,
+   "gap": 3.8700000000003456,
+   "tolerance": 8.993120000000001,
    "status": "Verified"
   }
  }

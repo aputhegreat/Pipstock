@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:08:08+00:00",
+ "generated_at": "2026-10-31T15:10:19+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -10,11 +10,11 @@
    "GP": {
     "code": "GP",
     "price": 237.3,
-    "score": 86,
+    "score": 85,
     "parts": {
      "valuation": 0.88,
      "income": 0.86,
-     "liquidity": 0.82
+     "liquidity": 0.79
     },
     "flags": [
      {
@@ -46,13 +46,13 @@
       "Grameenphone (GP) closed at ৳237.30, 3% of the way up its 52-week range.",
       "The last cash dividend works out to ৳21.50 a share, a 8.2% yield after tax, paid 5 years in a row.",
       "Only 10% free float: small trades can move the price.",
-      "Quality score 86/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 85/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Grameenphone (GP) ৳237.30-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
       "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳21.50, কর বাদে ইল্ড 8.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 86/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 85/100।"
      ]
     },
     "news": []
@@ -1451,7 +1451,75 @@
    "manual": {
     "rows": 1,
     "used": 0
-   }
+   },
+   "gp_shape": {
+    "code": "GP",
+    "name": "Grameenphone Ltd.",
+    "sector": "Telecom",
+    "board": "PUBLIC",
+    "category": "A",
+    "price": 237.3,
+    "change": -0.6999999999999886,
+    "changePct": -0.29411764705881877,
+    "prevClose": 238,
+    "open": 238.5,
+    "high": 238.5,
+    "low": 237,
+    "volume": 67443,
+    "trades": 964,
+    "marketCap": 321371405236,
+    "pe": 10.835616438356166,
+    "eps": 21.9,
+    "dividendYield": 8.34,
+    "bookValue": 41.49,
+    "freeFloat": 10.007069303003,
+    "weekHigh52": 286,
+    "weekLow52": 236,
+    "faceValue": 10,
+    "paidUpCapital": 13503000220,
+    "nav": 41.49,
+    "description": "",
+    "hq": "GPHOUSE, Bashundhara, Baridhara, Dhaka-1229, Bangladesh.",
+    "website": "www.grameenphone.com",
+    "isin": "BD0001GP0004",
+    "scripCode": 27001,
+    "instrumentType": "Equity",
+    "listingYear": 2009,
+    "freeFloatMarketCap": 32159859242.00113,
+    "operationalStatus": "Active",
+    "loanStatus": {
+     "shortTerm": 7000,
+     "longTerm": null
+    },
+    "creditRating": null,
+    "companySecretary": {
+     "name": "Mr. S.M. Imdadul Haque",
+     "email": "csgp@grameenphone.com",
+     "phone": "0202222282990",
+     "cell": "+88 01713 118 191"
+    },
+    "registeredOffice": "GPHOUSE, Bashundhara, Baridhara, Dhaka-1229, Bangladesh.",
+    "factoryAddress": "N/A",
+    "phone": "+880-2-222282990"
+   },
+   "gp_other_keys": [
+    "G",
+    "P",
+    "S",
+    "a",
+    "b",
+    "c",
+    "d",
+    "f",
+    "h",
+    "i",
+    "l",
+    "m",
+    "p",
+    "q",
+    "r",
+    "s"
+   ]
   }
  }
 }
