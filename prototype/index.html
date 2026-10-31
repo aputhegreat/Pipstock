@@ -543,7 +543,7 @@ let SIGNALS=[
   {id:'PS-1030-03',inst:'eurusd',dir:'BUY',setup:'Pullback to value',tf:'1H',entry:[1.1145,1.1160],sl:1.1105,tps:[1.1215,1.1245],status:'Triggered',conv:'B',valid:'Mon 2 Nov, 2:00 AM',trigger:'Touch of zone + 15m bullish close',inval:'1H close below 1.1105',mgmt:'50% at TP1, stop to entry',events:'US jobs data next week',published:'30 Oct, 2:40 PM'},
   {id:'PS-1030-04',inst:'usdjpy',dir:'SELL',setup:'Range fade',tf:'1H',entry:[158.20,158.50],sl:158.90,tps:[157.20,156.50],status:'Pending',conv:'B',valid:'Mon 2 Nov, 2:00 AM',trigger:'Rejection inside 158.20–158.50',inval:'1H close above 158.90',mgmt:'50% at TP1',events:'Japan intervention risk at 158–160',published:'30 Oct, 2:45 PM'}
 ];
-const ARCHIVE=[
+let ARCHIVE=[
   ['PS-1029-02','29 Oct','XAUUSD','SELL','Breakout-retest','TP2',2.6],['PS-1029-01','29 Oct','BTCUSD','SELL','Pullback to value','Stopped',-1],
   ['PS-1028-03','28 Oct','EURUSD','BUY','Pullback to value','TP1',1.3],['PS-1028-02','28 Oct','USDJPY','SELL','Range fade','Expired',null],
   ['PS-1028-01','28 Oct','XAUUSD','SELL','Pullback to value','TP3',3.9],['PS-1027-02','27 Oct','GBPUSD','BUY','Range fade','Stopped',-1],
@@ -561,7 +561,7 @@ const CO={
   ROBI:{name:'Robi Axiata',sector:'Telecom',cat:'A',price:27.9,chg:-0.36,pe:21.5,pnav:2.2,yld:3.6,turn:12.1,ff:10,epsg:3.0,cf:2.4,spon:90,lo:26,hi:33},
   WALTONHIL:{name:'Walton Hi-Tech',sector:'Engineering',cat:'A',price:498.0,chg:0.2,pe:19.0,pnav:1.4,yld:2.0,turn:9.7,ff:1,epsg:-6.0,cf:0.6,spon:99,lo:470,hi:610},
   RENATA:{name:'Renata',sector:'Pharma',cat:'A',price:512.7,chg:-1.1,pe:24.3,pnav:2.5,yld:1.2,turn:7.4,ff:49,epsg:-9.5,cf:1.0,spon:51,lo:480,hi:690},
-  LHBL:{name:'LafargeHolcim Bangladesh',sector:'Cement',cat:'A',price:58.1,chg:0.52,pe:10.4,pnav:3.3,yld:8.6,turn:15.8,ff:36,epsg:5.2,cf:1.4,spon:64,lo:50,hi:68},
+  LHB:{name:'LafargeHolcim Bangladesh',sector:'Cement',cat:'A',price:58.1,chg:0.52,pe:10.4,pnav:3.3,yld:8.6,turn:15.8,ff:36,epsg:5.2,cf:1.4,spon:64,lo:50,hi:68},
   BXPHARMA:{name:'Beximco Pharmaceuticals',sector:'Pharma',cat:'A',price:112.5,chg:0.9,pe:8.1,pnav:0.9,yld:3.1,turn:26.4,ff:69,epsg:6.1,cf:1.3,spon:31,lo:98,hi:130},
   OLYMPIC:{name:'Olympic Industries',sector:'Food & Allied',cat:'A',price:146.2,chg:-0.3,pe:15.9,pnav:3.6,yld:4.4,turn:6.2,ff:57,epsg:2.2,cf:1.0,spon:43,lo:132,hi:170},
   ISLAMIBANK:{name:'Islami Bank Bangladesh',sector:'Bank',cat:'A',price:34.0,chg:0.0,pe:6.2,pnav:0.8,yld:2.9,turn:4.1,ff:38,epsg:-14.0,cf:0.4,spon:62,lo:30,hi:41},
@@ -577,7 +577,7 @@ const EVENTS=[
   {d:'Wed 4 Nov',t:'7:15 PM',w:'US',ev:'ADP employment',imp:2,mk:'macro'},
   {d:'Thu 5 Nov',t:'—',w:'DSE',ev:'SQURPHARMA record date (sample)',imp:2,mk:'dse'},
   {d:'Fri 6 Nov',t:'7:30 PM',w:'US',ev:'Non-farm payrolls (NFP)',imp:3,mk:'macro'},
-  {d:'Sun 8 Nov',t:'—',w:'DSE',ev:'LHBL AGM (sample)',imp:1,mk:'dse'}
+  {d:'Sun 8 Nov',t:'—',w:'DSE',ev:'LHB AGM (sample)',imp:1,mk:'dse'}
 ];
 const BROKERS={
   dse:[
@@ -868,7 +868,7 @@ const CAL=[
  {d:'2026-11-05',t:'—',m:'dse',k:'record',sym:'SQURPHARMA',ev:'SQURPHARMA record date (hold shares today for the dividend)',imp:2},
  {d:'2026-11-05',t:'6:00 PM',m:'eco',k:'cb',ev:'Bank of England rate decision',imp:3},
  {d:'2026-11-06',t:'7:30 PM',m:'eco',k:'data',ev:'US non-farm payrolls (NFP)',imp:3},
- {d:'2026-11-08',t:'11:00 AM',m:'dse',k:'agm',sym:'LHBL',ev:'LHBL annual general meeting',imp:1},
+ {d:'2026-11-08',t:'11:00 AM',m:'dse',k:'agm',sym:'LHB',ev:'LHB annual general meeting',imp:1},
  {d:'2026-11-10',t:'—',m:'dse',k:'ipo',ev:'IPO subscription opens (sample company)',imp:1},
  {d:'2026-11-12',t:'7:30 PM',m:'eco',k:'data',ev:'US CPI inflation',imp:3},
  {d:'2026-11-12',t:'3:00 PM',m:'dse',k:'board',sym:'BRACBANK',ev:'BRACBANK board meeting (Q3 results)',imp:2},
@@ -1208,10 +1208,10 @@ V.signals=()=>{const act=SIGNALS.filter(s=>['Pending','Triggered'].includes(s.st
 };
 
 V.archive=()=>{const s=stats(ARCHIVE);
-  let eq=0;const pts=[...ARCHIVE].reverse().filter(r=>r[6]!=null).map(r=>eq+=r[6]);const mx=Math.max(...pts,1),mn=Math.min(...pts,0);
+  let eq=0;const pts=[0,...[...ARCHIVE].reverse().filter(r=>r[6]!=null).map(r=>eq+=r[6])];const mx=Math.max(...pts,1),mn=Math.min(...pts,0);
   const W=800,H=200,x=i=>20+i*(W-40)/(pts.length-1),y=v=>12+(mx-v)/(mx-mn)*(H-30);
   const path=pts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
-  return `<div class="pagehead"><div><div class="eyebrow">Every published signal, including losses</div><h1>${L('Archive & results','আর্কাইভ ও ফলাফল')}</h1><p>Signals are logged before entry with a Telegram timestamp. Fills use bid/ask with spread; if one candle hits both stop and target, the stop counts.</p></div><span class="sample">Sample data</span></div>
+  return `<div class="pagehead"><div><div class="eyebrow">Every published signal, including losses</div><h1>${L('Archive & results','আর্কাইভ ও ফলাফল')}</h1><p>Each signal is logged with its publish time before entry and is never edited afterwards. If one candle hits both the stop and a target, the stop counts.</p></div>${LIVE&&LIVE.archive?dataBadge():'<span class="sample">Sample data</span>'}</div>
   <div class="g g4">
    <div class="card"><span class="eyebrow">Win rate</span><span class="num" style="font-size:1.6rem">${f(s.wr*100,0)}%</span><span class="note">${s.closed} closed of ${s.n} published</span></div>
    <div class="card"><span class="eyebrow">Expectancy</span><span class="num" style="font-size:1.6rem">${f(s.exp,2)}R</span><span class="note">avg win ${f(s.aw,2)}R · avg loss ${f(s.al,2)}R</span></div>
@@ -1219,7 +1219,7 @@ V.archive=()=>{const s=stats(ARCHIVE);
    <div class="card"><span class="eyebrow">Max drawdown</span><span class="num" style="font-size:1.6rem">${f(s.dd,1)}R</span><span class="note">longest losing streak ${s.ms}</span></div>
   </div>
   <div class="card"><div class="card-h"><h2>Equity curve (R) <span class="num up" style="font-size:.9rem;font-weight:500">${pts[pts.length-1]>0?'+':''}${f(pts[pts.length-1],1)}R</span></h2><span class="badge b-warn">Not enough signals for a claim (need 30–50 per setup)</span></div>
-   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:260px" role="img" aria-label="Equity curve in R, 21 to 29 Oct"><line x1="20" x2="${W-20}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${path} L ${x(pts.length-1)} ${y(0)} L 20 ${y(0)} Z" fill="var(--accent)" opacity=".1"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="${x(pts.length-1)}" cy="${y(pts[pts.length-1])}" r="4" fill="var(--accent)"/></svg><div class="row between note mono"><span>21 Oct</span><span>29 Oct · closed signals only</span></div></div>
+   <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:260px" role="img" aria-label="${L('Equity curve in R, all closed signals','R-এ ইকুইটি কার্ভ, সব বন্ধ সিগন্যাল')}"><line x1="20" x2="${W-20}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${path} L ${x(pts.length-1)} ${y(0)} L 20 ${y(0)} Z" fill="var(--accent)" opacity=".1"/><path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="${x(pts.length-1)}" cy="${y(pts[pts.length-1])}" r="4" fill="var(--accent)"/></svg><div class="row between note mono"><span>21 Oct</span><span>29 Oct · closed signals only</span></div></div>
   <div class="card"><div class="row between"><h2>All signals</h2><div class="row"><select id="ar-inst" aria-label="Instrument"><option value="">All instruments</option>${Object.values(INSTR).map(i=>`<option>${i.sym}</option>`).join('')}</select><select id="ar-setup" aria-label="Setup"><option value="">All setups</option><option>Pullback to value</option><option>Breakout-retest</option><option>Range fade</option></select></div></div>
    <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Instrument</th><th>Side</th><th>Setup</th><th>Outcome</th><th class="r">Result</th></tr></thead><tbody id="ar-body"></tbody></table></div></div>`;
 };
@@ -1228,7 +1228,7 @@ function runArchive(){const b=$('#ar-body');if(!b)return;const i=$('#ar-inst').v
 function runCal(c){const b=$('#cal-body');if(!b)return;const mine=(S.portfolio||[]).map(h=>h.code);b.innerHTML=EVENTS.filter(e=>c==='all'||e.mk===c||(c==='mine'&&mine.some(m=>e.ev.includes(m)))).map(e=>`<tr class="${e.imp===3?'event-blk':''}"><td>${e.d}</td><td class="num">${e.t}</td><td>${e.w}</td><td>${e.ev}${e.imp===3?' <span class="badge b-warn">No-trade 30 min before/after</span>':''}</td><td>${['','<span class="badge b-muted">Low</span>','<span class="badge b-info">Medium</span>','<span class="badge b-bad">High</span>'][e.imp]}</td><td><button class="btn sm" data-remind="${esc(e.ev)}">Remind me</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No events for your holdings this week.</td></tr>'}
 
 /* portfolio */
-function defaultPortfolio(){return [{code:'GP',qty:200,cost:252},{code:'SQURPHARMA',qty:150,cost:205},{code:'BRACBANK',qty:1000,cost:44},{code:'LHBL',qty:400,cost:61},{code:'KEYACOSMET',qty:3000,cost:7.4}]}
+function defaultPortfolio(){return [{code:'GP',qty:200,cost:252},{code:'SQURPHARMA',qty:150,cost:205},{code:'BRACBANK',qty:1000,cost:44},{code:'LHB',qty:400,cost:61},{code:'KEYACOSMET',qty:3000,cost:7.4}]}
 if(!S.portfolio)S.portfolio=defaultPortfolio();
 if(!S.journal)S.journal=[{d:'29 Oct',sym:'XAUUSD',side:'SELL',plan:'PS-1029-02',r:2.4,rule:true,note:'Took TP2, followed plan'},{d:'29 Oct',sym:'BTCUSD',side:'SELL',plan:'PS-1029-01',r:-1,rule:true,note:'Stopped'},{d:'28 Oct',sym:'XAUUSD',side:'BUY',plan:'Own trade',r:-1.6,rule:false,note:'Moved stop wider — rule break'}];
 function analyze(){
@@ -1287,7 +1287,7 @@ V.calculator=()=>{const b=curCfd();return `<div class="pagehead"><div><div class
  <p class="note">Contract sizes are typical values (gold 100 oz per standard lot; cent lot = 1/100). Check your broker's contract specifications.</p>`};
 /* ---------- calculators: forex pip/profit and DSE dividend/return ---------- */
 /* Last declared dividends, % of face value. GP from the 30 Oct summary (৳21 = 210%); others are placeholders. */
-const DIV={GP:{cash:210,stock:0,year:'2025',real:true},SQURPHARMA:{cash:105,stock:0,year:'2025'},BATBC:{cash:250,stock:0,year:'2025'},BRACBANK:{cash:12.5,stock:12.5,year:'2025'},ROBI:{cash:10,stock:0,year:'2025'},WALTONHIL:{cash:100,stock:0,year:'2025'},RENATA:{cash:62.5,stock:0,year:'2025'},LHBL:{cash:50,stock:0,year:'2025'},BXPHARMA:{cash:35,stock:0,year:'2025'},OLYMPIC:{cash:65,stock:0,year:'2025'},ISLAMIBANK:{cash:10,stock:0,year:'2025'},KEYACOSMET:{cash:0,stock:0,year:'—'}};
+const DIV={GP:{cash:210,stock:0,year:'2025',real:true},SQURPHARMA:{cash:105,stock:0,year:'2025'},BATBC:{cash:250,stock:0,year:'2025'},BRACBANK:{cash:12.5,stock:12.5,year:'2025'},ROBI:{cash:10,stock:0,year:'2025'},WALTONHIL:{cash:100,stock:0,year:'2025'},RENATA:{cash:62.5,stock:0,year:'2025'},LHB:{cash:50,stock:0,year:'2025'},BXPHARMA:{cash:35,stock:0,year:'2025'},OLYMPIC:{cash:65,stock:0,year:'2025'},ISLAMIBANK:{cash:10,stock:0,year:'2025'},KEYACOSMET:{cash:0,stock:0,year:'—'}};
 const FXDEF={xauusd:{entry:3988.35,exit:3955,spread:3},btcusd:{entry:77554,exit:76450,spread:15},eurusd:{entry:1.1152,exit:1.1215,spread:1.2},gbpusd:{entry:1.3390,exit:1.3440,spread:1.5},usdjpy:{entry:158.35,exit:157.20,spread:1.5},ethusd:{entry:2242.5,exit:2180,spread:1.5}};
 function pipSize(k){const g=$('#fx-gpip');return k==='xauusd'?+(g?g.value:0.1):k==='btcusd'?1:k==='ethusd'?0.1:k==='usdjpy'?0.01:0.0001}
 V.calculators=()=>{const b=curCfd(),fk=instKeys()[0]||'xauusd',k=fk,d=FXDEF[k],dc='GP',o=CO[dc],dv=DIV[dc];
@@ -2289,6 +2289,7 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
  if(Array.isArray(LIVE.news)&&LIVE.news.length)NEWS_DATA=LIVE.news.filter(x=>x&&x.card&&x.card.en&&Array.isArray(x.tabs));
  if(Array.isArray(LIVE.cal)&&LIVE.cal.length){for(let i=CAL.length-1;i>=0;i--)if(CAL[i].m==='eco'&&CAL[i].k!=='mkt')CAL.splice(i,1);CAL.push(...LIVE.cal)}
  if(Array.isArray(LIVE.signals))SIGNALS=LIVE.signals.filter(x=>INSTR[x.inst]);
+ if(Array.isArray(LIVE.archive))ARCHIVE=LIVE.archive.filter(r=>Array.isArray(r)&&r.length===7&&typeof r[0]==='string');
  if(LIVE.dse&&Object.keys(LIVE.dse).length>50)Object.keys(CO).forEach(k=>{if(!LIVE.dse[k])delete CO[k]});  // the full list replaces the samples
  Object.entries(LIVE.dse||{}).forEach(([k,d])=>{if(!/^[A-Z0-9&.-]{1,20}$/.test(k)||!(d.price>0))return;
   CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',type:d.type,price:d.price,chg:d.change_pct??0,pe:d.pe,pnav:d.nav?d.price/d.nav:null,yld:d.dividend_yield,

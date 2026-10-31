@@ -188,6 +188,21 @@ def build(folder):
                                 "trigger": "Price trades into the entry zone, then a 1H candle closes back in the plan's direction",
                                 "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
                                 "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
+    st_names = {"PENDING": "Pending", "TRIGGERED": "Triggered", "TP1": "TP1", "TP2": "TP2", "TP3": "TP3", "STOPPED": "Stopped",
+                "BREAKEVEN": "Breakeven", "EXPIRED": "Expired", "INVALIDATED": "Invalidated", "CANCELLED": "Cancelled"}
+    archive = []
+    for g in sorted((track or {}).get("signals", []), key=lambda x: -(num(x.get("published_at") or x.get("created")) or 0)):
+        key = g.get("key")
+        if key not in live["inst"] or g.get("state") not in st_names:
+            continue
+        ts = num(g.get("published_at") or g.get("created"))
+        r = num(g.get("r")) if g.get("closed") else None
+        if g.get("closed") and r is None and g.get("state") in ("TP1", "TP2", "TP3", "BREAKEVEN"):
+            r = num(g.get("realised"))
+        archive.append([txt(g.get("id"), 30), dhaka(ts).strftime("%d %b") if ts else "—", key.upper(), "BUY" if g.get("direction") == "BUY" else "SELL",
+                        setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()), st_names[g["state"]],
+                        None if r is None else round(r, 2)])
+    live["archive"] = archive
     if len(live["signals"]) > 1:
         live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
     def clean_tree(v, depth=0):
