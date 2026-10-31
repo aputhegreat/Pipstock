@@ -3,9 +3,11 @@ Keeps only headline, link, time, source and the feed's own short summary
 (stripped of HTML and cut to 300 characters). Article text is never copied."""
 
 import html
+import json
 import xml.parsers.expat
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
@@ -154,6 +156,42 @@ def parse_dse_news(text, feed):
     return out
 
 
+def _iso_ts(v):
+    v = str(v or "")[:25]
+    for fmt, n in (("%Y-%m-%dT%H:%M:%S", 19), ("%Y-%m-%d %H:%M:%S", 19), ("%Y-%m-%d", 10)):
+        try:
+            # DSE times are Dhaka local time (UTC+6) unless they say otherwise
+            dt = datetime.strptime(v[:n], fmt)
+            tz = timezone.utc if v[n:n + 1] == "Z" else timezone(timedelta(hours=6))
+            return int(dt.replace(tzinfo=tz).timestamp())
+        except ValueError:
+            continue
+    return None
+
+
+def parse_dse_news_json(text, feed):
+    """DSE news feed on dse.com.bd: {"rows": [{"code", "summary", "body", "filedAt", "type"}, ...]}."""
+    try:
+        d = json.loads(text)
+    except ValueError:
+        raise FetchError(f"{feed['url']}: response was not JSON")
+    rows = d.get("rows") if isinstance(d, dict) else None
+    if not isinstance(rows, list):
+        raise FetchError(f"{feed['url']}: unexpected shape")
+    out = []
+    for r in rows[:300]:
+        if not isinstance(r, dict) or not r.get("summary"):
+            continue
+        code = clean(str(r.get("code") or ""), 20).upper()
+        rec = {"code": code, "title": clean(str(r["summary"]), 220), "summary": clean(str(r.get("body") or "")),
+               "ts": _iso_ts(r.get("filedAt")), "link": "https://dse.com.bd/company/" + quote(code) if code else "https://dse.com.bd/",
+               "source": feed["name"], "source_id": feed["id"], "weight": feed["weight"], "lang": "en", "markets": ["dse"], "disclosure": True}
+        if r.get("type"):
+            rec["dse_type"] = clean(str(r["type"]), 40)
+        out.append(rec)
+    return out
+
+
 def collect():
     """Fetch every enabled feed. Returns (items, per-feed status)."""
     items, status = [], {}
@@ -162,8 +200,11 @@ def collect():
             status[feed["id"]] = {"ok": False, "error": "disabled: " + feed.get("note", "")}
             continue
         try:
-            text = fetch(feed["url"], ttl=600, fixture=f"news_{feed['id']}.xml" if feed.get("type") != "html_dse_news" else "dse_news.html")
-            got = parse_dse_news(text, feed) if feed.get("type") == "html_dse_news" else parse_feed(text, feed)
+            kind = feed.get("type")
+            fixture = {"html_dse_news": "dse_news.html", "json_dse_news": "dse_news.json"}.get(kind, f"news_{feed['id']}.xml")
+            text = fetch(feed["url"], ttl=600, fixture=fixture)
+            got = (parse_dse_news(text, feed) if kind == "html_dse_news" else
+                   parse_dse_news_json(text, feed) if kind == "json_dse_news" else parse_feed(text, feed))
             items.extend(got)
             status[feed["id"]] = {"ok": True, "items": len(got)}
         except (FetchError, FileNotFoundError) as e:

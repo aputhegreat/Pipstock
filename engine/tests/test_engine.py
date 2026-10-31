@@ -330,6 +330,40 @@ class DSESource(unittest.TestCase):
             dse.fetch_json = orig
 
 
+class DSECompanyPage(unittest.TestCase):
+    def test_new_site_payload(self):
+        from pipstock.sources import dse
+        c = dse.company_new("GP")
+        self.assertEqual(c["sector"], "Telecommunication")
+        self.assertEqual(c["category"], "A")
+        self.assertEqual(c["eps"], 22.4)  # followed the "$8" reference
+        self.assertEqual(c["foreign"], 4.1)  # latest shareholding date wins
+        self.assertNotIn("credit_rating", c)
+
+    def test_falls_back_to_old_page(self):
+        from pipstock.sources import dse
+        c = dse.company("SQURPHARMA")  # no new-site fixture
+        self.assertEqual(c["source"], "DSE company page")
+
+    def test_reference_cycle_is_bounded(self):
+        from pipstock.sources import dse
+        self.assertIsNone(dse._resolve("$1", {"1": "$2", "2": "$1"}))
+
+
+class DSENewsFeed(unittest.TestCase):
+    def test_json_feed(self):
+        from pipstock.sources import news
+        feed = {"id": "dse-news", "name": "DSE disclosures", "url": "https://dse.com.bd/api/live/news", "weight": 1.0}
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures", "dse_news.json")) as f:
+            items = news.parse_dse_news_json(f.read(), feed)
+        self.assertEqual(len(items), 3)
+        self.assertEqual(items[0]["code"], "GP")
+        self.assertEqual(items[0]["link"], "https://dse.com.bd/company/GP")
+        self.assertEqual(items[0]["ts"], 1793090700)  # 2:45 PM Dhaka = 08:45 UTC
+        self.assertNotIn("<", items[2]["title"])
+        self.assertIsNone(items[2]["ts"])
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

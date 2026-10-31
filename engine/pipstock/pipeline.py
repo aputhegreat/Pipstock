@@ -215,6 +215,9 @@ def job_track(candles=None):
 # ------------------------------------------------------------------ DSE
 def job_dse(news=None):
     prices_, status = dse_src.dayend()
+    missing = [c for c in UNI["dse_coverage"] if c not in prices_]
+    if missing and len(prices_) > 50:  # the feed worked but these codes are not in it: renamed or delisted?
+        status["not_in_feed"] = {c: sorted(k for k in prices_ if k[:3] == c[:3])[:5] for c in missing}
     companies = {}
     for code in UNI["dse_coverage"]:
         rec = dict(prices_.get(code, {}))

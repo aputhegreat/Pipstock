@@ -145,7 +145,124 @@ LABELS = {
 }
 
 
+_RSC_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', re.S)
+_RSC_REF = re.compile(r"\$([0-9a-f]+)((?::[^:]{1,60}){0,8})")
+
+
+def rsc_rows(text):
+    """Decode a Next.js page's inline RSC payload into {row id: value} (non-JSON rows kept as strings)."""
+    import json
+    data = "".join(json.loads(f'"{c}"') for c in _RSC_CHUNK.findall(text)).encode("utf-8")
+    rows, i = {}, 0
+    while i < len(data) and len(rows) < 20000:
+        colon = data.find(b":", i)
+        if colon < 0 or colon - i > 16:
+            break
+        rid, j = data[i:colon].decode("utf-8", "replace").strip(), colon + 1
+        if data[j:j + 1] == b"T":  # text row: length in hex bytes
+            comma = data.find(b",", j)
+            try:
+                end = comma + 1 + int(data[j + 1:comma], 16)
+            except ValueError:
+                break
+            rows[rid] = data[comma + 1:end].decode("utf-8", "replace")
+            i = end
+            continue
+        nl = data.find(b"\n", j)
+        end = len(data) if nl < 0 else nl
+        raw = data[j:end].decode("utf-8", "replace")
+        try:
+            rows[rid] = json.loads(raw)
+        except ValueError:
+            rows[rid] = raw
+        i = end + 1
+    return rows
+
+
+def _resolve(v, rows, depth=0):
+    """Replace "$<id>" references (bounded depth, no paths into React trees)."""
+    if depth > 6:
+        return None
+    if isinstance(v, dict):
+        return {k: _resolve(x, rows, depth + 1) for k, x in list(v.items())[:200]}
+    if isinstance(v, list):
+        return [_resolve(x, rows, depth + 1) for x in v[:200]]
+    if isinstance(v, str) and v.startswith("$"):
+        if v == "$undefined":
+            return None
+        m = _RSC_REF.fullmatch(v)
+        if m and not m.group(2) and m.group(1) in rows:
+            return _resolve(rows[m.group(1)], rows, depth + 1)
+    return v
+
+
+def _find_company(rows, code):
+    stack = list(rows.values())
+    seen = 0
+    while stack and seen < 200000:
+        cur = stack.pop()
+        seen += 1
+        if isinstance(cur, dict):
+            if str(cur.get("code", "")).upper() == code and "authorizedCapital" in cur:
+                return cur
+            stack.extend(cur.values())
+        elif isinstance(cur, list):
+            stack.extend(cur)
+    return None
+
+
+def _pick(d, *names):
+    low = {k.lower(): v for k, v in d.items()}
+    for n in names:
+        if n.lower() in low and low[n.lower()] not in (None, ""):
+            return low[n.lower()]
+    return None
+
+
+def company_new(code):
+    """Company details from the dse.com.bd company page (Next.js payload)."""
+    from urllib.parse import quote
+    text = fetch(CFG["company_new"].format(code=quote(code)), ttl=24 * 3600, fixture=f"dse_company_new_{code}.html",
+                 min_interval=CFG["min_interval_s"])
+    rows = rsc_rows(text)
+    c = _find_company(rows, code)
+    if c is None:
+        raise FetchError(f"DSE company page: {code} not found")
+    c = _resolve(c, rows)
+    out = {"code": code, "source": "DSE company page (dse.com.bd)", "fields_seen": sorted(c.keys())[:80]}
+    for f, names in (("sector", ("sector", "sectorName")), ("category", ("marketCategory", "category")),
+                     ("last_agm", ("lastAgmDate", "lastAgm", "agmDate")), ("credit_rating", ("creditRating",))):
+        v = _pick(c, *names)
+        if isinstance(v, dict):
+            v = _pick(v, "longTerm", "name", "label")
+        if isinstance(v, (str, int, float)):
+            out[f] = clean(str(v), 80)
+    for f, names in (("face_value", ("faceValue", "parValue")), ("paid_up_mn", ("paidUpCapital",)),
+                     ("shares", ("totalOutstandingSecurities", "outstandingSecurities", "totalSecurities", "outstandingShares")),
+                     ("eps", ("eps", "epsBasic", "basicEps")), ("nav", ("nav", "navPerShare")), ("pe", ("pe", "peRatio"))):
+        v = _pick(c, *names)
+        if isinstance(v, (int, float, str)) and num(v) is not None:
+            out[f] = num(v)
+    sp = _pick(c, "sharePattern", "shareholding")
+    if isinstance(sp, list) and sp and isinstance(sp[-1], dict):
+        last = max(sp, key=lambda x: str(x.get("date", ""))) if all(isinstance(x, dict) for x in sp) else sp[-1]
+        pat = last.get("pattern") if isinstance(last.get("pattern"), dict) else last
+        for f in ("sponsor", "govt", "institute", "foreign", "public"):
+            v = _pick(pat, f, f + "Director") if isinstance(pat, dict) else None
+            if num(v) is not None:
+                out[f] = num(v)
+    return out
+
+
 def company(code):
+    """New DSE site first, then the legacy page."""
+    try:
+        return company_new(code)
+    except (FetchError, FileNotFoundError, ValueError):
+        return company_old(code)
+
+
+def company_old(code):
     """Best-effort parse of the DSE company page into a flat dict."""
     url = CFG["base"] + CFG["pages"]["company"].format(code=code)
     text = fetch(url, ttl=24 * 3600, fixture=f"dse_company_{code}.html", min_interval=CFG["min_interval_s"])
