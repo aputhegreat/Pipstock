@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T13:54:39+00:00",
+ "generated_at": "2026-10-31T14:54:26+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -32,7 +32,10 @@
     "sector": null,
     "category": null,
     "source": "Manual entry",
-    "mismatch": null,
+    "mismatch": {
+     "dse": 237.3,
+     "manual": 238.0
+    },
     "note": {
      "en": [
       "Grameenphone (GP) closed at ৳238.00.",
@@ -47,9 +50,11 @@
    },
    "SQURPHARMA": {
     "code": "SQURPHARMA",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 218.5,
+    "score": 70,
+    "parts": {
+     "liquidity": 0.7
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -67,19 +72,27 @@
     "name": "Square Pharmaceuticals",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Square Pharmaceuticals (SQURPHARMA) closed at ৳218.50.",
+      "Quality score 70/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Square Pharmaceuticals (SQURPHARMA) ৳218.50-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
+     ]
     },
     "news": []
    },
    "BATBC": {
     "code": "BATBC",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 209.1,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -97,19 +110,27 @@
     "name": "British American Tobacco",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "British American Tobacco (BATBC) closed at ৳209.10.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "British American Tobacco (BATBC) ৳209.10-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "BRACBANK": {
     "code": "BRACBANK",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 67.5,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -127,19 +148,27 @@
     "name": "Brac Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Brac Bank (BRACBANK) closed at ৳67.50.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Brac Bank (BRACBANK) ৳67.50-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "ROBI": {
     "code": "ROBI",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 29.7,
+    "score": 46,
+    "parts": {
+     "liquidity": 0.46
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -157,25 +186,27 @@
     "name": "Robi Axiata",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
      "en": [
-      "Latest: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’ (Prothom Alo Business)."
+      "Robi Axiata (ROBI) closed at ৳29.70.",
+      "Quality score 46/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "সর্বশেষ: ৩০ কোটি ডলারের প্রতিপক্ষকে পেছনে ফেলে ওয়াই কম্বিনেটরে জায়গা পেল স্টার্টআপ ‘টিলিয়ন’ (Prothom Alo Business)।"
+      "Robi Axiata (ROBI) ৳29.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 46/100।"
      ]
     },
-    "news": [
-     "https://www.prothomalo.com/technology/freelancing/cfm9u2t31p"
-    ]
+    "news": []
    },
    "WALTONHIL": {
     "code": "WALTONHIL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 329.6,
+    "score": 6,
+    "parts": {
+     "liquidity": 0.06
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -193,19 +224,27 @@
     "name": "Walton Hi-Tech",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Walton Hi-Tech (WALTONHIL) closed at ৳329.60.",
+      "Quality score 6/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Walton Hi-Tech (WALTONHIL) ৳329.60-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 6/100।"
+     ]
     },
     "news": []
    },
    "RENATA": {
     "code": "RENATA",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 425.9,
+    "score": 25,
+    "parts": {
+     "liquidity": 0.25
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -223,11 +262,17 @@
     "name": "Renata",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Renata (RENATA) closed at ৳425.90.",
+      "Quality score 25/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Renata (RENATA) ৳425.90-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 25/100।"
+     ]
     },
     "news": []
    },
@@ -263,9 +308,11 @@
    },
    "BXPHARMA": {
     "code": "BXPHARMA",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 143.7,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -283,19 +330,27 @@
     "name": "Beximco Pharma",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Beximco Pharma (BXPHARMA) closed at ৳143.70.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Beximco Pharma (BXPHARMA) ৳143.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "OLYMPIC": {
     "code": "OLYMPIC",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 134.9,
+    "score": 10,
+    "parts": {
+     "liquidity": 0.1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -313,19 +368,27 @@
     "name": "Olympic Industries",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Olympic Industries (OLYMPIC) closed at ৳134.90.",
+      "Quality score 10/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Olympic Industries (OLYMPIC) ৳134.90-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 10/100।"
+     ]
     },
     "news": []
    },
    "ISLAMIBANK": {
     "code": "ISLAMIBANK",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 22.7,
+    "score": 3,
+    "parts": {
+     "liquidity": 0.03
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -343,19 +406,27 @@
     "name": "Islami Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Islami Bank (ISLAMIBANK) closed at ৳22.70.",
+      "Quality score 3/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Islami Bank (ISLAMIBANK) ৳22.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 3/100।"
+     ]
     },
     "news": []
    },
    "BEXIMCO": {
     "code": "BEXIMCO",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 20.1,
+    "score": 70,
+    "parts": {
+     "liquidity": 0.7
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -373,19 +444,27 @@
     "name": "Beximco Limited",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Beximco Limited (BEXIMCO) closed at ৳20.10.",
+      "Quality score 70/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Beximco Limited (BEXIMCO) ৳20.10-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
+     ]
     },
     "news": []
    },
    "UPGDCL": {
     "code": "UPGDCL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 112.2,
+    "score": 4,
+    "parts": {
+     "liquidity": 0.04
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -403,19 +482,27 @@
     "name": "United Power",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "United Power (UPGDCL) closed at ৳112.20.",
+      "Quality score 4/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "United Power (UPGDCL) ৳112.20-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 4/100।"
+     ]
     },
     "news": []
    },
    "BERGERPBL": {
     "code": "BERGERPBL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 1449.0,
+    "score": 25,
+    "parts": {
+     "liquidity": 0.25
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -433,19 +520,27 @@
     "name": "Berger Paints",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Berger Paints (BERGERPBL) closed at ৳1,449.00.",
+      "Quality score 25/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Berger Paints (BERGERPBL) ৳1,449.00-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 25/100।"
+     ]
     },
     "news": []
    },
    "MARICO": {
     "code": "MARICO",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 2642.5,
+    "score": 23,
+    "parts": {
+     "liquidity": 0.23
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -463,19 +558,27 @@
     "name": "Marico Bangladesh",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Marico Bangladesh (MARICO) closed at ৳2,642.50.",
+      "Quality score 23/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Marico Bangladesh (MARICO) ৳2,642.50-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 23/100।"
+     ]
     },
     "news": []
    },
    "CITYBANK": {
     "code": "CITYBANK",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 29.8,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -493,19 +596,27 @@
     "name": "City Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "City Bank (CITYBANK) closed at ৳29.80.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "City Bank (CITYBANK) ৳29.80-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "PUBALIBANK": {
     "code": "PUBALIBANK",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 42.9,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -523,19 +634,27 @@
     "name": "Pubali Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Pubali Bank (PUBALIBANK) closed at ৳42.90.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Pubali Bank (PUBALIBANK) ৳42.90-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "BSRMLTD": {
     "code": "BSRMLTD",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 95.4,
+    "score": 10,
+    "parts": {
+     "liquidity": 0.1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -553,19 +672,27 @@
     "name": "Bsrm",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Bsrm (BSRMLTD) closed at ৳95.40.",
+      "Quality score 10/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Bsrm (BSRMLTD) ৳95.40-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 10/100।"
+     ]
     },
     "news": []
    },
    "SUMITPOWER": {
     "code": "SUMITPOWER",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 15.7,
+    "score": 27,
+    "parts": {
+     "liquidity": 0.27
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -583,19 +710,27 @@
     "name": "Summit Power",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Summit Power (SUMITPOWER) closed at ৳15.70.",
+      "Quality score 27/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Summit Power (SUMITPOWER) ৳15.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 27/100।"
+     ]
     },
     "news": []
    },
    "UNILEVERCL": {
     "code": "UNILEVERCL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 1952.9,
+    "score": 5,
+    "parts": {
+     "liquidity": 0.05
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -613,11 +748,17 @@
     "name": "Unilever Consumer Care",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Unilever Consumer Care (UNILEVERCL) closed at ৳1,952.90.",
+      "Quality score 5/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Unilever Consumer Care (UNILEVERCL) ৳1,952.90-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 5/100।"
+     ]
     },
     "news": []
    },
@@ -653,9 +794,11 @@
    },
    "SINGERBD": {
     "code": "SINGERBD",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 67.1,
+    "score": 1,
+    "parts": {
+     "liquidity": 0.01
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -673,19 +816,27 @@
     "name": "Singer Bangladesh",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Singer Bangladesh (SINGERBD) closed at ৳67.10.",
+      "Quality score 1/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Singer Bangladesh (SINGERBD) ৳67.10-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 1/100।"
+     ]
     },
     "news": []
    },
    "EBL": {
     "code": "EBL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 23.7,
+    "score": 58,
+    "parts": {
+     "liquidity": 0.58
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -703,19 +854,27 @@
     "name": "Eastern Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Eastern Bank (EBL) closed at ৳23.70.",
+      "Quality score 58/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Eastern Bank (EBL) ৳23.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
+     ]
     },
     "news": []
    },
    "PRIMEBANK": {
     "code": "PRIMEBANK",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 29.4,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -733,19 +892,27 @@
     "name": "Prime Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Prime Bank (PRIMEBANK) closed at ৳29.40.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Prime Bank (PRIMEBANK) ৳29.40-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "DUTCHBANGL": {
     "code": "DUTCHBANGL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 46.6,
+    "score": 30,
+    "parts": {
+     "liquidity": 0.3
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -763,19 +930,27 @@
     "name": "Dutch-Bangla Bank",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Dutch-Bangla Bank (DUTCHBANGL) closed at ৳46.60.",
+      "Quality score 30/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Dutch-Bangla Bank (DUTCHBANGL) ৳46.60-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 30/100।"
+     ]
     },
     "news": []
    },
    "SEAPEARL": {
     "code": "SEAPEARL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 32.9,
+    "score": 19,
+    "parts": {
+     "liquidity": 0.19
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -793,19 +968,27 @@
     "name": "Sea Pearl",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Sea Pearl (SEAPEARL) closed at ৳32.90.",
+      "Quality score 19/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Sea Pearl (SEAPEARL) ৳32.90-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 19/100।"
+     ]
     },
     "news": []
    },
    "BEACONPHAR": {
     "code": "BEACONPHAR",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 92.7,
+    "score": 9,
+    "parts": {
+     "liquidity": 0.09
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -823,19 +1006,27 @@
     "name": "Beacon Pharmaceuticals",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Beacon Pharmaceuticals (BEACONPHAR) closed at ৳92.70.",
+      "Quality score 9/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Beacon Pharmaceuticals (BEACONPHAR) ৳92.70-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 9/100।"
+     ]
     },
     "news": []
    },
    "ACI": {
     "code": "ACI",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 177.6,
+    "score": 3,
+    "parts": {
+     "liquidity": 0.03
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -853,19 +1044,27 @@
     "name": "Advanced Chemical Industries",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Advanced Chemical Industries (ACI) closed at ৳177.60.",
+      "Quality score 3/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Advanced Chemical Industries (ACI) ৳177.60-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 3/100।"
+     ]
     },
     "news": []
    },
    "SAPORTL": {
     "code": "SAPORTL",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 59.4,
+    "score": 100,
+    "parts": {
+     "liquidity": 1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -883,19 +1082,27 @@
     "name": "Summit Alliance Port",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Summit Alliance Port (SAPORTL) closed at ৳59.40.",
+      "Quality score 100/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Summit Alliance Port (SAPORTL) ৳59.40-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 100/100।"
+     ]
     },
     "news": []
    },
    "POWERGRID": {
     "code": "POWERGRID",
-    "price": null,
-    "score": null,
-    "parts": {},
+    "price": 38.6,
+    "score": 10,
+    "parts": {
+     "liquidity": 0.1
+    },
     "flags": [],
     "notes": [],
     "metrics": {
@@ -913,20 +1120,26 @@
     "name": "Power Grid Company",
     "sector": null,
     "category": null,
-    "source": null,
+    "source": "DSE (dse.com.bd)",
     "mismatch": null,
     "note": {
-     "en": [],
-     "bn": []
+     "en": [
+      "Power Grid Company (POWERGRID) closed at ৳38.60.",
+      "Quality score 10/100 from valuation, earnings quality, income and liquidity."
+     ],
+     "bn": [
+      "Power Grid Company (POWERGRID) ৳38.60-এ ক্লোজ করেছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 10/100।"
+     ]
     },
     "news": []
    }
   },
   "sector_pe_median": {},
   "sources_status": {
-   "dse_page": {
-    "ok": false,
-    "error": "https://www.dsebd.org/latest_share_price_scroll_l.php: HTTP Error 410: Gone"
+   "dse_api": {
+    "ok": true,
+    "rows": 394
    },
    "manual": {
     "rows": 1

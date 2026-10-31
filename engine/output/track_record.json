@@ -1,11 +1,80 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T13:54:22+00:00",
+ "generated_at": "2026-10-31T14:54:17+00:00",
  "sources": [
   "Pipstock signal log"
  ],
  "data": {
   "signals": [
+   {
+    "id": "PS-1031-USD",
+    "key": "usdjpy",
+    "tf": "1H",
+    "setup": "pullback",
+    "direction": "SELL",
+    "entry": [
+     157.55491616398564,
+     157.64727465594254
+    ],
+    "sl": 157.75502622989228,
+    "tps": [
+     157.2185230819928,
+     157.00238616398562,
+     156.84845534405744
+    ],
+    "conviction": "A",
+    "score": 0.999,
+    "rr1": 2.4853523690045103,
+    "valid_until": 1793501629,
+    "created": 1793458429,
+    "published_at": 1793458429,
+    "state": "PENDING",
+    "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+    "invalidation": "1H close above 157.76",
+    "why": [
+     "higher-timeframe downtrend",
+     "nearest resistance has 12 touches"
+    ],
+    "checks": [
+     {
+      "id": "no_trade_zone",
+      "ok": true,
+      "text": "Entry outside no-trade zone"
+     },
+     {
+      "id": "conflict",
+      "ok": true,
+      "text": "No conflicting plan"
+     },
+     {
+      "id": "rr",
+      "ok": true,
+      "text": "R:R to TP1 is 1:2.5"
+     },
+     {
+      "id": "stop_atr",
+      "ok": true,
+      "text": "Stop is 1.0× ATR away"
+     },
+     {
+      "id": "price_check",
+      "ok": true,
+      "warn": true,
+      "text": "Single-source price"
+     },
+     {
+      "id": "events",
+      "ok": true,
+      "warn": false,
+      "text": "No high-impact event in the entry window"
+     }
+    ],
+    "hit": 0,
+    "realised": 0.0,
+    "events": [],
+    "closed": false,
+    "r": null
+   },
    {
     "id": "PS-1031-BTC",
     "key": "btcusd",
@@ -73,82 +142,8 @@
     "realised": 0.0,
     "events": [],
     "closed": false,
-    "r": null
-   },
-   {
-    "id": "PS-1031-USD",
-    "key": "usdjpy",
-    "tf": "1H",
-    "setup": "pullback",
-    "direction": "SELL",
-    "entry": [
-     157.62658066430856,
-     157.7631426572342
-    ],
-    "sl": 157.9224649823141,
-    "tps": [
-     157.18704033215425,
-     156.89018033215427,
-     156.66257701061156
-    ],
-    "conviction": "A",
-    "score": 0.978,
-    "rr1": 2.2311683554311363,
-    "valid_until": 1793450350,
-    "created": 1793407150,
-    "published_at": 1793407150,
-    "state": "EXPIRED",
-    "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
-    "invalidation": "1H close above 157.92",
-    "why": [
-     "higher-timeframe downtrend",
-     "nearest resistance has 18 touches"
-    ],
-    "checks": [
-     {
-      "id": "no_trade_zone",
-      "ok": true,
-      "text": "Entry outside no-trade zone"
-     },
-     {
-      "id": "conflict",
-      "ok": true,
-      "text": "No conflicting plan"
-     },
-     {
-      "id": "rr",
-      "ok": true,
-      "text": "R:R to TP1 is 1:2.2"
-     },
-     {
-      "id": "stop_atr",
-      "ok": true,
-      "text": "Stop is 1.0× ATR away"
-     },
-     {
-      "id": "price_check",
-      "ok": true,
-      "warn": true,
-      "text": "Single-source price"
-     },
-     {
-      "id": "events",
-      "ok": true,
-      "warn": false,
-      "text": "No high-impact event in the entry window"
-     }
-    ],
-    "hit": 0,
-    "realised": 0.0,
-    "events": [
-     {
-      "t": 1793451600,
-      "state": "EXPIRED"
-     }
-    ],
-    "closed": true,
     "r": null,
-    "last_t": 1793451600
+    "last_t": 1793455200
    },
    {
     "id": "PS-1030-GBP",
