@@ -168,7 +168,8 @@ def build(folder):
                                      for m in brief.get("markets") or []][:8],
                          "results": [txt(x, 120) for x in brief.get("results") or []][:6],
                          "sessions": {k: [txt(x, 12) for x in v][:2] for k, v in (brief.get("sessions") or {}).items() if isinstance(v, list)},
-                         "weekly_close": txt(brief.get("weekly_close"), 40)}
+                         "weekly_close": txt(brief.get("weekly_close"), 40),
+                         "dse": {l: txt(((brief.get("dse") or {}).get(l)) or "", 900) for l in ("en", "bn")}}
     setups = {"pullback": "Pullback to value", "range_fade": "Range fade", "breakout": "Breakout retest"}
     states = {"PENDING": "Pending", "TRIGGERED": "Triggered", "TP1": "TP1 hit", "TP2": "TP2 hit"}
     for g in (track or {}).get("signals", []):
@@ -217,6 +218,7 @@ def build(folder):
             adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
             d["candles"] = bars(adj, 260)
             live["_dse_detail"][code] = d
+    live["dse_market"] = clean_tree((dse or {}).get("market") or {})
     live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in ((dse or {}).get("sector_pe_median") or {}).items()}
     for k, v in (status or {}).items():
         if isinstance(v, dict):

@@ -105,6 +105,8 @@
     "api_prices": "https://dse.com.bd/api/live/prices",
     "company_new": "https://dse.com.bd/company/{code}",
     "api_dayend": "https://dse.com.bd/api/live/data-archive/day-end",
+    "api_market_info": "https://dse.com.bd/api/live/recent-market-info",
+    "api_market": "https://dse.com.bd/api/live/market",
     "base": "https://old.dsebd.org",
     "pages": {
       "latest": "/latest_share_price_scroll_l.php",

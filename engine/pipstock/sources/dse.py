@@ -417,6 +417,48 @@ def history(code, days=400):
     return [out[k] for k in sorted(out)]
 
 
+def market_history(days=120):
+    """Daily market summary from dse.com.bd: date, DSEX/DSES/DS30/DGEN, trades, volume, value (BDT mn), market cap (BDT).
+    Oldest first."""
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import urlencode
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    params = {"from": (today - timedelta(days=days)).isoformat(), "to": today.isoformat()}
+    rows, page = [], 1
+    while page <= 5:
+        q = dict(params, **({"page": page} if page > 1 else {}))
+        d = fetch_json(CFG["api_market_info"] + "?" + urlencode(q), ttl=1800, fixture=f"dse_market_info_{page}.json",
+                       min_interval=CFG["min_interval_s"], headers={"Accept": "application/json"})
+        got = d.get("rows") if isinstance(d, dict) else None
+        if not isinstance(got, list):
+            raise FetchError("DSE market summary: unexpected shape")
+        rows += got
+        size, total = d.get("pageSize") or len(got), d.get("total") or 0
+        if not got or not size or page * size >= total:
+            break
+        page += 1
+    out = {}
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        day = _txt(r.get("date"), 10)
+        dsex = _n(r.get("dsex"))
+        if not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or not dsex or dsex <= 0:
+            continue
+        out[day] = {"date": day, "dsex": dsex, "dses": _n(r.get("dses")), "ds30": _n(r.get("ds30")), "dgen": _n(r.get("dgen")),
+                    "trades": _n(r.get("trades")), "volume": _n(r.get("volume")), "value_mn": _n(r.get("value")),
+                    "market_cap": _n(r.get("marketCap"))}
+    return [out[k] for k in sorted(out)]
+
+
+def market_phase():
+    """Session phase from dse.com.bd ("open", "closed", "pre_open", ...), or None."""
+    d = fetch_json(CFG["api_market"], ttl=300, fixture="dse_market.json", min_interval=CFG["min_interval_s"],
+                   headers={"Accept": "application/json"})
+    ph = (d.get("session") or {}).get("phase") if isinstance(d, dict) and isinstance(d.get("session"), dict) else None
+    return _txt(ph, 20)
+
+
 def company(code):
     """New DSE site first, then the legacy page."""
     try:

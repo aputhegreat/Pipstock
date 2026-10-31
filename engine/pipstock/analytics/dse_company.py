@@ -175,3 +175,45 @@ def adjust_candles(raw, min_gap=0.003):
         out.append({"t": r[0], "o": round(r[1] * f, 2), "h": round(r[2] * f, 2), "l": round(r[3] * f, 2), "c": round(r[4] * f, 2),
                     "v": round(r[5] / f) if f else r[5]})
     return out, events
+
+
+def market_summary(hist, summary):
+    """Indices and breadth for the DSE page, home strip and daily brief.
+    hist: market_history() rows, oldest first. summary: per-company rows with change_pct, value_mn, sector, market_cap."""
+    out = {}
+    if hist:
+        last, prev = hist[-1], hist[-2] if len(hist) > 1 else None
+        pc = lambda a, b: round(100 * (a - b) / b, 2) if a and b else None
+        month = next((h for h in reversed(hist) if h["date"] <= _shift_date(last["date"], -30)), None)
+        vals = [h["value_mn"] for h in hist[-21:-1] if h.get("value_mn")]
+        out.update({"date": last["date"], "dsex": last["dsex"], "dses": last.get("dses"), "ds30": last.get("ds30"), "dgen": last.get("dgen"),
+                    "chg": round(last["dsex"] - prev["dsex"], 2) if prev else None, "chg_pct": pc(last["dsex"], prev and prev["dsex"]),
+                    "ds30_chg_pct": pc(last.get("ds30"), prev and prev.get("ds30")), "dses_chg_pct": pc(last.get("dses"), prev and prev.get("dses")),
+                    "dsex_1m_pct": pc(last["dsex"], month and month["dsex"]),
+                    "turnover_cr": round(last["value_mn"] / 10, 1) if last.get("value_mn") else None,
+                    "turnover_avg_cr": round(sum(vals) / len(vals) / 10, 1) if vals else None,
+                    "trades": last.get("trades"), "volume": last.get("volume"),
+                    "market_cap_cr": round(last["market_cap"] / 1e7) if last.get("market_cap") else None,
+                    "history": [[h["date"], h["dsex"], h.get("ds30"), h.get("value_mn")] for h in hist[-90:]]})
+    ch = [v.get("change_pct") for v in summary.values() if v.get("change_pct") is not None]
+    out["advancers"] = sum(1 for x in ch if x > 0)
+    out["decliners"] = sum(1 for x in ch if x < 0)
+    out["unchanged"] = sum(1 for x in ch if x == 0)
+    sec = {}
+    for v in summary.values():
+        if v.get("sector") and v.get("change_pct") is not None and v.get("market_cap"):
+            a = sec.setdefault(v["sector"], [0.0, 0.0, 0])
+            a[0] += v["change_pct"] * v["market_cap"]; a[1] += v["market_cap"]; a[2] += 1
+    out["sectors"] = sorted([{"sector": k, "chg_pct": round(a[0] / a[1], 2), "companies": a[2]} for k, a in sec.items() if a[1] and a[2] >= 2],
+                            key=lambda x: -x["chg_pct"])
+    traded = sorted([(k, v) for k, v in summary.items() if v.get("value_mn")], key=lambda kv: -kv[1]["value_mn"])[:5]
+    out["most_traded"] = [{"code": k, "value_mn": v["value_mn"], "change_pct": v.get("change_pct")} for k, v in traded]
+    movers = sorted([(k, v) for k, v in summary.items() if v.get("change_pct") is not None and (v.get("value_mn") or 0) >= 1], key=lambda kv: kv[1]["change_pct"])
+    out["gainers"] = [{"code": k, "change_pct": v["change_pct"]} for k, v in movers[::-1][:5]]
+    out["losers"] = [{"code": k, "change_pct": v["change_pct"]} for k, v in movers[:5]]
+    return out
+
+
+def _shift_date(day, n):
+    from datetime import date, timedelta
+    return (date.fromisoformat(day) + timedelta(days=n)).isoformat()

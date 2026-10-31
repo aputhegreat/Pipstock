@@ -448,6 +448,35 @@ class DSEAdjusted(unittest.TestCase):
         self.assertEqual(ev, [])
 
 
+class DSEMarket(unittest.TestCase):
+    def test_market_summary_and_brief(self):
+        from pipstock.sources import dse
+        from pipstock.analytics import dse_company
+        hist = dse.market_history()
+        self.assertGreater(len(hist), 40)
+        self.assertLess(hist[0]["date"], hist[-1]["date"])
+        summ = {"GP": {"change_pct": -0.29, "value_mn": 16.0, "sector": "Telecom", "market_cap": 3.2e11},
+                "ROBI": {"change_pct": 1.0, "value_mn": 9.0, "sector": "Telecom", "market_cap": 1.6e11},
+                "SQURPHARMA": {"change_pct": 0.5, "value_mn": 40.0, "sector": "PharmaChem", "market_cap": 1.9e11},
+                "ACI": {"change_pct": -1.0, "value_mn": 5.0, "sector": "PharmaChem", "market_cap": 1.3e10},
+                "X": {"change_pct": 0.0, "value_mn": 0.2, "sector": "Bank", "market_cap": 1e9}}
+        m = dse_company.market_summary(hist, summ)
+        self.assertEqual((m["advancers"], m["decliners"], m["unchanged"]), (2, 2, 1))
+        self.assertEqual(m["turnover_cr"], 412.0)
+        self.assertEqual(m["most_traded"][0]["code"], "SQURPHARMA")
+        self.assertAlmostEqual(m["chg_pct"], round(100 * (hist[-1]["dsex"] - hist[-2]["dsex"]) / hist[-2]["dsex"], 2))
+        self.assertEqual({x["sector"] for x in m["sectors"]}, {"Telecom", "PharmaChem"})  # Bank has only one company
+        self.assertEqual(dse.market_phase(), "closed")
+        b = reports.daily_brief(time.time(), {}, [], {}, m, [])
+        self.assertIn("DSEX", b["dse"]["en"])
+        self.assertIn("Most traded: SQURPHARMA", b["dse"]["en"])
+        self.assertIn("টির কমেছে", b["dse"]["bn"])
+
+    def test_brief_without_index(self):
+        b = reports.daily_brief(time.time(), {}, [], {}, {"advancers": 3}, [])
+        self.assertIsNone(b["dse"]["en"])
+
+
 class DSEAllCompanies(unittest.TestCase):
     def test_session_bar(self):
         from pipstock import pipeline

@@ -337,7 +337,19 @@ def job_dse(news=None):
         detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"),
                        "history_at": d.get("history_at"), "errors": d.get("errors")})
         store.write_if_changed(f"dse/{code}", detail, ["DSE"])
-    store.write("dse", {"companies": summary, "sector_pe_median": med, "sources_status": status}, ["DSE", "Manual entry"])
+    try:
+        hist = dse_src.market_history()
+        status["market_history"] = {"ok": True, "days": len(hist)}
+    except (FetchError, FileNotFoundError, ValueError) as e:
+        hist = []
+        status["market_history"] = {"ok": False, "error": str(e)[:160]}
+    market = dse_company.market_summary(hist, summary)
+    try:
+        market["phase"] = dse_src.market_phase()
+    except (FetchError, FileNotFoundError, ValueError):
+        market["phase"] = None
+    store.write("dse_market", market, ["DSE"])
+    store.write("dse", {"companies": summary, "market": market, "sector_pe_median": med, "sources_status": status}, ["DSE", "Manual entry"])
     _ok("dse", companies=len(summary), with_price=sum(1 for v in summary.values() if v["price"]), refreshed=refreshed,
         with_profile=status["with_profile"], with_history=status["with_history"])
     return summary, companies

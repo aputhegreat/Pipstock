@@ -431,6 +431,7 @@ body.focus .top .menu-btn{display:none}
 .cf-nav{position:sticky;top:57px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:0 0 4px;background:var(--bg)}
 .cf-nav .chip{flex:none;cursor:pointer}
 .dse-filters{margin-bottom:10px}
+.spark{display:block;margin-top:6px;max-width:100%}
 @media (max-width:640px){.dse-kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dse-kpi .card{padding:12px}.dse-kpi .num{font-size:1.15rem!important}}.dse-filters select{width:auto;flex:0 1 auto}
 .cf-kv{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .card h3{font-size:.92rem;margin:14px 0 6px}
@@ -919,7 +920,7 @@ V.home=()=>{
   const act=SIGNALS.filter(s=>['Pending','Triggered'].includes(s.status)&&mOn(instMkt(s.inst)));
   return `<div class="pagehead"><div><div class="eyebrow"><span class="asof">${ASOF}</span></div><h1>${greet()}</h1><p>${LIVE&&LIVE.brief&&LIVE.brief.title.en?esc(L(LIVE.brief.title.en,LIVE.brief.title.bn)):L('Gold and BTC are weak, the dollar is firm, and DSE is closed until Sunday 10:00 AM.','গোল্ড ও বিটকয়েন দুর্বল, ডলার শক্ত। DSE রবিবার সকাল ১০টায় খুলবে।')}</p></div><div class="row">${mstates()}${dataBadge()}</div></div>
   <div class="strip" role="list" aria-label="Market prices">${instKeys().map(k=>[k,INSTR[k]]).map(([k,I])=>`<a class="tick" role="listitem" href="#inst-${k}"><span class="s">${I.sym}</span><span class="p">${f(I.price,I.dec)}</span><span class="${cls(I.chg)} ch">${pct(I.chg)}</span><span class="src">${esc(I.src)} · ${I.time||'4:08 PM'}</span></a>`).join('')}
-    ${mOn('dse')?'<a class="tick" role="listitem" href="#dse"><span class="s">DSEX</span><span class="p">5,417.44</span><span class="down ch">−0.29%</span><span class="src">DSE day-end · 29 Oct</span></a>':''}${mOn('us')?'<a class="tick" role="listitem" href="#us"><span class="s">S&amp;P 500</span><span class="p">6,612.40</span><span class="down ch">−1.10%</span><span class="src">Placeholder · 29 Oct</span></a>':''}</div>
+    ${mOn('dse')?dseTick():''}${mOn('us')?usTick():''}</div>
   ${watchCard()}
   <div class="g g-side">
     <div class="card pri"><div class="card-h"><h2>${L('Active signals','সক্রিয় সিগন্যাল')} <span class="badge b-muted num">${act.length}</span></h2><a class="btn sm" href="#signals">Open all</a></div>
@@ -953,12 +954,13 @@ V.brief=()=>`<div class="pagehead"><div><div class="eyebrow">Daily brief · ${AS
    </ol>
    <h2>${L('Markets','মার্কেট')}</h2>
    <div class="tbl-wrap"><table><thead><tr><th>Market</th><th class="r">Price</th><th>Bias</th><th>Plan</th></tr></thead><tbody>
-    ${LIVE&&LIVE.brief&&LIVE.brief.markets.length?LIVE.brief.markets.filter(m=>INSTR[m.key]&&mOn(instMkt(m.key))).map(m=>`<tr class="link" data-go="inst-${m.key}"><td>${esc(m.label)}</td><td class="r num">${f(m.price,INSTR[m.key].dec)}</td><td><span class="badge ${m.bias==='bearish'?'b-bad':m.bias==='bullish'?'b-ok':'b-muted'}">${esc(L(m.bias.charAt(0).toUpperCase()+m.bias.slice(1),{bearish:'বেয়ারিশ',bullish:'বুলিশ',sideways:'সাইডওয়েজ'}[m.bias]))}</span></td><td>${esc(L(m.plan.en,m.plan.bn))}</td></tr>`).join(''):`<tr class="link" data-go="inst-xauusd"><td>XAUUSD</td><td class="r num">3,988.35</td><td><span class="badge b-bad">Bearish</span></td><td>Sell a rally into 4,030–4,044</td></tr>
+    ${LIVE&&LIVE.brief&&LIVE.brief.markets.length?LIVE.brief.markets.filter(m=>INSTR[m.key]&&mOn(instMkt(m.key))).map(m=>`<tr class="link" data-go="inst-${m.key}"><td>${esc(m.label)}</td><td class="r num">${f(m.price,INSTR[m.key].dec)}</td><td><span class="badge ${m.bias==='bearish'?'b-bad':m.bias==='bullish'?'b-ok':'b-muted'}">${esc(L(m.bias.charAt(0).toUpperCase()+m.bias.slice(1),{bearish:'বেয়ারিশ',bullish:'বুলিশ',sideways:'সাইডওয়েজ'}[m.bias]))}</span></td><td>${esc(L(m.plan.en,m.plan.bn))}</td></tr>`).join('')+(DM()&&mOn('dse')?`<tr class="link" data-go="dse"><td>DSEX</td><td class="r num">${f(DM().dsex,2)}</td><td><span class="badge ${(DM().dsex_1m_pct||0)<-1?'b-bad':(DM().dsex_1m_pct||0)>1?'b-ok':'b-muted'}">${(DM().dsex_1m_pct||0)<-1?L('Falling (1 month)','নিম্নমুখী (১ মাস)'):(DM().dsex_1m_pct||0)>1?L('Rising (1 month)','ঊর্ধ্বমুখী (১ মাস)'):L('Sideways','সাইডওয়েজ')}</span></td><td>${L(`Day ${pct(DM().chg_pct)}; turnover ৳${f(DM().turnover_cr,0)} cr`,`দিনে ${pct(DM().chg_pct)}; লেনদেন ৳${f(DM().turnover_cr,0)} কোটি`)}</td></tr>`:''):`<tr class="link" data-go="inst-xauusd"><td>XAUUSD</td><td class="r num">3,988.35</td><td><span class="badge b-bad">Bearish</span></td><td>Sell a rally into 4,030–4,044</td></tr>
     <tr class="link" data-go="inst-btcusd"><td>BTCUSD</td><td class="r num">77,554</td><td><span class="badge b-bad">Bearish short-term</span></td><td>Sell a bounce into 78,400–78,800</td></tr>
     <tr class="link" data-go="inst-eurusd"><td>EURUSD</td><td class="r num">1.1180</td><td><span class="badge b-ok">Neutral–bullish</span></td><td>Buy a dip into 1.1145–1.1160</td></tr>
     <tr class="link" data-go="inst-usdjpy"><td>USDJPY</td><td class="r num">157.50</td><td><span class="badge b-warn">Neutral–bearish</span></td><td>Sell a rally into 158.20–158.50</td></tr>
     <tr class="link" data-go="dse"><td>DSEX</td><td class="r num">5,417.44</td><td><span class="badge b-muted">Sideways</span></td><td>Watch Sunday turnover; support 5,380</td></tr>`}
    </tbody></table></div>
+   ${LIVE&&LIVE.brief&&LIVE.brief.dse&&LIVE.brief.dse.en&&mOn('dse')?`<h2>${L('Dhaka Stock Exchange','ঢাকা স্টক এক্সচেঞ্জ')}</h2><p>${esc(L(LIVE.brief.dse.en,LIVE.brief.dse.bn||LIVE.brief.dse.en))}</p>`:''}
    <h2>${L('Yesterday\'s results','গতকালের ফলাফল')}</h2>
    ${LIVE&&LIVE.brief?`<div class="list">${LIVE.brief.results.length?LIVE.brief.results.map(r=>`<div><span>${esc(r)}</span></div>`).join(''):`<div><span class="note">${L('No signals closed yesterday.','গতকাল কোনো সিগন্যাল শেষ হয়নি।')}</span></div>`}</div>`:`<div class="list"><div><span>PS-1029-02 · XAUUSD sell</span><span class="up num">TP2 · +2.6R</span></div><div><span>PS-1029-01 · BTCUSD sell</span><span class="down num">Stopped · −1R</span></div></div>`}
    ${disc()}
@@ -988,16 +990,27 @@ function instView(k){
    </div></div>`;
 }
 
+
+function spark(vals,w=120,h=32,col='var(--accent)'){const v=vals.filter(x=>typeof x==='number');if(v.length<2)return '';const mn=Math.min(...v),mx=Math.max(...v);
+ const pts=v.map((x,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-2-(x-mn)/((mx-mn)||1)*(h-4)).toFixed(1)}`).join(' ');
+ return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" style="fill:none;stroke:${col};stroke-width:1.6"/></svg>`}
+const DM=()=>LIVE&&LIVE.dse_market&&LIVE.dse_market.dsex?LIVE.dse_market:null;
+const dmDate=d=>d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'';
+function dseTick(){const m=DM();if(!m)return '<a class="tick" role="listitem" href="#dse"><span class="s">DSEX</span><span class="p">5,417.44</span><span class="down ch">−0.29%</span><span class="src">DSE day-end · 29 Oct</span></a>';
+ return `<a class="tick" role="listitem" href="#dse"><span class="s">DSEX</span><span class="p">${f(m.dsex,2)}</span><span class="${cls(m.chg_pct)} ch">${pct(m.chg_pct)}</span><span class="src">DSE · ${dmDate(m.date)}</span></a>`}
+function usTick(){const xs=LIVE&&LIVE.us?Object.values(LIVE.us).filter(x=>typeof x.chg==='number'):[];
+ if(!xs.length)return '<a class="tick" role="listitem" href="#us"><span class="s">S&amp;P 500</span><span class="p">6,612.40</span><span class="down ch">−1.10%</span><span class="src">Placeholder · 29 Oct</span></a>';
+ const a=xs.reduce((s2,x)=>s2+x.chg,0)/xs.length;return `<a class="tick" role="listitem" href="#us"><span class="s">${L('US · 10 large caps','US · ১০টি বড় কোম্পানি')}</span><span class="p ${cls(a)}">${pct(a)}</span><span class="ch muted">${L('average day change','গড় দৈনিক পরিবর্তন')}</span><span class="src">Twelve Data / Alpha Vantage</span></a>`}
 let dseQ='',dseSec='',dseCat='',dseSort='value',dseShow=50;
 function dseLive(){const xs=Object.entries(CO),up=xs.filter(([,o])=>o.chg>0).length,dn=xs.filter(([,o])=>o.chg<0).length,val=xs.reduce((a,[,o])=>a+(o.turn||0),0);
  const secs=[...new Set(xs.map(([,o])=>o.sector).filter(x=>x&&x!=='—'))].sort(),cats=[...new Set(xs.map(([,o])=>o.cat).filter(x=>x&&x!=='—'))].sort();
  const top=(arr,k,dir)=>arr.filter(([,o])=>o[k]!=null).sort((a,b)=>(b[1][k]-a[1][k])*dir).slice(0,5).map(([c,o])=>`<div class="link" data-go="company-${esc(c.toLowerCase())}"><span><b>${esc(c)}</b></span><span class="num ${cls(o.chg)}">${pct(o.chg)}</span></div>`).join('');
- return `<div class="pagehead"><div><div class="eyebrow"><span class="asof">${ASOF}</span></div><h1>${L('DSE market','ঢাকা স্টক এক্সচেঞ্জ')}</h1><p>${L(`All ${xs.length} companies on DSE's main board, with prices from DSE's own feed.`,`DSE-র মূল বোর্ডের সব ${xs.length}টি কোম্পানি, দাম DSE-র নিজস্ব ফিড থেকে।`)}</p></div>${dataBadge()}</div>
+ return `<div class="pagehead"><div><div class="eyebrow"><span class="asof">${ASOF}</span></div><h1>${L('DSE market','ঢাকা স্টক এক্সচেঞ্জ')}</h1><p>${L(`All ${xs.length} companies on DSE's main board (${xs.filter(([,o])=>o.detail).length} with full details so far), with prices from DSE's own feed.`,`DSE-র মূল বোর্ডের সব ${xs.length}টি কোম্পানি (এখন পর্যন্ত ${xs.filter(([,o])=>o.detail).length}টির পূর্ণ তথ্য), দাম DSE-র নিজস্ব ফিড থেকে।`)}</p></div>${dataBadge()}</div>
   <div class="g g4 dse-kpi">
-   <div class="card"><span class="eyebrow">${L('Companies','কোম্পানি')}</span><span class="num" style="font-size:1.5rem">${xs.length}</span><span class="muted">${L(`${xs.filter(([,o])=>o.detail).length} with full details so far`,`এখন পর্যন্ত ${xs.filter(([,o])=>o.detail).length}টির পূর্ণ তথ্য`)}</span></div>
-   <div class="card"><span class="eyebrow">${L('Value traded','লেনদেনের মূল্য')}</span><span class="num" style="font-size:1.5rem">৳${f(val/10,0)} ${L('cr','কোটি')}</span><span class="muted">${L('last session','শেষ সেশন')}</span></div>
+   ${DM()?`<div class="card"><span class="eyebrow">DSEX · ${dmDate(DM().date)}</span><span class="num" style="font-size:1.5rem">${f(DM().dsex,2)}</span><span class="num ${cls(DM().chg_pct)}">${pct(DM().chg_pct)}${DM().dsex_1m_pct!=null?` · ${L('1 month','১ মাস')} ${pct(DM().dsex_1m_pct,1)}`:''}</span>${spark((DM().history||[]).map(r=>r[1]))}</div>
+   <div class="card"><span class="eyebrow">DS30 · DSES</span><span class="num" style="font-size:1.5rem">${f(DM().ds30,2)}</span><span class="num ${cls(DM().ds30_chg_pct)}">${pct(DM().ds30_chg_pct)} · DSES ${f(DM().dses,0)}</span>${spark((DM().history||[]).map(r=>r[2]),120,32,'var(--gold)')}</div>`:''}
+   <div class="card"><span class="eyebrow">${L('Value traded','লেনদেনের মূল্য')}</span><span class="num" style="font-size:1.5rem">৳${f(DM()&&DM().turnover_cr!=null?DM().turnover_cr:val/10,0)} ${L('cr','কোটি')}</span><span class="muted">${DM()&&DM().turnover_avg_cr?L(`20-day average ৳${f(DM().turnover_avg_cr,0)} cr`,`২০ দিনের গড় ৳${f(DM().turnover_avg_cr,0)} কোটি`):L('last session','শেষ সেশন')}</span></div>
    <div class="card"><span class="eyebrow">${L('Breadth','বাজারের প্রসার')}</span><span class="num" style="font-size:1.5rem"><span class="up">${up}</span> / <span class="down">${dn}</span></span><span class="muted">${L(`gainers / losers · ${xs.length-up-dn} unchanged`,`বেড়েছে / কমেছে · ${xs.length-up-dn}টি অপরিবর্তিত`)}</span></div>
-   <div class="card"><span class="eyebrow">${L('Sector median P/E','খাতের মিডিয়ান পি/ই')}</span><span class="num" style="font-size:1.5rem">${f(Object.values(LIVE.dse_sector_pe||{}).filter(x=>x).sort((a,b)=>a-b)[Math.floor(Object.values(LIVE.dse_sector_pe||{}).filter(x=>x).length/2)],1)}</span><span class="muted">${L('middle of all sectors','সব খাতের মাঝামাঝি')}</span></div>
   </div>
   <div class="g g-side">
    <div class="card"><div class="card-h"><h2>${L('All companies','সব কোম্পানি')}</h2><a class="btn sm" href="#screener">${L('Screener','স্ক্রিনার')}</a></div>
@@ -1010,6 +1023,7 @@ function dseLive(){const xs=Object.entries(CO),up=xs.filter(([,o])=>o.chg>0).len
     <div class="tbl-wrap"><table><thead><tr><th>${L('Code','কোড')}</th><th>${L('Sector','খাত')}</th><th>${L('Cat.','ক্যাট.')}</th><th class="r">${L('Close ৳','ক্লোজ ৳')}</th><th class="r">${L('Change','পরিবর্তন')}</th><th class="r">P/E</th><th class="r">${L('Yield','ইল্ড')}</th><th class="r">${L('Value ৳ mn','মূল্য ৳ মি.')}</th></tr></thead><tbody id="dse-body"></tbody></table></div>
     <div class="row between"><span class="note" id="dse-count"></span><button class="btn sm" data-dsemore id="dse-more">${L('Show more','আরও দেখুন')}</button></div></div>
    <div class="g" style="align-content:start">
+    ${DM()&&(DM().sectors||[]).length?`<div class="card"><h2>${L('Sector moves today','আজ খাতভিত্তিক ওঠানামা')}</h2>${DM().sectors.slice(0,4).concat(DM().sectors.length>4?DM().sectors.slice(-3):[]).map(x=>`<div class="row between"><span>${esc(x.sector)}</span><span class="num ${cls(x.chg_pct)}">${pct(x.chg_pct)}</span></div><div class="bar"><i style="width:${Math.min(100,Math.abs(x.chg_pct)*30)}%;background:${x.chg_pct<0?'var(--down)':'var(--up)'}"></i></div>`).join('')}<p class="note">${L('Weighted by market cap','বাজার মূলধন অনুযায়ী ভারযুক্ত')}</p></div>`:''}
     <div class="card"><h2>${L('Top gainers','সবচেয়ে বেশি বেড়েছে')}</h2><div class="list">${top(xs,'chg',1)}</div></div>
     <div class="card"><h2>${L('Top losers','সবচেয়ে বেশি কমেছে')}</h2><div class="list">${top(xs,'chg',-1)}</div></div>
     <div class="card"><h2>${L('Most traded','সবচেয়ে বেশি লেনদেন')}</h2><div class="list">${xs.filter(([,o])=>o.turn).sort((a,b)=>b[1].turn-a[1].turn).slice(0,5).map(([c,o])=>`<div class="link" data-go="company-${esc(c.toLowerCase())}"><span><b>${esc(c)}</b></span><span class="num">৳${f(o.turn,1)} mn</span></div>`).join('')}</div></div>
@@ -2255,10 +2269,11 @@ function greet(){if(!LIVE)return L('Good afternoon, Rahim','শুভ অপর�
 function mstates(){if(!LIVE)return '<span class="mstate"><i class="dot live"></i>London open</span><span class="mstate"><i class="dot"></i>DSE closed · opens Sun 10:00 AM</span>';
  const dow=new Date(TODAY+'T00:00:00Z').getUTCDay(),m=NOW_MIN,wk=dow>=1&&dow<=5;
  // Dhaka is UTC+6: London 08:00–16:30 GMT = 2:00–10:30 PM; New York 9:30 AM–4:00 PM EST = 8:30 PM–3:00 AM
- let ldn=wk&&m>=840&&m<1350,ny=(wk&&m>=1230)||(dow>=2&&dow<=6&&m<180);const dse=dow>=0&&dow<=4&&m>=600&&m<870;
+ let ldn=wk&&m>=840&&m<1350,ny=(wk&&m>=1230)||(dow>=2&&dow<=6&&m<180),dse=dow>=0&&dow<=4&&m>=600&&m<870;
  const ss=LIVE.brief&&LIVE.brief.sessions,inS=r=>{if(!r||r.length<2)return null;const a=evMin(r[0]),b=evMin(r[1]);if(a===null||b===null)return null;return a<b?m>=a&&m<b:(m>=a&&wk)||(m<b&&dow>=2&&dow<=6)};
  if(ss){const l=inS(ss.london),n=inS(ss.new_york);if(l!==null)ldn=l&&wk;if(n!==null)ny=n}
  const pill=(on,en,bn)=>`<span class="mstate"><i class="dot ${on?'live':''}"></i>${L(en,bn)}</span>`;
+ const ph=LIVE.dse_market&&LIVE.dse_market.phase;if(ph)dse=/^open/i.test(ph);
  return pill(ldn,ldn?'London open':'London closed',ldn?'লন্ডন খোলা':'লন্ডন বন্ধ')+pill(ny,ny?'New York open':'New York closed',ny?'নিউ ইয়র্ক খোলা':'নিউ ইয়র্ক বন্ধ')+pill(dse,dse?'DSE open':'DSE closed',dse?'DSE খোলা':'DSE বন্ধ')}
 function nextEvents(){if(!LIVE)return EVENTS.slice(0,5);const W={eco:'Economy',dse:'DSE',us:'US',crypto:'Crypto'};
  return CAL.filter(e=>!evPast(e.d,e.t)).sort((a,b)=>a.d.localeCompare(b.d)||(evMin(a.t)??-1)-(evMin(b.t)??-1)).slice(0,5)

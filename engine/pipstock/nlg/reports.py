@@ -342,13 +342,23 @@ def daily_brief(now_ts, macro, events, inst, dse_market, perf_yday):
         title_bn = "মিশ্র সংকেত, ধৈর্য ধরুন"
     table = [{"key": k, "label": x["label"], "price": x["price"], "bias": x["bias"], "plan": x["summary"]} for k, x in inst.items()]
     dse_en = dse_bn = None
-    if dse_market:
-        dse_en = (f"DSEX {num(dse_market['dsex'], 2)} ({signed(dse_market.get('chg_pct'), 2)}); turnover ৳{num(dse_market.get('turnover_cr'), 0)} crore, "
-                  f"{'above' if (dse_market.get('turnover_cr') or 0) > (dse_market.get('turnover_avg_cr') or 0) else 'below'} its 20-day average. "
-                  f"{dse_market.get('advancers', 0)} shares rose and {dse_market.get('decliners', 0)} fell.")
-        dse_bn = (f"DSEX {num(dse_market['dsex'], 2)} ({signed(dse_market.get('chg_pct'), 2)}); লেনদেন ৳{num(dse_market.get('turnover_cr'), 0)} কোটি, "
-                  f"২০ দিনের গড়ের {'ওপরে' if (dse_market.get('turnover_cr') or 0) > (dse_market.get('turnover_avg_cr') or 0) else 'নিচে'}। "
-                  f"{dse_market.get('advancers', 0)}টি শেয়ারের দাম বেড়েছে, {dse_market.get('decliners', 0)}টির কমেছে।")
+    if dse_market and dse_market.get("dsex"):
+        dm = dse_market
+        above = (dm.get("turnover_cr") or 0) > (dm.get("turnover_avg_cr") or 0)
+        sec = dm.get("sectors") or []
+        top = (dm.get("most_traded") or [None])[0]
+        dse_en = (f"DSEX {num(dm['dsex'], 2)} ({signed(dm.get('chg_pct'), 2)}"
+                  + (f"; {signed(dm.get('dsex_1m_pct'), 1)} over a month" if dm.get("dsex_1m_pct") is not None else "") + "). "
+                  + (f"Turnover ৳{num(dm.get('turnover_cr'), 0)} crore, {'above' if above else 'below'} its 20-day average of ৳{num(dm.get('turnover_avg_cr'), 0)} crore. " if dm.get("turnover_cr") else "")
+                  + f"{dm.get('advancers', 0)} {'share' if dm.get('advancers') == 1 else 'shares'} rose, {dm.get('decliners', 0)} fell and {dm.get('unchanged', 0)} {'was' if dm.get('unchanged') == 1 else 'were'} unchanged."
+                  + (f" Strongest sector: {sec[0]['sector']} ({signed(sec[0]['chg_pct'], 2)}); weakest: {sec[-1]['sector']} ({signed(sec[-1]['chg_pct'], 2)})." if len(sec) > 1 else "")
+                  + (f" Most traded: {top['code']} (৳{num(top['value_mn'], 1)} mn)." if top else ""))
+        dse_bn = (f"DSEX {num(dm['dsex'], 2)} ({signed(dm.get('chg_pct'), 2)}"
+                  + (f"; এক মাসে {signed(dm.get('dsex_1m_pct'), 1)}" if dm.get("dsex_1m_pct") is not None else "") + ")। "
+                  + (f"লেনদেন ৳{num(dm.get('turnover_cr'), 0)} কোটি, ২০ দিনের গড় ৳{num(dm.get('turnover_avg_cr'), 0)} কোটির {'ওপরে' if above else 'নিচে'}। " if dm.get("turnover_cr") else "")
+                  + f"{dm.get('advancers', 0)}টি শেয়ারের দাম বেড়েছে, {dm.get('decliners', 0)}টির কমেছে, {dm.get('unchanged', 0)}টি অপরিবর্তিত।"
+                  + (f" সবচেয়ে ভালো খাত: {sec[0]['sector']} ({signed(sec[0]['chg_pct'], 2)}); সবচেয়ে দুর্বল: {sec[-1]['sector']} ({signed(sec[-1]['chg_pct'], 2)})।" if len(sec) > 1 else "")
+                  + (f" সবচেয়ে বেশি লেনদেন: {top['code']} (৳{num(top['value_mn'], 1)} মিলিয়ন)।" if top else ""))
     res_en = [f"{x['id']} {x['label']} {x['direction'].lower()}: {x['state'].replace('_', ' ').title()} ({'+' if (x.get('r') or 0) > 0 else ''}{x['r']}R)" for x in perf_yday if x.get("r") is not None]
     return {"title": {"en": title_en, "bn": title_bn}, "macro": {"en": lines_en[:5], "bn": lines_bn[:5]}, "markets": table,
             "dse": {"en": dse_en, "bn": dse_bn}, "results": res_en}
