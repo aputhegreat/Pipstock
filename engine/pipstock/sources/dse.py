@@ -209,7 +209,7 @@ def _find_company(rows, code):
         cur = stack.pop()
         seen += 1
         if isinstance(cur, dict):
-            if str(cur.get("code", "")).upper() == code and "authorizedCapital" in cur:
+            if str(cur.get("code", "")).upper() == code and ("authorizedCapital" in cur or ("isin" in cur and ("sector" in cur or "listingYear" in cur))):
                 return cur
             stack.extend(cur.values())
         elif isinstance(cur, list):
