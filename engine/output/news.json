@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T14:54:16+00:00",
+ "generated_at": "2026-10-31T14:58:52+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -48,7 +48,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.762,
+    "importance": 0.76,
     "card": {
      "en": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
@@ -104,7 +104,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.752,
+    "importance": 0.751,
     "card": {
      "en": {
       "news": "CoinDesk: The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion",
@@ -159,7 +159,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.598,
+    "importance": 0.597,
     "card": {
      "en": {
       "news": "CoinDesk: Bitcoin stolen from Binance tops Tesla’s holdings and is over twice El Salvador’s reserve",
@@ -214,7 +214,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.597,
+    "importance": 0.595,
     "card": {
      "en": {
       "news": "Cointelegraph: Bitcoin turns 18: Has the original rebel grown up?",
@@ -226,7 +226,7 @@
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
       "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.6
+     "confidence": 0.59
     },
     "time_dhaka": "Sat 31 Oct, 8:27 PM"
    },
@@ -314,7 +314,7 @@
     ],
     "impact": {},
     "rules": [],
-    "importance": 0.549,
+    "importance": 0.548,
     "card": {
      "en": {
       "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
@@ -363,7 +363,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.542,
+    "importance": 0.54,
     "card": {
      "en": {
       "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
@@ -418,7 +418,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.525,
+    "importance": 0.524,
     "card": {
      "en": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",
@@ -430,7 +430,7 @@
       "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
       "watch": "বিটকয়েন-এর সাপোর্ট 77,081–77,147 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
      },
-     "confidence": 0.53
+     "confidence": 0.52
     },
     "time_dhaka": "Fri 30 Oct, 8:13 PM"
    },
@@ -459,7 +459,7 @@
     "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.523,
+    "importance": 0.522,
     "card": {
      "en": {
       "news": "MarketWatch: Google taught the world how to search. Now it faces a revolution it can’t afford to lose.",
@@ -514,7 +514,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.521,
+    "importance": 0.52,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
@@ -564,7 +564,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.517,
+    "importance": 0.516,
     "card": {
      "en": {
       "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
@@ -685,7 +685,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.492,
+    "importance": 0.491,
     "card": {
      "en": {
       "news": "CoinDesk: Live updates: Bitcoin falls below $77,000 as Binance exploit combines with tech woes",
@@ -745,7 +745,7 @@
       "why": "Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest."
      }
     ],
-    "importance": 0.49,
+    "importance": 0.489,
     "card": {
      "en": {
       "news": "Investing.com Forex: Dollar rises for October as rate hike bets remain elevated, euro and yen slip",
@@ -806,7 +806,7 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.466,
+    "importance": 0.465,
     "card": {
      "en": {
       "news": "CoinDesk: Here’s how an Ethereum upgrade helped drain part of Binance’s $6 billion loss",
@@ -865,7 +865,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.462,
+    "importance": 0.461,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance hackers raced to move billions before it could be frozen",
@@ -917,7 +917,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.456,
+    "importance": 0.455,
     "card": {
      "en": {
       "news": "CoinDesk: Binance uncovers wider breach in $6.3 billion exploit, targets Sunday withdrawal restart",
@@ -1014,7 +1014,7 @@
      "NVDA": -1
     },
     "rules": [],
-    "importance": 0.427,
+    "importance": 0.426,
     "card": {
      "en": {
       "news": "MarketWatch: Nvidia’s Megaspeed ties show potential blind spots in the U.S. effort to block China from accessing advanced chips",
@@ -1053,7 +1053,7 @@
     "tone_words": [],
     "impact": {},
     "rules": [],
-    "importance": 0.423,
+    "importance": 0.422,
     "card": {
      "en": {
       "news": "CoinDesk: 18 years in, what has Bitcoin truly done?",
@@ -1160,7 +1160,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.419,
+    "importance": 0.418,
     "card": {
      "en": {
       "news": "SEC press releases: SEC Issues Exemptive Relief from Treasury Clearing Requirements for Certain Inter-Affiliate and Non-U.S. Repo Transactions",
@@ -1217,7 +1217,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.401,
+    "importance": 0.4,
     "card": {
      "en": {
       "news": "CoinDesk: Standard Chartered sees more pain after $6 billion Binance hack sends bitcoin lower",
@@ -1383,7 +1383,7 @@
       "why": "Lower earnings weigh on the share price."
      }
     ],
-    "importance": 0.39,
+    "importance": 0.389,
     "card": {
      "en": {
       "news": "Cointelegraph: Binance says it holds $5B in matching tokens to cover hack losses",
@@ -1556,7 +1556,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.368,
+    "importance": 0.367,
     "card": {
      "en": {
       "news": "Cointelegraph: Coinbase leads crypto stock selloff following $6.3B Binance hack",
@@ -1612,7 +1612,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.363,
+    "importance": 0.362,
     "card": {
      "en": {
       "news": "Cointelegraph: As it happened: Binance’s record $6.3B crypto hack",
@@ -1709,7 +1709,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.353,
+    "importance": 0.352,
     "card": {
      "en": {
       "news": "CoinDesk: Here's how big bitcoin traders responded after the Binance hack hit",
@@ -1835,8 +1835,8 @@
     "items": 81
    },
    "dse-news": {
-    "ok": false,
-    "error": "https://old.dsebd.org/news_archive.php: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+    "ok": true,
+    "items": 300
    },
    "marketwatch": {
     "ok": true,
