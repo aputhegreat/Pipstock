@@ -45,7 +45,8 @@ jobs:
           mkdir -p output
           if out=$(git ls-remote --exit-code "$url" refs/heads/data 2>&1); then
             git fetch -q --depth 1 "$url" data
-            git archive FETCH_HEAD | tar -x -C output
+            # run from the repository root: inside engine/, git archive would pack only an engine/ folder (the data branch has none)
+            git -C "$GITHUB_WORKSPACE" archive FETCH_HEAD | tar -x -C output
             n=$(find output/dse -name '*.json' 2>/dev/null | wc -l)
             echo "::notice title=Restore::restored $(find output -type f | wc -l) files, $n DSE company files"
           else
