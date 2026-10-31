@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:04:42+00:00",
+ "generated_at": "2026-10-31T15:06:32+00:00",
  "sources": [
   "Pipstock rules engine"
  ],
@@ -8,18 +8,18 @@
   "instruments": {
    "xauusd": {
     "label": "XAUUSD",
-    "price": 3875.4396,
+    "price": 3875.44378,
     "change_pct": -0.21,
     "check": {
-     "price": 3875.4396,
-     "ts": 1793458980,
+     "price": 3875.44378,
+     "ts": 1793459100,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 3875.3576470689,
-     "gap": 0.0819529311002043,
-     "tolerance": 1.9377198000000002,
+     "gap": 0.08613293110011,
+     "tolerance": 1.9377218900000002,
      "status": "Single-source",
      "note": "second source too old to compare"
     },
@@ -159,18 +159,18 @@
    },
    "btcusd": {
     "label": "BTCUSD",
-    "price": 77424.0,
-    "change_pct": 0.07,
+    "price": 77427.87,
+    "change_pct": 0.08,
     "check": {
-     "price": 77424.0,
-     "ts": 1793459037,
+     "price": 77427.87,
+     "ts": 1793459156,
      "sources": [
       "Binance",
       "CoinGecko"
      ],
-     "other": 77363.0,
-     "gap": 61.0,
-     "tolerance": 309.696,
+     "other": 77357.0,
+     "gap": 70.86999999999534,
+     "tolerance": 309.71148,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -179,8 +179,8 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Bitcoin held steady at 77,424.",
-     "bn": "বিটকয়েন প্রায় অপরিবর্তিত, দাম 77,424।"
+     "en": "Bitcoin held steady at 77,428.",
+     "bn": "বিটকয়েন প্রায় অপরিবর্তিত, দাম 77,428।"
     },
     "body": {
      "en": [
@@ -214,8 +214,8 @@
      "adx": 15.5,
      "bb_width_rank": 13,
      "squeeze": true,
-     "ema_fast": 77454.0650311874,
-     "ema_slow": 78013.30943432958,
+     "ema_fast": 77455.04503118742,
+     "ema_slow": 78013.71296374135,
      "reasons": [
       "price below the 20 and 50 averages",
       "higher highs and higher lows",
@@ -229,18 +229,18 @@
      "adx": 28.6,
      "bb_width_rank": 98,
      "squeeze": false,
-     "ema_fast": 78572.86937796176,
-     "ema_slow": 79771.59045359342,
+     "ema_fast": 78573.84937796177,
+     "ema_slow": 79771.99398300519,
      "reasons": [
       "price below the 20 and 50 averages",
       "ADX 29 shows a trend"
      ]
     },
     "momentum": {
-     "rsi": 46.2,
+     "rsi": 46.5,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 45,
+     "stoch_k": 47,
      "divergence": null
     },
     "zones": {
@@ -369,17 +369,17 @@
    },
    "eurusd": {
     "label": "EURUSD",
-    "price": 1.11759,
-    "change_pct": 0.08,
+    "price": 1.11955,
+    "change_pct": 0.25,
     "check": {
-     "price": 1.11759,
-     "ts": 1793459040,
+     "price": 1.11955,
+     "ts": 1793459160,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 1.11665642,
-     "gap": 0.0009335800000001004,
+     "gap": 0.002893580000000062,
      "tolerance": 0.0005,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -390,17 +390,17 @@
      "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Euro / US Dollar barely moved at 1.1176, its highest close in 6 sessions.",
-     "bn": "ইউরো / ডলার প্রায় অপরিবর্তিত, দাম 1.1176; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
+     "en": "Euro / US Dollar rose 0.25% to 1.1196, its highest close in 6 sessions.",
+     "bn": "ইউরো / ডলার 0.25% কিছুটা উঠেছে, দাম এখন 1.1196; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
     },
     "body": {
      "en": [
-      "Structurally, the market is a sideways range (higher highs and higher lows and ADX 17 shows no strong trend), and the 1-hour chart agrees.",
-      "Sellers have defended 1.1212–1.1260 37 times, while buyers have stepped in near 1.1107–1.1144.",
+      "The bigger picture is a sideways range (higher highs and higher lows and ADX 17 shows no strong trend), and the 1-hour chart agrees.",
+      "Price sits between resistance at 1.1212–1.1260 and support at 1.1107–1.1144.",
       "The 1.1144–1.1212 area in between is too narrow to trade with a sensible stop.",
       "RSI is 64 (positive) and the last candle formed a inverted hammer.",
       "Large speculators are heavily short (net -143,894 contracts, 0th percentile of three years), which leaves room for a squeeze the other way.",
-      "In the news: Investing.com Forex says “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "In the news: Investing.com Forex reports “Dollar rises for October as rate hike bets remain elevated, euro and yen slip”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
       "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
      ],
      "bn": [
@@ -517,17 +517,17 @@
    },
    "gbpusd": {
     "label": "GBPUSD",
-    "price": 1.33836,
-    "change_pct": -0.09,
+    "price": 1.339,
+    "change_pct": -0.04,
     "check": {
-     "price": 1.33836,
-     "ts": 1793459040,
+     "price": 1.339,
+     "ts": 1793459160,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 1.33894882,
-     "gap": 0.0005888199999999344,
+     "gap": 5.118000000003953e-05,
      "tolerance": 0.0005,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -538,8 +538,8 @@
      "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Pound / US Dollar was little changed at 1.3384.",
-     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.3384।"
+     "en": "Pound / US Dollar was little changed at 1.3390.",
+     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.3390।"
     },
     "body": {
      "en": [
@@ -669,17 +669,17 @@
    },
    "usdjpy": {
     "label": "USDJPY",
-    "price": 157.55832,
+    "price": 157.5645,
     "change_pct": 0.0,
     "check": {
-     "price": 157.55832,
-     "ts": 1793459040,
+     "price": 157.5645,
+     "ts": 1793459160,
      "sources": [
       "Twelve Data",
       "Alpha Vantage"
      ],
      "other": 157.51988626,
-     "gap": 0.038433740000016314,
+     "gap": 0.04461374000001683,
      "tolerance": 0.05,
      "status": "Single-source",
      "note": "second source too old to compare"
@@ -912,18 +912,18 @@
    },
    "ethusd": {
     "label": "ETHUSD",
-    "price": 2245.03,
-    "change_pct": -0.02,
+    "price": 2246.11,
+    "change_pct": 0.03,
     "check": {
-     "price": 2245.03,
-     "ts": 1793459062,
+     "price": 2246.11,
+     "ts": 1793459182,
      "sources": [
       "Binance",
       "CoinGecko"
      ],
-     "other": 2244.85,
-     "gap": 0.18000000000029104,
-     "tolerance": 8.980120000000001,
+     "other": 2243.76,
+     "gap": 2.349999999999909,
+     "tolerance": 8.984440000000001,
      "status": "Verified"
     },
     "bias": "bearish",
@@ -932,15 +932,15 @@
      "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
     },
     "headline": {
-     "en": "Ether barely moved at 2,245.03, its lowest close in 74 sessions.",
-     "bn": "ইথার প্রায় অপরিবর্তিত, দাম 2,245.03; গত 74 সেশনের মধ্যে এটি সর্বনিম্ন ক্লোজ।"
+     "en": "Ether barely moved at 2,246.11.",
+     "bn": "ইথার প্রায় অপরিবর্তিত, দাম 2,246.11।"
     },
     "body": {
      "en": [
       "The bigger picture is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), while the shorter chart shows a sideways range.",
       "Price sits between resistance at 2,249.00–2,259.02 and support at 2,233.00–2,238.57.",
       "The 2,238.57–2,249.00 area in between is too narrow to trade with a sensible stop.",
-      "RSI is 48 (neutral).",
+      "RSI is 49 (neutral).",
       "Volatility is compressed, so the next move may be fast.",
       "Crypto sentiment reads 30 (fear) from 51 a week ago.",
       "In the news: CoinDesk writes “The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion”. Security incidents tend to hurt crypto sentiment.",
@@ -951,7 +951,7 @@
       "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)।",
       "ওপরে রেজিস্ট্যান্স 2,249.00–2,259.02 (এখানে 5 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 2,233.00–2,238.57।",
       "মাঝের 2,238.57–2,249.00 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
-      "RSI 48 (নিরপেক্ষ)।",
+      "RSI 49 (নিরপেক্ষ)।",
       "ভোলাটিলিটি অনেক কমে আছে, তাই পরের মুভ দ্রুত হতে পারে।",
       "ক্রিপ্টো সেন্টিমেন্ট সূচক 30 (fear), এক সপ্তাহ আগে ছিল 51।",
       "খবরে: CoinDesk জানিয়েছে “The $6.3 billion Binance hack paradox: Centralization made the hack possible, but also saved $3 billion”। এর প্রভাব ইথার-এর জন্য নেতিবাচক।",
@@ -961,14 +961,13 @@
     },
     "regime": {
      "label": "range",
-     "score": -0.5,
+     "score": 0.5,
      "adx": 11.6,
      "bb_width_rank": 1,
      "squeeze": true,
-     "ema_fast": 2245.857372106041,
-     "ema_slow": 2258.966750286801,
+     "ema_fast": 2245.960229248898,
+     "ema_slow": 2259.0091032279774,
      "reasons": [
-      "price below the 20 and 50 averages",
       "higher highs and higher lows",
       "ADX 12 shows no strong trend",
       "Bollinger Bands are unusually narrow, so a breakout may be near"
@@ -980,8 +979,8 @@
      "adx": 32.2,
      "bb_width_rank": 95,
      "squeeze": false,
-     "ema_fast": 2275.417769713388,
-     "ema_slow": 2319.619147981622,
+     "ema_fast": 2275.5511030467214,
+     "ema_slow": 2319.6740499424063,
      "reasons": [
       "price below the 20 and 50 averages",
       "lower highs and lower lows",
@@ -989,10 +988,10 @@
      ]
     },
     "momentum": {
-     "rsi": 48.2,
+     "rsi": 48.9,
      "state": "neutral",
      "macd_turn": null,
-     "stoch_k": 43,
+     "stoch_k": 49,
      "divergence": null
     },
     "zones": {

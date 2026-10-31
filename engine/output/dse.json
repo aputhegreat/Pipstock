@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:04:43+00:00",
+ "generated_at": "2026-10-31T15:06:32+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -13,13 +13,14 @@
     "score": 87,
     "parts": {
      "valuation": 0.88,
+     "income": 0.86,
      "liquidity": 0.85
     },
     "flags": [
      {
       "id": "low_float",
       "level": "info",
-      "text": "Only 3% free float: small trades can move the price"
+      "text": "Only 10% free float: small trades can move the price"
      }
     ],
     "notes": [],
@@ -28,10 +29,10 @@
      "nav": 41.49,
      "eps": 21.9,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 3.1,
+     "dividend_taka": 21.5,
+     "yield_after_tax": 8.13,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 10.0,
      "range_pos": 4,
      "days_to_exit": null
     },
@@ -46,11 +47,13 @@
     "note": {
      "en": [
       "Grameenphone (GP) closed at ৳238.00, 4% of the way up its 52-week range.",
-      "Only 3% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳21.50 a share, a 8.1% yield after tax, paid 5 years in a row.",
+      "Only 10% free float: small trades can move the price.",
       "Quality score 87/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Grameenphone (GP) ৳238.00-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 4% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳21.50, কর বাদে ইল্ড 8.1%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 87/100।"
      ]
@@ -60,9 +63,10 @@
    "SQURPHARMA": {
     "code": "SQURPHARMA",
     "price": 218.5,
-    "score": 87,
+    "score": 77,
     "parts": {
      "valuation": 0.98,
+     "income": 0.58,
      "liquidity": 0.7
     },
     "flags": [],
@@ -74,10 +78,10 @@
      "nav": 157.88,
      "eps": 27.04,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 41.9,
+     "dividend_taka": 12.0,
+     "yield_after_tax": 4.94,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 55.9,
      "range_pos": 54,
      "days_to_exit": null
     },
@@ -90,11 +94,13 @@
      "en": [
       "Square Pharmaceuticals (SQURPHARMA) closed at ৳218.50, 54% of the way up its 52-week range.",
       "P/E 8.1 is below the pharmachem median of 12.8",
-      "Quality score 87/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳12.00 a share, a 4.9% yield after tax, paid 5 years in a row.",
+      "Quality score 77/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Square Pharmaceuticals (SQURPHARMA) ৳218.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 54% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 87/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳12.00, কর বাদে ইল্ড 4.9%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 77/100।"
      ]
     },
     "news": []
@@ -102,9 +108,10 @@
    "BATBC": {
     "code": "BATBC",
     "price": 209.1,
-    "score": 88,
+    "score": 67,
     "parts": {
      "valuation": 0.8,
+     "income": 0.26,
      "liquidity": 1
     },
     "flags": [],
@@ -114,10 +121,10 @@
      "nav": 102.5,
      "eps": 10.81,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 11.8,
+     "dividend_taka": 3.0,
+     "yield_after_tax": 1.29,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 26.4,
      "range_pos": 4,
      "days_to_exit": null
     },
@@ -129,13 +136,15 @@
     "note": {
      "en": [
       "British American Tobacco (BATBC) closed at ৳209.10, 4% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳3.00 a share, a 1.3% yield after tax, paid 5 years in a row.",
       "Latest: BATBC: Q3 Financials (DSE disclosures).",
-      "Quality score 88/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 67/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "British American Tobacco (BATBC) ৳209.10-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 4% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳3.00, কর বাদে ইল্ড 1.3%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: BATBC: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 88/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 67/100।"
      ]
     },
     "news": [
@@ -145,9 +154,10 @@
    "BRACBANK": {
     "code": "BRACBANK",
     "price": 67.5,
-    "score": 70,
+    "score": 58,
     "parts": {
      "valuation": 0.51,
+     "income": 0.32,
      "liquidity": 1
     },
     "flags": [],
@@ -159,10 +169,10 @@
      "nav": 51.56,
      "eps": 9.12,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 40.7,
+     "dividend_taka": 1.5,
+     "yield_after_tax": 2.0,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 53.8,
      "range_pos": 25,
      "days_to_exit": null
     },
@@ -175,13 +185,15 @@
      "en": [
       "Brac Bank (BRACBANK) closed at ৳67.50, 25% of the way up its 52-week range.",
       "P/E 7.4 is 1.6× the bank median of 4.7",
+      "The last cash dividend works out to ৳1.50 a share, a 2.0% yield after tax, paid 5 years in a row.",
       "Latest: BRACBANK: Q3 Financials (DSE disclosures).",
-      "Quality score 70/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 58/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Brac Bank (BRACBANK) ৳67.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 25% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.50, কর বাদে ইল্ড 2.0%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: BRACBANK: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
      ]
     },
     "news": [
@@ -191,16 +203,17 @@
    "ROBI": {
     "code": "ROBI",
     "price": 29.7,
-    "score": 58,
+    "score": 59,
     "parts": {
      "valuation": 0.66,
+     "income": 0.61,
      "liquidity": 0.46
     },
     "flags": [
      {
       "id": "low_float",
       "level": "info",
-      "text": "Only 7% free float: small trades can move the price"
+      "text": "Only 10% free float: small trades can move the price"
      }
     ],
     "notes": [],
@@ -209,10 +222,10 @@
      "nav": 13.34,
      "eps": 1.79,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 7.0,
+     "dividend_taka": 1.75,
+     "yield_after_tax": 5.3,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 10.0,
      "range_pos": 42,
      "days_to_exit": null
     },
@@ -224,15 +237,17 @@
     "note": {
      "en": [
       "Robi Axiata (ROBI) closed at ৳29.70, 42% of the way up its 52-week range.",
-      "Only 7% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳1.75 a share, a 5.3% yield after tax, paid 5 years in a row.",
+      "Only 10% free float: small trades can move the price.",
       "Latest: ROBI: Q3 Financials (DSE disclosures).",
-      "Quality score 58/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 59/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Robi Axiata (ROBI) ৳29.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 42% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.75, কর বাদে ইল্ড 5.3%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "সর্বশেষ: ROBI: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 59/100।"
      ]
     },
     "news": [
@@ -242,9 +257,10 @@
    "WALTONHIL": {
     "code": "WALTONHIL",
     "price": 329.6,
-    "score": 40,
+    "score": 46,
     "parts": {
      "valuation": 0.62,
+     "income": 0.58,
      "liquidity": 0.06
     },
     "flags": [],
@@ -256,10 +272,10 @@
      "nav": 381.26,
      "eps": 33.75,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 27.9,
+     "dividend_taka": 18.0,
+     "yield_after_tax": 4.92,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 28.9,
      "range_pos": 3,
      "days_to_exit": null
     },
@@ -272,11 +288,13 @@
      "en": [
       "Walton Hi-Tech (WALTONHIL) closed at ৳329.60, 3% of the way up its 52-week range.",
       "P/E 9.8 is 1.4× the engineering median of 7.2",
-      "Quality score 40/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳18.00 a share, a 4.9% yield after tax, paid 5 years in a row.",
+      "Quality score 46/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Walton Hi-Tech (WALTONHIL) ৳329.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 40/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳18.00, কর বাদে ইল্ড 4.9%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 46/100।"
      ]
     },
     "news": []
@@ -284,9 +302,10 @@
    "RENATA": {
     "code": "RENATA",
     "price": 425.9,
-    "score": 36,
+    "score": 33,
     "parts": {
      "valuation": 0.44,
+     "income": 0.25,
      "liquidity": 0.25
     },
     "flags": [],
@@ -298,10 +317,10 @@
      "nav": 305.49,
      "eps": 19.36,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 25.3,
+     "dividend_taka": 5.5,
+     "yield_after_tax": 1.16,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 48.7,
      "range_pos": 46,
      "days_to_exit": null
     },
@@ -314,11 +333,13 @@
      "en": [
       "Renata (RENATA) closed at ৳425.90, 46% of the way up its 52-week range.",
       "P/E 22.0 is 1.7× the pharmachem median of 12.8",
-      "Quality score 36/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳5.50 a share, a 1.2% yield after tax, paid 5 years in a row.",
+      "Quality score 33/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Renata (RENATA) ৳425.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 46% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 36/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳5.50, কর বাদে ইল্ড 1.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 33/100।"
      ]
     },
     "news": []
@@ -326,9 +347,10 @@
    "LHB": {
     "code": "LHB",
     "price": 48.7,
-    "score": 62,
+    "score": 68,
     "parts": {
      "valuation": 0.8,
+     "income": 0.8,
      "liquidity": 0.36
     },
     "flags": [],
@@ -338,10 +360,10 @@
      "nav": 16.41,
      "eps": 4.4,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 14.1,
+     "dividend_taka": 4.0,
+     "yield_after_tax": 7.39,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 37.3,
      "range_pos": 21,
      "days_to_exit": null
     },
@@ -353,11 +375,13 @@
     "note": {
      "en": [
       "Lafargeholcim (LHB) closed at ৳48.70, 21% of the way up its 52-week range.",
-      "Quality score 62/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳4.00 a share, a 7.4% yield after tax, paid 5 years in a row.",
+      "Quality score 68/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Lafargeholcim (LHB) ৳48.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 21% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 62/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳4.00, কর বাদে ইল্ড 7.4%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 68/100।"
      ]
     },
     "news": []
@@ -365,9 +389,10 @@
    "BXPHARMA": {
     "code": "BXPHARMA",
     "price": 143.7,
-    "score": 92,
+    "score": 74,
     "parts": {
      "valuation": 0.87,
+     "income": 0.37,
      "liquidity": 1
     },
     "flags": [],
@@ -377,10 +402,10 @@
      "nav": 107.48,
      "eps": 13.07,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 44.1,
+     "dividend_taka": 4.0,
+     "yield_after_tax": 2.51,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 69.9,
      "range_pos": 75,
      "days_to_exit": null
     },
@@ -392,13 +417,15 @@
     "note": {
      "en": [
       "Beximco Pharma (BXPHARMA) closed at ৳143.70, 75% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳4.00 a share, a 2.5% yield after tax, paid 5 years in a row.",
       "Latest: BXPHARMA: Dividend Declaration (DSE disclosures).",
-      "Quality score 92/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 74/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Beximco Pharma (BXPHARMA) ৳143.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 75% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳4.00, কর বাদে ইল্ড 2.5%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: BXPHARMA: Dividend Declaration (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 92/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 74/100।"
      ]
     },
     "news": [
@@ -408,9 +435,10 @@
    "OLYMPIC": {
     "code": "OLYMPIC",
     "price": 134.9,
-    "score": 61,
+    "score": 52,
     "parts": {
      "valuation": 0.95,
+     "income": 0.32,
      "liquidity": 0.1
     },
     "flags": [],
@@ -422,10 +450,10 @@
      "nav": 62.35,
      "eps": 10.06,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 39.9,
+     "dividend_taka": 3.0,
+     "yield_after_tax": 2.0,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 62.6,
      "range_pos": 16,
      "days_to_exit": null
     },
@@ -438,13 +466,15 @@
      "en": [
       "Olympic Industries (OLYMPIC) closed at ৳134.90, 16% of the way up its 52-week range.",
       "P/E 13.4 is below the foodallied median of 19.3",
+      "The last cash dividend works out to ৳3.00 a share, a 2.0% yield after tax, paid 5 years in a row.",
       "Latest: OLYMPIC: Declaration of share transfer by a Director (DSE disclosures).",
-      "Quality score 61/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 52/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Olympic Industries (OLYMPIC) ৳134.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 16% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳3.00, কর বাদে ইল্ড 2.0%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: OLYMPIC: Declaration of share transfer by a Director (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 61/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 52/100।"
      ]
     },
     "news": [
@@ -457,6 +487,7 @@
     "score": 0,
     "parts": {
      "valuation": 0,
+     "income": 0,
      "liquidity": 0.03
     },
     "flags": [
@@ -479,10 +510,10 @@
      "nav": 44.52,
      "eps": 0.85,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 24.8,
+     "dividend_taka": 0.0,
+     "yield_after_tax": 0.0,
+     "cash_dividend_streak": 0,
+     "free_float_pct": 99.8,
      "range_pos": 0,
      "days_to_exit": null
     },
@@ -511,8 +542,9 @@
    "BEXIMCO": {
     "code": "BEXIMCO",
     "price": 20.1,
-    "score": 70,
+    "score": 31,
     "parts": {
+     "income": 0,
      "liquidity": 0.7
     },
     "flags": [],
@@ -522,10 +554,10 @@
      "nav": 95.16,
      "eps": -0.4,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 36.6,
+     "dividend_taka": 0.0,
+     "yield_after_tax": 0.0,
+     "cash_dividend_streak": 0,
+     "free_float_pct": 66.9,
      "range_pos": 1,
      "days_to_exit": null
     },
@@ -537,11 +569,11 @@
     "note": {
      "en": [
       "Beximco Limited (BEXIMCO) closed at ৳20.10, 1% of the way up its 52-week range.",
-      "Quality score 70/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 31/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Beximco Limited (BEXIMCO) ৳20.10-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 1% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 31/100।"
      ]
     },
     "news": []
@@ -549,16 +581,17 @@
    "UPGDCL": {
     "code": "UPGDCL",
     "price": 112.2,
-    "score": 62,
+    "score": 61,
     "parts": {
      "valuation": 1,
+     "income": 0.61,
      "liquidity": 0.04
     },
     "flags": [
      {
       "id": "low_float",
       "level": "info",
-      "text": "Only 3% free float: small trades can move the price"
+      "text": "Only 10% free float: small trades can move the price"
      }
     ],
     "notes": [
@@ -569,10 +602,10 @@
      "nav": 73.89,
      "eps": 20.66,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 2.6,
+     "dividend_taka": 6.5,
+     "yield_after_tax": 5.21,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 10.0,
      "range_pos": 8,
      "days_to_exit": null
     },
@@ -585,13 +618,15 @@
      "en": [
       "United Power (UPGDCL) closed at ৳112.20, 8% of the way up its 52-week range.",
       "P/E 5.4 is below the fuelpower median of 23.4",
-      "Only 3% free float: small trades can move the price.",
-      "Quality score 62/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳6.50 a share, a 5.2% yield after tax, paid 5 years in a row.",
+      "Only 10% free float: small trades can move the price.",
+      "Quality score 61/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "United Power (UPGDCL) ৳112.20-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 8% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳6.50, কর বাদে ইল্ড 5.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 62/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 61/100।"
      ]
     },
     "news": []
@@ -599,28 +634,23 @@
    "BERGERPBL": {
     "code": "BERGERPBL",
     "price": 1449.0,
-    "score": 58,
+    "score": 53,
     "parts": {
      "valuation": 0.8,
+     "income": 0.44,
      "liquidity": 0.25
     },
-    "flags": [
-     {
-      "id": "low_float",
-      "level": "info",
-      "text": "Only 2% free float: small trades can move the price"
-     }
-    ],
+    "flags": [],
     "notes": [],
     "metrics": {
      "pe": 18.859820382663024,
      "nav": 405.92,
      "eps": 76.83,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 2.1,
+     "dividend_taka": 52.5,
+     "yield_after_tax": 3.26,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 10.2,
      "range_pos": 53,
      "days_to_exit": null
     },
@@ -632,17 +662,17 @@
     "note": {
      "en": [
       "Berger Paints (BERGERPBL) closed at ৳1,449.00, 53% of the way up its 52-week range.",
-      "Only 2% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳52.50 a share, a 3.3% yield after tax, paid 5 years in a row.",
       "Latest: BERGERPBL: Q2 Financials (DSE disclosures).",
       "Latest: BERGERPBL: Regarding Changes in the Third Factory Project (DSE disclosures).",
-      "Quality score 58/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 53/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Berger Paints (BERGERPBL) ৳1,449.00-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
-      "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳52.50, কর বাদে ইল্ড 3.3%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: BERGERPBL: Q2 Financials (DSE disclosures)।",
       "সর্বশেষ: BERGERPBL: Regarding Changes in the Third Factory Project (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 53/100।"
      ]
     },
     "news": [
@@ -653,16 +683,17 @@
    "MARICO": {
     "code": "MARICO",
     "price": 2642.5,
-    "score": 57,
+    "score": 64,
     "parts": {
      "valuation": 0.8,
+     "income": 0.77,
      "liquidity": 0.23
     },
     "flags": [
      {
       "id": "low_float",
       "level": "info",
-      "text": "Only 3% free float: small trades can move the price"
+      "text": "Only 10% free float: small trades can move the price"
      }
     ],
     "notes": [],
@@ -671,10 +702,10 @@
      "nav": 92.02,
      "eps": 206.09,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 3.2,
+     "dividend_taka": 207.5,
+     "yield_after_tax": 7.07,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 10.0,
      "range_pos": 10,
      "days_to_exit": null
     },
@@ -686,17 +717,19 @@
     "note": {
      "en": [
       "Marico Bangladesh (MARICO) closed at ৳2,642.50, 10% of the way up its 52-week range.",
-      "Only 3% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳207.50 a share, a 7.1% yield after tax, paid 5 years in a row.",
+      "Only 10% free float: small trades can move the price.",
       "Latest: MARICO: Interim Dividend Declaration (DSE disclosures).",
       "Latest: MARICO: Reappointment & Appointment of Managing Director (DSE disclosures).",
-      "Quality score 57/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 64/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Marico Bangladesh (MARICO) ৳2,642.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 10% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳207.50, কর বাদে ইল্ড 7.1%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "সর্বশেষ: MARICO: Interim Dividend Declaration (DSE disclosures)।",
       "সর্বশেষ: MARICO: Reappointment & Appointment of Managing Director (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 57/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 64/100।"
      ]
     },
     "news": [
@@ -708,9 +741,10 @@
    "CITYBANK": {
     "code": "CITYBANK",
     "price": 29.8,
-    "score": 96,
+    "score": 82,
     "parts": {
      "valuation": 0.93,
+     "income": 0.55,
      "liquidity": 1
     },
     "flags": [],
@@ -722,10 +756,10 @@
      "nav": 40.67,
      "eps": 8.71,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 49.1,
+     "dividend_taka": 1.5,
+     "yield_after_tax": 4.53,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 69.6,
      "range_pos": 64,
      "days_to_exit": null
     },
@@ -738,11 +772,13 @@
      "en": [
       "City Bank (CITYBANK) closed at ৳29.80, 64% of the way up its 52-week range.",
       "P/E 3.4 is below the bank median of 4.7",
-      "Quality score 96/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳1.50 a share, a 4.5% yield after tax, paid 5 years in a row.",
+      "Quality score 82/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "City Bank (CITYBANK) ৳29.80-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 64% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 96/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.50, কর বাদে ইল্ড 4.5%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 82/100।"
      ]
     },
     "news": []
@@ -750,9 +786,10 @@
    "PUBALIBANK": {
     "code": "PUBALIBANK",
     "price": 42.9,
-    "score": 85,
+    "score": 68,
     "parts": {
      "valuation": 0.75,
+     "income": 0.33,
      "liquidity": 1
     },
     "flags": [],
@@ -762,10 +799,10 @@
      "nav": 54.32,
      "eps": 8.38,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 44.8,
+     "dividend_taka": 1.0,
+     "yield_after_tax": 2.1,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 68.1,
      "range_pos": 94,
      "days_to_exit": null
     },
@@ -777,13 +814,15 @@
     "note": {
      "en": [
       "Pubali Bank (PUBALIBANK) closed at ৳42.90, 94% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳1.00 a share, a 2.1% yield after tax, paid 5 years in a row.",
       "Latest: PUBALIBANK: Q3 Financials (DSE disclosures).",
-      "Quality score 85/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 68/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Pubali Bank (PUBALIBANK) ৳42.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.00, কর বাদে ইল্ড 2.1%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: PUBALIBANK: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 85/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 68/100।"
      ]
     },
     "news": [
@@ -793,9 +832,10 @@
    "BSRMLTD": {
     "code": "BSRMLTD",
     "price": 95.4,
-    "score": 63,
+    "score": 61,
     "parts": {
      "valuation": 0.98,
+     "income": 0.56,
      "liquidity": 0.1
     },
     "flags": [],
@@ -807,10 +847,10 @@
      "nav": 166.79,
      "eps": 20.57,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 37.1,
+     "dividend_taka": 5.0,
+     "yield_after_tax": 4.72,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 52.9,
      "range_pos": 55,
      "days_to_exit": null
     },
@@ -823,11 +863,13 @@
      "en": [
       "Bsrm (BSRMLTD) closed at ৳95.40, 55% of the way up its 52-week range.",
       "P/E 4.6 is below the engineering median of 7.2",
-      "Quality score 63/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳5.00 a share, a 4.7% yield after tax, paid 5 years in a row.",
+      "Quality score 61/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Bsrm (BSRMLTD) ৳95.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 55% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 63/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳5.00, কর বাদে ইল্ড 4.7%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 61/100।"
      ]
     },
     "news": []
@@ -835,9 +877,10 @@
    "SUMITPOWER": {
     "code": "SUMITPOWER",
     "price": 15.7,
-    "score": 36,
+    "score": 46,
     "parts": {
      "valuation": 0.42,
+     "income": 0.68,
      "liquidity": 0.27
     },
     "flags": [],
@@ -849,10 +892,10 @@
      "nav": 40.57,
      "eps": 0.38,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 18.8,
+     "dividend_taka": 1.05,
+     "yield_after_tax": 6.02,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 36.8,
      "range_pos": 63,
      "days_to_exit": null
     },
@@ -865,11 +908,13 @@
      "en": [
       "Summit Power (SUMITPOWER) closed at ৳15.70, 63% of the way up its 52-week range.",
       "P/E 41.3 is 1.8× the fuelpower median of 23.4",
-      "Quality score 36/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳1.05 a share, a 6.0% yield after tax, paid 5 years in a row.",
+      "Quality score 46/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Summit Power (SUMITPOWER) ৳15.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 63% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 36/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.05, কর বাদে ইল্ড 6.0%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 46/100।"
      ]
     },
     "news": []
@@ -877,16 +922,17 @@
    "UNILEVERCL": {
     "code": "UNILEVERCL",
     "price": 1952.9,
-    "score": 6,
+    "score": 15,
     "parts": {
      "valuation": 0.08,
+     "income": 0.32,
      "liquidity": 0.05
     },
     "flags": [
      {
       "id": "low_float",
       "level": "info",
-      "text": "Only 4% free float: small trades can move the price"
+      "text": "Only 7% free float: small trades can move the price"
      }
     ],
     "notes": [
@@ -897,10 +943,10 @@
      "nav": 116.3,
      "eps": 41.21,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 3.8,
+     "dividend_taka": 42.0,
+     "yield_after_tax": 1.94,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 7.2,
      "range_pos": 1,
      "days_to_exit": null
     },
@@ -913,13 +959,15 @@
      "en": [
       "Unilever Consumer Care (UNILEVERCL) closed at ৳1,952.90, 1% of the way up its 52-week range.",
       "P/E 47.4 is 2.4× the foodallied median of 19.3",
-      "Only 4% free float: small trades can move the price.",
-      "Quality score 6/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳42.00 a share, a 1.9% yield after tax, paid 5 years in a row.",
+      "Only 7% free float: small trades can move the price.",
+      "Quality score 15/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Unilever Consumer Care (UNILEVERCL) ৳1,952.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 1% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳42.00, কর বাদে ইল্ড 1.9%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 6/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 15/100।"
      ]
     },
     "news": []
@@ -927,17 +975,13 @@
    "BSCPLC": {
     "code": "BSCPLC",
     "price": 142.5,
-    "score": 41,
+    "score": 37,
     "parts": {
      "valuation": 0.8,
+     "income": 0.37,
      "liquidity": 0.02
     },
     "flags": [
-     {
-      "id": "low_float",
-      "level": "info",
-      "text": "Only 5% free float: small trades can move the price"
-     },
      {
       "id": "sponsor_below_30",
       "level": "warn",
@@ -950,10 +994,10 @@
      "nav": 90.99,
      "eps": 11.01,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 5.0,
+     "dividend_taka": 4.0,
+     "yield_after_tax": 2.53,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 23.1,
      "range_pos": 49,
      "days_to_exit": null
     },
@@ -965,15 +1009,15 @@
     "note": {
      "en": [
       "Bangladesh Submarine Cable (BSCPLC) closed at ৳142.50, 49% of the way up its 52-week range.",
-      "Only 5% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳4.00 a share, a 2.5% yield after tax, paid 5 years in a row.",
       "Sponsors and directors hold 0.0%, below the 30% minimum.",
-      "Quality score 41/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 37/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Bangladesh Submarine Cable (BSCPLC) ৳142.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 49% উচ্চতায়।",
-      "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳4.00, কর বাদে ইল্ড 2.5%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "উদ্যোক্তা-পরিচালকদের শেয়ার ৩০%-এর নিচে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 41/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 37/100।"
      ]
     },
     "news": []
@@ -983,6 +1027,7 @@
     "price": 67.1,
     "score": 0,
     "parts": {
+     "income": 0,
      "liquidity": 0.01
     },
     "flags": [
@@ -998,10 +1043,10 @@
      "nav": 1.69,
      "eps": -22.56,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 13.8,
+     "dividend_taka": 0.0,
+     "yield_after_tax": 0.0,
+     "cash_dividend_streak": 0,
+     "free_float_pct": 43.0,
      "range_pos": 5,
      "days_to_exit": null
     },
@@ -1027,9 +1072,10 @@
    "EBL": {
     "code": "EBL",
     "price": 23.7,
-    "score": 72,
+    "score": 81,
     "parts": {
      "valuation": 0.81,
+     "income": 0.98,
      "liquidity": 0.58
     },
     "flags": [],
@@ -1039,10 +1085,10 @@
      "nav": 31.38,
      "eps": 5.23,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 26.8,
+     "dividend_taka": 2.5,
+     "yield_after_tax": 9.49,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 69.6,
      "range_pos": 27,
      "days_to_exit": null
     },
@@ -1054,13 +1100,15 @@
     "note": {
      "en": [
       "Eastern Bank (EBL) closed at ৳23.70, 27% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳2.50 a share, a 9.5% yield after tax, paid 5 years in a row.",
       "Latest: EBL: Q3 Financials (DSE disclosures).",
-      "Quality score 72/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 81/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Eastern Bank (EBL) ৳23.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 27% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.50, কর বাদে ইল্ড 9.5%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: EBL: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 72/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 81/100।"
      ]
     },
     "news": [
@@ -1070,9 +1118,10 @@
    "PRIMEBANK": {
     "code": "PRIMEBANK",
     "price": 29.4,
-    "score": 94,
+    "score": 90,
     "parts": {
      "valuation": 0.9,
+     "income": 0.82,
      "liquidity": 1
     },
     "flags": [],
@@ -1082,10 +1131,10 @@
      "nav": 40.0,
      "eps": 7.84,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 28.3,
+     "dividend_taka": 2.5,
+     "yield_after_tax": 7.65,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 64.6,
      "range_pos": 35,
      "days_to_exit": null
     },
@@ -1097,13 +1146,15 @@
     "note": {
      "en": [
       "Prime Bank (PRIMEBANK) closed at ৳29.40, 35% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳2.50 a share, a 7.7% yield after tax, paid 5 years in a row.",
       "Latest: PRIMEBANK: Q3 Financials (DSE disclosures).",
-      "Quality score 94/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 90/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Prime Bank (PRIMEBANK) ৳29.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.50, কর বাদে ইল্ড 7.7%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: PRIMEBANK: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 94/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 90/100।"
      ]
     },
     "news": [
@@ -1113,28 +1164,23 @@
    "DUTCHBANGL": {
     "code": "DUTCHBANGL",
     "price": 46.6,
-    "score": 60,
+    "score": 59,
     "parts": {
      "valuation": 0.8,
+     "income": 0.57,
      "liquidity": 0.3
     },
-    "flags": [
-     {
-      "id": "low_float",
-      "level": "info",
-      "text": "Only 8% free float: small trades can move the price"
-     }
-    ],
+    "flags": [],
     "notes": [],
     "metrics": {
      "pe": 4.669338677354709,
      "nav": 62.14,
      "eps": 9.98,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 8.5,
+     "dividend_taka": 2.5,
+     "yield_after_tax": 4.83,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 16.4,
      "range_pos": 67,
      "days_to_exit": null
     },
@@ -1146,15 +1192,15 @@
     "note": {
      "en": [
       "Dutch-Bangla Bank (DUTCHBANGL) closed at ৳46.60, 67% of the way up its 52-week range.",
-      "Only 8% free float: small trades can move the price.",
+      "The last cash dividend works out to ৳2.50 a share, a 4.8% yield after tax, paid 5 years in a row.",
       "Latest: DUTCHBANGL: Q3 Financials (DSE disclosures).",
-      "Quality score 60/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 59/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Dutch-Bangla Bank (DUTCHBANGL) ৳46.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 67% উচ্চতায়।",
-      "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.50, কর বাদে ইল্ড 4.8%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: DUTCHBANGL: Q3 Financials (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 60/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 59/100।"
      ]
     },
     "news": [
@@ -1164,8 +1210,9 @@
    "SEAPEARL": {
     "code": "SEAPEARL",
     "price": 32.9,
-    "score": 19,
+    "score": 18,
     "parts": {
+     "income": 0.16,
      "liquidity": 0.19
     },
     "flags": [],
@@ -1175,10 +1222,10 @@
      "nav": 15.28,
      "eps": -2.46,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 42.0,
+     "dividend_taka": 0.05,
+     "yield_after_tax": 0.14,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 53.2,
      "range_pos": 22,
      "days_to_exit": null
     },
@@ -1190,11 +1237,13 @@
     "note": {
      "en": [
       "Sea Pearl (SEAPEARL) closed at ৳32.90, 22% of the way up its 52-week range.",
-      "Quality score 19/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳0.05 a share, a 0.1% yield after tax, paid 5 years in a row.",
+      "Quality score 18/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Sea Pearl (SEAPEARL) ৳32.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 22% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 19/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳0.05, কর বাদে ইল্ড 0.1%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 18/100।"
      ]
     },
     "news": []
@@ -1202,9 +1251,10 @@
    "BEACONPHAR": {
     "code": "BEACONPHAR",
     "price": 92.7,
-    "score": 29,
+    "score": 30,
     "parts": {
      "valuation": 0.42,
+     "income": 0.33,
      "liquidity": 0.09
     },
     "flags": [],
@@ -1216,10 +1266,10 @@
      "nav": 28.86,
      "eps": 4.1,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 21.8,
+     "dividend_taka": 2.1,
+     "yield_after_tax": 2.04,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 60.1,
      "range_pos": 8,
      "days_to_exit": null
     },
@@ -1232,11 +1282,13 @@
      "en": [
       "Beacon Pharmaceuticals (BEACONPHAR) closed at ৳92.70, 8% of the way up its 52-week range.",
       "P/E 22.6 is 1.8× the pharmachem median of 12.8",
-      "Quality score 29/100 from valuation, earnings quality, income and liquidity."
+      "The last cash dividend works out to ৳2.10 a share, a 2.0% yield after tax, paid 5 years in a row.",
+      "Quality score 30/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Beacon Pharmaceuticals (BEACONPHAR) ৳92.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 8% উচ্চতায়।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 29/100।"
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.10, কর বাদে ইল্ড 2.0%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 30/100।"
      ]
     },
     "news": []
@@ -1244,8 +1296,9 @@
    "ACI": {
     "code": "ACI",
     "price": 177.6,
-    "score": 3,
+    "score": 16,
     "parts": {
+     "income": 0.26,
      "liquidity": 0.03
     },
     "flags": [],
@@ -1255,10 +1308,10 @@
      "nav": 91.64,
      "eps": -7.4,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 18.4,
+     "dividend_taka": 2.5,
+     "yield_after_tax": 1.27,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 52.7,
      "range_pos": 17,
      "days_to_exit": null
     },
@@ -1270,15 +1323,17 @@
     "note": {
      "en": [
       "Advanced Chemical Industries (ACI) closed at ৳177.60, 17% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳2.50 a share, a 1.3% yield after tax, paid 5 years in a row.",
       "Latest: ACI: Dividend Declaration (Additional Information) (DSE disclosures).",
       "Latest: ACI: Board approval for the formation of a new subsidiary company (DSE disclosures).",
-      "Quality score 3/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 16/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Advanced Chemical Industries (ACI) ৳177.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 17% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.50, কর বাদে ইল্ড 1.3%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: ACI: Dividend Declaration (Additional Information) (DSE disclosures)।",
       "সর্বশেষ: ACI: Board approval for the formation of a new subsidiary company (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 3/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 16/100।"
      ]
     },
     "news": [
@@ -1289,9 +1344,10 @@
    "SAPORTL": {
     "code": "SAPORTL",
     "price": 59.4,
-    "score": 88,
+    "score": 72,
     "parts": {
      "valuation": 0.8,
+     "income": 0.39,
      "liquidity": 1
     },
     "flags": [],
@@ -1301,10 +1357,10 @@
      "nav": 35.67,
      "eps": 2.85,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 26.7,
+     "dividend_taka": 1.8,
+     "yield_after_tax": 2.73,
+     "cash_dividend_streak": 5,
+     "free_float_pct": 37.3,
      "range_pos": 81,
      "days_to_exit": null
     },
@@ -1316,13 +1372,15 @@
     "note": {
      "en": [
       "Summit Alliance Port (SAPORTL) closed at ৳59.40, 81% of the way up its 52-week range.",
+      "The last cash dividend works out to ৳1.80 a share, a 2.7% yield after tax, paid 5 years in a row.",
       "Latest: SAPORTL: Dividend Declaration (DSE disclosures).",
-      "Quality score 88/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 72/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Summit Alliance Port (SAPORTL) ৳59.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 81% উচ্চতায়।",
+      "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳1.80, কর বাদে ইল্ড 2.7%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "সর্বশেষ: SAPORTL: Dividend Declaration (DSE disclosures)।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 88/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 72/100।"
      ]
     },
     "news": [
@@ -1334,14 +1392,10 @@
     "price": 38.6,
     "score": 0,
     "parts": {
+     "income": 0,
      "liquidity": 0.1
     },
     "flags": [
-     {
-      "id": "low_float",
-      "level": "info",
-      "text": "Only 5% free float: small trades can move the price"
-     },
      {
       "id": "z_category",
       "level": "bad",
@@ -1354,10 +1408,10 @@
      "nav": 139.29,
      "eps": -2.3,
      "nocfps": null,
-     "dividend_taka": null,
-     "yield_after_tax": null,
-     "cash_dividend_streak": null,
-     "free_float_pct": 4.9,
+     "dividend_taka": 0.0,
+     "yield_after_tax": 0.0,
+     "cash_dividend_streak": 0,
+     "free_float_pct": 19.5,
      "range_pos": 76,
      "days_to_exit": null
     },
@@ -1369,13 +1423,11 @@
     "note": {
      "en": [
       "Power Grid Company (POWERGRID) closed at ৳38.60, 76% of the way up its 52-week range.",
-      "Only 5% free float: small trades can move the price.",
       "Z category: no AGM, no dividend or production stopped.",
       "Quality score 0/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Power Grid Company (POWERGRID) ৳38.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 76% উচ্চতায়।",
-      "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "জেড ক্যাটাগরি: উচ্চ ঝুঁকি।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 0/100।"
      ]
@@ -1401,16 +1453,6 @@
    },
    "manual": {
     "rows": 1
-   },
-   "company_page_shapes": {
-    "eps": "21.9",
-    "nav": "41.49",
-    "pe": "10.835616438356166",
-    "bookValue": "41.49",
-    "freeFloat": "10.007069303003",
-    "marketCap": "321371405236",
-    "sharePattern": "[{'date': 'Dec 31, 2025 (year ended)', 'pattern': {'sponsor': 90, 'government': 0, 'institution': 6.63, 'foreign': 0.8, 'public': 2.57}}, {'date': 'Aug 31, 2026",
-    "dividendHistory": "[{'year': 2025, 'cash': 215, 'stock': 0, 'yieldPct': 8.34, 'rights': ''}, {'year': 2024, 'cash': 330, 'stock': 0, 'yieldPct': 10.21, 'rights': ''}, {'year': 202"
    }
   }
  }

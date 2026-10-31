@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:04:42+00:00",
+ "generated_at": "2026-10-31T15:06:32+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -50,7 +50,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.758,
+    "importance": 0.757,
     "card": {
      "en": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
@@ -223,7 +223,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.691,
+    "importance": 0.69,
     "card": {
      "en": {
       "news": "CoinDesk: Institutions embrace crypto staking despite shrinking yields",
@@ -918,7 +918,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.549,
+    "importance": 0.548,
     "card": {
      "en": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
@@ -960,7 +960,7 @@
     ],
     "impact": {},
     "rules": [],
-    "importance": 0.546,
+    "importance": 0.545,
     "card": {
      "en": {
       "news": "MarketWatch: The stock market’s front-runners stumbled in October. Here’s where the smart money is moving now.",
@@ -1774,7 +1774,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.539,
+    "importance": 0.538,
     "card": {
      "en": {
       "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
@@ -3751,61 +3751,6 @@
     "time_dhaka": "Sat 31 Oct, 7:15 PM"
    },
    {
-    "title": "Binance $6.3B record hack sparks pre-election political clashes",
-    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "ts": 1793440730,
-    "summary": "Some political and administration figures tried to make hay of the biggest-ever crypto heist.",
-    "source": "Cointelegraph",
-    "source_id": "cointelegraph",
-    "weight": 0.7,
-    "lang": "en",
-    "markets": [
-     "crypto"
-    ],
-    "also": [],
-    "outlets": 1,
-    "assets": [
-     "btcusd",
-     "ethusd"
-    ],
-    "companies": [],
-    "topics": [
-     "security"
-    ],
-    "tone": -0.664,
-    "tone_words": [
-     "record",
-     "hack",
-     "record",
-     "hack"
-    ],
-    "impact": {
-     "btcusd": -1,
-     "ethusd": -1
-    },
-    "rules": [
-     {
-      "rule": "crypto_hack",
-      "why": "Security incidents tend to hurt crypto sentiment."
-     }
-    ],
-    "importance": 0.519,
-    "card": {
-     "en": {
-      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
-      "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
-      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
-     },
-     "bn": {
-      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
-      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
-      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
-     },
-     "confidence": 0.52
-    },
-    "time_dhaka": "Sat 31 Oct, 3:58 PM"
-   },
-   {
     "code": "TILIL",
     "title": "TILIL: Board Meeting schedule under LR 16(1)",
     "summary": "As per Regulation 16(1) of the Dhaka Stock Exchange (Listing) Regulations, 2015, the Company has informed that a meeting of the Board of Directors will be held on November 05, 2026 at 3:00 PM to consider, among others, Un-Audited Financial Statements for the First Quarter (Q1) period ended March…",
@@ -4268,6 +4213,61 @@
     "time_dhaka": "Thu 29 Oct, 12:00 AM"
    },
    {
+    "title": "Binance $6.3B record hack sparks pre-election political clashes",
+    "link": "https://cointelegraph.com/news/binance-63b-record-hack-sparks-pre-election-political-chatter?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1793440730,
+    "summary": "Some political and administration figures tried to make hay of the biggest-ever crypto heist.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "security"
+    ],
+    "tone": -0.664,
+    "tone_words": [
+     "record",
+     "hack",
+     "record",
+     "hack"
+    ],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.518,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "Negative for bitcoin and negative for ether. Security incidents tend to hurt crypto sentiment.",
+      "watch": "Support on bitcoin at 77,082–77,146 and support on ether at 2,233.00–2,238.57."
+     },
+     "bn": {
+      "news": "Cointelegraph: Binance $6.3B record hack sparks pre-election political clashes",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 77,082–77,146 ও ইথার-এর সাপোর্ট 2,233.00–2,238.57।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Sat 31 Oct, 3:58 PM"
+   },
+   {
     "code": "BRACBANK",
     "title": "BRACBANK: Q3 Financials",
     "summary": "(Cont. News of BRACBANK): EPS increased due to higher profits earned during third quarter ended on 2026 compared to the previous period, driven primarily by incremental net interest income and investment income. NOCFPS decreased due to lower customer deposit mobilization compared to the same…",
@@ -4482,7 +4482,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.514,
+    "importance": 0.513,
     "card": {
      "en": {
       "news": "Cointelegraph: Texas brothers sentenced to 15 years in prison for armed crypto robbery, kidnapping",
