@@ -249,6 +249,7 @@
         "name": "DSE disclosures",
         "url": "https://dse.com.bd/api/live/news",
         "weight": 1.0,
+        "max_age_hours": 96,
         "lang": "en",
         "markets": [
           "dse"

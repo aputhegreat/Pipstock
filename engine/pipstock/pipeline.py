@@ -102,7 +102,9 @@ def job_calendar():
 def job_news(contexts=None):
     raw, feed_status = news_src.collect()
     now = time.time()
-    fresh = [x for x in raw if not x.get("ts") or now - x["ts"] <= load_config("sources")["news"]["max_age_hours"] * 3600]
+    ncfg = load_config("sources")["news"]
+    ages = {f["id"]: f.get("max_age_hours", ncfg["max_age_hours"]) for f in ncfg["feeds"]}
+    fresh = [x for x in raw if not x.get("ts") or now - x["ts"] <= ages.get(x.get("source_id"), ncfg["max_age_hours"]) * 3600]
     stories = classify.rank(dedupe.cluster(fresh, RULES["news"]["dedupe_jaccard"]), now)
     metas = {k: {**v} for k, v in INST.items()}
     for s in stories:
@@ -238,9 +240,9 @@ def job_dse(news=None):
         if rec.get("close"):
             store.append_history("dse_dayend", {"date": rec.get("date") or store.now_iso()[:10], "code": code, "close": rec["close"],
                                                 "volume": rec.get("volume"), "value_mn": rec.get("value_mn")})
-    seen = next((r.get("fields_seen") for r in companies.values() if r.get("fields_seen")), None)
-    if seen:
-        status["company_page_fields"] = seen  # field names on the new company page, to map more of them
+    gp = companies.get("GP") or {}
+    if gp.get("shapes"):
+        status["company_page_shapes"] = gp["shapes"]  # how the new company page stores these values, to map them
     med = dse_company.sector_medians(companies)
     news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
     out = {}

@@ -219,6 +219,18 @@ def _pick(d, *names):
     return None
 
 
+def _scalar(v):
+    """A number from a plain value or from a small object such as {"value": 5.6} / {"basic": 5.6}."""
+    if isinstance(v, dict):
+        for k in ("value", "basic", "annualized", "current", "latest", "amount", "ttm"):
+            if k in v and not isinstance(v[k], (dict, list)):
+                return num(v[k]) if v[k] not in (None, "") else None
+        return None
+    if isinstance(v, list):
+        return _scalar(v[-1]) if v else None
+    return num(v) if v not in (None, "") and not isinstance(v, bool) else None
+
+
 def company_new(code):
     """Company details from the dse.com.bd company page (Next.js payload)."""
     from urllib.parse import quote
@@ -239,10 +251,13 @@ def company_new(code):
             out[f] = clean(str(v), 80)
     for f, names in (("face_value", ("faceValue", "parValue")), ("paid_up_mn", ("paidUpCapital",)),
                      ("shares", ("totalOutstandingSecurities", "outstandingSecurities", "totalSecurities", "outstandingShares")),
-                     ("eps", ("eps", "epsBasic", "basicEps")), ("nav", ("nav", "navPerShare")), ("pe", ("pe", "peRatio"))):
-        v = _pick(c, *names)
-        if isinstance(v, (int, float, str)) and num(v) is not None:
-            out[f] = num(v)
+                     ("eps", ("eps", "epsBasic", "basicEps")), ("nav", ("nav", "navPerShare", "bookValue")), ("pe", ("pe", "peRatio")),
+                     ("w52_high", ("weekHigh52",)), ("w52_low", ("weekLow52",)), ("free_float_pct", ("freeFloat",)),
+                     ("market_cap_mn", ("marketCap",)), ("dividend_yield", ("dividendYield",))):
+        v = _scalar(_pick(c, *names))
+        if v is not None:
+            out[f] = v
+    out["shapes"] = {k: (repr(c.get(k))[:160]) for k in ("eps", "nav", "pe", "bookValue", "freeFloat", "marketCap", "sharePattern", "dividendHistory")}
     sp = _pick(c, "sharePattern", "shareholding")
     if isinstance(sp, list) and sp and isinstance(sp[-1], dict):
         last = max(sp, key=lambda x: str(x.get("date", ""))) if all(isinstance(x, dict) for x in sp) else sp[-1]
