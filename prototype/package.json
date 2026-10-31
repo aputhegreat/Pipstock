@@ -3,7 +3,7 @@
   "private": true,
   "description": "Browser checks for the Pipstock UI prototype (index.html). Screenshots are written to the folder you run them from.",
   "scripts": {
-    "test": "node tests/sweep2.js && node tests/sweep3.js && node tests/calc.js && node tests/mkt.js && node tests/theme.js && node tests/wl.js && node tests/news.js && node tests/caltest.js && node tests/bnfont.js && python3 build_live.py && node tests/live.js && node tests/company.js"
+    "test": "node tests/sweep2.js && node tests/sweep3.js && node tests/calc.js && node tests/mkt.js && node tests/theme.js && node tests/wl.js && node tests/news.js && node tests/caltest.js && node tests/learn.js && node tests/bnfont.js && python3 build_live.py && node tests/live.js && node tests/company.js"
   },
   "devDependencies": {
     "lightweight-charts": "4.1.3",
