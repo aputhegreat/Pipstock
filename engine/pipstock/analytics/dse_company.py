@@ -89,3 +89,59 @@ def analyse(code, c, medians, holding_qty=None):
     return {"code": code, "price": price, "score": score, "parts": {k: round(v, 2) for k, v in got.items()},
             "flags": flags, "notes": notes, "metrics": {k: c.get(k) for k in ("pe", "nav", "eps", "nocfps", "dividend_taka", "yield_after_tax",
                                                                                "cash_dividend_streak", "free_float_pct", "range_pos", "days_to_exit")}}
+
+
+# ------------------------------------------------------------ company page helpers
+_EVENT_KINDS = [
+    ("insider", ("buy declaration", "sale declaration", "sell declaration", "buy confirmation", "sale confirmation",
+                 "sell confirmation", "transfer declaration", "transfer confirmation", "gift", "director", "sponsor")),
+    ("rights", ("right share", "rights share", "rights issue", "right issue", "r/s", "rights offer")),
+    ("auditor", ("auditor", "audit firm")),
+    ("board", ("board meeting", "chairman", "managing director", "elected", "appointment", "appointed", "resignation",
+               "independent director", "nominated director", "ceo")),
+    ("agm", ("agm", "egm", "record date")),
+    ("dividend", ("dividend",)),
+    ("financials", ("financials", "eps was", "q1", "q2", "q3", "half yearly", "un-audited", "audited")),
+]
+
+
+def group_events(announcements, dividends):
+    """Sort DSE announcements into the company-page sections (first matching kind wins)."""
+    out = {k: [] for k, _ in _EVENT_KINDS}
+    out["other"] = []
+    for a in announcements:
+        text = f"{a.get('title') or ''} {a.get('body') or ''}".lower()
+        title = (a.get("title") or "").lower()
+        kind = next((k for k, words in _EVENT_KINDS if any(w in title for w in words)), None)
+        if kind is None:
+            kind = next((k for k, words in _EVENT_KINDS[:3] if any(w in text for w in words)), "other")
+        out[kind].append(a)
+    rights = [d for d in dividends if d.get("rights")]
+    if rights:
+        out["rights_history"] = [{"year": d["year"], "rights": d["rights"]} for d in rights]
+    return out
+
+
+PEER_FIELDS = ("price", "pe", "nav", "eps", "dividend_yield", "market_cap", "free_float_pct", "range_pos")
+
+
+def peers(code, companies, n=6):
+    """Same-sector companies in coverage, with the numbers used to compare them."""
+    me = companies.get(code) or {}
+    sec = me.get("sector")
+    if not sec:
+        return []
+    rows = []
+    for c, v in companies.items():
+        if v.get("sector") != sec:
+            continue
+        pr = v.get("profile") or {}
+        st_, ra = pr.get("stats") or {}, pr.get("ratios") or {}
+        m = v.get("metrics") or {}
+        rows.append({"code": c, "name": v.get("name"), "price": v.get("price"), "pe": ra.get("pe") or m.get("pe"),
+                     "nav": ra.get("nav") or m.get("nav"), "eps": ra.get("eps") or m.get("eps"),
+                     "pb": round(v["price"] / ra["nav"], 2) if v.get("price") and ra.get("nav") else None,
+                     "dividend_yield": ra.get("dividend_yield"), "market_cap_mn": round(st_["market_cap"] / 1e6) if st_.get("market_cap") else None,
+                     "free_float_pct": st_.get("free_float_pct"), "category": v.get("category"), "self": c == code})
+    rows.sort(key=lambda r: -(r["market_cap_mn"] or 0))
+    return rows[:n] if any(r["self"] for r in rows[:n]) else rows[:n - 1] + [r for r in rows if r["self"]]

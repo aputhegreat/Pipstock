@@ -343,9 +343,19 @@ class DSECompanyPage(unittest.TestCase):
         self.assertEqual(c["sector"], "Telecom")
         self.assertEqual(c["category"], "A")
         self.assertEqual(c["eps"], 21.9)  # followed the "$8" reference
-        self.assertEqual(c["institute"], 6.63)  # latest shareholding row, "institution" on the new site
+        self.assertEqual(c["institute"], 6.85)  # latest shareholding row, "institution" on the new site
         self.assertEqual(c["dividends"][0], {"year": 2025, "cash_pct": 215, "stock_pct": 0.0})  # newest first
-        self.assertEqual(c["w52_high"], 290.1)
+        pr = c["profile"]
+        self.assertEqual(pr["capital"]["paid_up_mn"], 13503.0)
+        self.assertEqual(pr["contact"]["website"], "https://www.grameenphone.com")
+        self.assertIsNone(pr["contact"]["reports_url"])  # javascript: link dropped
+        self.assertIsNone(pr["contact"]["factory"])  # "N/A"
+        self.assertEqual(pr["ratios"]["pe_audited"], 10.87)
+        self.assertEqual([f["year"] for f in pr["financials"]], [2024, 2025])
+        self.assertEqual(pr["interim"]["rows"][0]["nine"], 16.08)
+        self.assertEqual(pr["shareholding"][-1]["institution"], 6.85)
+        self.assertEqual(len(pr["announcements"]), 4)
+        self.assertEqual(c["w52_high"], 286.0)
         self.assertNotIn("credit_rating", c)
 
     def test_falls_back_to_old_page(self):
@@ -370,6 +380,41 @@ class DSENewsFeed(unittest.TestCase):
         self.assertEqual(items[0]["ts"], 1793090700)  # 2:45 PM Dhaka = 08:45 UTC
         self.assertNotIn("<", items[2]["title"])
         self.assertIsNone(items[2]["ts"])
+
+
+class DSECompanyExtras(unittest.TestCase):
+    def test_history_and_technicals(self):
+        from pipstock.sources import dse
+        from pipstock.analytics import technicals
+        h = dse.history("GP")
+        self.assertEqual(len(h), 300)
+        self.assertLess(h[0]["t"], h[-1]["t"])
+        t = technicals.summary(h)
+        self.assertIsNotNone(t["sma200"])
+        self.assertTrue(0 <= t["rsi14"] <= 100)
+        self.assertTrue(0 <= t["range_pos"] <= 100)
+        self.assertEqual(sum(t["tally"].values()), len(t["signals"]))
+
+    def test_events_grouped(self):
+        from pipstock.sources import dse
+        from pipstock.analytics import dse_company
+        pr = dse.company_new("GP")["profile"]
+        ev = dse_company.group_events(pr["announcements"], pr["dividends"])
+        self.assertEqual(ev["insider"][0]["title"], "Buy Declaration of a Director")
+        self.assertEqual(ev["auditor"][0]["title"], "Appointment of Auditor")
+        self.assertEqual(ev["board"][0]["title"], "Election of Chairman")
+        self.assertEqual(ev["financials"][0]["title"], "Q3 Financials")
+        self.assertEqual(ev["rights_history"], [{"year": 2024, "rights": "1R:2"}])
+
+    def test_peers_same_sector(self):
+        from pipstock.analytics import dse_company
+        cos = {"GP": {"sector": "Telecom", "price": 237.3, "name": "GP", "profile": {"ratios": {"pe": 10.8, "nav": 41.49}, "stats": {"market_cap": 3.2e11}}},
+               "ROBI": {"sector": "Telecom", "price": 29.7, "name": "Robi", "profile": {"ratios": {"pe": 21.5, "nav": 12.7}, "stats": {"market_cap": 1.5e11}}},
+               "ACI": {"sector": "PharmaChem", "price": 177.6, "name": "ACI", "profile": {}}}
+        p = dse_company.peers("GP", cos)
+        self.assertEqual([r["code"] for r in p], ["GP", "ROBI"])
+        self.assertEqual(p[0]["pb"], 5.72)
+        self.assertTrue(p[0]["self"])
 
 
 class USStocks(unittest.TestCase):

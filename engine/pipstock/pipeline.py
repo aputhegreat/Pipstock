@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from . import load_config, store
 from .http import FetchError
 from .sources import prices, macro as macro_src, news as news_src, dse as dse_src, us as us_src
-from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind
+from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind, technicals
 from .news import dedupe, classify
 from .nlg import reports
 from .timeutil import sessions, fx_weekly_close, next_dse_open, dst_notes, fmt_dhaka
@@ -236,13 +236,14 @@ def job_dse(news=None):
             vals.append(rec["value_mn"])
         rec["avg_volume_20"] = sum(vols) / len(vols) if vols else None
         rec["avg_value_mn_20"] = sum(vals) / len(vals) if vals else None
+        try:
+            rec["_candles"] = dse_src.history(code)
+        except (FetchError, FileNotFoundError, ValueError):
+            rec["_candles"] = []
         companies[code] = rec
         if rec.get("close"):
             store.append_history("dse_dayend", {"date": rec.get("date") or store.now_iso()[:10], "code": code, "close": rec["close"],
                                                 "volume": rec.get("volume"), "value_mn": rec.get("value_mn")})
-    if (companies.get("GP") or {}).get("_shape"):
-        status["gp_shape"] = companies["GP"]["_shape"]  # TEMPORARY
-        status["gp_other_keys"] = companies["GP"]["_others"]  # TEMPORARY
     med = dse_company.sector_medians(companies)
     news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
     out = {}
@@ -250,9 +251,15 @@ def job_dse(news=None):
         a = dse_company.analyse(code, rec, med)
         cn = [s for s in news if code in s.get("companies", [])]
         nm = rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
+        pr = rec.get("profile") or {}
+        cd = rec.get("_candles") or []
         out[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
                      "mismatch": rec.get("mismatch"), "note": reports.company_note(code, nm, a, cn),
-                     "news": [s["link"] for s in cn[:5]]}
+                     "news": [s["link"] for s in cn[:5]], "profile": pr, "technicals": technicals.summary(cd),
+                     "candles": [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"]] for x in cd[-260:]],
+                     "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
+    for code, v in out.items():
+        v["peers"] = dse_company.peers(code, out)
     store.write("dse", {"companies": out, "sector_pe_median": med, "sources_status": status}, ["DSE", "Manual entry"])
     _ok("dse", companies=len(out), with_price=sum(1 for v in out.values() if v["price"]))
     return out, companies

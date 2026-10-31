@@ -248,18 +248,6 @@ def company_new(code):
         raise FetchError(f"DSE company page: {code} not found")
     c = _resolve(c, rows)
     out = {"code": code, "source": "DSE company page (dse.com.bd)"}
-    if code == "GP":  # TEMPORARY: record the payload layout once, to map every section
-        def shape(v, d=0):
-            if isinstance(v, dict):
-                items = list(v.items())
-                if d == 0:
-                    items = items[40:]
-                return {k: shape(x, d + 1) for k, x in items[:60]} if d < 5 else "{...}"
-            if isinstance(v, list):
-                return [shape(x, d + 1) for x in v[:2]] + ([f"... {len(v)} items"] if len(v) > 2 else [])
-            return v[:160] if isinstance(v, str) else v
-        out["_shape"] = shape(c)
-        out["_others"] = []
     for f, names in (("sector", ("sector", "sectorName")), ("category", ("marketCategory", "category")),
                      ("last_agm", ("lastAgmDate", "lastAgm", "agmDate")), ("credit_rating", ("creditRating",))):
         v = _pick(c, *names)
@@ -292,7 +280,140 @@ def company_new(code):
             v = _pick(pat, *names) if isinstance(pat, dict) else None
             if num(v) is not None:
                 out[f] = num(v)
+    out["profile"] = profile(c)
     return out
+
+
+def _https(u):
+    u = clean(str(u or ""), 300)
+    if not u or u.upper() == "N/A":
+        return None
+    if u.lower().startswith("https://"):
+        pass
+    elif re.match(r"^[a-z][a-z0-9+.-]*:", u, re.I):
+        return None  # http:, javascript:, mailto: and every other scheme
+    else:
+        u = "https://" + u
+    return u if re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}(?:[/?#][^\s<>\"']*)?", u, re.I) else None
+
+
+def _txt(v, n=200):
+    return clean(str(v), n) if isinstance(v, (str, int, float)) and str(v).strip() and str(v).strip().upper() != "N/A" else None
+
+
+def _n(v):
+    return None if v in (None, "") or isinstance(v, bool) else num(v)
+
+
+def profile(c):
+    """Everything the company page shows, cleaned and bounded. Money as on DSE: capital in BDT mn."""
+    g = c.get
+    sq = g("sessionQuote") if isinstance(g("sessionQuote"), dict) else {}
+    cs = g("companySecretary") if isinstance(g("companySecretary"), dict) else {}
+    loan = g("loanStatus") if isinstance(g("loanStatus"), dict) else {}
+    cr = g("creditRating")
+    pr = {
+        "basic": {k: _txt(g(f), 120) for k, f in (("name", "name"), ("code", "code"), ("sector", "sector"), ("category", "category"),
+                                                 ("board", "board"), ("isin", "isin"), ("scrip_code", "scripCode"), ("type", "instrumentType"),
+                                                 ("listing_year", "listingYear"), ("status", "operationalStatus"), ("year_end", "yearEnd"),
+                                                 ("last_agm", "agmDate"), ("electronic", "electronicShare"), ("otc", "otcStatus"))},
+        "stats": {k: _n(g(f) if f in c else sq.get(f)) for k, f in (("price", "price"), ("change", "change"), ("change_pct", "changePct"),
+                                                                   ("prev_close", "prevClose"), ("open", "open"), ("high", "high"), ("low", "low"),
+                                                                   ("volume", "volume"), ("trades", "trades"), ("market_cap", "marketCap"),
+                                                                   ("free_float_mcap", "freeFloatMarketCap"), ("free_float_pct", "freeFloat"),
+                                                                   ("high_52w", "weekHigh52"), ("low_52w", "weekLow52"), ("market_lot", "marketLot"),
+                                                                   ("face_value", "faceValue"))},
+        "capital": {"authorized_mn": _n(g("authorizedCapital")),
+                    "paid_up_mn": round(_n(g("paidUpCapital")) / 1e6, 2) if _n(g("paidUpCapital")) and _n(g("paidUpCapital")) > 1e6 else _n(g("paidUpCapital")),
+                    "reserve_mn": _n(g("reserveWithoutOci")), "oci_mn": _n(g("otherComprehensiveIncome")),
+                    "loan_short_mn": _n(loan.get("shortTerm")), "loan_long_mn": _n(loan.get("longTerm")),
+                    "credit_rating": _txt(cr.get("longTerm") if isinstance(cr, dict) else cr, 40),
+                    "credit_rating_short": _txt(cr.get("shortTerm"), 40) if isinstance(cr, dict) else None},
+        "ratios": {"pe": _n(g("pe")), "eps": _n(g("eps")), "nav": _n(g("nav")), "book_value": _n(g("bookValue")),
+                   "dividend_yield": _n(g("dividendYield"))},
+        "contact": {"head_office": _txt(g("hq"), 200), "registered_office": _txt(g("registeredOffice"), 200), "factory": _txt(g("factoryAddress"), 200),
+                    "phone": _txt(g("phone"), 60), "fax": _txt(g("fax"), 60), "email": _txt(g("email"), 80), "website": _https(g("website")),
+                    "secretary": {k: _txt(cs.get(k), 80) for k in ("name", "email", "phone", "cell")},
+                    "psi_url": _https(g("psiUrl")), "reports_url": _https(g("financialStatementsUrl"))},
+        "as_of": _txt(g("lastPriceUpdate") or g("asOfDate"), 30),
+    }
+    sq_val = _n(sq.get("valueMn"))
+    if sq_val is not None:
+        pr["stats"]["value_mn"] = sq_val
+    pt = g("peUnauditedTable") if isinstance(g("peUnauditedTable"), dict) else {}
+    for key, name in (("basic", "pe_unaudited"), ("trailing", "pe_trailing")):
+        xs = [x for x in (pt.get(key) or []) if isinstance(x, (int, float))]
+        if xs:
+            pr["ratios"][name] = xs[-1]
+    pa = g("peAuditedTable") if isinstance(g("peAuditedTable"), dict) else {}
+    xs = [x for x in (pa.get("basic") or []) if isinstance(x, (int, float))]
+    if xs:
+        pr["ratios"]["pe_audited"] = xs[-1]
+    fin = []
+    for r in (g("multiYearFinancials") or [])[:15]:
+        if isinstance(r, dict) and _n(r.get("year")):
+            fin.append({"year": int(_n(r["year"])), "eps": _n(r.get("epsBasic") if r.get("epsBasic") is not None else r.get("epsContBasicOriginal")),
+                        "eps_diluted": _n(r.get("epsDiluted")), "nav": _n(r.get("nav")), "profit_mn": _n(r.get("profitForYear") or r.get("profit")),
+                        "comprehensive_mn": _n(r.get("comprehensive")), "oci_mn": _n(r.get("oci")), "pe": _n(r.get("pe")),
+                        "dividend_pct": _n(r.get("dividendPct")), "dividend_yield": _n(r.get("dividendYield"))})
+    pr["financials"] = sorted(fin, key=lambda x: x["year"])
+    im = g("interimFinancials") if isinstance(g("interimFinancials"), dict) else {}
+    cols = ("q1", "q2", "half", "q3", "nine")
+    pe_ = im.get("periodEnds") if isinstance(im.get("periodEnds"), dict) else {}
+    pr["interim"] = {"period_ends": {k: _txt(pe_.get(k), 10) for k in cols},
+                     "rows": [{"metric": _txt(r.get("metric"), 80), **{k: _n(r.get(k)) for k in cols}}
+                              for r in (im.get("rows") or [])[:20] if isinstance(r, dict) and r.get("metric")]}
+    pr["dividends"] = sorted([{"year": int(_n(d["year"])), "cash_pct": _n(d.get("cash")) or 0, "stock_pct": _n(d.get("stock")) or 0,
+                               "yield_pct": _n(d.get("yieldPct")), "rights": _txt(d.get("rights"), 40)}
+                              for d in (g("dividendHistory") or [])[:20] if isinstance(d, dict) and _n(d.get("year"))], key=lambda x: -x["year"])
+    sp = []
+    for r in (g("sharePattern") or [])[:12]:
+        pt2 = r.get("pattern") if isinstance(r, dict) and isinstance(r.get("pattern"), dict) else None
+        if pt2:
+            sp.append({"date": _txt(r.get("date"), 40), "sponsor": _n(_pick(pt2, "sponsor", "sponsorDirector")), "government": _n(_pick(pt2, "government", "govt")),
+                       "institution": _n(_pick(pt2, "institution", "institute")), "foreign": _n(pt2.get("foreign")), "public": _n(pt2.get("public"))})
+    pr["shareholding"] = sp
+    pr["pe_trend"] = [{"date": _txt(r.get("date"), 12), "audited": _n(r.get("audited")), "unaudited": _n(r.get("unaudited"))}
+                      for r in (g("peTrend") or [])[-40:] if isinstance(r, dict)]
+    pr["announcements"] = [{"type": _txt(a.get("type"), 30), "date": _txt(a.get("date"), 20), "title": _txt(a.get("summary"), 160),
+                            "body": _txt(a.get("body"), 600)} for a in (g("recentAnnouncements") or [])[:40] if isinstance(a, dict) and a.get("summary")]
+    return pr
+
+
+def history(code, days=400):
+    """Daily OHLCV from DSE's day-end archive (dse.com.bd), oldest first."""
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import urlencode
+    today = datetime.now(timezone(timedelta(hours=6))).date()
+    params = {"from": (today - timedelta(days=days)).isoformat(), "to": today.isoformat(), "inst": code}
+    rows, page = [], 1
+    while page <= 5:
+        q = dict(params, **({"page": page} if page > 1 else {}))
+        d = fetch_json(CFG["api_dayend"] + "?" + urlencode(q), ttl=12 * 3600, fixture=f"dse_dayend_{code}_{page}.json",
+                       min_interval=CFG["min_interval_s"], headers={"Accept": "application/json"})
+        got = d.get("rows") if isinstance(d, dict) else None
+        if not isinstance(got, list):
+            raise FetchError("DSE day-end archive: unexpected shape")
+        rows += got
+        size, total = d.get("pageSize") or len(got), d.get("total") or 0
+        if not got or not size or page * size >= total:
+            break
+        page += 1
+    out = {}
+    for r in rows:
+        if not isinstance(r, dict) or str(r.get("tradingCode", code)).upper() != code:
+            continue
+        day = _txt(r.get("date"), 10)
+        o, h, l, c = (_n(r.get(k)) for k in ("openp", "high", "low", "closep"))
+        if not day or not c or c <= 0:
+            continue
+        try:
+            t = int(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+        except ValueError:
+            continue
+        o = o or c
+        out[t] = {"t": t, "o": o, "h": max(h or c, o, c), "l": min(l or c, o, c), "c": c, "v": _n(r.get("volume")) or 0}
+    return [out[k] for k in sorted(out)]
 
 
 def company(code):
