@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:02:51+00:00",
+ "generated_at": "2026-10-31T15:04:43+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -32,7 +32,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 3.1,
-     "range_pos": null,
+     "range_pos": 4,
      "days_to_exit": null
     },
     "name": "Grameenphone",
@@ -45,12 +45,12 @@
     },
     "note": {
      "en": [
-      "Grameenphone (GP) closed at ৳238.00.",
+      "Grameenphone (GP) closed at ৳238.00, 4% of the way up its 52-week range.",
       "Only 3% free float: small trades can move the price.",
       "Quality score 87/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Grameenphone (GP) ৳238.00-এ ক্লোজ করেছে।",
+      "Grameenphone (GP) ৳238.00-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 4% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 87/100।"
      ]
@@ -78,7 +78,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 41.9,
-     "range_pos": null,
+     "range_pos": 54,
      "days_to_exit": null
     },
     "name": "Square Pharmaceuticals",
@@ -88,12 +88,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Square Pharmaceuticals (SQURPHARMA) closed at ৳218.50.",
+      "Square Pharmaceuticals (SQURPHARMA) closed at ৳218.50, 54% of the way up its 52-week range.",
       "P/E 8.1 is below the pharmachem median of 12.8",
       "Quality score 87/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Square Pharmaceuticals (SQURPHARMA) ৳218.50-এ ক্লোজ করেছে।",
+      "Square Pharmaceuticals (SQURPHARMA) ৳218.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 54% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 87/100।"
      ]
     },
@@ -118,7 +118,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 11.8,
-     "range_pos": null,
+     "range_pos": 4,
      "days_to_exit": null
     },
     "name": "British American Tobacco",
@@ -128,15 +128,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "British American Tobacco (BATBC) closed at ৳209.10.",
+      "British American Tobacco (BATBC) closed at ৳209.10, 4% of the way up its 52-week range.",
+      "Latest: BATBC: Q3 Financials (DSE disclosures).",
       "Quality score 88/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "British American Tobacco (BATBC) ৳209.10-এ ক্লোজ করেছে।",
+      "British American Tobacco (BATBC) ৳209.10-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 4% উচ্চতায়।",
+      "সর্বশেষ: BATBC: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 88/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/BATBC"
+    ]
    },
    "BRACBANK": {
     "code": "BRACBANK",
@@ -159,7 +163,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 40.7,
-     "range_pos": null,
+     "range_pos": 25,
      "days_to_exit": null
     },
     "name": "Brac Bank",
@@ -169,16 +173,20 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Brac Bank (BRACBANK) closed at ৳67.50.",
+      "Brac Bank (BRACBANK) closed at ৳67.50, 25% of the way up its 52-week range.",
       "P/E 7.4 is 1.6× the bank median of 4.7",
+      "Latest: BRACBANK: Q3 Financials (DSE disclosures).",
       "Quality score 70/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Brac Bank (BRACBANK) ৳67.50-এ ক্লোজ করেছে।",
+      "Brac Bank (BRACBANK) ৳67.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 25% উচ্চতায়।",
+      "সর্বশেষ: BRACBANK: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/BRACBANK"
+    ]
    },
    "ROBI": {
     "code": "ROBI",
@@ -205,7 +213,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 7.0,
-     "range_pos": null,
+     "range_pos": 42,
      "days_to_exit": null
     },
     "name": "Robi Axiata",
@@ -215,17 +223,21 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Robi Axiata (ROBI) closed at ৳29.70.",
+      "Robi Axiata (ROBI) closed at ৳29.70, 42% of the way up its 52-week range.",
       "Only 7% free float: small trades can move the price.",
+      "Latest: ROBI: Q3 Financials (DSE disclosures).",
       "Quality score 58/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Robi Axiata (ROBI) ৳29.70-এ ক্লোজ করেছে।",
+      "Robi Axiata (ROBI) ৳29.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 42% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "সর্বশেষ: ROBI: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/ROBI"
+    ]
    },
    "WALTONHIL": {
     "code": "WALTONHIL",
@@ -248,7 +260,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 27.9,
-     "range_pos": null,
+     "range_pos": 3,
      "days_to_exit": null
     },
     "name": "Walton Hi-Tech",
@@ -258,12 +270,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Walton Hi-Tech (WALTONHIL) closed at ৳329.60.",
+      "Walton Hi-Tech (WALTONHIL) closed at ৳329.60, 3% of the way up its 52-week range.",
       "P/E 9.8 is 1.4× the engineering median of 7.2",
       "Quality score 40/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Walton Hi-Tech (WALTONHIL) ৳329.60-এ ক্লোজ করেছে।",
+      "Walton Hi-Tech (WALTONHIL) ৳329.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 40/100।"
      ]
     },
@@ -290,7 +302,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 25.3,
-     "range_pos": null,
+     "range_pos": 46,
      "days_to_exit": null
     },
     "name": "Renata",
@@ -300,12 +312,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Renata (RENATA) closed at ৳425.90.",
+      "Renata (RENATA) closed at ৳425.90, 46% of the way up its 52-week range.",
       "P/E 22.0 is 1.7× the pharmachem median of 12.8",
       "Quality score 36/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Renata (RENATA) ৳425.90-এ ক্লোজ করেছে।",
+      "Renata (RENATA) ৳425.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 46% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 36/100।"
      ]
     },
@@ -330,7 +342,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 14.1,
-     "range_pos": null,
+     "range_pos": 21,
      "days_to_exit": null
     },
     "name": "Lafargeholcim",
@@ -340,11 +352,11 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Lafargeholcim (LHB) closed at ৳48.70.",
+      "Lafargeholcim (LHB) closed at ৳48.70, 21% of the way up its 52-week range.",
       "Quality score 62/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Lafargeholcim (LHB) ৳48.70-এ ক্লোজ করেছে।",
+      "Lafargeholcim (LHB) ৳48.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 21% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 62/100।"
      ]
     },
@@ -369,7 +381,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 44.1,
-     "range_pos": null,
+     "range_pos": 75,
      "days_to_exit": null
     },
     "name": "Beximco Pharma",
@@ -379,15 +391,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Beximco Pharma (BXPHARMA) closed at ৳143.70.",
+      "Beximco Pharma (BXPHARMA) closed at ৳143.70, 75% of the way up its 52-week range.",
+      "Latest: BXPHARMA: Dividend Declaration (DSE disclosures).",
       "Quality score 92/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Beximco Pharma (BXPHARMA) ৳143.70-এ ক্লোজ করেছে।",
+      "Beximco Pharma (BXPHARMA) ৳143.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 75% উচ্চতায়।",
+      "সর্বশেষ: BXPHARMA: Dividend Declaration (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 92/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/BXPHARMA"
+    ]
    },
    "OLYMPIC": {
     "code": "OLYMPIC",
@@ -410,7 +426,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 39.9,
-     "range_pos": null,
+     "range_pos": 16,
      "days_to_exit": null
     },
     "name": "Olympic Industries",
@@ -420,16 +436,20 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Olympic Industries (OLYMPIC) closed at ৳134.90.",
+      "Olympic Industries (OLYMPIC) closed at ৳134.90, 16% of the way up its 52-week range.",
       "P/E 13.4 is below the foodallied median of 19.3",
+      "Latest: OLYMPIC: Declaration of share transfer by a Director (DSE disclosures).",
       "Quality score 61/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Olympic Industries (OLYMPIC) ৳134.90-এ ক্লোজ করেছে।",
+      "Olympic Industries (OLYMPIC) ৳134.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 16% উচ্চতায়।",
+      "সর্বশেষ: OLYMPIC: Declaration of share transfer by a Director (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 61/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/OLYMPIC"
+    ]
    },
    "ISLAMIBANK": {
     "code": "ISLAMIBANK",
@@ -463,7 +483,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 24.8,
-     "range_pos": null,
+     "range_pos": 0,
      "days_to_exit": null
     },
     "name": "Islami Bank",
@@ -473,14 +493,14 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Islami Bank (ISLAMIBANK) closed at ৳22.70.",
+      "Islami Bank (ISLAMIBANK) closed at ৳22.70, 0% of the way up its 52-week range.",
       "P/E 26.6 is 5.7× the bank median of 4.7",
       "Sponsors and directors hold 0.2%, below the 30% minimum.",
       "Z category: no AGM, no dividend or production stopped.",
       "Quality score 0/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Islami Bank (ISLAMIBANK) ৳22.70-এ ক্লোজ করেছে।",
+      "Islami Bank (ISLAMIBANK) ৳22.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 0% উচ্চতায়।",
       "উদ্যোক্তা-পরিচালকদের শেয়ার ৩০%-এর নিচে।",
       "জেড ক্যাটাগরি: উচ্চ ঝুঁকি।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 0/100।"
@@ -506,7 +526,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 36.6,
-     "range_pos": null,
+     "range_pos": 1,
      "days_to_exit": null
     },
     "name": "Beximco Limited",
@@ -516,11 +536,11 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Beximco Limited (BEXIMCO) closed at ৳20.10.",
+      "Beximco Limited (BEXIMCO) closed at ৳20.10, 1% of the way up its 52-week range.",
       "Quality score 70/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Beximco Limited (BEXIMCO) ৳20.10-এ ক্লোজ করেছে।",
+      "Beximco Limited (BEXIMCO) ৳20.10-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 1% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 70/100।"
      ]
     },
@@ -553,7 +573,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 2.6,
-     "range_pos": null,
+     "range_pos": 8,
      "days_to_exit": null
     },
     "name": "United Power",
@@ -563,13 +583,13 @@
     "mismatch": null,
     "note": {
      "en": [
-      "United Power (UPGDCL) closed at ৳112.20.",
+      "United Power (UPGDCL) closed at ৳112.20, 8% of the way up its 52-week range.",
       "P/E 5.4 is below the fuelpower median of 23.4",
       "Only 3% free float: small trades can move the price.",
       "Quality score 62/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "United Power (UPGDCL) ৳112.20-এ ক্লোজ করেছে।",
+      "United Power (UPGDCL) ৳112.20-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 8% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 62/100।"
      ]
@@ -601,7 +621,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 2.1,
-     "range_pos": null,
+     "range_pos": 53,
      "days_to_exit": null
     },
     "name": "Berger Paints",
@@ -611,17 +631,24 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Berger Paints (BERGERPBL) closed at ৳1,449.00.",
+      "Berger Paints (BERGERPBL) closed at ৳1,449.00, 53% of the way up its 52-week range.",
       "Only 2% free float: small trades can move the price.",
+      "Latest: BERGERPBL: Q2 Financials (DSE disclosures).",
+      "Latest: BERGERPBL: Regarding Changes in the Third Factory Project (DSE disclosures).",
       "Quality score 58/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Berger Paints (BERGERPBL) ৳1,449.00-এ ক্লোজ করেছে।",
+      "Berger Paints (BERGERPBL) ৳1,449.00-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 53% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "সর্বশেষ: BERGERPBL: Q2 Financials (DSE disclosures)।",
+      "সর্বশেষ: BERGERPBL: Regarding Changes in the Third Factory Project (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 58/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/BERGERPBL",
+     "https://dse.com.bd/company/BERGERPBL"
+    ]
    },
    "MARICO": {
     "code": "MARICO",
@@ -648,7 +675,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 3.2,
-     "range_pos": null,
+     "range_pos": 10,
      "days_to_exit": null
     },
     "name": "Marico Bangladesh",
@@ -658,17 +685,25 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Marico Bangladesh (MARICO) closed at ৳2,642.50.",
+      "Marico Bangladesh (MARICO) closed at ৳2,642.50, 10% of the way up its 52-week range.",
       "Only 3% free float: small trades can move the price.",
+      "Latest: MARICO: Interim Dividend Declaration (DSE disclosures).",
+      "Latest: MARICO: Reappointment & Appointment of Managing Director (DSE disclosures).",
       "Quality score 57/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Marico Bangladesh (MARICO) ৳2,642.50-এ ক্লোজ করেছে।",
+      "Marico Bangladesh (MARICO) ৳2,642.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 10% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "সর্বশেষ: MARICO: Interim Dividend Declaration (DSE disclosures)।",
+      "সর্বশেষ: MARICO: Reappointment & Appointment of Managing Director (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 57/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/MARICO",
+     "https://dse.com.bd/company/MARICO",
+     "https://dse.com.bd/company/MARICO"
+    ]
    },
    "CITYBANK": {
     "code": "CITYBANK",
@@ -691,7 +726,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 49.1,
-     "range_pos": null,
+     "range_pos": 64,
      "days_to_exit": null
     },
     "name": "City Bank",
@@ -701,12 +736,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "City Bank (CITYBANK) closed at ৳29.80.",
+      "City Bank (CITYBANK) closed at ৳29.80, 64% of the way up its 52-week range.",
       "P/E 3.4 is below the bank median of 4.7",
       "Quality score 96/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "City Bank (CITYBANK) ৳29.80-এ ক্লোজ করেছে।",
+      "City Bank (CITYBANK) ৳29.80-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 64% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 96/100।"
      ]
     },
@@ -731,7 +766,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 44.8,
-     "range_pos": null,
+     "range_pos": 94,
      "days_to_exit": null
     },
     "name": "Pubali Bank",
@@ -741,15 +776,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Pubali Bank (PUBALIBANK) closed at ৳42.90.",
+      "Pubali Bank (PUBALIBANK) closed at ৳42.90, 94% of the way up its 52-week range.",
+      "Latest: PUBALIBANK: Q3 Financials (DSE disclosures).",
       "Quality score 85/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Pubali Bank (PUBALIBANK) ৳42.90-এ ক্লোজ করেছে।",
+      "Pubali Bank (PUBALIBANK) ৳42.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 94% উচ্চতায়।",
+      "সর্বশেষ: PUBALIBANK: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 85/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/PUBALIBANK"
+    ]
    },
    "BSRMLTD": {
     "code": "BSRMLTD",
@@ -772,7 +811,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 37.1,
-     "range_pos": null,
+     "range_pos": 55,
      "days_to_exit": null
     },
     "name": "Bsrm",
@@ -782,12 +821,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Bsrm (BSRMLTD) closed at ৳95.40.",
+      "Bsrm (BSRMLTD) closed at ৳95.40, 55% of the way up its 52-week range.",
       "P/E 4.6 is below the engineering median of 7.2",
       "Quality score 63/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Bsrm (BSRMLTD) ৳95.40-এ ক্লোজ করেছে।",
+      "Bsrm (BSRMLTD) ৳95.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 55% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 63/100।"
      ]
     },
@@ -814,7 +853,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 18.8,
-     "range_pos": null,
+     "range_pos": 63,
      "days_to_exit": null
     },
     "name": "Summit Power",
@@ -824,12 +863,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Summit Power (SUMITPOWER) closed at ৳15.70.",
+      "Summit Power (SUMITPOWER) closed at ৳15.70, 63% of the way up its 52-week range.",
       "P/E 41.3 is 1.8× the fuelpower median of 23.4",
       "Quality score 36/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Summit Power (SUMITPOWER) ৳15.70-এ ক্লোজ করেছে।",
+      "Summit Power (SUMITPOWER) ৳15.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 63% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 36/100।"
      ]
     },
@@ -862,7 +901,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 3.8,
-     "range_pos": null,
+     "range_pos": 1,
      "days_to_exit": null
     },
     "name": "Unilever Consumer Care",
@@ -872,13 +911,13 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Unilever Consumer Care (UNILEVERCL) closed at ৳1,952.90.",
+      "Unilever Consumer Care (UNILEVERCL) closed at ৳1,952.90, 1% of the way up its 52-week range.",
       "P/E 47.4 is 2.4× the foodallied median of 19.3",
       "Only 4% free float: small trades can move the price.",
       "Quality score 6/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Unilever Consumer Care (UNILEVERCL) ৳1,952.90-এ ক্লোজ করেছে।",
+      "Unilever Consumer Care (UNILEVERCL) ৳1,952.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 1% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 6/100।"
      ]
@@ -915,7 +954,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 5.0,
-     "range_pos": null,
+     "range_pos": 49,
      "days_to_exit": null
     },
     "name": "Bangladesh Submarine Cable",
@@ -925,13 +964,13 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Bangladesh Submarine Cable (BSCPLC) closed at ৳142.50.",
+      "Bangladesh Submarine Cable (BSCPLC) closed at ৳142.50, 49% of the way up its 52-week range.",
       "Only 5% free float: small trades can move the price.",
       "Sponsors and directors hold 0.0%, below the 30% minimum.",
       "Quality score 41/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Bangladesh Submarine Cable (BSCPLC) ৳142.50-এ ক্লোজ করেছে।",
+      "Bangladesh Submarine Cable (BSCPLC) ৳142.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 49% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "উদ্যোক্তা-পরিচালকদের শেয়ার ৩০%-এর নিচে।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 41/100।"
@@ -963,7 +1002,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 13.8,
-     "range_pos": null,
+     "range_pos": 5,
      "days_to_exit": null
     },
     "name": "Singer Bangladesh",
@@ -973,12 +1012,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Singer Bangladesh (SINGERBD) closed at ৳67.10.",
+      "Singer Bangladesh (SINGERBD) closed at ৳67.10, 5% of the way up its 52-week range.",
       "Z category: no AGM, no dividend or production stopped.",
       "Quality score 0/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Singer Bangladesh (SINGERBD) ৳67.10-এ ক্লোজ করেছে।",
+      "Singer Bangladesh (SINGERBD) ৳67.10-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 5% উচ্চতায়।",
       "জেড ক্যাটাগরি: উচ্চ ঝুঁকি।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 0/100।"
      ]
@@ -1004,7 +1043,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 26.8,
-     "range_pos": null,
+     "range_pos": 27,
      "days_to_exit": null
     },
     "name": "Eastern Bank",
@@ -1014,15 +1053,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Eastern Bank (EBL) closed at ৳23.70.",
+      "Eastern Bank (EBL) closed at ৳23.70, 27% of the way up its 52-week range.",
+      "Latest: EBL: Q3 Financials (DSE disclosures).",
       "Quality score 72/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Eastern Bank (EBL) ৳23.70-এ ক্লোজ করেছে।",
+      "Eastern Bank (EBL) ৳23.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 27% উচ্চতায়।",
+      "সর্বশেষ: EBL: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 72/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/EBL"
+    ]
    },
    "PRIMEBANK": {
     "code": "PRIMEBANK",
@@ -1043,7 +1086,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 28.3,
-     "range_pos": null,
+     "range_pos": 35,
      "days_to_exit": null
     },
     "name": "Prime Bank",
@@ -1053,15 +1096,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Prime Bank (PRIMEBANK) closed at ৳29.40.",
+      "Prime Bank (PRIMEBANK) closed at ৳29.40, 35% of the way up its 52-week range.",
+      "Latest: PRIMEBANK: Q3 Financials (DSE disclosures).",
       "Quality score 94/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Prime Bank (PRIMEBANK) ৳29.40-এ ক্লোজ করেছে।",
+      "Prime Bank (PRIMEBANK) ৳29.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 35% উচ্চতায়।",
+      "সর্বশেষ: PRIMEBANK: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 94/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/PRIMEBANK"
+    ]
    },
    "DUTCHBANGL": {
     "code": "DUTCHBANGL",
@@ -1088,7 +1135,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 8.5,
-     "range_pos": null,
+     "range_pos": 67,
      "days_to_exit": null
     },
     "name": "Dutch-Bangla Bank",
@@ -1098,17 +1145,21 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Dutch-Bangla Bank (DUTCHBANGL) closed at ৳46.60.",
+      "Dutch-Bangla Bank (DUTCHBANGL) closed at ৳46.60, 67% of the way up its 52-week range.",
       "Only 8% free float: small trades can move the price.",
+      "Latest: DUTCHBANGL: Q3 Financials (DSE disclosures).",
       "Quality score 60/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Dutch-Bangla Bank (DUTCHBANGL) ৳46.60-এ ক্লোজ করেছে।",
+      "Dutch-Bangla Bank (DUTCHBANGL) ৳46.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 67% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
+      "সর্বশেষ: DUTCHBANGL: Q3 Financials (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 60/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/DUTCHBANGL"
+    ]
    },
    "SEAPEARL": {
     "code": "SEAPEARL",
@@ -1128,7 +1179,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 42.0,
-     "range_pos": null,
+     "range_pos": 22,
      "days_to_exit": null
     },
     "name": "Sea Pearl",
@@ -1138,11 +1189,11 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Sea Pearl (SEAPEARL) closed at ৳32.90.",
+      "Sea Pearl (SEAPEARL) closed at ৳32.90, 22% of the way up its 52-week range.",
       "Quality score 19/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Sea Pearl (SEAPEARL) ৳32.90-এ ক্লোজ করেছে।",
+      "Sea Pearl (SEAPEARL) ৳32.90-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 22% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 19/100।"
      ]
     },
@@ -1169,7 +1220,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 21.8,
-     "range_pos": null,
+     "range_pos": 8,
      "days_to_exit": null
     },
     "name": "Beacon Pharmaceuticals",
@@ -1179,12 +1230,12 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Beacon Pharmaceuticals (BEACONPHAR) closed at ৳92.70.",
+      "Beacon Pharmaceuticals (BEACONPHAR) closed at ৳92.70, 8% of the way up its 52-week range.",
       "P/E 22.6 is 1.8× the pharmachem median of 12.8",
       "Quality score 29/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Beacon Pharmaceuticals (BEACONPHAR) ৳92.70-এ ক্লোজ করেছে।",
+      "Beacon Pharmaceuticals (BEACONPHAR) ৳92.70-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 8% উচ্চতায়।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 29/100।"
      ]
     },
@@ -1208,7 +1259,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 18.4,
-     "range_pos": null,
+     "range_pos": 17,
      "days_to_exit": null
     },
     "name": "Advanced Chemical Industries",
@@ -1218,15 +1269,22 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Advanced Chemical Industries (ACI) closed at ৳177.60.",
+      "Advanced Chemical Industries (ACI) closed at ৳177.60, 17% of the way up its 52-week range.",
+      "Latest: ACI: Dividend Declaration (Additional Information) (DSE disclosures).",
+      "Latest: ACI: Board approval for the formation of a new subsidiary company (DSE disclosures).",
       "Quality score 3/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Advanced Chemical Industries (ACI) ৳177.60-এ ক্লোজ করেছে।",
+      "Advanced Chemical Industries (ACI) ৳177.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 17% উচ্চতায়।",
+      "সর্বশেষ: ACI: Dividend Declaration (Additional Information) (DSE disclosures)।",
+      "সর্বশেষ: ACI: Board approval for the formation of a new subsidiary company (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 3/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/ACI",
+     "https://dse.com.bd/company/ACI"
+    ]
    },
    "SAPORTL": {
     "code": "SAPORTL",
@@ -1247,7 +1305,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 26.7,
-     "range_pos": null,
+     "range_pos": 81,
      "days_to_exit": null
     },
     "name": "Summit Alliance Port",
@@ -1257,15 +1315,19 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Summit Alliance Port (SAPORTL) closed at ৳59.40.",
+      "Summit Alliance Port (SAPORTL) closed at ৳59.40, 81% of the way up its 52-week range.",
+      "Latest: SAPORTL: Dividend Declaration (DSE disclosures).",
       "Quality score 88/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Summit Alliance Port (SAPORTL) ৳59.40-এ ক্লোজ করেছে।",
+      "Summit Alliance Port (SAPORTL) ৳59.40-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 81% উচ্চতায়।",
+      "সর্বশেষ: SAPORTL: Dividend Declaration (DSE disclosures)।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 88/100।"
      ]
     },
-    "news": []
+    "news": [
+     "https://dse.com.bd/company/SAPORTL"
+    ]
    },
    "POWERGRID": {
     "code": "POWERGRID",
@@ -1296,7 +1358,7 @@
      "yield_after_tax": null,
      "cash_dividend_streak": null,
      "free_float_pct": 4.9,
-     "range_pos": null,
+     "range_pos": 76,
      "days_to_exit": null
     },
     "name": "Power Grid Company",
@@ -1306,13 +1368,13 @@
     "mismatch": null,
     "note": {
      "en": [
-      "Power Grid Company (POWERGRID) closed at ৳38.60.",
+      "Power Grid Company (POWERGRID) closed at ৳38.60, 76% of the way up its 52-week range.",
       "Only 5% free float: small trades can move the price.",
       "Z category: no AGM, no dividend or production stopped.",
       "Quality score 0/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
-      "Power Grid Company (POWERGRID) ৳38.60-এ ক্লোজ করেছে।",
+      "Power Grid Company (POWERGRID) ৳38.60-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 76% উচ্চতায়।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
       "জেড ক্যাটাগরি: উচ্চ ঝুঁকি।",
       "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 0/100।"
@@ -1340,75 +1402,16 @@
    "manual": {
     "rows": 1
    },
-   "company_page_fields": [
-    "adjustedOpen",
-    "agmDate",
-    "asOfDate",
-    "asOfTime",
-    "authorizedCapital",
-    "board",
-    "bookValue",
-    "category",
-    "change",
-    "changePct",
-    "code",
-    "companySecretary",
-    "creditRating",
-    "description",
-    "disclosuresNextCursor",
-    "dividendHistory",
-    "dividendYield",
-    "electronicShare",
-    "email",
-    "eps",
-    "faceValue",
-    "factoryAddress",
-    "fax",
-    "financialStatementsUrl",
-    "freeFloat",
-    "freeFloatMarketCap",
-    "high",
-    "hq",
-    "instrumentType",
-    "interimFinancials",
-    "isin",
-    "lastPriceUpdate",
-    "listingYear",
-    "loanStatus",
-    "low",
-    "marketCap",
-    "marketLastUpdate",
-    "marketLot",
-    "multiYearFinancials",
-    "name",
-    "nav",
-    "open",
-    "operationalStatus",
-    "otcStatus",
-    "otherComprehensiveIncome",
-    "paidUpCapital",
-    "pe",
-    "peAuditedTable",
-    "peTrend",
-    "peUnauditedTable",
-    "phone",
-    "prevClose",
-    "price",
-    "psiUrl",
-    "recentAnnouncements",
-    "registeredOffice",
-    "reserveWithoutOci",
-    "scripCode",
-    "sector",
-    "sessionQuote",
-    "sharePattern",
-    "trades",
-    "volume",
-    "website",
-    "weekHigh52",
-    "weekLow52",
-    "yearEnd"
-   ]
+   "company_page_shapes": {
+    "eps": "21.9",
+    "nav": "41.49",
+    "pe": "10.835616438356166",
+    "bookValue": "41.49",
+    "freeFloat": "10.007069303003",
+    "marketCap": "321371405236",
+    "sharePattern": "[{'date': 'Dec 31, 2025 (year ended)', 'pattern': {'sponsor': 90, 'government': 0, 'institution': 6.63, 'foreign': 0.8, 'public': 2.57}}, {'date': 'Aug 31, 2026",
+    "dividendHistory": "[{'year': 2025, 'cash': 215, 'stock': 0, 'yieldPct': 8.34, 'rights': ''}, {'year': 2024, 'cash': 330, 'stock': 0, 'yieldPct': 10.21, 'rights': ''}, {'year': 202"
+   }
   }
  }
 }
