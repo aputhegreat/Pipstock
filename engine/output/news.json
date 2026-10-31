@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:10:15+00:00",
+ "generated_at": "2026-10-31T15:11:42+00:00",
  "sources": [
   "CoinDesk",
   "Cointelegraph",
@@ -50,7 +50,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.756,
+    "importance": 0.755,
     "card": {
      "en": {
       "news": "CoinDesk: A Nasdaq-listed company may sell $450 million bitcoin, citing Binance hack and quantum fears",
@@ -397,7 +397,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.592,
+    "importance": 0.591,
     "card": {
      "en": {
       "news": "Cointelegraph: Bitcoin turns 18: Has the original rebel grown up?",
@@ -918,7 +918,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.548,
+    "importance": 0.547,
     "card": {
      "en": {
       "news": "CoinDesk: Experts divided over Binance hack asset freezes, warn recovery is another matter",
@@ -2145,7 +2145,7 @@
       "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
      }
     ],
-    "importance": 0.537,
+    "importance": 0.536,
     "card": {
      "en": {
       "news": "CoinDesk: As big bitcoin miners chase AI profits, individuals get another shot at the rewards",
@@ -3693,7 +3693,7 @@
       "why": "Security incidents tend to hurt crypto sentiment."
      }
     ],
-    "importance": 0.523,
+    "importance": 0.522,
     "card": {
      "en": {
       "news": "CoinDesk: Wall Street analysts urge investors to buy crypto stocks after $6.3 billion Binance hack",

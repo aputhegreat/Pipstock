@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-10-31T15:10:19+00:00",
+ "generated_at": "2026-10-31T15:11:42+00:00",
  "sources": [
   "DSE",
   "Manual entry"
@@ -10,11 +10,11 @@
    "GP": {
     "code": "GP",
     "price": 237.3,
-    "score": 85,
+    "score": 84,
     "parts": {
      "valuation": 0.88,
      "income": 0.86,
-     "liquidity": 0.79
+     "liquidity": 0.76
     },
     "flags": [
      {
@@ -46,13 +46,13 @@
       "Grameenphone (GP) closed at ৳237.30, 3% of the way up its 52-week range.",
       "The last cash dividend works out to ৳21.50 a share, a 8.2% yield after tax, paid 5 years in a row.",
       "Only 10% free float: small trades can move the price.",
-      "Quality score 85/100 from valuation, earnings quality, income and liquidity."
+      "Quality score 84/100 from valuation, earnings quality, income and liquidity."
      ],
      "bn": [
       "Grameenphone (GP) ৳237.30-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 3% উচ্চতায়।",
       "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳21.50, কর বাদে ইল্ড 8.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
       "ফ্রি ফ্লোট কম, অল্প লেনদেনেই দাম নড়তে পারে।",
-      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 85/100।"
+      "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 84/100।"
      ]
     },
     "news": []
@@ -1453,73 +1453,233 @@
     "used": 0
    },
    "gp_shape": {
-    "code": "GP",
-    "name": "Grameenphone Ltd.",
-    "sector": "Telecom",
-    "board": "PUBLIC",
-    "category": "A",
-    "price": 237.3,
-    "change": -0.6999999999999886,
-    "changePct": -0.29411764705881877,
-    "prevClose": 238,
-    "open": 238.5,
-    "high": 238.5,
-    "low": 237,
-    "volume": 67443,
-    "trades": 964,
-    "marketCap": 321371405236,
-    "pe": 10.835616438356166,
-    "eps": 21.9,
-    "dividendYield": 8.34,
-    "bookValue": 41.49,
-    "freeFloat": 10.007069303003,
-    "weekHigh52": 286,
-    "weekLow52": 236,
-    "faceValue": 10,
-    "paidUpCapital": 13503000220,
-    "nav": 41.49,
-    "description": "",
-    "hq": "GPHOUSE, Bashundhara, Baridhara, Dhaka-1229, Bangladesh.",
-    "website": "www.grameenphone.com",
-    "isin": "BD0001GP0004",
-    "scripCode": 27001,
-    "instrumentType": "Equity",
-    "listingYear": 2009,
-    "freeFloatMarketCap": 32159859242.00113,
-    "operationalStatus": "Active",
-    "loanStatus": {
-     "shortTerm": 7000,
-     "longTerm": null
+    "fax": "+880-2-8412921",
+    "email": "shareoffice@grameenphone.com",
+    "psiUrl": "https://www.grameenphone.com/about/investor-relations/price-sensitive-information",
+    "financialStatementsUrl": "https://www.grameenphone.com/about/investor-relations/ir-financial-report",
+    "agmDate": "20-04-2026",
+    "yearEnd": "December",
+    "reserveWithoutOci": 35167.371,
+    "otherComprehensiveIncome": -489.6,
+    "authorizedCapital": 40000,
+    "marketLot": 1,
+    "electronicShare": "Y",
+    "otcStatus": null,
+    "adjustedOpen": 238,
+    "lastPriceUpdate": "2026-10-29 14:05:36",
+    "sessionQuote": {
+     "traded": true,
+     "lastPrice": 237.3,
+     "prevClose": 238,
+     "open": 238.5,
+     "adjustedOpen": 238,
+     "high": 238.5,
+     "low": 237,
+     "close": 237.3,
+     "trades": 964,
+     "volume": 67443,
+     "valueMn": 16.004
     },
-    "creditRating": null,
-    "companySecretary": {
-     "name": "Mr. S.M. Imdadul Haque",
-     "email": "csgp@grameenphone.com",
-     "phone": "0202222282990",
-     "cell": "+88 01713 118 191"
+    "marketLastUpdate": "2026-10-29 14:09:59",
+    "sharePattern": [
+     {
+      "date": "Dec 31, 2025 (year ended)",
+      "pattern": {
+       "sponsor": 90,
+       "government": 0,
+       "institution": 6.63,
+       "foreign": 0.8,
+       "public": 2.57
+      }
+     },
+     {
+      "date": "Aug 31, 2026",
+      "pattern": {
+       "sponsor": 90,
+       "government": 0,
+       "institution": 6.85,
+       "foreign": 0.17,
+       "public": 2.98
+      }
+     },
+     "... 3 items"
+    ],
+    "dividendHistory": [
+     {
+      "year": 2025,
+      "cash": 215,
+      "stock": 0,
+      "yieldPct": 8.34,
+      "rights": ""
+     },
+     {
+      "year": 2024,
+      "cash": 330,
+      "stock": 0,
+      "yieldPct": 10.21,
+      "rights": ""
+     },
+     "... 5 items"
+    ],
+    "multiYearFinancials": [
+     {
+      "year": 2018,
+      "epsBasic": 26.04,
+      "nav": 31.38,
+      "profit": 35159.88,
+      "pe": 14.11,
+      "comprehensive": 34949.23,
+      "reserve": null,
+      "oci": -210.65,
+      "epsBasicOriginal": null,
+      "epsBasicRestated": null,
+      "epsDiluted": null,
+      "epsContBasicOriginal": 26.04,
+      "epsContBasicRestated": null,
+      "epsContDiluted": null,
+      "navOriginal": 31.38,
+      "navRestated": null,
+      "navDiluted": null,
+      "pco": 35159.88,
+      "profitForYear": 35159.88,
+      "peBasicOriginal": null,
+      "peBasicRestated": null,
+      "peDiluted": null,
+      "peContBasicOriginal": 14.11,
+      "peContBasicRestated": null,
+      "peContDiluted": null,
+      "dividendPct": "280.00",
+      "dividendYield": 4.22
+     },
+     {
+      "year": 2019,
+      "epsBasic": 25.56,
+      "nav": 28.4,
+      "profit": 34516.76,
+      "pe": 11.18,
+      "comprehensive": 34593.36,
+      "reserve": null,
+      "oci": 76.6,
+      "epsBasicOriginal": null,
+      "epsBasicRestated": null,
+      "epsDiluted": null,
+      "epsContBasicOriginal": 25.56,
+      "epsContBasicRestated": null,
+      "epsContDiluted": null,
+      "navOriginal": 28.4,
+      "navRestated": null,
+      "navDiluted": null,
+      "pco": 34516.76,
+      "profitForYear": 34516.76,
+      "peBasicOriginal": null,
+      "peBasicRestated": null,
+      "peDiluted": null,
+      "peContBasicOriginal": 11.18,
+      "peContBasicRestated": null,
+      "peContDiluted": null,
+      "dividendPct": "130.00",
+      "dividendYield": 4.55
+     },
+     "... 8 items"
+    ],
+    "interimFinancials": {
+     "periodEnds": {
+      "nine": "202609",
+      "q3": "202609",
+      "half": "202606",
+      "q2": "202606",
+      "q1": "202603"
+     },
+     "rows": [
+      {
+       "metric": "Earnings Per Share (EPS) Basic",
+       "q1": 4.9,
+       "q2": 5.62,
+       "half": 10.52,
+       "q3": 5.56,
+       "nine": 16.08
+      },
+      {
+       "metric": "Earnings Per Share (EPS) Diluted*",
+       "q1": null,
+       "q2": null,
+       "half": null,
+       "q3": null,
+       "nine": null
+      },
+      "... 5 items"
+     ]
     },
-    "registeredOffice": "GPHOUSE, Bashundhara, Baridhara, Dhaka-1229, Bangladesh.",
-    "factoryAddress": "N/A",
-    "phone": "+880-2-222282990"
+    "peTrend": [
+     {
+      "date": "16 Sep",
+      "audited": 10.96,
+      "unaudited": 11.2
+     },
+     {
+      "date": "17 Sep",
+      "audited": 10.96,
+      "unaudited": 11.2
+     },
+     "... 30 items"
+    ],
+    "peUnauditedTable": {
+     "dates": [
+      "19 Oct",
+      "25 Oct",
+      "... 6 items"
+     ],
+     "basic": [
+      11.12,
+      11.11,
+      "... 6 items"
+     ],
+     "diluted": [
+      null,
+      null,
+      "... 6 items"
+     ],
+     "trailing": [
+      11.24,
+      11.23,
+      "... 6 items"
+     ]
+    },
+    "peAuditedTable": {
+     "dates": "$5:props:children:props:company:peUnauditedTable:dates",
+     "basic": [
+      10.89,
+      10.87,
+      "... 6 items"
+     ],
+     "diluted": [
+      null,
+      null,
+      "... 6 items"
+     ]
+    },
+    "recentAnnouncements": [
+     {
+      "id": "34268246",
+      "type": "Notice",
+      "date": "27 Oct 2026",
+      "summary": "Election of Chairman",
+      "body": "The company has informed that the Board of Directors has elected Mr.  Fridtjof Rusten as the Chairman of the Board of Directors of the company with effect from "
+     },
+     {
+      "id": "34268130",
+      "type": "Financials",
+      "date": "27 Oct 2026",
+      "summary": "Q3 Financials",
+      "body": "(Q3 Un-audited): EPS was Tk. 5.56 for July-September 2026 as against Tk. 5.56 for July-September 2025; EPS was Tk. 16.08 for January-September 2026 as against T"
+     },
+     "... 35 items"
+    ],
+    "disclosuresNextCursor": "26439261",
+    "asOfDate": "2026-10-29",
+    "asOfTime": "14:05:36"
    },
-   "gp_other_keys": [
-    "G",
-    "P",
-    "S",
-    "a",
-    "b",
-    "c",
-    "d",
-    "f",
-    "h",
-    "i",
-    "l",
-    "m",
-    "p",
-    "q",
-    "r",
-    "s"
-   ]
+   "gp_other_keys": []
   }
  }
 }
