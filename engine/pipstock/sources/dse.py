@@ -241,7 +241,7 @@ def company_new(code):
     if c is None:
         raise FetchError(f"DSE company page: {code} not found")
     c = _resolve(c, rows)
-    out = {"code": code, "source": "DSE company page (dse.com.bd)", "fields_seen": sorted(c.keys())[:80]}
+    out = {"code": code, "source": "DSE company page (dse.com.bd)"}
     for f, names in (("sector", ("sector", "sectorName")), ("category", ("marketCategory", "category")),
                      ("last_agm", ("lastAgmDate", "lastAgm", "agmDate")), ("credit_rating", ("creditRating",))):
         v = _pick(c, *names)
@@ -257,13 +257,21 @@ def company_new(code):
         v = _scalar(_pick(c, *names))
         if v is not None:
             out[f] = v
-    out["shapes"] = {k: (repr(c.get(k))[:160]) for k in ("eps", "nav", "pe", "bookValue", "freeFloat", "marketCap", "sharePattern", "dividendHistory")}
+    dh = _pick(c, "dividendHistory")
+    if isinstance(dh, list):
+        divs = []
+        for d in dh[:15]:
+            if isinstance(d, dict) and num(d.get("year")) is not None:
+                divs.append({"year": int(num(d["year"])), "cash_pct": num(d.get("cash")) or 0.0, "stock_pct": num(d.get("stock")) or 0.0})
+        if divs:
+            out["dividends"] = sorted(divs, key=lambda x: -x["year"])  # newest first, as the analysis expects
     sp = _pick(c, "sharePattern", "shareholding")
     if isinstance(sp, list) and sp and isinstance(sp[-1], dict):
-        last = max(sp, key=lambda x: str(x.get("date", ""))) if all(isinstance(x, dict) for x in sp) else sp[-1]
+        last = sp[-1]  # the page lists the oldest first; dates are free text such as "Dec 31, 2025 (year ended)"
         pat = last.get("pattern") if isinstance(last.get("pattern"), dict) else last
-        for f in ("sponsor", "govt", "institute", "foreign", "public"):
-            v = _pick(pat, f, f + "Director") if isinstance(pat, dict) else None
+        for f, names in (("sponsor", ("sponsor", "sponsorDirector")), ("govt", ("govt", "government")),
+                         ("institute", ("institute", "institution")), ("foreign", ("foreign",)), ("public", ("public",))):
+            v = _pick(pat, *names) if isinstance(pat, dict) else None
             if num(v) is not None:
                 out[f] = num(v)
     return out

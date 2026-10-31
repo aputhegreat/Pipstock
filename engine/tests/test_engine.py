@@ -334,10 +334,12 @@ class DSECompanyPage(unittest.TestCase):
     def test_new_site_payload(self):
         from pipstock.sources import dse
         c = dse.company_new("GP")
-        self.assertEqual(c["sector"], "Telecommunication")
+        self.assertEqual(c["sector"], "Telecom")
         self.assertEqual(c["category"], "A")
-        self.assertEqual(c["eps"], 22.4)  # followed the "$8" reference
-        self.assertEqual(c["foreign"], 4.1)  # latest shareholding date wins
+        self.assertEqual(c["eps"], 21.9)  # followed the "$8" reference
+        self.assertEqual(c["institute"], 6.63)  # latest shareholding row, "institution" on the new site
+        self.assertEqual(c["dividends"][0], {"year": 2025, "cash_pct": 215, "stock_pct": 0.0})  # newest first
+        self.assertEqual(c["w52_high"], 290.1)
         self.assertNotIn("credit_rating", c)
 
     def test_falls_back_to_old_page(self):
