@@ -43,13 +43,13 @@ jobs:
         run: |
           url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           mkdir -p output
-          if git ls-remote --exit-code "$url" refs/heads/data >/dev/null 2>&1; then
+          if out=$(git ls-remote --exit-code "$url" refs/heads/data 2>&1); then
             git fetch -q --depth 1 "$url" data
             git archive FETCH_HEAD | tar -x -C output
             n=$(find output/dse -name '*.json' 2>/dev/null | wc -l)
-            echo "restored $(find output -type f | wc -l) files from the data branch ($n DSE company files)" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Restore::restored $(find output -type f | wc -l) files, $n DSE company files"
           else
-            echo "no data branch yet: starting from what main has"
+            echo "::warning title=Restore::data branch not read: $(echo "$out" | tail -1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/')"
           fi
       - name: Tests
         run: python -m unittest discover -s tests
