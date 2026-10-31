@@ -295,6 +295,41 @@ class SecurityAudit2(unittest.TestCase):
         self.assertLess(time.time() - t0, 0.5)
 
 
+class DSESource(unittest.TestCase):
+    def test_api_feed_public_board_only(self):
+        from pipstock.sources import dse
+        d = dse.api_prices()
+        self.assertEqual(d["GP"]["close"], 238.0)  # the BLOCK row at 230 is ignored
+        self.assertEqual(d["GP"]["source"], "DSE (dse.com.bd)")
+        self.assertAlmostEqual(d["GP"]["change"], -1.0)
+
+    def test_falls_back_to_legacy_page(self):
+        from pipstock.sources import dse
+        from pipstock.http import FetchError
+        orig = dse.api_prices
+        def boom():
+            raise FetchError("down")
+        dse.api_prices = boom
+        try:
+            data, status = dse.dayend()
+        finally:
+            dse.api_prices = orig
+        self.assertFalse(status["dse_api"]["ok"])
+        self.assertTrue(status["dse_page"]["ok"])
+        self.assertIn("GP", data)
+
+    def test_bad_shape_is_a_fetch_error(self):
+        from pipstock.sources import dse
+        from pipstock.http import FetchError
+        orig = dse.fetch_json
+        dse.fetch_json = lambda *a, **k: {"rows": "x"}
+        try:
+            with self.assertRaises(FetchError):
+                dse.api_prices()
+        finally:
+            dse.fetch_json = orig
+
+
 class USStocks(unittest.TestCase):
     def test_sec_annual_ignores_quarters(self):
         from pipstock.sources import us

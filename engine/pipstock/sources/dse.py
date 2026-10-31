@@ -2,7 +2,8 @@
 
 Order of preference for day-end prices:
   1. data/manual/dse_dayend.csv when present for that date (hand-entered, wins every time)
-  2. the public DSE latest-price page, fetched slowly with attribution
+  2. DSE's own price feed on dse.com.bd (JSON, main PUBLIC board)
+  3. the legacy DSE latest-price page on old.dsebd.org, fetched slowly with attribution
 Company fundamentals come from the DSE company page. Every value records
 where it came from, so the site can show a source badge."""
 
@@ -12,7 +13,7 @@ import re
 from html.parser import HTMLParser
 
 from .. import load_config, path
-from ..http import fetch, FetchError
+from ..http import fetch, fetch_json, FetchError
 from .news import clean
 
 CFG = load_config("sources")["dse"]
@@ -86,14 +87,45 @@ def latest_prices():
     return out
 
 
+def api_prices():
+    """DSE's JSON price feed: {"cols": [...], "rows": [[...], ...]}; only the main PUBLIC board, as on the old page."""
+    d = fetch_json(CFG["api_prices"], ttl=900, fixture="dse_api_prices.json", min_interval=CFG["min_interval_s"],
+                   headers={"Accept": "application/json"})
+    if not isinstance(d, dict) or not isinstance(d.get("cols"), list) or not isinstance(d.get("rows"), list):
+        raise FetchError("DSE price feed: unexpected shape")
+    cols = [str(c) for c in d["cols"]]
+    out = {}
+    for values in d["rows"][:2000]:
+        if not isinstance(values, list):
+            continue
+        r = dict(zip(cols, values))
+        if r.get("board", "PUBLIC") != "PUBLIC":
+            continue
+        code = clean(str(r.get("code") or ""), 20).upper()
+        if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code):
+            continue
+        f = lambda k: num(str(r[k])) if r.get(k) not in (None, "") else None
+        ltp, ycp, close = f("ltp"), f("ycp"), f("close")
+        rec = {"ltp": ltp, "high": f("high"), "low": f("low"), "close": close or ltp, "ycp": ycp,
+               "change": round(ltp - ycp, 2) if ltp and ycp else None, "trades": f("trades"), "value_mn": f("value"),
+               "volume": f("volume"), "source": "DSE (dse.com.bd)"}
+        if rec["close"] and rec["close"] > 0:
+            out[code] = rec
+    if not out:
+        raise FetchError("DSE price feed: no rows")
+    return out
+
+
 def dayend():
-    """Merge manual entries over the scraped table; manual wins."""
+    """DSE price feed, then the legacy page; manual entries merged on top (manual wins)."""
     data, status = {}, {}
-    try:
-        data = latest_prices()
-        status["dse_page"] = {"ok": True, "rows": len(data)}
-    except (FetchError, FileNotFoundError) as e:
-        status["dse_page"] = {"ok": False, "error": str(e)[:160]}
+    for name, fn in (("dse_api", api_prices), ("dse_page", latest_prices)):
+        try:
+            data = fn()
+            status[name] = {"ok": True, "rows": len(data)}
+            break
+        except (FetchError, FileNotFoundError) as e:
+            status[name] = {"ok": False, "error": str(e)[:160]}
     man = manual_dayend()
     for code, rec in man.items():
         prev = data.get(code, {})

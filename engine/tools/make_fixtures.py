@@ -202,6 +202,13 @@ for i, (code, v) in enumerate(DSE.items(), 1):
     vol = int(v[7] * 1e6 / close)
     rows.append(f"<tr><td>{i}</td><td><a>{code}</a></td><td>{close}</td><td>{close * 1.01:.1f}</td><td>{close * 0.99:.1f}</td><td>{close}</td><td>{ycp}</td><td>{close - ycp:+.1f}</td><td>{vol // 120}</td><td>{v[7]}</td><td>{vol:,}</td></tr>")
 w("dse_latest.html", "<html><body><table><tr><th>#</th><th>TRADING CODE</th><th>LTP*</th><th>HIGH</th><th>LOW</th><th>CLOSEP*</th><th>YCP*</th><th>CHANGE</th><th>TRADE</th><th>VALUE (mn)</th><th>VOLUME</th></tr>" + "".join(rows) + "</table></body></html>")
+api_rows = []
+for code, v in DSE.items():
+    close, ycp = v[0], v[1]
+    vol = int(v[7] * 1e6 / close)
+    api_rows.append([code, "PUBLIC", close, round(close * 1.01, 1), round(close * 0.99, 1), close, ycp, round(100 * (close - ycp) / ycp, 2), vol // 120, v[7], vol])
+api_rows.append(["GP", "BLOCK", 230.0, 230.0, 230.0, 230.0, 237.0, -2.95, 1, 2.3, 10000])  # other boards are ignored
+w("dse_api_prices.json", json.dumps({"cols": ["code", "board", "ltp", "high", "low", "close", "ycp", "percent", "trades", "value", "volume"], "rows": api_rows}))
 for code, v in DSE.items():
     w(f"dse_company_{code}.html", "<html><body><table>" + "".join(f"<tr><td>{k}</td><td>{val}</td></tr>" for k, val in [
         ("Sector", v[2]), ("Market Category", v[3]), ("Face/par Value", 10), ("P/E", v[4] if v[4] else "n/a"), ("NAV Per Share", v[5]),
