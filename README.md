@@ -8,7 +8,7 @@
 | `engine/` | Background data engine in Python (standard library only): collects prices, filings, macro data and news, runs rule-based analysis and writes the JSON the site reads. No AI model is used. See `engine/README.md`. |
 | `docs/` | The original investment chat summary the project started from. |
 | `.claude/agents/ui-designer.md` | The UI designer agent used for the design pass. |
-| `.github/workflows/` | Runs the engine's tests and then the engine every 30 minutes, and commits `engine/output/`. |
+| `.github/workflows/` | Runs the engine's tests and then the engine every 2 hours (plus the DSE close, US close and daily brief), and commits `engine/output/`. |
 
 ## Run it
 
