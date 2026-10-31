@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from . import load_config, store
 from .http import FetchError
 from .sources import prices, macro as macro_src, news as news_src, dse as dse_src, us as us_src
-from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind, technicals
+from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind, technicals, backtest as bt
 from .news import dedupe, classify
 from .nlg import reports
 from .timeutil import sessions, fx_weekly_close, next_dse_open, dst_notes, fmt_dhaka
@@ -355,6 +355,32 @@ def job_dse(news=None):
     return summary, companies
 
 
+def job_backtest(force=False):
+    """Replay the signal rules on longer history, about once a week (output/backtest.json)."""
+    cfg = RULES["backtest"]
+    old = store.read("backtest", {}) or {}
+    if not force and old.get("ran_at") and time.time() - old["ran_at"] < cfg["every_days"] * 86400:
+        _ok("backtest", skipped="fresh")
+        return old
+    results, periods, errors = {}, {}, []
+    for key in INST:
+        try:
+            c1, _ = prices.long_history(key, "1H")
+            c4, _ = prices.long_history(key, "4H")
+        except FetchError as e:
+            errors.append(f"{key}: {str(e)[:100]}")
+            continue
+        if len(c1) < bt.WARMUP + 50:
+            errors.append(f"{key}: only {len(c1)} bars")
+            continue
+        results[key] = bt.run(key, c1, c4, cfg["spread"].get(key, 0))
+        periods[key] = {"from": c1[0]["t"], "to": c1[-1]["t"], "bars": len(c1)}
+    out = {**bt.report(results, periods, cfg["spread"]), "ran_at": int(time.time()), "errors": errors}
+    store.write("backtest", out, ["Twelve Data", "Binance", "Pipstock rules engine"])
+    _ok("backtest", trades=out["overall"]["published"], triggered=out["overall"]["triggered"])
+    return out
+
+
 def job_portfolio_reviews(companies):
     """Review every saved portfolio in data/portfolios/*.json (one file per user)."""
     import glob, json, os
@@ -462,6 +488,7 @@ def run_all():
     safe("us", job_us, st)
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "status"],
+    safe("backtest", job_backtest)
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

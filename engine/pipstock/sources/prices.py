@@ -126,6 +126,34 @@ def stooq_daily(key):
 
 
 # ---------- routing ----------
+def long_history(key, tf):
+    """Longer history for the backtest (cached for six days): Twelve Data up to 5,000 bars,
+    Binance 1,000 bars per request, paged back three times."""
+    m = UNI[key]["market"]
+    if m == "crypto":
+        sym, rows, end = UNI[key]["binance"], {}, None
+        for page in range(3):
+            url = f"{SRC['binance']['base']}/api/v3/klines?symbol={sym}&interval={BN_INTERVAL[tf]}&limit=1000" + (f"&endTime={end}" if end else "")
+            got = fetch_json(url, ttl=6 * 86400, fixture=f"binance_{key}_{tf}.json")
+            if not isinstance(got, list) or not got:
+                break
+            for r in got:
+                rows[int(r[0]) // 1000] = {"t": int(r[0]) // 1000, "o": px(r[1]), "h": px(r[2]), "l": px(r[3]), "c": px(r[4]), "v": vol(r[5])}
+            end = int(got[0][0]) - 1
+            if len(got) < 1000:
+                break
+        return [rows[k] for k in sorted(rows)], "Binance"
+    cfg, sym = SRC["twelvedata"], UNI[key]["twelvedata"]
+    n = 5000 if tf == "1H" else 2500
+    url = f"{cfg['base']}/time_series?symbol={sym}&interval={TD_INTERVAL[tf]}&outputsize={n}&timezone=UTC&apikey={_key(cfg['key_env'])}"
+    js = fetch_json(url, ttl=6 * 86400, fixture=f"twelvedata_{key}_{tf}.json")
+    if js.get("status") == "error":
+        raise FetchError(js.get("message", "twelvedata error"))
+    rows = [{"t": _ts(v["datetime"]), "o": px(v["open"]), "h": px(v["high"]), "l": px(v["low"]),
+             "c": px(v["close"]), "v": vol(v.get("volume") or 0)} for v in js["values"]]
+    return sorted(rows, key=lambda r: r["t"]), "Twelve Data"
+
+
 def candles(key, tf):
     """Primary candles for an instrument. Returns (rows, source_name)."""
     m = UNI[key]["market"]

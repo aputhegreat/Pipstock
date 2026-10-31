@@ -448,6 +448,44 @@ class DSEAdjusted(unittest.TestCase):
         self.assertEqual(ev, [])
 
 
+class Backtest(unittest.TestCase):
+    def _series(self, n, tf, p=4000.0):
+        import math, random
+        random.seed(3)
+        out = []
+        for i in range(n):
+            p *= 1 + 0.002 * math.sin(i / 40) + random.gauss(0, 0.0025)
+            o = p * (1 + random.gauss(0, 0.0008))
+            out.append({"t": 1_700_000_000 + i * tf, "o": o, "h": max(o, p) * 1.0015, "l": min(o, p) * 0.9985, "c": p, "v": 0})
+        return out
+
+    def test_runs_and_charges_spread(self):
+        from pipstock.analytics import backtest as bt
+        c1 = self._series(700, 3600)
+        c4 = [{"t": g[0]["t"], "o": g[0]["o"], "h": max(x["h"] for x in g), "l": min(x["l"] for x in g), "c": g[-1]["c"], "v": 0}
+              for g in (c1[k:k + 4] for k in range(0, len(c1) - 3, 4))]
+        free, costly = bt.run("xauusd", c1, c4, 0.0), bt.run("xauusd", c1, c4, 2.0)
+        self.assertGreater(len(free), 0)
+        self.assertEqual(len(free), len(costly))
+        a = [t["r"] for t in free if t["r"] is not None]
+        b = [t["r"] for t in costly if t["r"] is not None]
+        self.assertTrue(all(y < x for x, y in zip(a, b)))  # spread always lowers the result
+        rep = bt.report({"xauusd": free}, {"xauusd": {"bars": 700}}, {"xauusd": 0})
+        self.assertEqual(rep["overall"]["published"], len(free))
+        self.assertEqual(rep["overall"]["triggered"] + rep["overall"]["expired_or_invalidated"], len(free))
+        # no look-ahead: a plan is created at a bar close, before the bars that resolve it
+        self.assertTrue(all(t["t"] >= c1[bt.WARMUP]["t"] for t in free))
+
+    def test_weekly_job_skips_when_fresh(self):
+        from pipstock import pipeline, store
+        orig = store.read
+        store.read = lambda name, default=None: {"ran_at": time.time() - 3600, "overall": {}} if name == "backtest" else orig(name, default)
+        try:
+            self.assertEqual(pipeline.job_backtest()["overall"], {})
+        finally:
+            store.read = orig
+
+
 class DSEMarket(unittest.TestCase):
     def test_market_summary_and_brief(self):
         from pipstock.sources import dse

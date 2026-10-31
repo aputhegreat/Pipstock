@@ -83,6 +83,20 @@ def ntz_txt(z, price):
 
 
 def build(folder):
+    def clean_tree(v, depth=0):
+        """Copy engine data keeping only plain values; strings lose angle brackets."""
+        if depth > 6:
+            return None
+        if isinstance(v, dict):
+            return {txt(str(k), 60): clean_tree(x, depth + 1) for k, x in list(v.items())[:80]}
+        if isinstance(v, list):
+            return [clean_tree(x, depth + 1) for x in v[:300]]
+        if isinstance(v, str):
+            return txt(v, 700)
+        if isinstance(v, bool) or v is None:
+            return v
+        return num(v)
+
     status, gen = load(folder, "status")
     quotes, _ = load(folder, "quotes")
     analysis, _ = load(folder, "analysis")
@@ -203,21 +217,15 @@ def build(folder):
                         setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()), st_names[g["state"]],
                         None if r is None else round(r, 2)])
     live["archive"] = archive
+    bt, _ = load(folder, "backtest")
+    if bt and (bt.get("overall") or {}).get("published"):
+        eq = bt.get("equity") or []
+        step = max(1, len(eq) // 200)
+        live["backtest"] = clean_tree({"overall": bt.get("overall"), "by_setup": bt.get("by_setup"), "by_conviction": bt.get("by_conviction"),
+                                       "by_instrument": bt.get("by_instrument"), "assumptions": bt.get("assumptions"),
+                                       "equity": [r[1] for r in eq[::step]], "ran_at": bt.get("ran_at")})
     if len(live["signals"]) > 1:
         live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
-    def clean_tree(v, depth=0):
-        """Copy engine data keeping only plain values; strings lose angle brackets."""
-        if depth > 6:
-            return None
-        if isinstance(v, dict):
-            return {txt(str(k), 60): clean_tree(x, depth + 1) for k, x in list(v.items())[:80]}
-        if isinstance(v, list):
-            return [clean_tree(x, depth + 1) for x in v[:300]]
-        if isinstance(v, str):
-            return txt(v, 700)
-        if isinstance(v, bool) or v is None:
-            return v
-        return num(v)
 
     live["_dse_detail"] = {}
     summary_keys = ("name", "sector", "category", "type", "price", "change_pct", "volume", "value_mn", "pe", "eps", "nav",
