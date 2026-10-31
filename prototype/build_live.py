@@ -90,12 +90,13 @@ def build(folder):
     brief, _ = load(folder, "brief")
     us, _ = load(folder, "us")
     track, _ = load(folder, "track_record")
+    dse, _ = load(folder, "dse")
     if not gen or not analysis:
         raise SystemExit("engine output not found or incomplete: " + folder)
     now = datetime.fromisoformat(gen).astimezone(DHAKA)
     live = {"generated": gen, "asof": now.strftime("%a %d %b %Y · ") + hm(now) + " Dhaka time",
             "today": now.strftime("%Y-%m-%d"), "now_min": now.hour * 60 + now.minute, "inst": {}, "candles": {},
-            "news": [], "cal": [], "us": {}, "brief": None, "status": {}, "signals": []}
+            "news": [], "cal": [], "us": {}, "brief": None, "status": {}, "signals": [], "dse": {}, "dse_sector_pe": {}}
 
     for k, a in (analysis.get("instruments") or {}).items():
         price = num(a.get("price"))
@@ -186,6 +187,29 @@ def build(folder):
                                 "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
     if len(live["signals"]) > 1:
         live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
+    def clean_tree(v, depth=0):
+        """Copy engine data keeping only plain values; strings lose angle brackets."""
+        if depth > 6:
+            return None
+        if isinstance(v, dict):
+            return {txt(str(k), 60): clean_tree(x, depth + 1) for k, x in list(v.items())[:80]}
+        if isinstance(v, list):
+            return [clean_tree(x, depth + 1) for x in v[:300]]
+        if isinstance(v, str):
+            return txt(v, 700)
+        if isinstance(v, bool) or v is None:
+            return v
+        return num(v)
+
+    for code, c in ((dse or {}).get("companies") or {}).items():
+        if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code) or not num(c.get("price")):
+            continue
+        live["dse"][code] = clean_tree({k: c.get(k) for k in ("name", "sector", "category", "price", "score", "flags", "metrics", "note",
+                                                                 "profile", "technicals", "events", "peers")})
+        cd = bars([{"t": r[0], "o": r[1], "h": r[2], "l": r[3], "c": r[4], "v": r[5]} for r in c.get("candles") or [] if isinstance(r, list) and len(r) == 6], 260)
+        if cd:
+            live["candles"][code.lower()] = {"1D": cd}
+    live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in ((dse or {}).get("sector_pe_median") or {}).items()}
     for k, v in (status or {}).items():
         if isinstance(v, dict):
             live["status"][k] = bool(v.get("ok"))
@@ -208,7 +232,7 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"{out}: data as of {live['asof']}; {len(live['inst'])} instruments, {len(live['news'])} stories, "
-          f"{len(live['cal'])} calendar events, {len(live['us'])} US stocks, {len(live['signals'])} open signals, {len(blob) // 1024} KB")
+          f"{len(live['cal'])} calendar events, {len(live['us'])} US stocks, {len(live['signals'])} open signals, {len(live['dse'])} DSE companies, {len(blob) // 1024} KB")
 
 
 if __name__ == "__main__":

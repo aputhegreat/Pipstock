@@ -93,12 +93,15 @@ def analyse(code, c, medians, holding_qty=None):
 
 # ------------------------------------------------------------ company page helpers
 _EVENT_KINDS = [
-    ("insider", ("buy declaration", "sale declaration", "sell declaration", "buy confirmation", "sale confirmation",
-                 "sell confirmation", "transfer declaration", "transfer confirmation", "gift", "director", "sponsor")),
+    ("insider", ("buy declaration", "buy confirmation", "sale declaration", "sale confirmation", "sell declaration",
+                 "sell confirmation", "sale intimation", "buy intimation", "share transfer", "share receipt",
+                 "transfer declaration", "transfer confirmation", "share transmission", "transmission of", "gift of share", "buy confirmation of",
+                 "sale confirmation of")),
     ("rights", ("right share", "rights share", "rights issue", "right issue", "r/s", "rights offer")),
-    ("auditor", ("auditor", "audit firm")),
+    ("auditor", ("auditor", "audit firm", "emphasis of matter", "qualified opinion")),
+    ("subsidiary", ("subsidiary", "subsidiaries", "joint venture", "associate company", "equity investment in")),
     ("board", ("board meeting", "chairman", "managing director", "elected", "appointment", "appointed", "resignation",
-               "independent director", "nominated director", "ceo")),
+               "independent director", "nominated director", "ceo", "company secretary")),
     ("agm", ("agm", "egm", "record date")),
     ("dividend", ("dividend",)),
     ("financials", ("financials", "eps was", "q1", "q2", "q3", "half yearly", "un-audited", "audited")),
@@ -113,8 +116,8 @@ def group_events(announcements, dividends):
         text = f"{a.get('title') or ''} {a.get('body') or ''}".lower()
         title = (a.get("title") or "").lower()
         kind = next((k for k, words in _EVENT_KINDS if any(w in title for w in words)), None)
-        if kind is None:
-            kind = next((k for k, words in _EVENT_KINDS[:3] if any(w in text for w in words)), "other")
+        if kind is None:  # body text decides only for rights and auditor news
+            kind = next((k for k, words in _EVENT_KINDS[1:3] if any(w in text for w in words)), "other")
         out[kind].append(a)
     rights = [d for d in dividends if d.get("rights")]
     if rights:

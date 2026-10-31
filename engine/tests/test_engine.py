@@ -405,6 +405,11 @@ class DSECompanyExtras(unittest.TestCase):
         self.assertEqual(ev["board"][0]["title"], "Election of Chairman")
         self.assertEqual(ev["financials"][0]["title"], "Q3 Financials")
         self.assertEqual(ev["rights_history"], [{"year": 2024, "rights": "1R:2"}])
+        more = dse_company.group_events([{"title": "Appointment of Managing Director"}, {"title": "Sale Confirmation of a Corporate Sponsor"},
+                                         {"title": "Board approval for the formation of a new subsidiary company"}], [])
+        self.assertEqual([a["title"][:11] for a in more["insider"]], ["Sale Confirm"[:11]])
+        self.assertEqual(len(more["board"]), 1)
+        self.assertEqual(len(more["subsidiary"]), 1)
 
     def test_peers_same_sector(self):
         from pipstock.analytics import dse_company
