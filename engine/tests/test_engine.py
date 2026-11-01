@@ -691,5 +691,22 @@ class ShariahScreen(unittest.TestCase):
             self.assertEqual(sh.screen("X", "X", "Textile", cap, mcap)["s"], "unknown")
         self.assertEqual(sh.screen(None, None, None, None, None)["s"], "unknown")
 
+
+class FundNav(unittest.TestCase):
+    def test_parse(self):
+        from pipstock.analytics import dse_company as dc
+        ann = [
+            {"title": "Daily NAV", "date": "29 Oct 2026", "body": "On the close of operation on 28-Oct-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.12 per unit on the basis of current market price and Tk. 11.52 per unit on the basis of cost price against face value of Tk. 10.00"},
+            {"title": "Daily NAV", "date": "19 Oct 2026", "body": "On the close of operation on October 18, 2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.14 per unit on the basis of current market price and Tk. 11.52 per unit on the basis of cost price"},
+            {"title": "Daily NAV", "date": "27 Oct 2026", "body": "On the close of operation on 26-Oct-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.00 per unit on the basis of current market price and Tk. 11.50 per unit on the basis of cost price"},
+            {"title": "Daily NAV (Revised)", "date": "27 Oct 2026", "body": "On the close of operation on 26-Oct-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.14 per unit on the basis of current market price and Tk. 11.52 per unit on the basis of cost price"},
+            {"title": "Daily NAV", "date": "26 Oct 2026", "body": "On the close of operation on 25-Nov-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.36 per unit on the basis of current market price and Tk. 10.38 per unit on the basis of cost price"},
+            {"title": "Daily NAV", "body": "garbage"}, {"title": None}, "junk", {"title": "Dividend", "body": "NAV of Tk. 9 per unit on the basis of market price"}]
+        r = dc.fund_navs(ann)
+        self.assertEqual([x["date"] for x in r], ["2026-10-28", "2026-10-26", "2026-10-18"])   # the typo date 25-Nov is dropped (26-Oct already has a value)
+        self.assertEqual((r[0]["market"], r[0]["cost"]), (6.12, 11.52))
+        self.assertEqual(r[1]["market"], 6.14)   # the revised notice wins
+        self.assertEqual(dc.fund_navs(None), [])
+
 if __name__ == "__main__":
     unittest.main()

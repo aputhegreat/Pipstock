@@ -271,3 +271,51 @@ def cash_flow_per_share(announcements):
         return {"nocfps": _tk(m.group(1)), "nocfps_prev": _tk(m.group(3)), "period": period, "eps_same_period": eps,
                 "date": a.get("date"), "source": a.get("title")}
     return None
+
+
+# ------------------------------------------------------------------ mutual fund NAV
+_NAV_RX = re.compile(
+    r"(?:close of (?:operation|business)|as on|as at)\s+(?:on\s+)?(?P<d>\d{1,2}[-/. ][A-Za-z]{3,9}[-/. ,]+\d{4}|[A-Za-z]{3,9}\.? \d{1,2},? \d{4}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}),?\s+.{0,60}?reported.{0,40}?"
+    r"Tk\.?\s*(?P<m>\d[\d,]*\.?\d*)\s*per unit on the basis of (?:current )?market price and Tk\.?\s*(?P<c>\d[\d,]*\.?\d*)\s*per unit on the basis of cost price",
+    re.I | re.S)
+
+
+def _nav_date(text, fallback=None):
+    from datetime import datetime
+    t = re.sub(r"\s+", " ", (text or "").strip().rstrip(",."))
+    for fmt in ("%d-%b-%Y", "%d-%B-%Y", "%B %d, %Y", "%B %d %Y", "%b. %d, %Y", "%d %B %Y", "%d-%m-%Y", "%d/%m/%Y", "%d %b %Y", "%b %d, %Y", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(t, fmt).date().isoformat()
+        except ValueError:
+            pass
+    if fallback:
+        for fmt in ("%d %b %Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime(str(fallback).strip(), fmt).date().isoformat()
+            except ValueError:
+                pass
+    return None
+
+
+def fund_navs(announcements):
+    """NAV per unit at market price and at cost from DSE's Daily/Weekly NAV notices, newest first.
+    One value per date; a "Revised" notice replaces the first one."""
+    by = {}
+    for a in schema.dicts(announcements):
+        title = a.get("title") or ""
+        if "NAV" not in str(title).upper():
+            continue
+        m = _NAV_RX.search(a.get("body") or "")
+        if not m:
+            continue
+        day = _nav_date(m.group("d"), a.get("date"))
+        posted = _nav_date(None, a.get("date"))
+        if day and posted and day > posted:   # a typo in the notice (a date after it was posted): use the posting date
+            day = posted
+        mk, ct = schema.pos(m.group("m")), schema.pos(m.group("c"))
+        if not day or not mk or not ct or mk > 1e4 or ct > 1e4:
+            continue
+        if day in by and "revised" not in str(title).lower():
+            continue
+        by[day] = {"date": day, "market": mk, "cost": ct}
+    return [by[k] for k in sorted(by, reverse=True)]

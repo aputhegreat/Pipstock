@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
-from pipstock.analytics.dse_company import adjust_candles  # same adjustment as the engine (bonus and rights issues)
+from pipstock.analytics.dse_company import adjust_candles, fund_navs  # same adjustment as the engine (bonus and rights issues)
 from pipstock.analytics import shariah  # Shariah screen (rules in engine/config/shariah.json)
 SRC = os.path.join(HERE, "index.html")
 DHAKA = timezone(timedelta(hours=6))
@@ -315,6 +315,11 @@ def build(folder):
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
                 live["dse"][code]["sx"] = screen_fields(det)
+                if c.get("sector") == "MutFund":
+                    navs = fund_navs(D(det.get("profile")).get("announcements"))
+                    if navs:
+                        live["dse"][code]["mf"] = {"n": navs[0]["market"], "c": navs[0]["cost"], "d": navs[0]["date"],
+                                                   "h": [[x["date"], x["market"]] for x in navs[:40]][::-1]}
                 ly = num(_int(D(D(det.get("profile")).get("basic")).get("listing_year")))
                 if ly:
                     live["dse"][code]["ly"] = int(ly)
