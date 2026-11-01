@@ -507,6 +507,15 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 @media (min-width:1100px){.pf-grid>.card:last-child .row{max-width:520px}}
 .pf-key{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .al-new{background:var(--accent-soft)}
+.hm-box{position:relative;width:100%;margin-top:8px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}
+.hm-t{position:absolute;margin:1px;border:0;border-radius:3px;padding:4px 5px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:1px;overflow:hidden;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.hm-t:hover,.hm-t:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;z-index:2}
+.hm-l{font-weight:600;font-size:.74rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-v{font-size:.72rem;opacity:.9}
+.hm-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.75rem}.hm-legend i{display:inline-block;width:160px;height:10px;border-radius:5px}
+.hm-crumb{margin-top:10px;font-size:.85rem}
+.hm-card{position:relative}
+.hm-tip{position:absolute;z-index:30;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);box-shadow:var(--shadow-pop);padding:8px 10px;font-size:.8rem;max-width:260px;display:grid;gap:2px}
 .install-banner{display:flex;gap:12px;align-items:center;margin-bottom:var(--gap,14px)}.install-banner img{border-radius:10px;flex:none}
 .offline-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:999px;font-size:.8rem;box-shadow:var(--shadow-pop);max-width:calc(100vw - 32px);text-align:center}
 @media (min-width:901px){.offline-bar{bottom:16px}}
@@ -682,12 +691,12 @@ const GLOSS=[
 
 /* ---------- i18n (labels) ---------- */
 const NAV=[
-  ['Markets',[['home','Home','হোম'],['brief','Daily brief','দৈনিক ব্রিফ'],['news','News','নিউজ'],['markets','Forex & gold','ফরেক্স ও গোল্ড',0,'fx'],['crypto','Crypto','ক্রিপ্টো',0,'crypto'],['dse','DSE market','ঢাকা স্টক এক্সচেঞ্জ',0,'dse'],['screener','DSE screener','স্ক্রিনার',0,'dse'],['compare','Compare companies','কোম্পানি তুলনা',0,'dse'],['ipo','IPO corner','আইপিও কর্নার',0,'dse'],['us','US stocks','US স্টক',0,'us']]],
+  ['Markets',[['home','Home','হোম'],['brief','Daily brief','দৈনিক ব্রিফ'],['news','News','নিউজ'],['markets','Forex & gold','ফরেক্স ও গোল্ড',0,'fx'],['crypto','Crypto','ক্রিপ্টো',0,'crypto'],['dse','DSE market','ঢাকা স্টক এক্সচেঞ্জ',0,'dse'],['heatmap','Sector heatmap','সেক্টর হিটম্যাপ',0,'dse'],['screener','DSE screener','স্ক্রিনার',0,'dse'],['compare','Compare companies','কোম্পানি তুলনা',0,'dse'],['ipo','IPO corner','আইপিও কর্নার',0,'dse'],['us','US stocks','US স্টক',0,'us']]],
   ['Signals',[['signals','Active signals','সক্রিয় সিগন্যাল'],['archive','Archive & results','আর্কাইভ ও ফলাফল'],['calendar','Stock calendar','স্টক ক্যালেন্ডার']]],
   ['My tools',[['portfolio','My portfolio','আমার পোর্টফোলিও'],['alerts','Alerts','অ্যালার্ট'],['calculators','Calculators','ক্যালকুলেটর'],['calculator','Position size','পজিশন সাইজ'],['brokers','Brokers & platforms','ব্রোকার ও প্ল্যাটফর্ম'],['journal','Trading journal','ট্রেডিং জার্নাল','pro']]],
   ['Trust',[['learn','Learn','শিখুন'],['methodology','Method & sources','পদ্ধতি ও সোর্স'],['corrections','Corrections log','সংশোধন লগ'],['plans','Plans','প্ল্যান'],['profile','Profile & settings','প্রোফাইল ও সেটিং']]]
 ];
-const NAV_IC={"ipo": "<path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\"/>", "compare": "<path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\"/><path d=\"M7 7l3-3 3 3\"/>", "alerts": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "brief": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "news": "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v8a2 2 0 0 1-2 2\"/><path d=\"M8 9h5M8 13h5\"/>", "markets": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11\"/>", "crypto": "<path d=\"M9 6h5a3 3 0 0 1 0 6H9zM9 12h6a3 3 0 0 1 0 6H9zM9 4v16M12 4v2M12 18v2\"/>", "dse": "<path d=\"M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6\"/>", "screener": "<path d=\"M4 5h16l-6 7v6l-4 2v-8z\"/>", "us": "<path d=\"M4 20V4M4 5h14l-2 4 2 4H4\"/>", "signals": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "portfolio": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "calculators": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/>", "calculator": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/>", "brokers": "<path d=\"M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18\"/>", "journal": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/>", "methodology": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5M9 11l1.5 1.5L13.5 9\"/>", "corrections": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/>", "plans": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "profile": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>"};
+const NAV_IC={"heatmap": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"11\" rx=\"1\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"11\" width=\"6\" height=\"10\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"10\" height=\"5\" rx=\"1\"/>", "ipo": "<path d=\"M12 3v12M7 8l5-5 5 5\"/><path d=\"M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4\"/>", "compare": "<path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\"/><path d=\"M7 7l3-3 3 3\"/>", "alerts": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "brief": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "news": "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v8a2 2 0 0 1-2 2\"/><path d=\"M8 9h5M8 13h5\"/>", "markets": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11\"/>", "crypto": "<path d=\"M9 6h5a3 3 0 0 1 0 6H9zM9 12h6a3 3 0 0 1 0 6H9zM9 4v16M12 4v2M12 18v2\"/>", "dse": "<path d=\"M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6\"/>", "screener": "<path d=\"M4 5h16l-6 7v6l-4 2v-8z\"/>", "us": "<path d=\"M4 20V4M4 5h14l-2 4 2 4H4\"/>", "signals": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "portfolio": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "calculators": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/>", "calculator": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/>", "brokers": "<path d=\"M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18\"/>", "journal": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/>", "methodology": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5M9 11l1.5 1.5L13.5 9\"/>", "corrections": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/>", "plans": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "profile": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>"};
 const GRP_BN={'Markets':'মার্কেট','Signals':'সিগন্যাল','My tools':'আমার টুলস','Trust':'বিশ্বাস ও তথ্য'};
 const L=(en,bn)=>S.lang==='bn'&&bn?bn:en;
 
@@ -1362,6 +1371,68 @@ V.ipo=()=>{const news=ipoNews(),rec=ipoRecent(),below=rec.filter(o=>o.fv&&o.pric
   </ol><p class="note">${L('Rules change; the prospectus and BSEC’s notice for each IPO are the final word. This is general information, not advice.','নিয়ম বদলায়; প্রতিটি IPO-র প্রসপেক্টাস ও BSEC-এর বিজ্ঞপ্তিই চূড়ান্ত। এটি সাধারণ তথ্য, পরামর্শ নয়।')}</p></div>`};
 function ipoClick(d){if(d.ipoalert===undefined)return false;S.ipoAlert=!S.ipoAlert;if(S.ipoAlert)ipoNews().forEach(x=>{S.alertSeen[`IPO|news|${x.link||x.t}`]=TODAY});save();render(true);
  toast(S.ipoAlert?L('You will be told when an IPO notice appears','IPO নোটিশ এলে জানানো হবে'):L('IPO alerts off','IPO অ্যালার্ট বন্ধ'));return true}
+
+/* ---------- sector heatmap (squarified treemap of DSE: size = market cap or turnover, colour = change) ---------- */
+const SECTOR_NAME={'Bank':['Banks','ব্যাংক'],'Insurance':['Insurance','বিমা'],'Financial In':['Financial institutions','আর্থিক প্রতিষ্ঠান'],'MutFund':['Mutual funds','মিউচুয়াল ফান্ড'],'Textile':['Textiles','বস্ত্র'],
+ 'Engineering':['Engineering','প্রকৌশল'],'PharmaChem':['Pharma & chemicals','ওষুধ ও রসায়ন'],'FuelPower':['Fuel & power','জ্বালানি ও বিদ্যুৎ'],'FoodAllied':['Food & allied','খাদ্য ও আনুষঙ্গিক'],'Misc':['Miscellaneous','বিবিধ'],
+ 'IT':['IT','তথ্যপ্রযুক্তি'],'Cement':['Cement','সিমেন্ট'],'Tannery':['Tannery','ট্যানারি'],'PaperPrint':['Paper & printing','কাগজ ও মুদ্রণ'],'TravelLeisur':['Travel & leisure','ভ্রমণ ও অবকাশ'],'Ceramic':['Ceramics','সিরামিক'],
+ 'ServRealEst':['Services & real estate','সেবা ও আবাসন'],'Telecom':['Telecom','টেলিযোগাযোগ'],'Jute':['Jute','পাট']};
+const secName=s=>{const n=SECTOR_NAME[s];return n?L(n[0],n[1]):(!s||s==='—'?L('Other','অন্যান্য'):s)};
+const HM_METRIC={day:['Today','আজ',o=>o.chg,2],m1:['1 month','১ মাস',o=>sxOf(o).r1m,10],m3:['3 months','৩ মাস',o=>sxOf(o).r3m,20],y1:['1 year','১ বছর',o=>sxOf(o).r1y,40]};
+let HM={m:'day',size:'mcap',sec:null,sh:false};
+try{const v=store.get('hm',null);if(v&&typeof v==='object'){if(HM_METRIC[v.m])HM.m=v.m;if(['mcap','turn'].includes(v.size))HM.size=v.size;HM.sh=v.sh===true}}catch(e){}
+function hmSize(o){return HM.size==='turn'?(o.turn>0?o.turn:0):(o.mcap>0?o.mcap:0)}
+function hmColor(v,max){if(v==null||!Number.isFinite(v))return 'var(--surface-2)';const k=Math.min(1,Math.abs(v)/max),p=Math.round(12+k*58);return v===0||p<=12&&Math.abs(v)<max*0.02?'var(--surface-3)':`color-mix(in oklab, var(${v>0?'--up':'--down'}) ${p}%, var(--surface-3))`}
+function squarify(items,X,Y,W,H){const out=[];const tot=items.reduce((a,b)=>a+b.v,0);if(!tot||W<=0||H<=0)return out;const sc=W*H/tot;let rest=items.map(o=>({...o,a:o.v*sc})),x=X,y=Y,w=W,h=H;
+ const worst=(r,s0)=>{const s=r.reduce((a,b)=>a+b.a,0);let mx=0,mn=Infinity;r.forEach(o=>{mx=Math.max(mx,o.a);mn=Math.min(mn,o.a)});return Math.max(s0*s0*mx/(s*s),s*s/(s0*s0*mn))};
+ while(rest.length){const s0=Math.min(w,h);let row=[rest[0]],i=1;while(i<rest.length&&worst([...row,rest[i]],s0)<=worst(row,s0)){row.push(rest[i]);i++}
+  const s=row.reduce((a,b)=>a+b.a,0);
+  if(w>=h){const rw=s/h;let yy=y;row.forEach(o=>{const hh=o.a/rw;out.push({...o,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}
+  else{const rh=s/w;let xx=x;row.forEach(o=>{const ww=o.a/rh;out.push({...o,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}
+  rest=rest.slice(i)}
+ return out}
+function hmCompanies(){return Object.entries(CO).map(([c,o])=>({...o,code:c})).filter(o=>o.price>0&&hmSize(o)>0&&(!HM.sh||(o.sh&&o.sh.s==='pass')))}
+function hmSectors(){const by={},get=HM_METRIC[HM.m][2];
+ hmCompanies().forEach(o=>{const k=o.sector||'—',v=get(o),sz=hmSize(o);const b=by[k]||(by[k]={key:k,v:0,w:0,ws:0,n:0,up:0,dn:0,best:null,worst:null});b.v+=sz;b.n++;
+  if(v!=null&&Number.isFinite(v)){b.w+=v*(o.mcap||sz);b.ws+=(o.mcap||sz);if(v>0)b.up++;else if(v<0)b.dn++;if(!b.best||v>b.best.v)b.best={c:o.code,v};if(!b.worst||v<b.worst.v)b.worst={c:o.code,v}}});
+ return Object.values(by).map(b=>({...b,chg:b.ws?b.w/b.ws:null})).sort((a,b)=>b.v-a.v)}
+V.heatmap=()=>{const met=HM_METRIC[HM.m],max=met[3];
+ const seg=(name,cur,opts)=>`<div class="seg" role="group" aria-label="${name}">${opts.map(([v,en,bn])=>`<button data-hm="${name}:${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${L(en,bn)}</button>`).join('')}</div>`;
+ return `<div class="pagehead"><div><div class="eyebrow">DSE · <span class="asof">${ASOF}</span></div><h1>${L('Sector heatmap','সেক্টর হিটম্যাপ')}</h1><p>${L('Every DSE company at a glance. Box size is market value (or today’s turnover); colour is the price change. Tap a sector to see its companies, tap a company to open it.','এক নজরে DSE-র সব কোম্পানি। বাক্সের আকার বাজার মূলধন (বা আজকের লেনদেন); রঙ মানে দামের পরিবর্তন। খাতে চাপলে তার কোম্পানিগুলো, কোম্পানিতে চাপলে তার পেজ খুলবে।')}</p></div>${dataBadge()}</div>
+ <div class="card hm-card"><div class="row hm-ctrl" style="gap:8px;flex-wrap:wrap;align-items:center">
+  ${seg('m',HM.m,Object.entries(HM_METRIC).map(([k,v])=>[k,v[0],v[1]]))}
+  ${seg('size',HM.size,[['mcap','Market value','বাজার মূলধন'],['turn','Turnover today','আজকের লেনদেন']])}
+  <label class="row" style="gap:6px;font-size:.85rem"><input type="checkbox" id="hm-sh" ${HM.sh?'checked':''}> ${L('Shariah screen only','শুধু শরিয়াহ স্ক্রিনে উত্তীর্ণ')}</label></div>
+  <nav class="hm-crumb" aria-label="${L('Heatmap level','হিটম্যাপের স্তর')}">${HM.sec?`<button class="linkbtn" data-hmsec="">${L('All sectors','সব খাত')}</button> / <b>${esc(secName(HM.sec))}</b>`:`<b>${L('All sectors','সব খাত')}</b>`}</nav>
+  <div id="hmBox" class="hm-box" role="group" aria-label="${L('Treemap','ট্রিম্যাপ')}"></div>
+  <div class="hm-legend" aria-hidden="true"><span class="num">−${max}%</span><i style="background:linear-gradient(90deg,color-mix(in oklab,var(--down) 70%,var(--surface-3)),var(--surface-3),color-mix(in oklab,var(--up) 70%,var(--surface-3)))"></i><span class="num">+${max}%</span><span class="note">${L(met[0],met[1])} · ${L('grey = no change or no data','ধূসর = পরিবর্তন নেই বা তথ্য নেই')}</span></div>
+  <div class="hm-tip" id="hmTip" hidden></div></div>
+ <div class="card"><h2 id="hmTblH">${HM.sec?esc(secName(HM.sec)):L('Sectors','খাত')}</h2><div class="tbl-wrap" id="hmTbl"></div><p class="note">${L('Sector change is weighted by market value. Up / down counts companies that rose or fell.','খাতের পরিবর্তন বাজার মূলধন অনুযায়ী ভারযুক্ত। ওঠা / নামা মানে কতটি কোম্পানির দাম বেড়েছে বা কমেছে।')}</p></div>`};
+function hmTile(t,max,kind){const big=t.w>70&&t.h>38,mid=t.w>38&&t.h>22,lab=kind==='sec'?secName(t.key):t.code;
+ return `<button class="hm-t" style="left:${t.x.toFixed(1)}px;top:${t.y.toFixed(1)}px;width:${Math.max(0,t.w-2).toFixed(1)}px;height:${Math.max(0,t.h-2).toFixed(1)}px;background:${hmColor(t.c,max)}" data-${kind==='sec'?'hmsec':'go'}="${kind==='sec'?esc(t.key):'company-'+t.code.toLowerCase()}" data-tip="${t.i}" aria-label="${esc(lab)} ${t.c==null?'':pct(t.c,1)}">${mid?`<span class="hm-l">${esc(lab)}</span>`:''}${big||(mid&&t.h>34)?`<span class="hm-v num">${t.c==null?'—':pct(t.c,1)}</span>`:''}</button>`}
+let HM_TILES=[];
+function runHeatmap(){const box=$('#hmBox');if(!box)return;const W=box.clientWidth,H=innerWidth<=640?Math.max(360,Math.round(W*1.25)):Math.max(420,Math.round(W*0.55));box.style.height=H+'px';
+ const met=HM_METRIC[HM.m],max=met[3],get=met[2];let items,kind;
+ if(HM.sec){items=hmCompanies().filter(o=>(o.sector||'—')===HM.sec).map(o=>({code:o.code,name:o.name,v:hmSize(o),c:get(o),o})).sort((a,b)=>b.v-a.v);kind='co'}
+ else{items=hmSectors().map(s=>({key:s.key,v:s.v,c:s.chg,s}));kind='sec'}
+ items=items.filter(o=>o.v>0).map((o,i)=>({...o,i}));HM_TILES=items;
+ box.innerHTML=items.length?squarify(items,0,0,W,H).map(t=>hmTile(t,max,kind)).join(''):`<p class="note" style="padding:12px">${L('No company matches.','কোনো কোম্পানি মেলেনি।')}</p>`;
+ const tb=$('#hmTbl');if(!tb)return;const tot=items.reduce((a,b)=>a+b.v,0)||1;
+ tb.innerHTML=kind==='sec'?`<table><thead><tr><th>${L('Sector','খাত')}</th><th class="r">${L(met[0],met[1])}</th><th class="r">${L('Share of','অংশ')} ${HM.size==='turn'?L('turnover','লেনদেন'):L('market value','বাজার মূলধন')}</th><th class="r">${L('Up / down','ওঠা / নামা')}</th><th>${L('Best','সেরা')}</th><th>${L('Worst','সবচেয়ে খারাপ')}</th></tr></thead><tbody>${items.slice().sort((a,b)=>(b.c??-1e9)-(a.c??-1e9)).map(t=>`<tr class="link" data-hmsec="${esc(t.key)}"><td><b>${esc(secName(t.key))}</b> <span class="note">${t.s.n}</span></td><td class="r num ${cls(t.c)}">${t.c==null?'—':pct(t.c,2)}</td><td class="r num">${f(100*t.v/tot,1)}%</td><td class="r num"><span class="up">${t.s.up}</span> / <span class="down">${t.s.dn}</span></td><td>${t.s.best?`<span class="mono">${esc(t.s.best.c)}</span> <span class="num ${cls(t.s.best.v)}">${pct(t.s.best.v,1)}</span>`:'—'}</td><td>${t.s.worst?`<span class="mono">${esc(t.s.worst.c)}</span> <span class="num ${cls(t.s.worst.v)}">${pct(t.s.worst.v,1)}</span>`:'—'}</td></tr>`).join('')}</tbody></table>`
+ :`<table><thead><tr><th>${L('Company','কোম্পানি')}</th><th class="r">${L(met[0],met[1])}</th><th class="r">${L('Close ৳','ক্লোজ ৳')}</th><th class="r">${L('Share of sector','খাতে অংশ')}</th><th class="r">${L('Turnover ৳ mn','লেনদেন ৳ মি.')}</th></tr></thead><tbody>${items.slice().sort((a,b)=>(b.c??-1e9)-(a.c??-1e9)).map(t=>`<tr class="link" data-go="company-${t.code.toLowerCase()}"><td><b class="mono">${esc(t.code)}</b>${shBadge(t.o.sh,true)}<br><span class="note sc-nm">${esc(t.name||'')}</span></td><td class="r num ${cls(t.c)}">${t.c==null?'—':pct(t.c,2)}</td><td class="r num">${f(t.o.price,1)}</td><td class="r num">${f(100*t.v/tot,1)}%</td><td class="r num">${f(t.o.turn,1)}</td></tr>`).join('')}</tbody></table>`}
+function hmTipShow(el,ev){const tip=$('#hmTip'),t=HM_TILES[+el.dataset.tip];if(!tip||!t)return;const met=HM_METRIC[HM.m];
+ tip.innerHTML=t.s?`<b>${esc(secName(t.key))}</b><div>${L(met[0],met[1])}: <b class="num ${cls(t.c)}">${t.c==null?'—':pct(t.c,2)}</b></div><div class="note">${t.s.n} ${L('companies','কোম্পানি')} · <span class="up">${t.s.up}↑</span> <span class="down">${t.s.dn}↓</span></div>`
+  :`<b class="mono">${esc(t.code)}</b> <span class="note">${esc(t.name||'')}</span><div>${L(met[0],met[1])}: <b class="num ${cls(t.c)}">${t.c==null?'—':pct(t.c,2)}</b> · ৳${f(t.o.price,1)}</div><div class="note">${L('Market value','বাজার মূলধন')} ৳${f((t.o.mcap||0)/1e7,0)} ${L('crore','কোটি')} · ${L('turnover','লেনদেন')} ৳${f(t.o.turn,1)} ${L('mn','মি.')}</div>`;
+ tip.hidden=false;const card=tip.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect();let x=(ev&&ev.clientX!=null?ev.clientX:r.left+r.width/2)-card.left+12,y=(ev&&ev.clientY!=null?ev.clientY:r.top+r.height/2)-card.top+12;
+ const tw=tip.offsetWidth,th=tip.offsetHeight;if(x+tw>card.width-4)x=Math.max(4,x-tw-24);if(y+th>card.height-4)y=Math.max(4,y-th-24);tip.style.left=x+'px';tip.style.top=y+'px'}
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.hm-t');const tip=$('#hmTip');if(!tip)return;if(el)hmTipShow(el,e);else tip.hidden=true});
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('.hm-t');if(el)hmTipShow(el)});
+let HM_RZ=0;window.addEventListener('resize',()=>{clearTimeout(HM_RZ);HM_RZ=setTimeout(()=>{if(route()==='heatmap')runHeatmap()},150)});
+function hmClick(d,t){
+ if(d.hm){const [k,v]=d.hm.split(':');if(k==='m'&&HM_METRIC[v])HM.m=v;if(k==='size'&&['mcap','turn'].includes(v))HM.size=v;store.set('hm',HM);render(true);return true}
+ if(d.hmsec!==undefined){HM.sec=d.hmsec||null;render(true);const b=$('#hmBox');if(b&&HM.sec)b.scrollIntoView({block:'nearest'});return true}
+ if(t.id==='hm-sh'){HM.sh=t.checked;store.set('hm',HM);render(true);return true}
+ return false}
 
 V.compare=()=>compareView();
 function shBadge(sh,small){if(sh&&(sh.r||[]).includes('suspended_merger'))return ` <span class="badge b-bad sh-b">${L('Trading suspended','লেনদেন বন্ধ')}</span>`;if(!sh||sh.s!=='pass')return '';return ` <span class="badge b-ok sh-b" title="${L('Passes the Pipstock Shariah screen','Pipstock শরিয়াহ স্ক্রিনে উত্তীর্ণ')}">${small?L('Shariah','শরিয়াহ'):L('Shariah screen: passes','শরিয়াহ স্ক্রিন: উত্তীর্ণ')}</span>`}
@@ -2582,6 +2653,7 @@ function render(keepScroll){
   try{
   if(r==='screener')runScreener();
   if(r==='portfolio')pfPerfRun();
+  if(r==='heatmap')runHeatmap();
   if(r==='compare'||r.startsWith('compare-'))cmpChartRun();
   if(r==='alerts'&&alUnread()){S.alertLog.forEach(x=>x.read=true);save();setTimeout(topbar,0)}
   if(r==='dse')runDseList();
@@ -2616,7 +2688,7 @@ document.addEventListener('click',e=>{
   if(d.consent!==undefined){S.consent=d.consent==='1';save();closeModal();if(t.tagName!=='A')render(true);toast(S.consent?'Personalised ads allowed':'Only non-personalised ads');return}
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
   if(d.close!==undefined){closeModal();return}
-  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d))return;
+  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.calview){calView=d.calview;document.querySelectorAll('[data-calview]').forEach(b=>b.classList.toggle('on',b===t));calRender();return}
   if(d.calnav){const[y,m]=calMonth.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+(+d.calnav),1));calMonth=dt.toISOString().slice(0,7);calDay=calMonth===TODAY.slice(0,7)?TODAY:calMonth+'-01';calRender();return}
