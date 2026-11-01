@@ -29,7 +29,7 @@
   --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#EEF1F5; --surface-3:#E3E8EF;
   --ink:#0F172A; --ink-2:#334155; --muted:#526075; --line:#DCE1E8; --line-2:#C5CDD8;
   --accent:#2148C9; --accent-ink:#FFFFFF; --accent-soft:#E7ECFB;
-  --gold:#8F6512; --gold-soft:#F5ECD9; --series3:#0F7C86; --series4:#9B3FA8;
+  --gold:#7A540D; --gold-soft:#F5ECD9; --series3:#0F7C86; --series4:#9B3FA8;
   --up:#0B7A4B; --up-soft:#E2F3EA; --down:#C0362C; --down-soft:#FBE8E6; --warn:#A35800; --warn-soft:#FFF0D9;
   --scrim:rgba(15,23,42,.48);
   --shadow:0 1px 2px rgba(15,23,42,.05);
@@ -514,9 +514,12 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 .sv-track i{position:absolute;top:0;bottom:0;border-radius:4px}.sv-track i.pos{background:var(--up)}.sv-track i.neg{background:var(--down)}
 .sv-bar b{text-align:right}
 @media (max-width:640px){.sv-bar{grid-template-columns:1fr 64px}.sv-l{grid-column:1/-1}}
+.skip-link{position:fixed;left:8px;top:8px;z-index:200;transform:translateY(-200%);background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--r);padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.skip-link:focus{transform:none}
 .hm-box{position:relative;width:100%;margin-top:8px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}
 .hm-t{position:absolute;margin:1px;border:0;border-radius:3px;padding:4px 5px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:1px;overflow:hidden;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
 .hm-t:hover,.hm-t:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;z-index:2}
+.hm-l,.hm-v{background:color-mix(in srgb,var(--surface) 78%,transparent);padding:0 3px;border-radius:3px}
 .hm-l{font-weight:600;font-size:.74rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hm-v{font-size:.72rem;opacity:.9}
 .hm-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.75rem}.hm-legend i{display:inline-block;width:160px;height:10px;border-radius:5px}
@@ -555,6 +558,7 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 </style>
 
 <div class="shell">
+  <button class="skip-link" type="button" data-skipto>Skip to main content</button>
   <aside class="rail" id="rail" aria-label="Sections"></aside>
   <div class="scrim" id="scrim"></div>
   <div class="main">
@@ -725,7 +729,7 @@ function modal(html,cls=''){$('#modalRoot').innerHTML=`<div class="modal-bg" dat
 function closeModal(){try{if(voiceRec)voiceRec.abort()}catch(e){}$('#modalRoot').innerHTML=''}
 function rr(s,tp){const m=(s.entry[0]+s.entry[1])/2;return Math.abs(tp-m)/Math.abs(m-s.sl)}
 function decOf(inst){return INSTR[inst].dec}
-function lockBox(inner,what){return isPro()?inner:`<div class="lock"><div class="blur" aria-hidden="true">${inner}</div><div class="over"><span class="tag">Premium</span><b>${what}</b><a class="btn pri sm" href="#plans">See plans</a></div></div>`}
+function lockBox(inner,what){return isPro()?inner:`<div class="lock"><div class="blur" aria-hidden="true" inert>${inner}</div><div class="over"><span class="tag">Premium</span><b>${what}</b><a class="btn pri sm" href="#plans">See plans</a></div></div>`}
 function disc(){return `<p class="disc">${L('General education, not personal financial advice. Leveraged trading can lose more than you expect. Past results do not predict future results.','শুধু শিক্ষামূলক, ব্যক্তিগত আর্থিক পরামর্শ নয়। লিভারেজ ট্রেডিংয়ে প্রত্যাশার চেয়ে বেশি ক্ষতি হতে পারে।')}</p>`}
 function adSlot(){
   if(isPro()||S.consent===null) return '';
@@ -1103,7 +1107,7 @@ function calRender(){
  const first=new Date(Date.UTC(y,mo-1,1)),start=first.getUTCDay(),n=new Date(Date.UTC(y,mo,0)).getUTCDate(),cells=[];
  for(let i=0;i<start;i++)cells.push(null);for(let dd=1;dd<=n;dd++)cells.push(`${calMonth}-${String(dd).padStart(2,'0')}`);while(cells.length%7)cells.push(null);
  const wd=[0,1,2,3,4,5,6].map(i=>new Date(Date.UTC(2026,10,1+i)).toLocaleDateString(S.lang==='bn'?'bn-BD':'en-GB',{weekday:'short',timeZone:'UTC'}));
- body.innerHTML=`<div class="g cal-wrap"><div class="card" style="padding:10px"><div class="cal-grid" role="grid">${wd.map((w,i)=>`<div class="cal-wd ${i>=5?'cal-off':''}">${w}</div>`).join('')}
+ body.innerHTML=`<div class="g cal-wrap"><div class="card" style="padding:10px"><div class="cal-grid" role="group" aria-label="${L('Days of the month','মাসের দিন')}">${wd.map((w,i)=>`<div class="cal-wd ${i>=5?'cal-off':''}">${w}</div>`).join('')}
   ${cells.map(d=>{if(!d)return '<div class="cal-cell cal-empty"></div>';const de=ev.filter(e=>e.d===d),nn=newsOn(d).length,dow=new Date(d+'T00:00:00Z').getUTCDay();
    return `<button class="cal-cell ${d===calDay?'sel':''} ${d===TODAY?'today':''} ${dow>=5?'cal-off':''}" data-calday="${d}" aria-label="${fmtDay(d,true)}: ${de.length} events"><span class="cal-n">${+d.slice(8)}</span>
     <span class="cal-pills">${de.slice(0,2).map(e=>`<span class="cal-pill" style="--c:${CAL_COL[e.m]}">${esc(e.sym||e.ev.replace(/^(US|The) /,'').split(/[:;(,]/)[0].split(' ').slice(0,3).join(' '))}</span>`).join('')}${de.length>2?`<span class="cal-more">+${de.length-2}</span>`:''}</span>
@@ -1314,7 +1318,7 @@ function compareView(arg){if(arg!==undefined)cmpFromRoute(arg);const list=cmpLis
    const best=better&&nums.length>=2?(better>0?Math.max(...nums):Math.min(...nums)):null;
    return `<tr><th scope="row">${L(en,bn)}</th>${vals.map(v=>`<td class="r num ${typeof v==='number'&&best!=null&&v===best?'cmp-best':''} ${suf==='%'&&(en.startsWith('Return')||en==='Today'||en.startsWith('vs'))?cls(v):''}">${typeof v==='number'&&(en.startsWith('Return')||en==='Today'||en.startsWith('vs'))?pct(v,d):cmpCell(v,d,suf)}</td>`).join('')}</tr>`}).join('')}
   <tr><th scope="row">${L('Shariah screen','শরিয়াহ স্ক্রিন')}</th>${rows.map(o=>`<td class="r">${!o.sh?'—':o.sh.s==='pass'?`<span class="badge b-ok">${L('Passes','উত্তীর্ণ')}</span>`:o.sh.s==='fail'?`<span class="badge b-bad">${L('Does not pass','উত্তীর্ণ নয়')}</span>`:`<span class="badge b-warn">${(o.sh.r||[]).includes('suspended_merger')?L('Trading suspended','লেনদেন বন্ধ'):(o.sh.r||[]).includes('hotel')?L('Needs review','যাচাই দরকার'):L('Not enough data','তথ্য অপর্যাপ্ত')}</span>`}</td>`).join('')}</tr>
-  <tr><th scope="row"></th>${rows.map(o=>`<td class="r"><div class="row" style="gap:4px;justify-content:flex-end;flex-wrap:wrap"><button class="btn sm ghost" data-watch="${esc(o.c)}">${icon('star',S.watch.includes(o.c)?'fill':'')}</button><button class="btn sm ghost" data-wlalert="${esc(o.c)}">${BELL}</button></div></td>`).join('')}</tr>
+  <tr><th scope="row"></th>${rows.map(o=>`<td class="r"><div class="row" style="gap:4px;justify-content:flex-end;flex-wrap:wrap"><button class="btn sm ghost" data-watch="${esc(o.c)}" aria-label="${L('Watch','ওয়াচলিস্ট')} ${esc(o.c)}">${icon('star',S.watch.includes(o.c)?'fill':'')}</button><button class="btn sm ghost" data-wlalert="${esc(o.c)}" aria-label="${L('Alert','অ্যালার্ট')} ${esc(o.c)}">${BELL}</button></div></td>`).join('')}</tr>
  </tbody></table></div><p class="note">${L('Marked: the better value in rows where higher or lower is clearly better. Loans / market value uses the Shariah screen’s figure. Data: DSE day-end; not a recommendation.','চিহ্নিত: যেসব সারিতে বেশি বা কম স্পষ্টভাবে ভালো, সেখানে ভালো মানটি। ঋণ / বাজারমূল্য শরিয়াহ স্ক্রিনের হিসাব থেকে। তথ্য: DSE দিনশেষ; কেনা-বেচার পরামর্শ নয়।')}</p>`;
  const sum=cmpSummary(list);
  return head+picker+(sum.length?`<div class="card"><h2>${L('At a glance','এক নজরে')}</h2><ul class="sh-list">${sum.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'')+
@@ -2684,7 +2688,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 /* ---- Bangla interface text ---- */
 /* Bangla interface text. Exact matches on whole text nodes; RULES handle text with numbers in it.
    Data (tickers, company names, sources, prices) is never translated. Prices stay in Latin digits. */
-const BN_DICT={
+const BN_DICT={"Skip to main content":"মূল অংশে যান",
 // navigation, common
 "Home":"হোম","Daily brief":"দৈনিক ব্রিফ","News":"নিউজ","Forex & gold":"ফরেক্স ও গোল্ড","Crypto":"ক্রিপ্টো","DSE market":"DSE মার্কেট","DSE screener":"DSE স্ক্রিনার","US stocks":"US স্টক",
 "Active signals":"সক্রিয় সিগন্যাল","Archive & results":"আর্কাইভ ও ফলাফল","Stock calendar":"স্টক ক্যালেন্ডার","My portfolio":"আমার পোর্টফোলিও","Calculators":"ক্যালকুলেটর","Position size":"পজিশন সাইজ",
@@ -2850,6 +2854,8 @@ const bnObserver=new MutationObserver(ms=>{if(S.lang!=='bn')return;for(const m o
 
 const VIEW_ERRORS=[];let PENDING_SECTION=null;
 function route(){return (location.hash||'#home').slice(1)||'home'}
+function a11yTables(root){(root||document).querySelectorAll('.tbl-wrap').forEach(el=>{if(el.hasAttribute('tabindex')||el.closest('[inert]'))return;el.tabIndex=0;if(!el.getAttribute('aria-label')){const h=el.closest('.card,section');const t=h&&h.querySelector('h2,h3');el.setAttribute('role','region');el.setAttribute('aria-label',t?t.textContent.trim().slice(0,60):L('Table','টেবিল'))}})}
+try{new MutationObserver(()=>a11yTables()).observe(document.getElementById('view'),{childList:true,subtree:true})}catch(e){}
 function render(keepScroll){
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
   SCH.forEach(c=>c.destroy());SCH=[];
@@ -2857,6 +2863,7 @@ function render(keepScroll){
   catch(err){console.error('view failed',r,err);VIEW_ERRORS.push(String(r));html=`<div class="card"><h2>${L('This page could not be shown','এই পেজটি দেখানো যায়নি')}</h2><p class="note">${L('Some of its data is missing or in an unexpected form. The rest of Pipstock works; try another page or come back after the next data update.','এর কিছু তথ্য নেই বা অপ্রত্যাশিত রূপে আছে। Pipstock-এর বাকি অংশ ঠিক আছে; অন্য পেজ দেখুন বা পরের ডাটা আপডেটের পর আসুন।')}</p><a class="btn sm" href="#home">${L('Home','হোম')}</a></div>`}
   rail(r);topbar();$('#view').innerHTML=html;document.body.classList.remove('nav-open');
   document.querySelectorAll('.sc-host').forEach(h=>{try{SCH.push(superChart(h))}catch(err){console.error('chart failed',err);VIEW_ERRORS.push('chart');h.innerHTML=`<p class="note">${L('The chart could not be drawn for this data.','এই ডাটায় চার্ট আঁকা যায়নি।')}</p>`}});
+  a11yTables();
   if(!keepScroll)window.scrollTo(0,0);
   try{
   if(r==='screener')runScreener();
@@ -2897,6 +2904,7 @@ document.addEventListener('click',e=>{
   if(d.go){location.hash=d.go;return}
   if(d.consent!==undefined){S.consent=d.consent==='1';save();closeModal();if(t.tagName!=='A')render(true);toast(S.consent?'Personalised ads allowed':'Only non-personalised ads');return}
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
+  if(d.skipto!==undefined){const v=$('#view');if(v){v.focus();v.scrollIntoView()}return}
   if(d.close!==undefined){closeModal();return}
   if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t)||moneyClick(d)||fundsClick(d)||holdClick(d))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
