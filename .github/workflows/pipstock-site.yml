@@ -59,6 +59,10 @@ jobs:
             exit 0
           fi
           CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')   # a pasted token often carries a newline or spaces
+          # Cloudflare shows a test command with the token after "Bearer"; if that whole line was pasted, keep just the token
+          CLOUDFLARE_API_TOKEN=$(python3 -c "import os,re;t=os.environ['CLOUDFLARE_API_TOKEN'];m=re.search(r'Bearer([A-Za-z0-9_-]{30,})',t);print(m.group(1) if m else t)")
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::empty token"; exit 1; fi
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           export CLOUDFLARE_API_TOKEN
           # shape only (length and kinds of characters), never the value: a Cloudflare API token is 40 letters, digits, - or _
           python3 -c "import os,re;t=os.environ['CLOUDFLARE_API_TOKEN'];print('token shape: length=%d only_token_chars=%s starts_with_bearer=%s has_quotes=%s looks_like_32_hex_id=%s' % (len(t), bool(re.fullmatch(r'[A-Za-z0-9_-]+', t)), t.lower().startswith('bearer'), any(q in t for q in '\x22\x27'), bool(re.fullmatch(r'[0-9a-f]{32}', t)) or bool(re.fullmatch(r'[0-9a-f]{37}', t))))"
