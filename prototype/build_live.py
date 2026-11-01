@@ -237,7 +237,7 @@ def build(folder):
         det, _ = load(os.path.join(folder, "dse"), code) if c.get("has_detail") else (None, None)
         if det:
             d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
-                                                    "profile", "technicals", "adjustments", "events", "peers")})
+                                                    "profile", "technicals", "adjustments", "events", "peers", "xcheck")})
             adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
             d["candles"] = bars(adj, 260)
             live["_dse_detail"][code] = d

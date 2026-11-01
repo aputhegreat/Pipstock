@@ -245,6 +245,31 @@ def _dse_session_bar(old, feed, now_dhaka):
     return [t, o, max(feed.get("high") or c, o, c), min(feed.get("low") or c, o, c), c, v, feed.get("ycp")]
 
 
+def _dse_xcheck(d, feed, now_s, tol_pct=0.5):
+    """Compare the price feed's close with two other DSE sources: the company page (when it was read
+    this run) and the day-end archive's last bar (when it was read this run). Otherwise keep the last
+    result while the feed close is unchanged."""
+    fc = feed.get("close") or feed.get("ltp")
+    if not fc:
+        return {"status": "Unavailable"}
+    others = []
+    if d.get("profile_at") == now_s:
+        pp = ((d.get("profile") or {}).get("stats") or {}).get("price")
+        if pp:
+            others.append(("company page", pp))
+    if d.get("history_at") == now_s and d.get("candles"):
+        others.append(("day-end archive", d["candles"][-1][4]))
+    if others:
+        gaps = [(name, v, abs(v - fc) / fc * 100) for name, v in others]
+        worst = max(gaps, key=lambda g: g[2])
+        return {"status": "Verified" if worst[2] <= tol_pct else "Mismatch", "feed": fc,
+                "checked": [{"source": n, "price": v, "gap_pct": round(g, 2)} for n, v, g in gaps], "at": now_s}
+    old = d.get("xcheck") or {}
+    if old.get("feed") == fc and old.get("status") in ("Verified", "Mismatch"):
+        return old
+    return {"status": "Single-source", "feed": fc}
+
+
 def job_dse(news=None):
     """Every company on DSE's main board. The price feed covers all of them each run; company pages and
     price history are refreshed in batches (stalest first), so each company is at most about a day old."""
@@ -298,6 +323,7 @@ def job_dse(news=None):
                         d["history_at"] = now_s
                 except (FetchError, FileNotFoundError, ValueError) as e:
                     d.setdefault("errors", {})["history"] = str(e)[:120]
+        d["xcheck"] = _dse_xcheck(d, feed, now_s)
         bar = _dse_session_bar(d.get("candles") or [], feed, now_dhaka)
         if bar:
             cs = [x for x in (d.get("candles") or []) if x[0] != bar[0]]
@@ -337,10 +363,11 @@ def job_dse(news=None):
                          "pe": ra.get("pe") or v["metrics"].get("pe"), "eps": ra.get("eps"), "nav": ra.get("nav"),
                          "dividend_yield": ra.get("dividend_yield"), "market_cap": st_.get("market_cap"),
                          "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
-                         "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr)}
+                         "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr),
+                         "xcheck": (d.get("xcheck") or {}).get("status")}
         detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
                                     "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
-        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"),
+        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"),
                        "history_at": d.get("history_at"), "errors": d.get("errors")})
         store.write_if_changed(f"dse/{code}", detail, ["DSE"])
     try:
@@ -350,6 +377,13 @@ def job_dse(news=None):
         hist = []
         status["market_history"] = {"ok": False, "error": str(e)[:160]}
     market = dse_company.market_summary(hist, summary)
+    xs = [v.get("xcheck") for v in summary.values()]
+    status["xcheck"] = {k: xs.count(k) for k in ("Verified", "Mismatch", "Single-source", "Unavailable")}
+    feed_value = sum(v.get("value_mn") or 0 for v in summary.values())
+    if hist and hist[-1].get("value_mn") and feed_value:
+        gap = abs(feed_value - hist[-1]["value_mn"]) / hist[-1]["value_mn"] * 100
+        market["value_check"] = {"feed_total_mn": round(feed_value, 1), "dse_summary_mn": hist[-1]["value_mn"], "gap_pct": round(gap, 2),
+                                 "status": "Verified" if gap <= 10 else "Mismatch"}
     try:
         market["phase"] = dse_src.market_phase()
     except (FetchError, FileNotFoundError, ValueError):

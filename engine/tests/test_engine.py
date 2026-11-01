@@ -530,6 +530,20 @@ class DSEAllCompanies(unittest.TestCase):
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 10, 31, 15, 0, tzinfo=dh)))  # Saturday
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 11, 1, 9, 0, tzinfo=dh)))  # before the open
 
+    def test_price_crosscheck(self):
+        from pipstock import pipeline
+        now = 1_800_000_000
+        d = {"profile_at": now, "profile": {"stats": {"price": 237.3}}, "history_at": now, "candles": [[1, 1, 1, 1, 237.3, 1, 1]]}
+        x = pipeline._dse_xcheck(d, {"close": 237.3}, now)
+        self.assertEqual(x["status"], "Verified")
+        self.assertEqual(len(x["checked"]), 2)
+        bad = pipeline._dse_xcheck(dict(d, candles=[[1, 1, 1, 1, 245.5, 1, 1]]), {"close": 237.3}, now)
+        self.assertEqual(bad["status"], "Mismatch")  # the archive disagrees by 3.5%
+        later = pipeline._dse_xcheck({"profile_at": now - 10, "xcheck": x}, {"close": 237.3}, now)
+        self.assertEqual(later["status"], "Verified")  # unchanged close keeps the last result
+        moved = pipeline._dse_xcheck({"profile_at": now - 10, "xcheck": x}, {"close": 240.0}, now)
+        self.assertEqual(moved["status"], "Single-source")
+
     def test_saved_docs_with_empty_timestamps(self):
         # company files written before any fetch carry profile_at/history_at = null; the job must cope
         import tempfile, json
