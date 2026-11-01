@@ -7,3 +7,4 @@ engine/logs/
 prototype/live/
 package-lock.json
 engine/output/
+!prototype/pwa/*.png
