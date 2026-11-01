@@ -5,12 +5,12 @@ const {chromium}=require('playwright');const path=require('path');const {spawn}=
 const root=process.env.LIVE_DIR||path.join(__dirname,'..','live');const port=8700+Math.floor(Math.random()*200);
 const fail=[],errs=[];const check=(ok,w)=>{if(!ok)fail.push(w)};
 (async()=>{const srv=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',root],{stdio:'ignore'});
- await new Promise(r=>setTimeout(r,800));const base=`http://127.0.0.1:${port}/`;const out={};
+ for(let i=0;i<40;i++){try{await new Promise((ok,no)=>require('http').get(`http://127.0.0.1:${port}/`,r=>{r.resume();ok()}).on('error',no));break}catch(e){await new Promise(r=>setTimeout(r,250))}}const base=`http://127.0.0.1:${port}/`;const out={};
  const b=await chromium.launch();const ctx=await b.newContext();const p=await ctx.newPage();
- p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_INTERNET_DISCONNECTED|fonts|cdn|unpkg/i.test(m.text()))errs.push(m.text())});
+ p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(/offline support unavailable/.test(m.text()))errs.push(m.text());if(m.type()==='error'&&!/Failed to load resource|ERR_INTERNET_DISCONNECTED|fonts|cdn|unpkg/i.test(m.text()))errs.push(m.text())});
  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
  await p.goto(base);await p.evaluate(()=>localStorage.setItem('ps_consent','false'));await p.reload();
- out.sw=await p.evaluate(async()=>{const r=await Promise.race([navigator.serviceWorker.ready.then(()=>'ready'),new Promise(r=>setTimeout(()=>r('timeout'),8000))]);return r});
+ out.sw=await p.evaluate(async()=>{const r=await Promise.race([navigator.serviceWorker.ready.then(()=>'ready'),new Promise(r=>setTimeout(()=>r('timeout'),25000))]);if(r==='ready')return r;const regs=await navigator.serviceWorker.getRegistrations();return 'timeout; registrations='+regs.length+'; secure='+isSecureContext+'; state='+document.readyState+'; canSW='+(typeof canSW==='function'&&canSW())});
  check(out.sw==='ready','service worker not ready');
  const cdp=await ctx.newCDPSession(p);
  const man=await cdp.send('Page.getAppManifest');out.manifestErrors=man.errors;check(man.url&&man.url.endsWith('manifest.webmanifest')&&!man.errors.length,'manifest errors: '+JSON.stringify(man.errors));

@@ -855,7 +855,8 @@ let INSTALL_EVT=null;
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const inFrame=()=>{try{return window.top!==window}catch(e){return true}};
 const canSW=()=>{try{return 'serviceWorker' in navigator&&window.isSecureContext&&!inFrame()&&/^https?:$/.test(location.protocol)}catch(e){return false}};
-if(canSW())window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(err=>console.warn('offline support unavailable:',err&&err.message))});
+function regSW(){navigator.serviceWorker.register('sw.js').catch(err=>console.warn('offline support unavailable:',err&&err.message))}
+if(canSW()){if(document.readyState==='complete')regSW();else window.addEventListener('load',regSW)}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e;if(['home','profile'].includes(route()))render(true)});
 window.addEventListener('appinstalled',()=>{INSTALL_EVT=null;S.installDone=true;save();toast(L('Pipstock is installed. Open it from your home screen.','Pipstock ইনস্টল হয়েছে। হোম স্ক্রিন থেকে খুলুন।'));render(true)});
 function offlineBar(){let b=document.getElementById('offlineBar');if(navigator.onLine!==false){if(b)b.remove();return}
