@@ -587,6 +587,14 @@ def job_brief(inst=None, events=None, macro=None):
 
 
 # ------------------------------------------------------------------ all
+def job_alerts(stories=None):
+    """Telegram alerts from the PIPSTOCK_ALERTS rules (see pipstock/alerts.py)."""
+    from . import alerts
+    st = alerts.run(stories=stories)
+    _ok("alerts", **st)
+    return st
+
+
 def safe(name, fn, *args, default=None):
     """Run one job; an unexpected error is recorded in status.json and the run carries on."""
     try:
@@ -609,9 +617,10 @@ def run_all():
     safe("track", job_track, c)
     dse_out, companies = safe("dse", job_dse, st, default=({}, {}))
     safe("us", job_us, st)
+    safe("alerts", job_alerts, st)
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
     safe("backtest", job_backtest)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "status"],
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "alerts_state", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

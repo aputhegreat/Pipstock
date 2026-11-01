@@ -86,6 +86,20 @@ def warn(what, e):
     print(f"warning: skipped one {what}: {type(e).__name__}: {str(e)[:100]}", file=sys.stderr)
 
 
+def screen_fields(det):
+    """Small set of numbers the screener filters on, taken from a company's detail file."""
+    D = lambda x: x if isinstance(x, dict) else {}  # noqa: E731
+    t = D(det.get("technicals"))
+    m = D(det.get("metrics"))
+    r = D(t.get("returns"))
+    out = {"rsi": num(t.get("rsi14"), 1), "s50": num(t.get("vs_sma50"), 2), "s200": num(t.get("vs_sma200"), 2),
+           "rp": num(t.get("range_pos"), 0), "h52": num(t.get("high_52w"), 2), "l52": num(t.get("low_52w"), 2),
+           "r1m": num(r.get("1m"), 2), "r3m": num(r.get("3m"), 2), "r1y": num(r.get("1y"), 2),
+           "streak": num(m.get("cash_dividend_streak"), 0), "ya": num(m.get("yield_after_tax"), 2), "nocf": num(m.get("nocfps"), 2),
+           "vva": num(t.get("volume_vs_avg"), 2)}
+    return {k: v for k, v in out.items() if v is not None}
+
+
 def build(folder):
     def clean_tree(v, depth=0):
         """Copy engine data keeping only plain values; strings lose angle brackets."""
@@ -290,6 +304,7 @@ def build(folder):
                 adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
+                live["dse"][code]["sx"] = screen_fields(det)
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("DSE company", e)
             continue

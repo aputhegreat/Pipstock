@@ -37,6 +37,20 @@ If a run fails, the workflow opens a GitHub issue labelled `engine-failure` (Git
 
 Optional Telegram alerts: create a bot with @BotFather, then add two repository secrets, `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (Settings → Secrets and variables → Actions). Without them only the issues are used.
 
+## Price and news alerts by Telegram
+
+The Alerts page on the site checks alerts in the browser whenever fresh data loads. To get
+them by Telegram even when the browser is closed, add three repository secrets
+(Settings → Secrets and variables → Actions):
+
+- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`: your bot (from @BotFather) and your chat.
+- `PIPSTOCK_ALERTS`: the rules, copied with "Copy rules" on the Alerts page, for example
+  `[{"sym":"GP","above":250,"below":230,"move":5,"news":true},{"sym":"XAUUSD","below":3800}]`.
+
+After every run the engine (`engine/pipstock/alerts.py`) sends what fired: price levels and
+daily moves at most once per Dhaka day, each DSE announcement once. `output/alerts_state.json`
+keeps only hashes of what was sent, never your levels.
+
 ## Where the data lives
 
 Engine output is published to the `data` branch, one commit that is replaced on every run, so the repository does not grow. To build the prototype with it locally:

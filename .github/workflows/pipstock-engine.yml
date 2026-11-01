@@ -63,6 +63,9 @@ jobs:
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           PIPSTOCK_DSE_REFRESH: ${{ inputs.dse_refresh }}
+          PIPSTOCK_ALERTS: ${{ secrets.PIPSTOCK_ALERTS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python run.py all
       - name: Source status
         if: always()
