@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
 from pipstock.analytics.dse_company import adjust_candles, fund_navs  # same adjustment as the engine (bonus and rights issues)
+from pipstock.nlg.announce import summarise  # plain-language notice summaries
 from pipstock.analytics import shariah  # Shariah screen (rules in engine/config/shariah.json)
 SRC = os.path.join(HERE, "index.html")
 DHAKA = timezone(timedelta(hours=6))
@@ -311,6 +312,12 @@ def build(folder):
             if det:
                 d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
                                                         "profile", "technicals", "adjustments", "events", "peers", "xcheck", "cash_flow")})
+                for group in list(D(d.get("events")).values()) + [D(d.get("profile")).get("announcements")]:
+                    for a in group if isinstance(group, list) else []:
+                        if isinstance(a, dict) and "NAV" not in str(a.get("title") or ""):
+                            sm = summarise(a.get("title"), a.get("body"))
+                            if sm:
+                                a["sum"] = {k: v for k, v in sm.items() if v is not None}
                 adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
