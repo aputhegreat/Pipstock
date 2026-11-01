@@ -2,8 +2,8 @@ name: pipstock-site
 # Builds the website from the latest engine output (data branch) and publishes it to
 # Cloudflare Pages, so it can be opened at its own address and installed as an app.
 # Runs after every successful engine run, after a change to the page on main, or by hand.
-# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them
-# it builds the site and stops with a notice.
+# Needs the repository secret CLOUDFLARE_API_TOKEN (CLOUDFLARE_ACCOUNT_ID is optional: it is looked
+# up from the token). Without the token it builds the site and stops with a notice.
 on:
   workflow_run:
     workflows: [pipstock-engine]
@@ -54,9 +54,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::notice title=Cloudflare::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set; the site was built but not published."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice title=Cloudflare::CLOUDFLARE_API_TOKEN is not set; the site was built but not published."
             exit 0
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then   # not given: ask Cloudflare which account this token belongs to
+            CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts?per_page=5" \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if d.get('success') and len(r)==1 else '')")
+            if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error title=Cloudflare::Could not find the account for this token. Check the token, or add CLOUDFLARE_ACCOUNT_ID as a secret."; exit 1; fi
+            echo "::notice title=Cloudflare::account found from the token"
+            export CLOUDFLARE_ACCOUNT_ID
           fi
           npx --yes wrangler@3.90.0 pages project create "$PROJECT" --production-branch main >/dev/null 2>&1 || true   # first run only
           npx --yes wrangler@3.90.0 pages deploy site --project-name "$PROJECT" --branch main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
