@@ -2132,7 +2132,7 @@ function bnApply(root){if(S.lang!=='bn'||!root)return;const w=document.createTre
  root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(e=>{const v=BN_ATTR[e.placeholder];if(v)e.placeholder=v});}
 const bnObserver=new MutationObserver(ms=>{if(S.lang!=='bn')return;for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)bnApply(nd);else if(nd.nodeType===3&&nd.parentElement)bnApply(nd.parentElement)}});
 
-const VIEW_ERRORS=[];
+const VIEW_ERRORS=[];let PENDING_SECTION=null;
 function route(){return (location.hash||'#home').slice(1)||'home'}
 function render(keepScroll){
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
@@ -2151,6 +2151,8 @@ function render(keepScroll){
   if(r==='calculators'){runFx();runDse2();runUs();const first=$('#calc2Tabs button');if(first)first.click()}
   if(r==='learn')runGloss();
   }catch(err){console.error('page tools failed',r,err);VIEW_ERRORS.push('tools:'+r)}
+  if(PENDING_SECTION){const el=document.getElementById(PENDING_SECTION.id);if(el){setTimeout(()=>el.scrollIntoView({block:'start'}),60);PENDING_SECTION=null}
+   else if(!r.startsWith(PENDING_SECTION.route))PENDING_SECTION=null}
   if(S.consent===null)consentModal();
   bnApply(document.body);
 }
@@ -2205,6 +2207,8 @@ document.addEventListener('click',e=>{
   if(d.voice!==undefined){voiceSearch();return}
   if(d.vlang){voiceLang=d.vlang;document.querySelectorAll('[data-vlang]').forEach(b=>b.classList.toggle('on',b.dataset.vlang===voiceLang));voiceStart();return}
   if(d.vagain!==undefined){voiceStart();return}
+  {const a=t.closest('.sresults a[data-section]');if(a){PENDING_SECTION={id:a.dataset.section,route:a.getAttribute('href').slice(1)};
+   if(route()===PENDING_SECTION.route){const ps=PENDING_SECTION;setTimeout(()=>{const el=document.getElementById(ps.id);if(el){el.scrollIntoView({block:'start'});PENDING_SECTION=null}},60)}}}
   if(t.closest('.vs-results')&&t.closest('a')){try{voiceRec&&voiceRec.abort()}catch(e){}closeModal();return}
   if(d.lztrack){lzTrack=d.lztrack;render(true);return}
   if(d.lzans){const [lid,qi,oi]=d.lzans.split(':'),l=LESSONS.find(x=>x.id===lid);if(!l)return;const q=l.quiz[+qi];if(!q)return;const fs=t.closest('.lz-q');
@@ -2313,6 +2317,20 @@ const SEARCH_ALIASES={
  'signals':['signal','signals','সিগন্যাল','সিগনাল'],'dse':['dse','ঢাকা স্টক এক্সচেঞ্জ','ডিএসই','স্টক মার্কেট','শেয়ার বাজার','শেয়ারবাজার'],'markets':['forex','ফরেক্স'],'crypto':['crypto','ক্রিপ্টো'],
  'us':['us stocks','american stocks','মার্কিন শেয়ার','আমেরিকান শেয়ার'],'brief':['brief','daily brief','ব্রিফ','দৈনিক ব্রিফ'],'archive':['archive','results','আর্কাইভ','ফলাফল'],'brokers':['broker','brokers','ব্রোকার'],
  'screener':['screener','স্ক্রিনার'],'journal':['journal','জার্নাল'],'profile':['profile','settings','প্রোফাইল','সেটিং','সেটিংস']};
+// what a sentence asks about: the topic words are removed before the share/page is matched
+const SEARCH_TOPICS=[
+ ['cf-div',['dividend','dividends','ডিভিডেন্ড','লভ্যাংশ','বোনাস','bonus','রেকর্ড ডেট','record date'],['Dividends','ডিভিডেন্ড']],
+ ['cf-tech',['chart','charts','technical','technicals','rsi','macd','চার্ট','টেকনিক্যাল','গ্রাফ'],['Chart','চার্ট']],
+ ['cf-fin',['financials','financial','eps','profit','earnings','results','আর্থিক','ইপিএস','মুনাফা','আয়','আয়','ফলাফল'],['Financials','আর্থিক বিবরণী']],
+ ['cf-ratio',['pe','p/e','pe ratio','ratio','ratios','nav','পিই','পি/ই','রেশিও','অনুপাত'],['Ratios','রেশিও']],
+ ['cf-share',['shareholding','shareholders','owners','ownership','sponsor','শেয়ারহোল্ডিং','শেয়ারহোল্ডিং','মালিকানা','স্পনসর','মালিক'],['Shareholding','শেয়ারহোল্ডিং']],
+ ['cf-peer',['peers','peer','compare','comparison','তুলনা','সমকক্ষ'],['Peers','সমকক্ষ']],
+ ['cf-events',['news','announcement','announcements','events','খবর','নিউজ','ঘোষণা','ইভেন্ট'],['News & events','খবর ও ঘোষণা']],
+ ['cf-board',['director','directors','board','auditor','পরিচালক','বোর্ড','অডিটর'],['Board','বোর্ড']],
+ ['cf-profile',['contact','address','phone number','website','যোগাযোগ','ঠিকানা','ফোন নম্বর','ওয়েবসাইট','ওয়েবসাইট'],['Contact','যোগাযোগ']]];
+const SEARCH_FILLER=/(^|\s)(er|ar|what|whats|what's|is|the|of|for|show|me|open|find|search|please|tell|about|how|much|today|now|কত|কি|কী|কেমন|দেখাও|দেখান|দেখি|খুলুন|খোলো|বলো|বলুন|বল|আজকের|আজ|এখন|এর|একটু|প্লিজ|জানতে|চাই|দাম|price|share|stock|শেয়ার|শেয়ার)(?=\s|$)/g;
+const TOPIC_WORDS=SEARCH_TOPICS.flatMap(([id,words,label])=>words.map(w=>[w,id,label])).sort((a,b)=>b[0].length-a[0].length);  // longest first: 'pe ratio' before 'pe'
+function searchTopic(q){for(const [w,id,label] of TOPIC_WORDS){const re=new RegExp('(^|\\s)'+w.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+'(ের|এর|র)?(?=\\s|$)','i');if(re.test(q))return {id,label,rest:q.replace(re,' ').replace(/\s+/g,' ').trim()}}return null}
 let SEARCH_INDEX=null;
 function searchIndex(){if(SEARCH_INDEX)return SEARCH_INDEX;const out=[];const add=(label,sub,route,keys)=>{const ks=[...new Set(keys.filter(Boolean).map(String))];out.push({label,sub,route,keys:ks,c:ks.map(compact),s:ks.map(skel)})};
  Object.entries(INSTR).forEach(([k,I])=>add(I.sym,I.name,'inst-'+k,[I.sym,I.name,...(SEARCH_ALIASES['inst-'+k]||[])]));
@@ -2332,12 +2350,21 @@ function scoreEntry(e,q,qc,qs,letters){let best=0;
   if(qc.length>=4&&kc.length>=4&&Math.abs(kc.length-qc.length)<=3){const r=1-lev(qc,kc)/Math.max(qc.length,kc.length);if(r>=.75)best=Math.max(best,.45+.4*r)}});
  return best}
 function smartSearch(raw,limit=8){const q=String(raw||'').trim().toLowerCase().replace(/[।?!,]+/g,' ').replace(/\s+/g,' ');if(!q)return [];
- const qs0=q.replace(/^(show|open|search|find|দেখাও|খুলুন|খোঁজ|সার্চ)\s+/,'').replace(/\s+(দেখাও|দেখান|খুলুন|খোঁজো|খুঁজুন|এর দাম|দাম|price|share|শেয়ার|শেয়ার)$/,'').trim()||q;
+ let topic=searchTopic(q);
+ // a full name that contains a topic word ("... Financial Services", "... Board Mills") is a name, not a topic
+ if(topic){const whole=q.replace(SEARCH_FILLER,' ').replace(/\s+/g,' ').trim();if(whole.split(' ').length>=3&&searchIndex().some(e=>e.c.some(k=>k.length>=10&&k===compact(whole))))topic=null}
+ let base=topic?topic.rest:q;
+ const stripped=base.replace(SEARCH_FILLER,' ').replace(/\s+/g,' ').trim();
+ const qs0=stripped||base||q;
  // Bangla possessive endings (গোল্ডের, জিপির, অ্যাপলের) are tried with and without the ending
  const variants=[...new Set([qs0,qs0.replace(/(\S{2,}?)(য়ের|য়ের|ের|এর|র)(?=\s|$)/g,'$1')])];
  const scored=searchIndex().map(e=>({e,sc:Math.max(...variants.map(v=>scoreEntry(e,v,compact(v),skel(v),spokenLetters(v))))}));
- return scored.filter(x=>x.sc>=.5).sort((a,b)=>b.sc-a.sc||a.e.label.length-b.e.label.length).slice(0,limit)}
-function searchResultsHtml(list){return list.map(({e})=>`<a href="#${esc(e.route)}"><b>${esc(e.label)}</b><span class="note">${esc(e.sub)}</span></a>`).join('')}
+ const out=scored.filter(x=>x.sc>=.5).sort((a,b)=>b.sc-a.sc||a.e.label.length-b.e.label.length).slice(0,limit);
+ // a topic with no share named ("dividend", "খবর") is a page search: keep the page results
+ if(topic&&!stripped){const pageFor={'cf-div':'calculators','cf-events':'news','cf-tech':'markets'}[topic.id];if(pageFor){const e=searchIndex().find(x=>x.route===pageFor);if(e)return [{e,sc:1}]}}
+ if(topic)out.forEach(x=>{if(x.e.route.startsWith('company-'))x.section=topic});
+ return out}
+function searchResultsHtml(list){return list.map(({e,section})=>`<a href="#${esc(e.route)}"${section?` data-section="${esc(section.id)}"`:''}><b>${esc(e.label)}</b><span class="note">${section?`<span class="badge b-info">${esc(L(...section.label))}</span> `:''}${esc(e.sub)}</span></a>`).join('')}
 
 /* ---------- voice search (browser speech recognition) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -2351,15 +2378,25 @@ function voiceSearch(){if(!SR){modal(`<h2>${L('Voice search','ভয়েস �
   <p class="vs-heard" id="vsHeard"></p><div class="sresults vs-results" id="vsResults" hidden></div>
   <div class="row"><button class="btn pri" data-vagain>${L('Speak again','আবার বলুন')}</button><button class="btn" data-close>${L('Close','বন্ধ')}</button></div>`,'vs-modal');
  voiceStart()}
+let VOICE_NO_BIAS=false;
+// Words the recogniser should expect (company names, codes, Pipstock terms). Chrome's newer speech API
+// can bias recognition towards a phrase list ("contextual biasing"); other browsers ignore this.
+function voicePhrases(){const set=new Set();Object.values(SEARCH_ALIASES).flat().forEach(w=>set.add(w));
+ Object.entries(CO).sort((a,b)=>(b[1].turn||0)-(a[1].turn||0)).slice(0,250).forEach(([c,o])=>{set.add(c);if(o.name)set.add(String(o.name).replace(/\b(limited|ltd\.?|plc\.?)$/i,'').trim())});
+ SEARCH_TOPICS.forEach(t=>t[1].forEach(w=>set.add(w)));return [...set].filter(w=>w&&w.length<=40).slice(0,600)}
+function voiceBias(rec){if(VOICE_NO_BIAS||!('phrases' in rec)||typeof window.SpeechRecognitionPhrase!=='function')return false;
+ try{rec.phrases=voicePhrases().map(w=>new SpeechRecognitionPhrase(w,3));return true}catch(e){return false}}
 function voiceStart(){try{if(voiceRec)voiceRec.abort()}catch(e){}
  const rec=new SR();voiceRec=rec;rec.lang=voiceLang;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+ const biased=voiceBias(rec);
  const st=$('#vsStatus'),heard=$('#vsHeard'),res=$('#vsResults'),mic=$('#vsMic');if(mic)mic.classList.add('on');
  rec.onresult=ev=>{const r=ev.results[ev.results.length-1];const alts=[...r].map(a=>a.transcript);if(heard)heard.textContent='“'+alts[0]+'”';
   if(r.isFinal){// try every alternative the recogniser offered; keep the best-scoring results
    let best=[];alts.forEach(a=>{const x=smartSearch(a,6);if(x.length&&(!best.length||x[0].sc>best[0].sc))best=x});
    if(res){res.hidden=false;res.innerHTML=best.length?searchResultsHtml(best):`<div class="note" style="padding:10px">${L('No match. Try the company code or say it again.','মেলেনি। কোম্পানির কোড বলুন বা আবার বলুন।')}</div>`}
    if(st)st.textContent=best.length?L(`${best.length} result${best.length>1?'s':''}. Tap one to open.`,`${best.length}টি ফল। খুলতে একটিতে চাপুন।`):L('Nothing found.','কিছু পাওয়া যায়নি।')}};
- rec.onerror=ev=>{const m={'not-allowed':L('Microphone access is blocked. Allow the microphone for this page in the browser settings (the lock icon next to the address).','মাইক্রোফোনের অনুমতি বন্ধ। ব্রাউজারের সেটিংসে (ঠিকানার পাশে তালার চিহ্ন) এই পেজের জন্য মাইক্রোফোন চালু করুন।'),
+ rec.onerror=ev=>{if(ev.error==='phrases-not-supported'&&biased){VOICE_NO_BIAS=true;voiceStart();return}
+  const m={'not-allowed':L('Microphone access is blocked. Allow the microphone for this page in the browser settings (the lock icon next to the address).','মাইক্রোফোনের অনুমতি বন্ধ। ব্রাউজারের সেটিংসে (ঠিকানার পাশে তালার চিহ্ন) এই পেজের জন্য মাইক্রোফোন চালু করুন।'),
    'service-not-allowed':L('Microphone access is blocked here. If this page is shown inside another app, open it directly in the browser.','এখানে মাইক্রোফোন ব্যবহার করা যাচ্ছে না। পেজটি অন্য অ্যাপের ভেতরে খোলা থাকলে সরাসরি ব্রাউজারে খুলুন।'),
    'no-speech':L('No speech heard. Tap “Speak again” and talk close to the microphone.','কোনো কথা শোনা যায়নি। “আবার বলুন” চেপে মাইক্রোফোনের কাছে বলুন।'),
    'network':L('Speech recognition needs an internet connection.','কথা চেনার জন্য ইন্টারনেট সংযোগ লাগে।'),'audio-capture':L('No microphone found.','কোনো মাইক্রোফোন পাওয়া যায়নি।'),
