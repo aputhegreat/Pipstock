@@ -73,6 +73,11 @@ jobs:
             curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts?per_page=5" > "$RUNNER_TEMP/acc.json"
             python3 -c "import json;d=json.load(open('$RUNNER_TEMP/acc.json'));print('accounts: success=%s found=%d errors=%s' % (d.get('success'), len(d.get('result') or []), [(e.get('code'), e.get('message')) for e in d.get('errors') or []]))"
             CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/acc.json'));r=d.get('result') or [];print(r[0]['id'] if d.get('success') and len(r)==1 else '')")
+            if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then   # second way: the account memberships of the token's owner
+              curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/memberships?per_page=5" > "$RUNNER_TEMP/mem.json"
+              python3 -c "import json;d=json.load(open('$RUNNER_TEMP/mem.json'));print('memberships: success=%s found=%d errors=%s' % (d.get('success'), len(d.get('result') or []), [(e.get('code'), e.get('message')) for e in d.get('errors') or []]))"
+              CLOUDFLARE_ACCOUNT_ID=$(python3 -c "import json;d=json.load(open('$RUNNER_TEMP/mem.json'));r=[m for m in (d.get('result') or []) if (m.get('account') or {}).get('id')];print(r[0]['account']['id'] if d.get('success') and len(r)==1 else '')")
+            fi
             if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error title=Cloudflare::Could not find the account for this token (see 'token check' and 'accounts' above). Check the token, or add CLOUDFLARE_ACCOUNT_ID as a secret."; exit 1; fi
             echo "::notice title=Cloudflare::account found from the token"
             export CLOUDFLARE_ACCOUNT_ID
