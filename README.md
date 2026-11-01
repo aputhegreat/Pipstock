@@ -59,6 +59,20 @@ and what was sent are kept in `engine/cache/telegram/` (restored between runs by
 cache), never in `output/`. Setting `TELEGRAM_CHAT_ID` and `PIPSTOCK_ALERTS` (JSON rules) as
 secrets works instead of linking.
 
+## Cloud sync (sign in on several devices)
+
+Profile → "Sync across devices" keeps the portfolio, alerts, watchlist and settings the same on
+every device signed in with the same username and password. It is end-to-end encrypted: the
+browser turns username + password into an encryption key and a separate login key (PBKDF2-SHA256,
+310,000 rounds); only the login key's salted hash and the AES-GCM ciphertext reach the server, so
+nobody else can read the data and a forgotten password cannot be reset.
+
+The server is a Cloudflare Pages Function (`prototype/functions/api/sync/[action].js`) with a KV
+namespace `pipstock-sync`, created by the site workflow on its first run. For that the Cloudflare
+token needs one more permission: **Account → Workers KV Storage → Edit**. Without it the site is
+still published and sync stays off. Limits: 60 requests an hour per IP and action, 10 wrong
+passwords lock an account for 15 minutes, 3 new accounts a day per IP, 1 MB of data per account.
+
 ## Where the data lives
 
 Engine output is published to the `data` branch, one commit that is replaced on every run, so the repository does not grow. To build the prototype with it locally:

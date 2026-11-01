@@ -10,7 +10,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "engine/config/**", ".github/workflows/pipstock-site.yml"]
+    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "prototype/functions/**", "engine/config/**", ".github/workflows/pipstock-site.yml"]
   workflow_dispatch:
 concurrency:
   group: pipstock-site
@@ -85,6 +85,20 @@ jobs:
             export CLOUDFLARE_ACCOUNT_ID
           fi
           npx --yes wrangler@3.90.0 pages project create "$PROJECT" --production-branch main >/dev/null 2>&1 || true   # first run only
-          npx --yes wrangler@3.90.0 pages deploy site --project-name "$PROJECT" --branch main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
+          # cloud sync: a KV namespace for the sync function (needs "Workers KV Storage: Edit" on the token)
+          D="$RUNNER_TEMP/deploy"; mkdir -p "$D"; cp -r site "$D/site"; cp -r prototype/functions "$D/functions"
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          NS=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API?per_page=100" | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((n['id'] for n in d.get('result') or [] if n.get('title')=='pipstock-sync'),''))" 2>/dev/null || true)
+          if [ -z "$NS" ]; then
+            NS=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d '{"title":"pipstock-sync"}' "$API" | python3 -c "import json,sys;d=json.load(sys.stdin);print((d.get('result') or {}).get('id','') if d.get('success') else '')" 2>/dev/null || true)
+          fi
+          { echo "name = \"$PROJECT\""; echo 'pages_build_output_dir = "site"'; echo 'compatibility_date = "2024-11-01"'; } > "$D/wrangler.toml"
+          if [ -n "$NS" ]; then
+            printf '[[kv_namespaces]]\nbinding = "SYNC"\nid = "%s"\n' "$NS" >> "$D/wrangler.toml"
+            echo "::notice title=Sync::cloud sync storage connected"
+          else
+            echo "::warning title=Sync::No KV namespace: give the Cloudflare token the permission 'Workers KV Storage: Edit'. The site is published; cloud sync stays off until then."
+          fi
+          (cd "$D" && npx --yes wrangler@3.90.0 pages deploy --project-name "$PROJECT" --branch main --commit-dirty=true) | tee "$RUNNER_TEMP/deploy.txt"
           addr=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -1)
           echo "::notice title=Published::${addr:-see the log above} (the permanent address is shown in Cloudflare: Workers & Pages -> ${PROJECT})"

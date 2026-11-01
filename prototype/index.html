@@ -596,7 +596,7 @@ const S={
   portfolio:store.get('portfolio',null), journal:store.get('journal',null), watch:store.get('watch',['GP','XAUUSD']),
   alerts:store.get('alerts',{}), alertLog:store.get('alertLog',[]), alertSeen:store.get('alertSeen',{}), notify:store.get('notify',false), realized:store.get('realized',[]), screens:store.get('screens',[]), compare:store.get('compare',[]), installHide:store.get('installHide',false), ipoAlert:store.get('ipoAlert',false), paper:store.get('paper',null), installDone:store.get('installDone',false), tgBot:store.get('tgBot',''), tgLinkAt:store.get('tgLinkAt',''), markets:store.get('markets',{fx:true,crypto:true,dse:true,us:true}), mainMarket:store.get('mainMarket','dse')
 };
-function save(){['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','installHide','ipoAlert','paper','installDone','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
+function save(){try{if(typeof syncSchedule==='function')syncSchedule()}catch(e){}['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','installHide','ipoAlert','paper','installDone','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
 
 /* ---------- data (sample, dated 30 Oct 2026) ---------- */
 /*LIVE-START*/const LIVE=null;/*LIVE-END*/
@@ -1683,6 +1683,72 @@ function bkApply(){if(!BK_PENDING)return;try{Object.keys(localStorage).filter(k=
 function bkClick(d){if(d.bksave!==undefined){bkSave();return true}if(d.bkok!==undefined){bkApply();return true}return false}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='bk-file')bkRestoreFile(e.target.files&&e.target.files[0])});
 
+/* ---------- cloud sync with login (end-to-end encrypted; server: functions/api/sync) ----------
+   PBKDF2-SHA256 (310,000 rounds, salt from the username) turns username + password into 64 bytes:
+   the first 32 are the AES-GCM key that encrypts the data in this browser, the last 32 are the
+   authKey sent to the server. The server keeps only a salted hash of authKey and the ciphertext. */
+const SYNC_API='api/sync/';
+let SYNC_READY=null,SYNC_T=0,SYNC_BUSY=false;
+function syncForget(){try{localStorage.removeItem('ps_sync');localStorage.removeItem('ps_syncmeta')}catch(e){}}
+function syncSess(){const s=store.get('sync',null);return s&&typeof s==='object'&&typeof s.user==='string'&&/^[A-Za-z0-9+/=]{40,}$/.test(s.ek||'')&&/^[0-9a-f]{64}$/.test(s.ak||'')?s:null}
+function syncMeta(){const m=store.get('syncmeta',null);return m&&typeof m==='object'?m:{ver:0,hash:''}}
+async function syncKeys(user,pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('pipstock-sync:'+user),iterations:310000,hash:'SHA-256'},base,512));
+ return {ek:b64(bits.slice(0,32)),ak:[...bits.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
+const syncKey=ek=>crypto.subtle.importKey('raw',unb64(ek),{name:'AES-GCM'},false,['encrypt','decrypt']);
+function syncData(){const d=bkCollect();delete d.ps_sync;delete d.ps_syncmeta;return d}
+async function hashData(d){const t=JSON.stringify(Object.keys(d).sort().map(k=>[k,d[k]]));return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function syncCall(action,body){const r=await fetch(SYNC_API+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+ let j=null;try{j=await r.json()}catch(e){}if(!j)throw Object.assign(new Error(L('The sync server did not answer.','সিঙ্ক সার্ভার উত্তর দেয়নি।')),{status:r.status});if(!r.ok&&r.status!==409)throw Object.assign(new Error(j.error||('HTTP '+r.status)),{status:r.status});return Object.assign(j,{status:r.status})}
+async function syncAvailable(){if(SYNC_READY!==null)return SYNC_READY;try{if(!window.isSecureContext||!(crypto&&crypto.subtle)||inFrame()){SYNC_READY=false;return false}const r=await fetch(SYNC_API+'ping',{cache:'no-store'});const j=r.ok?await r.json():null;SYNC_READY=!!(j&&j.ready)}catch(e){SYNC_READY=false}return SYNC_READY}
+async function syncEncrypt(ek,data){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syncKey(ek),new TextEncoder().encode(JSON.stringify(data)));return JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)})}
+async function syncDecrypt(ek,blob){const o=JSON.parse(blob);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await syncKey(ek),unb64(o.ct));const d=JSON.parse(new TextDecoder().decode(pt));const clean={};
+ for(const [k,v] of Object.entries(d&&typeof d==='object'?d:{}))if(/^ps_[A-Za-z0-9_]{1,40}$/.test(k)&&!['ps_sync','ps_syncmeta','ps_consent'].includes(k)&&typeof v==='string')clean[k]=v;return clean}
+function syncApply(data,ver,hash){try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&!['ps_sync','ps_syncmeta','ps_consent'].includes(k)).forEach(k=>localStorage.removeItem(k));Object.entries(data).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){}
+ store.set('syncmeta',{ver,hash,at:new Date().toISOString()});setTimeout(()=>location.reload(),300)}
+async function syncPush(force){const s=syncSess();if(!s||SYNC_BUSY)return;SYNC_BUSY=true;try{const d=syncData(),h=await hashData(d),m=syncMeta();if(!force&&h===m.hash){return}
+  const r=await syncCall('push',{user:s.user,authKey:s.ak,blob:await syncEncrypt(s.ek,d),base:m.ver});
+  if(r.status===409){SYNC_BUSY=false;await syncPull(true);return}store.set('syncmeta',{ver:r.ver,hash:h,at:new Date().toISOString()});syncStatus()}
+ catch(e){syncStatus(e.message)}finally{SYNC_BUSY=false}}
+async function syncPull(conflictOnly){const s=syncSess();if(!s)return;try{const r=await syncCall('pull',{user:s.user,authKey:s.ak}),m=syncMeta();
+  if(!r.ver||r.ver===m.ver){if(!conflictOnly)await syncPush();return}
+  const remote=await syncDecrypt(s.ek,r.blob),rh=await hashData(remote),local=syncData(),lh=await hashData(local);
+  if(lh===rh){store.set('syncmeta',{ver:r.ver,hash:rh,at:new Date().toISOString()});syncStatus();return}
+  if(lh===m.hash||!Object.keys(local).length){syncApply(remote,r.ver,rh);return}
+  modal(`<h2>${L('Changes on two devices','দুই ডিভাইসে পরিবর্তন')}</h2><p>${L(`Your data changed here and on another device since the last sync (cloud copy from ${esc(String(r.updated||'').slice(0,16).replace('T',' '))} UTC). Which one do you want to keep?`,`শেষ সিঙ্কের পর এখানে এবং অন্য ডিভাইসে, দুই জায়গাতেই ডাটা বদলেছে (ক্লাউড কপি ${esc(String(r.updated||'').slice(0,16).replace('T',' '))} UTC)। কোনটি রাখবেন?`)}</p>
+   <div class="row" style="flex-wrap:wrap"><button class="btn pri" data-synckeep="cloud">${L('Use the cloud copy','ক্লাউডের কপি রাখুন')}</button><button class="btn" data-synckeep="here">${L('Keep this device','এই ডিভাইসেরটা রাখুন')}</button></div><p class="note">${L('The other copy is replaced. Download a backup first if you are unsure.','অন্য কপিটি মুছে যাবে। নিশ্চিত না হলে আগে ব্যাকআপ নিন।')}</p>`);
+  SYNC_PENDING={remote,ver:r.ver,rh}}catch(e){if(e.status===401||e.status===404){syncForget();syncStatus(L('Signed out: the password or account changed.','সাইন আউট: পাসওয়ার্ড বা অ্যাকাউন্ট বদলেছে।'))}else syncStatus(e.message)}}
+let SYNC_PENDING=null,SYNC_MSG='';
+function syncStatus(msg){SYNC_MSG=msg||'';const el=$('#syncStatus');if(el)el.innerHTML=syncStatusHtml()}
+function syncStatusHtml(){const s=syncSess(),m=syncMeta();if(SYNC_MSG)return `<span class="down">${esc(SYNC_MSG)}</span>`;if(!s)return '';
+ return m.at?L(`Synced ${new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · version ${m.ver}`,`সিঙ্ক হয়েছে ${new Date(m.at).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · সংস্করণ ${m.ver}`):L('Not synced yet','এখনও সিঙ্ক হয়নি')}
+function syncCard(){const s=syncSess();
+ if(SYNC_READY===false)return `<div class="card" id="syncCard"><h2>${L('Sync across devices','সব ডিভাইসে সিঙ্ক')}</h2><p class="note">${inFrame()?L('Sync works on the Pipstock website itself (pipstock.pages.dev), not inside this preview.','সিঙ্ক Pipstock-এর নিজস্ব ওয়েবসাইটে (pipstock.pages.dev) কাজ করে, এই প্রিভিউয়ের ভেতরে নয়।'):L('Sync is not set up on this site yet.','এই সাইটে এখনও সিঙ্ক চালু হয়নি।')} ${L('You can still move data with a backup file below.','নিচের ব্যাকআপ ফাইল দিয়ে ডাটা নিতে পারবেন।')}</p></div>`;
+ if(s)return `<div class="card" id="syncCard"><div class="card-h"><h2>${L('Sync across devices','সব ডিভাইসে সিঙ্ক')}</h2><span class="badge b-ok">${L('Signed in','সাইন ইন')} · ${esc(s.user)}</span></div><p class="note" id="syncStatus">${syncStatusHtml()}</p>
+  <p class="note">${L('Changes sync by themselves a few seconds after you make them, and when Pipstock opens. Your data is encrypted on this device before it leaves.','পরিবর্তনের কয়েক সেকেন্ড পরে আর Pipstock খুললে নিজে থেকেই সিঙ্ক হয়। ডিভাইস ছাড়ার আগেই আপনার ডাটা এনক্রিপ্ট হয়।')}</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-syncnow>${L('Sync now','এখনই সিঙ্ক')}</button><button class="btn sm ghost" data-syncout>${L('Sign out on this device','এই ডিভাইসে সাইন আউট')}</button><button class="btn sm ghost" data-syncdel>${L('Delete cloud copy','ক্লাউড কপি মুছুন')}</button></div></div>`;
+ return `<div class="card" id="syncCard"><h2>${L('Sync across devices','সব ডিভাইসে সিঙ্ক')}</h2><p class="note">${L('Sign in with the same username and password on your phone and computer to keep your portfolio, alerts, watchlist and settings the same everywhere.','ফোন ও কম্পিউটারে একই ইউজারনেম ও পাসওয়ার্ডে সাইন ইন করলে পোর্টফোলিও, অ্যালার্ট, ওয়াচলিস্ট ও সেটিং সব জায়গায় একই থাকবে।')}</p>
+  <form id="syncForm" class="form" novalidate><div class="field"><label for="sy-user">${L('Username','ইউজারনেম')}</label><input id="sy-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${L('3–32 letters, digits, . _ -','৩–৩২ অক্ষর, সংখ্যা, . _ -')}"></div><div class="field"><label for="sy-pw">${L('Password','পাসওয়ার্ড')}</label><input id="sy-pw" type="password" autocomplete="current-password"></div></form>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri" data-syncin>${L('Sign in','সাইন ইন')}</button><button class="btn" data-syncnew>${L('Create account','অ্যাকাউন্ট খুলুন')}</button></div><p class="note" id="syncStatus" role="status">${syncStatusHtml()}</p>
+  <p class="note"><b>${L('Important:','জরুরি:')}</b> ${L('your password is never sent and cannot be reset. If you forget it, the cloud copy cannot be opened by anyone, including us. Use at least 10 characters and keep a backup file too.','পাসওয়ার্ড কোথাও পাঠানো হয় না এবং রিসেট করা যায় না। ভুলে গেলে ক্লাউড কপি কেউ খুলতে পারবে না, আমরাও না। অন্তত ১০ অক্ষর ব্যবহার করুন এবং একটি ব্যাকআপ ফাইলও রাখুন।')}</p></div>`}
+async function syncSignIn(create){const u=(($('#sy-user')||{}).value||'').trim().toLowerCase(),pw=($('#sy-pw')||{}).value||'';
+ if(!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(u))return syncStatus(L('Username: 3 to 32 letters or digits (. _ - allowed).','ইউজারনেম: ৩ থেকে ৩২টি অক্ষর বা সংখ্যা (. _ - চলবে)।'));
+ if(pw.length<(create?10:1))return syncStatus(L('Password: at least 10 characters.','পাসওয়ার্ড: অন্তত ১০ অক্ষর।'));
+ syncStatus('');const st=$('#syncStatus');if(st)st.textContent=L('Working… (making the keys takes a moment)','কাজ চলছে… (চাবি তৈরিতে একটু সময় লাগে)');
+ try{const k=await syncKeys(u,pw);if(create)await syncCall('register',{user:u,authKey:k.ak});else await syncCall('pull',{user:u,authKey:k.ak});
+  store.set('sync',{user:u,ek:k.ek,ak:k.ak});store.set('syncmeta',{ver:0,hash:''});SYNC_MSG='';
+  if(create){await syncPush(true)}else{await syncPull()}render(true);toast(create?L('Account created and synced','অ্যাকাউন্ট খোলা ও সিঙ্ক হয়েছে'):L('Signed in','সাইন ইন হয়েছে'))}
+ catch(e){syncStatus(e.status===409?L('That username is taken. Choose another, or sign in.','এই ইউজারনেম নেওয়া আছে। অন্যটি বেছে নিন, বা সাইন ইন করুন।'):e.status===401||e.status===404?L('Wrong username or password.','ইউজারনেম বা পাসওয়ার্ড ভুল।'):e.message)}}
+function syncClick(d){
+ if(d.syncin!==undefined){syncSignIn(false);return true}if(d.syncnew!==undefined){syncSignIn(true);return true}
+ if(d.syncnow!==undefined){syncPull();return true}
+ if(d.syncout!==undefined){syncForget();render(true);toast(L('Signed out on this device; your data here is kept.','এই ডিভাইসে সাইন আউট; এখানকার ডাটা থেকে গেল।'));return true}
+ if(d.syncdel!==undefined){modal(`<h2>${L('Delete the cloud copy?','ক্লাউড কপি মুছবেন?')}</h2><p>${L('Your account and its encrypted data are removed from the server. Data on your devices stays.','সার্ভার থেকে অ্যাকাউন্ট ও এনক্রিপ্টেড ডাটা মুছে যাবে। ডিভাইসের ডাটা থেকে যাবে।')}</p><div class="row"><button class="btn pri" data-syncdelok>${L('Delete','মুছুন')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`);return true}
+ if(d.syncdelok!==undefined){const s=syncSess();closeModal();if(s)syncCall('delete',{user:s.user,authKey:s.ak}).then(()=>{syncForget();render(true);toast(L('Cloud copy deleted','ক্লাউড কপি মুছে ফেলা হয়েছে'))}).catch(e=>toast(e.message));return true}
+ if(d.synckeep){const p=SYNC_PENDING;closeModal();SYNC_PENDING=null;if(!p)return true;if(d.synckeep==='cloud')syncApply(p.remote,p.ver,p.rh);else{store.set('syncmeta',{ver:p.ver,hash:'',at:syncMeta().at});syncPush(true)}return true}
+ return false}
+function syncSchedule(){if(!syncSess())return;clearTimeout(SYNC_T);SYNC_T=setTimeout(()=>syncPush(),3000)}
+
 V.compare=()=>compareView();
 function shBadge(sh,small){if(sh&&(sh.r||[]).includes('suspended_merger'))return ` <span class="badge b-bad sh-b">${L('Trading suspended','লেনদেন বন্ধ')}</span>`;if(!sh||sh.s!=='pass')return '';return ` <span class="badge b-ok sh-b" title="${L('Passes the Pipstock Shariah screen','Pipstock শরিয়াহ স্ক্রিনে উত্তীর্ণ')}">${small?L('Shariah','শরিয়াহ'):L('Shariah screen: passes','শরিয়াহ স্ক্রিন: উত্তীর্ণ')}</span>`}
 function shText(code,sh){const R=(LIVE&&LIVE.shariah&&LIVE.shariah.reasons)||{},max=(LIVE&&LIVE.shariah&&LIVE.shariah.max)||33;return (sh.r||[]).map(k=>{const t=R[k];if(!t)return '';return L(t.en,t.bn||t.en).replace('{pct}',sh.d==null?'—':f(sh.d,1)).replace('{max}',max).replace('{basis}',sh.b==='avg'?'its 12-month average':'today’s').replace('{basis_bn}',sh.b==='avg'?'১২ মাসের গড়':'আজকের')}).filter(Boolean)}
@@ -2403,6 +2469,7 @@ V.plans=()=>`<div class="pagehead"><div><h1>${L('Plans','প্ল্যান')
 
 V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্রোফাইল ও সেটিং')}</h1><p>${L('Choose your markets and appearance, and set the risk limits that drive the portfolio review and calculators.','মার্কেট, থিম ও ঝুঁকির সীমা ঠিক করুন।')}</p></div></div>
  ${installCard()}
+ ${syncCard()}
  ${backupCard()}
  ${marketsCard()}
  <div class="card"><h2>${L('Your data on this device','এই ডিভাইসে আপনার ডাটা')}</h2><p class="note">${L('Your portfolio, journal, watchlist, alerts, drawings and settings are saved only in this browser. They are not sent to Pipstock in this prototype. Anyone using this browser can see them.','আপনার পোর্টফোলিও, জার্নাল, ওয়াচলিস্ট, অ্যালার্ট, ড্রয়িং ও সেটিং শুধু এই ব্রাউজারে সেভ থাকে; এই প্রোটোটাইপে কোথাও পাঠানো হয় না। এই ব্রাউজার যে ব্যবহার করবে সে দেখতে পাবে।')}</p><div class="row"><button class="btn" data-wipe>${L('Delete my data from this device','এই ডিভাইস থেকে আমার ডাটা মুছুন')}</button></div></div>
@@ -2947,7 +3014,7 @@ document.addEventListener('click',e=>{
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
   if(d.skipto!==undefined){const v=$('#view');if(v){v.focus();v.scrollIntoView()}return}
   if(d.close!==undefined){closeModal();return}
-  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t)||moneyClick(d)||fundsClick(d)||holdClick(d)||bkClick(d))return;
+  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t)||moneyClick(d)||fundsClick(d)||holdClick(d)||bkClick(d)||syncClick(d))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.calview){calView=d.calview;document.querySelectorAll('[data-calview]').forEach(b=>b.classList.toggle('on',b===t));calRender();return}
   if(d.calnav){const[y,m]=calMonth.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+(+d.calnav),1));calMonth=dt.toISOString().slice(0,7);calDay=calMonth===TODAY.slice(0,7)?TODAY:calMonth+'-01';calRender();return}
@@ -3312,6 +3379,8 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
    turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null,ly:d.ly,fv:d.fv,mf:d.mf||null,hold:d.hold||null})});
 }
 try{offlineBar()}catch(e){}
+syncAvailable().then(ok=>{if(route()==='profile')render(true);if(ok&&syncSess())syncPull()}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNC_READY&&syncSess())syncPull()});
 try{checkAlerts()}catch(err){console.error('alerts',err);VIEW_ERRORS.push('alerts')}
 applyTheme();
 render();
