@@ -1,0 +1,64 @@
+name: pipstock-site
+# Builds the website from the latest engine output (data branch) and publishes it to
+# Cloudflare Pages, so it can be opened at its own address and installed as an app.
+# Runs after every successful engine run, after a change to the page on main, or by hand.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them
+# it builds the site and stops with a notice.
+on:
+  workflow_run:
+    workflows: [pipstock-engine]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "engine/config/**", ".github/workflows/pipstock-site.yml"]
+  workflow_dispatch:
+concurrency:
+  group: pipstock-site
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT: pipstock
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, pinned to a commit
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Get the latest engine output from the data branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p engine/output
+          git fetch -q --depth 1 "$url" data
+          git archive FETCH_HEAD | tar -x -C engine/output
+          echo "::notice title=Data::$(find engine/output/dse -name '*.json' | wc -l) DSE company files"
+      - name: Build the site
+        run: |
+          python3 prototype/build_live.py engine/output site/index.html
+          echo "/*" > site/_headers
+          echo "  X-Content-Type-Options: nosniff" >> site/_headers
+          echo "  Referrer-Policy: strict-origin-when-cross-origin" >> site/_headers
+          echo "/sw.js" >> site/_headers
+          echo "  Cache-Control: no-cache" >> site/_headers
+          echo "/index.html" >> site/_headers
+          echo "  Cache-Control: no-cache" >> site/_headers
+          ls site | head
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice title=Cloudflare::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set; the site was built but not published."
+            exit 0
+          fi
+          npx --yes wrangler@3.90.0 pages project create "$PROJECT" --production-branch main >/dev/null 2>&1 || true   # first run only
+          npx --yes wrangler@3.90.0 pages deploy site --project-name "$PROJECT" --branch main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
+          addr=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -1)
+          echo "::notice title=Published::${addr:-see the log above} (the permanent address is shown in Cloudflare: Workers & Pages -> ${PROJECT})"
