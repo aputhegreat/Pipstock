@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
 from pipstock.analytics.dse_company import adjust_candles  # same adjustment as the engine (bonus and rights issues)
+from pipstock.analytics import shariah  # Shariah screen (rules in engine/config/shariah.json)
 SRC = os.path.join(HERE, "index.html")
 DHAKA = timezone(timedelta(hours=6))
 MARKER = re.compile(r"/\*LIVE-START\*/.*?/\*LIVE-END\*/", re.S)
@@ -305,9 +306,11 @@ def build(folder):
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
                 live["dse"][code]["sx"] = screen_fields(det)
+            live["dse"][code]["sh"] = shariah.screen(code, c.get("name"), c.get("sector"), D(D((det or {}).get("profile")).get("capital")), c.get("market_cap"))
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("DSE company", e)
             continue
+    live["shariah"] = {"max": shariah.RULES["debt_max_pct"], "reasons": shariah.RULES["reasons"]}
     live["dse_market"] = clean_tree(D(dse.get("market")))
     live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in D(dse.get("sector_pe_median")).items()}
     for k, v in (status or {}).items():

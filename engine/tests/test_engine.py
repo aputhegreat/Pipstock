@@ -671,5 +671,22 @@ class USStocks(unittest.TestCase):
         self.assertEqual(s["impact"].get("ethusd"), -1)
 
 
+
+class ShariahScreen(unittest.TestCase):
+    def test_rules(self):
+        from pipstock.analytics import shariah as sh
+        self.assertEqual(sh.screen("BRACBANK", "BRAC Bank PLC.", "Bank", {}, 1e10)["r"], ["conv_bank"])
+        self.assertEqual(sh.screen("ISLAMIBANK", "Islami Bank Bangladesh PLC.", "Bank", {"loan_long_mn": 9e9}, 1e10)["s"], "pass")
+        self.assertEqual(sh.screen("EXIMBANK", "Export Import (Exim) Bank", "Bank", {}, 1)["s"], "pass")
+        self.assertEqual(sh.screen("TAKAFULINS", "Takaful Islami Insurance PLC", "Insurance", {}, 1)["s"], "pass")
+        self.assertEqual(sh.screen("BATBC", "British American Tobacco", "FoodAllied", {"loan_short_mn": 0}, 1e11)["r"], ["tobacco"])
+        ok = sh.screen("X", "X Ltd", "Textile", {"loan_short_mn": 100, "loan_long_mn": 200}, 1e9)   # 300 mn of 1,000 mn = 30%
+        self.assertEqual((ok["s"], ok["d"]), ("pass", 30.0))
+        high = sh.screen("X", "X Ltd", "Textile", {"loan_short_mn": 300, "loan_long_mn": "50"}, 1e9)
+        self.assertEqual((high["s"], high["d"], high["r"][-1]), ("fail", 35.0, "debt_high"))
+        for cap, mcap in (({}, 1e9), ({"loan_short_mn": None}, 1e9), ({"loan_short_mn": 5}, None), (None, 0), ("junk", "x")):
+            self.assertEqual(sh.screen("X", "X", "Textile", cap, mcap)["s"], "unknown")
+        self.assertEqual(sh.screen(None, None, None, None, None)["s"], "unknown")
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,30 @@
+{
+  "about": "Pipstock's own Shariah screen from public DSE data. Business activity first, then interest-bearing debt against market value (33%, the limit used by AAOIFI and S&P Shariah indices). Not a certification or fatwa: DSE's official DSES list is sold by DSE and is not used here.",
+  "debt_max_pct": 33,
+  "islamic_name_words": ["islami", "islamic", "takaful", "shariah", "shari'ah"],
+  "islamic_codes": {
+    "EXIMBANK": "Export Import Bank of Bangladesh has operated as a full Islamic (Shariah-based) bank since 2020.",
+    "UNIONBANK": "Union Bank operates as a Shariah-based Islamic bank."
+  },
+  "exclude_sectors": {
+    "Bank": "conv_bank",
+    "Insurance": "conv_insurance",
+    "Financial In": "conv_finance",
+    "MutFund": "conv_fund"
+  },
+  "exclude_codes": {
+    "BATBC": "tobacco"
+  },
+  "reasons": {
+    "islamic_fin": {"en": "Islamic financial institution: runs on Shariah principles under its own Shariah board.", "bn": "ইসলামি আর্থিক প্রতিষ্ঠান: নিজস্ব শরিয়াহ বোর্ডের অধীনে শরিয়াহ নীতিতে চলে।"},
+    "conv_bank": {"en": "Conventional bank: its main income is interest.", "bn": "প্রচলিত ব্যাংক: মূল আয় সুদ।"},
+    "conv_insurance": {"en": "Conventional insurance: not a Takaful (Islamic) insurer.", "bn": "প্রচলিত বিমা: তাকাফুল (ইসলামি) বিমা নয়।"},
+    "conv_finance": {"en": "Conventional finance or leasing company: its main income is interest.", "bn": "প্রচলিত ফাইন্যান্স বা লিজিং কোম্পানি: মূল আয় সুদ।"},
+    "conv_fund": {"en": "Conventional mutual fund: may hold interest-bearing and non-compliant assets.", "bn": "প্রচলিত মিউচুয়াল ফান্ড: সুদভিত্তিক ও শরিয়াহবিরোধী সম্পদ থাকতে পারে।"},
+    "tobacco": {"en": "Tobacco business.", "bn": "তামাকের ব্যবসা।"},
+    "business_ok": {"en": "Business activity: no excluded line of business found.", "bn": "ব্যবসার ধরন: বাদ দেওয়ার মতো কোনো ব্যবসা পাওয়া যায়নি।"},
+    "debt_ok": {"en": "Interest-bearing debt is {pct}% of market value, under the {max}% limit.", "bn": "সুদভিত্তিক ঋণ বাজারমূল্যের {pct}%, {max}% সীমার নিচে।"},
+    "debt_high": {"en": "Interest-bearing debt is {pct}% of market value, above the {max}% limit.", "bn": "সুদভিত্তিক ঋণ বাজারমূল্যের {pct}%, {max}% সীমার ওপরে।"},
+    "debt_unknown": {"en": "DSE does not show this company's loans, so the debt test could not be done.", "bn": "DSE এই কোম্পানির ঋণের তথ্য দেখায় না, তাই ঋণের পরীক্ষা করা যায়নি।"}
+  }
+}

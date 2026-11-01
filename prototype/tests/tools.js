@@ -24,6 +24,14 @@ async function download(p,sel){const [d]=await Promise.all([p.waitForEvent('down
  out.dividend=div;check(div.ok,'dividend preset shows a company that does not match');check(div.shown===Math.min(60,div.n),'dividend preset row count');check(div.count.startsWith(div.n+' of'),'count text does not match the rows');check(div.on,'preset chip not highlighted');
  for(const id of ['value','liquid','quality','momentum','oversold','low52']){await p.click(`[data-scp="${id}"]`);await p.waitForTimeout(120);
   const r=await p.evaluate(()=>({n:scRows().length,shown:document.querySelectorAll('#sc-body tr.link').length}));out[id]=r.n;check(r.shown===Math.min(60,r.n),id+' preset rows')}
+ // Shariah screen: preset shows only passing companies; a company page explains the result
+ await p.click('[data-scp="shariah"]');await p.waitForTimeout(150);
+ const sh=await p.evaluate(()=>{const r=scRows();return {n:r.length,ok:r.every(o=>o.sh&&o.sh.s==='pass'),badges:document.querySelectorAll('#sc-body .sh-b').length,shown:document.querySelectorAll('#sc-body tr.link').length,
+  any:Object.values(CO).some(o=>o.sh),pass:Object.keys(CO).find(c=>CO[c].sh&&CO[c].sh.s==='pass'&&CO[c].detail),fail:Object.keys(CO).find(c=>CO[c].sh&&CO[c].sh.s==='fail'&&CO[c].detail)}});out.shariah=sh;
+ if(sh.any){check(sh.ok,'Shariah preset shows a company that does not pass');check(sh.badges===sh.shown,'Shariah badge missing on rows');
+  for(const c of [sh.pass,sh.fail].filter(Boolean)){await go(p,'company-'+c.toLowerCase());await p.waitForSelector('#cf-shariah',{timeout:8000}).catch(()=>{});const t=await txt(p,'#cf-shariah')||'';
+   check(/Shariah screen/.test(t)&&/not a fatwa/.test(t)&&t.split('\n').length>3,'Shariah card on '+c)}
+  await go(p,'screener')}
  await p.click('#sc-reset');await p.waitForTimeout(150);
  await p.fill('#sc-q','zzzzqqq');await p.waitForTimeout(150);check(/No company matches/.test(await txt(p,'#sc-body')),'empty result message');
  await p.fill('#sc-q','');await p.fill('#sc-peMax','10');await p.fill('#sc-peMin','0.1');await p.waitForTimeout(150);

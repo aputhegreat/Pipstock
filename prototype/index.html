@@ -494,6 +494,8 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 @media (min-width:1100px){.pf-grid>.card:last-child .row{max-width:520px}}
 .pf-key{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .al-new{background:var(--accent-soft)}
+.sh-list{margin:4px 0 8px;padding-left:18px;display:grid;gap:4px}
+.sh-b{margin-left:4px;font-size:.62rem;vertical-align:middle}
 .tg-steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:12px}
 .tg-step{display:flex;gap:10px;align-items:flex-start}
 .tg-step .note{margin:2px 0 6px}
@@ -1183,7 +1185,7 @@ V.dse=()=>{if(LIVE&&LIVE.dse&&Object.keys(LIVE.dse).length>50)return dseLive();c
 };
 
 /* ---------- full DSE company page (live engine data) ---------- */
-const CF_SECTIONS=[['cf-overview','Overview','সারসংক্ষেপ'],['cf-tech','Chart & technicals','চার্ট ও টেকনিক্যাল'],['cf-fin','Financials','আর্থিক বিবরণী'],['cf-ratio','Ratios','রেশিও'],['cf-div','Dividends','ডিভিডেন্ড'],['cf-share','Shareholding','শেয়ারহোল্ডিং'],['cf-peer','Peers','সমকক্ষ'],['cf-events','Events','ইভেন্ট'],['cf-board','Board & auditor','বোর্ড ও অডিটর'],['cf-profile','Profile & contact','প্রোফাইল ও যোগাযোগ']];
+const CF_SECTIONS=[['cf-overview','Overview','সারসংক্ষেপ'],['cf-shariah','Shariah screen','শরিয়াহ স্ক্রিন'],['cf-tech','Chart & technicals','চার্ট ও টেকনিক্যাল'],['cf-fin','Financials','আর্থিক বিবরণী'],['cf-ratio','Ratios','রেশিও'],['cf-div','Dividends','ডিভিডেন্ড'],['cf-share','Shareholding','শেয়ারহোল্ডিং'],['cf-peer','Peers','সমকক্ষ'],['cf-events','Events','ইভেন্ট'],['cf-board','Board & auditor','বোর্ড ও অডিটর'],['cf-profile','Profile & contact','প্রোফাইল ও যোগাযোগ']];
 const cfTk=(n,d=2)=>n==null?'—':'৳'+f(n,d);
 const cfCr=n=>n==null?'—':'৳'+f(n/1e7,0)+' '+L('cr','কোটি');
 const cfKv=rows=>`<div class="kv cf-kv">${rows.filter(r=>r).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
@@ -1204,6 +1206,12 @@ function companyNoDetail(c){const o=CO[c];return `<div class="pagehead"><div><di
 function xcBadge(x){if(!x||!x.status||x.status==='Unavailable')return '';const ok=x.status==='Verified',bad=x.status==='Mismatch';
  const tip=(x.checked||[]).map(c=>`${c.source}: ৳${f(c.price,2)} (${f(c.gap_pct,2)}%)`).join(' · ');
  return `<span class="badge ${ok?'b-ok':bad?'b-bad':'b-warn'}" title="${esc(tip)}">${ok?L('Price verified','দাম যাচাইকৃত'):bad?L('Price mismatch','দামে গরমিল'):L('Single source','এক সোর্স')}</span>`}
+function shBadge(sh,small){if(!sh||sh.s!=='pass')return '';return ` <span class="badge b-ok sh-b" title="${L('Passes the Pipstock Shariah screen','Pipstock শরিয়াহ স্ক্রিনে উত্তীর্ণ')}">${small?L('Shariah','শরিয়াহ'):L('Shariah screen: passes','শরিয়াহ স্ক্রিন: উত্তীর্ণ')}</span>`}
+function shText(code,sh){const R=(LIVE&&LIVE.shariah&&LIVE.shariah.reasons)||{},max=(LIVE&&LIVE.shariah&&LIVE.shariah.max)||33;return (sh.r||[]).map(k=>{const t=R[k];if(!t)return '';return L(t.en,t.bn||t.en).replace('{pct}',sh.d==null?'—':f(sh.d,1)).replace('{max}',max)}).filter(Boolean)}
+function shariahCard(c){const sh=(CO[c]||{}).sh;if(!sh)return '';const st={pass:['up','Passes','উত্তীর্ণ'],fail:['down','Does not pass','উত্তীর্ণ নয়'],unknown:['warn','Not enough data','তথ্য অপর্যাপ্ত']}[sh.s];
+ return `<section class="card" id="cf-shariah"><div class="card-h"><h2>${L('Shariah screen','শরিয়াহ স্ক্রিন')}</h2><span class="badge ${sh.s==='pass'?'b-ok':sh.s==='fail'?'b-bad':'b-warn'}">${L(st[1],st[2])}</span></div>
+ <ul class="sh-list">${shText(c,sh).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <p class="note">${L('Pipstock’s own screen from public DSE data: line of business, then interest-bearing loans against market value (33% limit, as used by AAOIFI and S&P Shariah indices). Interest income and cash tests need full accounts and are not done here. This is not a fatwa or certification; DSE’s official Shariah list (DSES) is sold by DSE and is not used. Ask a Shariah adviser before you rely on it.','DSE-র প্রকাশ্য তথ্য থেকে Pipstock-এর নিজস্ব স্ক্রিন: প্রথমে ব্যবসার ধরন, তারপর বাজারমূল্যের তুলনায় সুদভিত্তিক ঋণ (৩৩% সীমা, AAOIFI ও S&P শরিয়াহ সূচকের মতো)। সুদ থেকে আয় ও নগদ অর্থের পরীক্ষার জন্য পূর্ণ হিসাব দরকার, তাই এখানে হয়নি। এটি ফতোয়া বা সনদ নয়; DSE-র সরকারি শরিয়াহ তালিকা (DSES) DSE বিক্রি করে, তাই ব্যবহার করা হয়নি। নির্ভর করার আগে শরিয়াহ বিশেষজ্ঞের পরামর্শ নিন।')}</p></section>`}
 function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=p.ratios||{},b=p.basic||{},cap=p.capital||{},ct=p.contact||{},t=d.technicals,ev=d.events||{},m=d.metrics||{};
  const price=d.price??st.price,face=st.face_value||10,pos=st.high_52w&&st.low_52w?Math.round(100*(price-st.low_52w)/((st.high_52w-st.low_52w)||1)):null;
  const nav=CF_SECTIONS.map(([id,en,bn])=>`<button class="chip" data-jump="${id}">${L(en,bn)}</button>`).join('');
@@ -1287,7 +1295,7 @@ function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=
    <p><span class="num">${cfTk(price)}</span> <span class="num ${cls(st.change_pct)}">${pct(st.change_pct)}</span> · ${L('Data','ডাটা')} ${esc(p.as_of||'')} · DSE (dse.com.bd)</p></div>
    <div class="row"><span class="badge b-muted">${L('Category','ক্যাটাগরি')} ${esc(b.category||d.category||'—')}</span>${xcBadge(d.xcheck)}${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${esc(c)}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-addp="${esc(c)}">${L('Add to portfolio','পোর্টফোলিওতে যোগ')}</button></div></div>
   <nav class="cf-nav" aria-label="${L('Sections','অংশ')}">${nav}</nav>
-  <div class="g">${overview}${tech}${lockBox(deep,L('Financials, ratios, dividends, shareholding and peers are part of Premium','আর্থিক বিবরণী, রেশিও, ডিভিডেন্ড, শেয়ারহোল্ডিং ও সমকক্ষ তুলনা প্রিমিয়ামে'))}${events}${board}${prof}${adSlot()}${disc()}</div>`;
+  <div class="g">${overview}${shariahCard(c)}${tech}${lockBox(deep,L('Financials, ratios, dividends, shareholding and peers are part of Premium','আর্থিক বিবরণী, রেশিও, ডিভিডেন্ড, শেয়ারহোল্ডিং ও সমকক্ষ তুলনা প্রিমিয়ামে'))}${events}${board}${prof}${adSlot()}${disc()}</div>`;
 }
 function companyView(code){
   const c=Object.keys(CO).find(x=>x.toLowerCase()===code);const o=CO[c];if(!o)return V.notfound();
@@ -1332,8 +1340,9 @@ const SC_FIELDS=[ // [key, English, Bangla, min|max, step, value]
  ['r3mMin','3-month return at least %','৩ মাসের রিটার্ন অন্তত %','min',1,o=>sxOf(o).r3m]
 ];
 const SC_BASIC=['peMin','peMax','pnavMax','yldMin','turnMin','mcapMin'];
-const SC_DEFAULT={q:'',sec:'',cat:'noz',trend:''};
+const SC_DEFAULT={q:'',sec:'',cat:'noz',trend:'',sh:''};
 const SC_PRESETS=[
+ ['shariah','Shariah screen passes','শরিয়াহ স্ক্রিনে উত্তীর্ণ',{cat:'noz',sh:'pass'}],
  ['dividend','Steady dividend payers','নিয়মিত ডিভিডেন্ড',{cat:'A',yldMin:5,streakMin:3,turnMin:1}],
  ['value','Low valuation','কম মূল্যায়ন',{cat:'noz',peMin:0.1,peMax:12,pnavMax:1.5}],
  ['liquid','Large and liquid','বড় ও তারল্যপূর্ণ',{cat:'noz',mcapMin:1000,turnMin:20}],
@@ -1347,12 +1356,13 @@ const SC_SORT={code:o=>o.code,sector:o=>o.sector,price:o=>o.price,chg:o=>o.chg,p
 let SCF=(()=>{const v=store.get('scf',null);return v&&typeof v==='object'&&!Array.isArray(v)?{...SC_DEFAULT,...v}:{...SC_DEFAULT}})();
 let scSort={k:'turn',d:-1},scShow=60;
 function scClean(f){const o={...SC_DEFAULT};f=f&&typeof f==='object'?f:{};
- o.q=String(f.q||'').slice(0,40);o.sec=typeof f.sec==='string'?f.sec.slice(0,40):'';o.cat=['all','noz','A','B','N','Z'].includes(f.cat)?f.cat:'noz';o.trend=['','above','below'].includes(f.trend)?f.trend:'';
+ o.q=String(f.q||'').slice(0,40);o.sec=typeof f.sec==='string'?f.sec.slice(0,40):'';o.cat=['all','noz','A','B','N','Z'].includes(f.cat)?f.cat:'noz';o.trend=['','above','below'].includes(f.trend)?f.trend:'';o.sh=['','pass','maybe'].includes(f.sh)?f.sh:'';
  SC_FIELDS.forEach(([k])=>{const v=f[k];if(v!==''&&v!=null&&Number.isFinite(+v))o[k]=+v});return o}
 function scMatch(o,F){
  const q=F.q.trim().toLowerCase();if(q&&!(o.code.toLowerCase().includes(q)||String(o.name||'').toLowerCase().includes(q)))return false;
  if(F.sec&&o.sector!==F.sec)return false;
  if(F.cat==='noz'?o.cat==='Z':F.cat!=='all'&&o.cat!==F.cat)return false;
+ if(F.sh){const st=o.sh&&o.sh.s;if(F.sh==='pass'?st!=='pass':!(st==='pass'||st==='unknown'))return false}
  if(F.trend){const s=sxOf(o).s200;if(s==null||(F.trend==='above'?s<0:s>=0))return false}
  for(const [k,,,kind,,get] of SC_FIELDS){const v=F[k];if(v==null)continue;const x=get(o);if(x==null||!Number.isFinite(x))return false;if(kind==='min'?x<v:x>v)return false}
  return true}
@@ -1374,6 +1384,7 @@ V.screener=()=>{
    <div class="field"><label for="sc-q">${L('Code or name','কোড বা নাম')}</label><input id="sc-q" data-scf="q" type="search" value="${esc(SCF.q)}" placeholder="${L('e.g. bank, GP','যেমন bank, GP')}"></div>
    <div class="field"><label for="sc-sec">${L('Sector','খাত')}</label><select id="sc-sec" data-scf="sec"><option value="">${L('All sectors','সব খাত')}</option>${secs.map(s=>`<option ${s===SCF.sec?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
    <div class="field"><label for="sc-cat">${L('Category','ক্যাটাগরি')}</label><select id="sc-cat" data-scf="cat">${[['noz','All except Z','Z ছাড়া সব'],['all','All','সব'],['A','A only','শুধু A'],['B','B only','শুধু B'],['N','N only','শুধু N'],['Z','Z only','শুধু Z']].map(([v,en,bn])=>`<option value="${v}" ${SCF.cat===v?'selected':''}>${L(en,bn)}</option>`).join('')}</select></div>
+   <div class="field"><label for="sc-sh">${L('Shariah screen','শরিয়াহ স্ক্রিন')}</label><select id="sc-sh" data-scf="sh">${[['','Any','যেকোনো'],['pass','Passes','উত্তীর্ণ'],['maybe','Passes or not enough data','উত্তীর্ণ বা তথ্য অপর্যাপ্ত']].map(([v,en,bn])=>`<option value="${v}" ${SCF.sh===v?'selected':''}>${L(en,bn)}</option>`).join('')}</select></div>
    ${SC_FIELDS.filter(x=>SC_BASIC.includes(x[0])).map(scField).join('')}
   </div>
   <details class="sc-adv" ${advOn?'open':''}><summary class="btn sm ghost">${L('More filters: quality, dividends, trend','আরও ফিল্টার: কোয়ালিটি, ডিভিডেন্ড, ট্রেন্ড')}</summary><div class="form" style="margin-top:8px">
@@ -1382,14 +1393,14 @@ V.screener=()=>{
   <div class="row between" style="flex-wrap:wrap;gap:8px;margin-top:8px"><b id="sc-count" class="num" aria-live="polite"></b><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-scsave>${L('Save this screen','এই স্ক্রিন সেভ করুন')}</button><button class="btn sm" data-sccsv>${L('Download CSV','CSV ডাউনলোড')}</button><button class="btn sm ghost" id="sc-reset">${L('Clear filters','ফিল্টার মুছুন')}</button></div></div></div>
  <div class="tbl-wrap"><table class="sc-tbl"><thead><tr>${[['code','Company','কোম্পানি'],['sector','Sector','খাত'],['','Cat.','ক্যাট.'],['price','Close ৳','ক্লোজ ৳','r'],['chg','Today','আজ','r'],['pe','P/E','পি/ই','r'],['pnav','P/NAV','পি/NAV','r'],['yld','Yield','ইল্ড','r'],['turn','Turnover ৳ mn','লেনদেন ৳ মি.','r'],['rp','52-wk','৫২ স.','r'],['rsi','RSI','RSI','r'],['r3m','3 mo','৩ মাস','r'],['score','Score','স্কোর','r'],['','','']].map(([k,en,bn,c])=>`<th class="${c||''}" ${k?`aria-sort="${scSort.k===k?(scSort.d>0?'ascending':'descending'):'none'}"`:''}>${k?`<button class="linkbtn" data-sort="${k}">${L(en,bn)}${scSort.k===k?(scSort.d>0?' ▲':' ▼'):''}</button>`:L(en,bn)}</th>`).join('')}</tr></thead><tbody id="sc-body"></tbody></table></div>
  <div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm" data-scmore hidden>${L('Show more','আরও দেখুন')}</button></div>
- <p class="note">${L('52-wk: where the price sits between its 52-week low (0%) and high (100%). RSI under 30 is often called oversold, over 70 overbought. Score: Pipstock quality score from valuation, earnings quality, income and liquidity. A screen is a starting point for research, not a recommendation.','৫২ স.: ৫২ সপ্তাহের সর্বনিম্ন (০%) ও সর্বোচ্চ (১০০%) দামের মধ্যে বর্তমান দাম কোথায়। RSI ৩০-এর নিচে মানে সাধারণত অতিবিক্রীত, ৭০-এর ওপরে অতিক্রীত। স্কোর: মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য থেকে Pipstock-এর কোয়ালিটি স্কোর। স্ক্রিন গবেষণার শুরু, কেনা-বেচার পরামর্শ নয়।')}</p>`};
-function scReadForm(){document.querySelectorAll('[data-scf]').forEach(el=>{const k=el.dataset.scf,v=el.value;SCF[k]=['q','sec','cat','trend'].includes(k)?v:(v===''?null:+v)});SCF=scClean(SCF);store.set('scf',SCF)}
+ <p class="note">${L('52-wk: where the price sits between its 52-week low (0%) and high (100%). RSI under 30 is often called oversold, over 70 overbought. Score: Pipstock quality score from valuation, earnings quality, income and liquidity. Shariah: Pipstock’s own screen from DSE data (business and debt), not a certification; see a company page for the reasons. A screen is a starting point for research, not a recommendation.','শরিয়াহ: DSE-র তথ্য থেকে Pipstock-এর নিজস্ব স্ক্রিন (ব্যবসা ও ঋণ), কোনো সনদ নয়; কারণ দেখতে কোম্পানির পেজ খুলুন। ৫২ স.: ৫২ সপ্তাহের সর্বনিম্ন (০%) ও সর্বোচ্চ (১০০%) দামের মধ্যে বর্তমান দাম কোথায়। RSI ৩০-এর নিচে মানে সাধারণত অতিবিক্রীত, ৭০-এর ওপরে অতিক্রীত। স্কোর: মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য থেকে Pipstock-এর কোয়ালিটি স্কোর। স্ক্রিন গবেষণার শুরু, কেনা-বেচার পরামর্শ নয়।')}</p>`};
+function scReadForm(){document.querySelectorAll('[data-scf]').forEach(el=>{const k=el.dataset.scf,v=el.value;SCF[k]=['q','sec','cat','trend','sh'].includes(k)?v:(v===''?null:+v)});SCF=scClean(SCF);store.set('scf',SCF)}
 function runScreener(){const b=$('#sc-body');if(!b)return;scReadForm();
  const rows=scRows(),tot=Object.keys(CO).length,n=Math.min(scShow,rows.length),pr=scPresetOn();
  document.querySelectorAll('[data-scp]').forEach(x=>x.classList.toggle('on',x.dataset.scp===pr));
  $('#sc-count').textContent=L(`${rows.length} of ${tot} companies match`,`${tot}টির মধ্যে ${rows.length}টি কোম্পানি মিলেছে`);
  const pc=v=>v==null?'—':f(v,0)+'%';
- b.innerHTML=rows.slice(0,n).map(o=>{const x=sxOf(o),w=S.watch.includes(o.code);return `<tr class="link" data-go="company-${o.code.toLowerCase()}"><td><b class="mono">${esc(o.code)}</b><br><span class="note sc-nm">${esc(o.name||'')}</span></td><td>${esc(o.sector||'—')}</td><td>${o.cat==='Z'?'<span class="badge b-bad">Z</span>':esc(o.cat||'—')}</td>
+ b.innerHTML=rows.slice(0,n).map(o=>{const x=sxOf(o),w=S.watch.includes(o.code);return `<tr class="link" data-go="company-${o.code.toLowerCase()}"><td><b class="mono">${esc(o.code)}</b>${shBadge(o.sh,true)}<br><span class="note sc-nm">${esc(o.name||'')}</span></td><td>${esc(o.sector||'—')}</td><td>${o.cat==='Z'?'<span class="badge b-bad">Z</span>':esc(o.cat||'—')}</td>
   <td class="r num">${f(o.price,1)}</td><td class="r num ${cls(o.chg)}">${pct(o.chg,1)}</td><td class="r num">${o.pe>0?f(o.pe,1):'—'}</td><td class="r num">${o.pnav>0?f(o.pnav,2):'—'}</td><td class="r num">${o.yld>0?f(o.yld,1)+'%':'—'}</td><td class="r num">${f(o.turn,1)}</td>
   <td class="r num">${pc(x.rp)}</td><td class="r num ${x.rsi<30?'up':x.rsi>70?'down':''}">${x.rsi==null?'—':f(x.rsi,0)}</td><td class="r num ${cls(x.r3m)}">${x.r3m==null?'—':pct(x.r3m,1)}</td><td class="r num">${o.score==null?'—':f(o.score,0)}</td>
   <td><button class="btn sm ghost" data-watch="${esc(o.code)}" aria-label="${w?L('Remove from watchlist','ওয়াচলিস্ট থেকে সরান'):L('Add to watchlist','ওয়াচলিস্টে যোগ করুন')} ${esc(o.code)}">${icon('star',w?'fill':'')}</button></td></tr>`}).join('')||`<tr><td colspan="14" class="muted">${L('No company matches. Loosen a filter.','কোনো কোম্পানি মেলেনি। একটি ফিল্টার শিথিল করুন।')}</td></tr>`;
@@ -1399,8 +1410,8 @@ let DL=null;try{if(window.claude&&typeof window.claude.use==='function')Promise.
 function downloadCsv(name,rows){const txt='﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
  if(DL){DL.save({filename:name,data:txt}).catch(e=>{if(!e||e.code!=='declined')toast(L('The file could not be saved here.','এখানে ফাইল সেভ করা যায়নি।'))});return true}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}}
-function scCsv(){const rows=scRows();downloadCsv(`pipstock-screen-${TODAY}.csv`,[['code','name','sector','category','close','change_pct','pe','price_nav','dividend_yield_pct','turnover_mn','market_cap_crore','free_float_pct','week52_position_pct','rsi14','return_3m_pct','quality_score'],
- ...rows.map(o=>{const x=sxOf(o),r=(v,d)=>v==null||!Number.isFinite(v)?'':+v.toFixed(d);return [o.code,o.name,o.sector,o.cat,o.price,r(o.chg,2),o.pe>0?r(o.pe,2):'',r(o.pnav,2),r(o.yld,2),r(o.turn,3),o.mcap>0?r(o.mcap/1e7,1):'',r(o.ff,1),r(x.rp,0),r(x.rsi,1),r(x.r3m,2),o.score??'']})]);
+function scCsv(){const rows=scRows();downloadCsv(`pipstock-screen-${TODAY}.csv`,[['code','name','sector','category','close','change_pct','pe','price_nav','dividend_yield_pct','turnover_mn','market_cap_crore','free_float_pct','week52_position_pct','rsi14','return_3m_pct','quality_score','shariah_screen','debt_to_mcap_pct'],
+ ...rows.map(o=>{const x=sxOf(o),r=(v,d)=>v==null||!Number.isFinite(v)?'':+v.toFixed(d);return [o.code,o.name,o.sector,o.cat,o.price,r(o.chg,2),o.pe>0?r(o.pe,2):'',r(o.pnav,2),r(o.yld,2),r(o.turn,3),o.mcap>0?r(o.mcap/1e7,1):'',r(o.ff,1),r(x.rp,0),r(x.rsi,1),r(x.r3m,2),o.score??'',o.sh?o.sh.s:'',o.sh&&o.sh.d!=null?o.sh.d:'']})]);
  toast(L(`${rows.length} companies downloaded`,`${rows.length}টি কোম্পানি ডাউনলোড হয়েছে`))}
 function scSaveModal(){modal(`<h2>${L('Save this screen','এই স্ক্রিন সেভ করুন')}</h2><div class="form"><div class="field"><label for="scs-name">${L('Name','নাম')}</label><input id="scs-name" maxlength="30" placeholder="${L('e.g. My dividend list','যেমন আমার ডিভিডেন্ড তালিকা')}"></div></div><p class="note" id="scs-msg"></p>
  <div class="row"><button class="btn pri" data-scsaveok>${L('Save','সেভ করুন')}</button><button class="btn ghost" data-close>${L('Cancel','বাতিল')}</button></div>`);setTimeout(()=>{const i=$('#scs-name');if(i)i.focus()},30)}
@@ -1494,11 +1505,11 @@ V.portfolio=()=>{const a=analyze(),sc=a.score,col=sc>=75?'var(--up)':sc>=50?'var
  ${empty?`<div class="card"><h2>${L('No holdings yet','এখনও কোনো হোল্ডিং নেই')}</h2><p class="note">${L('Add your first DSE holding above. Buying the same code again updates its average cost.','ওপরে প্রথম DSE হোল্ডিং যোগ করুন। একই কোড আবার কিনলে গড় খরচ আপডেট হবে।')}</p></div>`:`
  <div class="kv pf-kpi"><div><span>${L('Market value','বাজারমূল্য')}</span><b>${tk(a.value)}</b></div><div><span>${L('Today','আজ')}</span><b class="${cls(day)}">${tks(day)} (${pct(a.value-day?day/(a.value-day)*100:0,2)})</b></div>
   <div><span>${L('Unrealised P/L after sell fees','বিক্রির ফি বাদে অবাস্তবায়িত লাভ/ক্ষতি')}</span><b class="${cls(a.pl)}">${tks(a.pl)} (${pct(a.cost?a.pl/a.cost*100:0,1)})</b></div>
-  <div><span>${L('Realised P/L','বাস্তবায়িত লাভ/ক্ষতি')}</span><b class="${cls(real)}">${tks(real)}</b></div><div><span>${L('Expected dividends / yr','প্রত্যাশিত ডিভিডেন্ড / বছর')}</span><b>${tk(a.income)}</b></div></div>
+  <div><span>${L('Realised P/L','বাস্তবায়িত লাভ/ক্ষতি')}</span><b class="${cls(real)}">${tks(real)}</b></div><div><span>${L('Expected dividends / yr','প্রত্যাশিত ডিভিডেন্ড / বছর')}</span><b>${tk(a.income)}</b></div>${(()=>{const xs=a.rows.filter(r=>r.o.sh);if(!xs.length)return '';const ok=xs.filter(r=>r.o.sh.s==='pass').length;return `<div><span>${L('Shariah screen','শরিয়াহ স্ক্রিন')}</span><b>${L(`${ok} of ${xs.length} pass`,`${xs.length}টির মধ্যে ${ok}টি উত্তীর্ণ`)}</b></div>`})()}</div>
  <div class="g pf-grid">
   <div class="card"><div class="card-h"><h2>${L('Holdings','হোল্ডিং')}</h2><span class="note">${L('Fees from your broker','আপনার ব্রোকারের ফি')}: ${curDse().name} · ${f(dseFee(),2)}%${curDse().fee==null?' '+L('(default — not published)','(ডিফল্ট — প্রকাশিত নয়)'):''}</span></div>
    <div class="tbl-wrap"><table><thead><tr><th>${L('Code','কোড')}</th><th class="r">${L('Qty','পরিমাণ')}</th><th class="r">${L('Avg cost','গড় খরচ')}</th><th class="r">${L('Close','ক্লোজ')}</th><th class="r">${L('Today','আজ')}</th><th class="r">${L('Value','মূল্য')}</th><th class="r">${L('P/L','লাভ/ক্ষতি')}</th><th class="r">${L('Weight','অংশ')}</th><th></th></tr></thead><tbody>
-   ${a.rows.map((r,i)=>{const pl=r.v-r.c,dd=pfDay(r);return `<tr><td><a href="#company-${r.code.toLowerCase()}"><b>${r.code}</b></a> ${r.o.cat==='Z'?'<span class="badge b-bad">Z</span>':''}${(S.alerts||{})[r.code]?` <span class="badge b-info" title="${L('Alert set','অ্যালার্ট আছে')}">${L('Alert','অ্যালার্ট')}</span>`:''}</td><td class="r num">${f(r.qty,0)}</td><td class="r num">${f(r.cost,2)}</td><td class="r num">${f(r.o.price,2)}<br><span class="note ${cls(r.o.chg)}">${pct(r.o.chg,1)}</span></td><td class="r num ${cls(dd)}">${tks(dd)}</td><td class="r num">${tk(r.v)}</td><td class="r num ${cls(pl)}">${tks(pl)}<br><span class="note">${pct(r.c?pl/r.c*100:0,1)}</span></td><td class="r num">${f(r.w,1)}%</td>
+   ${a.rows.map((r,i)=>{const pl=r.v-r.c,dd=pfDay(r);return `<tr><td><a href="#company-${r.code.toLowerCase()}"><b>${r.code}</b></a>${shBadge(r.o.sh,true)} ${r.o.cat==='Z'?'<span class="badge b-bad">Z</span>':''}${(S.alerts||{})[r.code]?` <span class="badge b-info" title="${L('Alert set','অ্যালার্ট আছে')}">${L('Alert','অ্যালার্ট')}</span>`:''}</td><td class="r num">${f(r.qty,0)}</td><td class="r num">${f(r.cost,2)}</td><td class="r num">${f(r.o.price,2)}<br><span class="note ${cls(r.o.chg)}">${pct(r.o.chg,1)}</span></td><td class="r num ${cls(dd)}">${tks(dd)}</td><td class="r num">${tk(r.v)}</td><td class="r num ${cls(pl)}">${tks(pl)}<br><span class="note">${pct(r.c?pl/r.c*100:0,1)}</span></td><td class="r num">${f(r.w,1)}%</td>
     <td><div class="row pf-act" style="gap:4px;flex-wrap:nowrap"><button class="btn sm" data-pfsell="${i}">${L('Sell','বিক্রি')}</button><button class="btn sm ghost" data-pfedit="${i}">${L('Edit','এডিট')}</button><button class="btn sm ghost" data-wlalert="${r.code}" aria-label="${L('Alert for','অ্যালার্ট:')} ${r.code}" title="${L('Alert','অ্যালার্ট')}">${bell}</button><button class="btn sm ghost" data-rm="${i}" aria-label="${L('Remove','সরান')} ${r.code}" title="${L('Remove','সরান')}">${icon('x')}</button></div></td></tr>`}).join('')}
    </tbody></table></div>
   </div>
@@ -2719,7 +2730,9 @@ function cleanLive(L){if(!isO(L))return null;
    results:strs(b.results),sessions:Object.fromEntries(Object.entries(O(b.sessions)).map(([k,v])=>[k,strs(v)])),weekly_close:Ts(b.weekly_close),dse:{en:Ts(O(b.dse).en),bn:Ts(O(b.dse).bn)}}}
  L.dse=mapO(L.dse,v=>({...nums(v,['price','change_pct','volume','value_mn','pe','eps','nav','dividend_yield','market_cap','free_float_pct','score']),
    name:Ts(v.name),sector:Ts(v.sector),category:Ts(v.category),type:Ts(v.type),has_detail:v.has_detail===true,
-   sx:Object.fromEntries(Object.entries(O(v.sx)).filter(([k,x])=>/^[a-z0-9]{1,8}$/.test(k)&&Nn(x)!==null))}));
+   sx:Object.fromEntries(Object.entries(O(v.sx)).filter(([k,x])=>/^[a-z0-9]{1,8}$/.test(k)&&Nn(x)!==null)),
+   sh:isO(v.sh)&&['pass','fail','unknown'].includes(v.sh.s)?{s:v.sh.s,r:strs(v.sh.r).filter(x=>/^[a-z_]{1,30}$/.test(x)),d:Nn(v.sh.d)}:null}));
+ L.shariah=isO(L.shariah)?{max:Nn(L.shariah.max)||33,reasons:mapO(L.shariah.reasons,v=>({en:Ts(v.en),bn:Ts(v.bn)}))}:null;
  const dm=O(L.dse_market);L.dse_market={...nums(dm,['dsex','dses','ds30','chg','chg_pct','ds30_chg_pct','dses_chg_pct','dsex_1m_pct','turnover_cr','turnover_avg_cr','advancers','decliners','unchanged']),
    date:Ts(dm.date),phase:Ts(dm.phase),history:A(dm.history).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&Nn(r[1])!==null).map(r=>[r[0],r[1],Nn(r[2]),Nn(r[3])]),
    sectors:objs(dm.sectors).filter(x=>Ts(x.sector)&&Nn(x.chg_pct)!==null),most_traded:objs(dm.most_traded).filter(x=>Ts(x.code)),
@@ -2793,7 +2806,7 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
  if(LIVE.dse&&Object.keys(LIVE.dse).length>50)Object.keys(CO).forEach(k=>{if(!LIVE.dse[k])delete CO[k]});  // the full list replaces the samples
  Object.entries(LIVE.dse||{}).forEach(([k,d])=>{if(!/^[A-Z0-9&.-]{1,20}$/.test(k)||!(d.price>0))return;
   CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',type:d.type,price:d.price,chg:d.change_pct??0,pe:d.pe,pnav:d.nav?d.price/d.nav:null,yld:d.dividend_yield,
-   turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{}})});
+   turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null})});
 }
 try{checkAlerts()}catch(err){console.error('alerts',err);VIEW_ERRORS.push('alerts')}
 applyTheme();
