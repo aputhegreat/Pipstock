@@ -607,6 +607,25 @@ def job_bdt():
     if a and b:
         out["usd_check"] = {"diff_pct": round(100 * (a - b) / b, 2), "ok": abs(a - b) / b < 0.015}
     out["gold"] = fx_bdt.gold_reference()
+    try:   # a newer BAJUS price reported in the news (checked), kept between runs
+        from datetime import datetime as _dt
+        base = out["gold"]
+        eff = base.get("effective") or ""
+        try:
+            eff_ts = _dt.strptime(eff, "%Y-%m-%d %H:%M").replace(tzinfo=timezone(timedelta(hours=6))).timestamp()
+        except ValueError:
+            eff_ts = 0
+        xau = schema.pos(schema.as_dict(schema.as_dict(store.read("quotes", {})).get("xauusd")).get("price"))
+        usd = (out.get("bdt") or {}).get("USD") or (out.get("alphavantage") or {}).get("usd_bdt")
+        world22 = xau * usd / 31.1035 * 11.664 * 0.916 if xau and usd else None
+        stories = schema.as_dict(store.read("news", {})).get("stories")
+        prev = schema.as_dict(schema.as_dict(schema.as_dict(store.read("bdt", {})).get("gold")).get("from_news"))
+        found = fx_bdt.gold_from_news(stories, base, world22)
+        best = max([x for x in (found, prev) if x and x.get("ts")], key=lambda x: x["ts"], default=None)
+        if best and best["ts"] > eff_ts:
+            base["from_news"] = best
+    except Exception as e:  # noqa: BLE001
+        errs["gold-news"] = str(e)[:120]
     out["errors"] = errs
     if not out.get("bdt") and not out.get("alphavantage"):
         raise FetchError("no taka exchange rate source answered")

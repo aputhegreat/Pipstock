@@ -9,6 +9,7 @@ so its latest announcement is kept in config/gold_bd.json with the date and the 
 that reported it. The page sets it against the international price converted to taka."""
 
 import os
+import re
 
 from .. import load_config, schema
 from ..http import FetchError, fetch_json
@@ -49,3 +50,48 @@ def gold_reference():
     return {"bajus_per_bhori": {k: v for k, v in prices.items() if v}, "effective": schema.text(g.get("effective"), 40),
             "sources": [s for s in schema.dicts(g.get("sources")) if str(s.get("url", "")).startswith("https://")],
             "note": schema.text(g.get("note"), 300)}
+
+
+# ------------------------------------------------------------------ BAJUS price from news
+import re as _re
+
+_KARAT_RX = {"22K": r"22[- ]?(?:carat|karat|k)\b", "21K": r"21[- ]?(?:carat|karat|k)\b", "18K": r"18[- ]?(?:carat|karat|k)\b"}
+
+
+def _prices_in(text):
+    """{'22K': 217592, ...} for each carat followed closely by a taka amount per bhori."""
+    out = {}
+    t = re.sub(r"\s+", " ", text or "")
+    for k, rx in _KARAT_RX.items():
+        m = _re.search(rx + r"[^.;]{0,70}?(?:Tk|৳|BDT)\.?\s?(\d{1,2}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+|\d{5,7})\b", t, _re.I)
+        if m:
+            v = schema.pos(m.group(1))
+            if v:
+                out[k] = v
+    return out
+
+
+def gold_from_news(stories, base, world22=None, max_jump=0.12):
+    """The newest BAJUS price change reported in the news, if it passes the checks:
+    BAJUS is named (or 'per bhori'), it is newer than the configured price, 22K is within 12% of
+    the configured 22K price, and when the world price is known, 22K lies between 0.8 and 1.8 times
+    the world price for 22K gold in taka. Returns None when nothing passes."""
+    base_22 = schema.pos(schema.as_dict(base.get("bajus_per_bhori")).get("22K"))
+    best = None
+    for s in schema.dicts(stories):
+        text = f"{s.get('title') or ''}. {s.get('summary') or ''}"
+        if not _re.search(r"bajus|per bhori|bhori", text, _re.I) or not _re.search(r"gold", text, _re.I):
+            continue
+        p = _prices_in(text)
+        v22, ts = p.get("22K"), schema.num(s.get("ts"))
+        if not v22 or not ts:
+            continue
+        if base_22 and abs(v22 / base_22 - 1) > max_jump:
+            continue
+        if world22 and not 0.8 <= v22 / world22 <= 1.8:
+            continue
+        if best is None or ts > best["ts"]:
+            link = schema.text(s.get("link"), 300) or ""
+            best = {"per_bhori": p, "ts": int(ts), "title": schema.text(s.get("title"), 200), "source": schema.text(s.get("source"), 60),
+                    "url": link if link.startswith("https://") else None}
+    return best
