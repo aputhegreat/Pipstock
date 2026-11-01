@@ -112,7 +112,8 @@ class Bot(unittest.TestCase):
         self.assertEqual(out, ["dse"])  # nothing about the chat or the rules is published
         st2, _ = self.run_once(bot)  # same messages are not handled twice, the alert does not repeat
         self.assertEqual((st2["fired"], len(bot.sent)), (0, 3))
-        saved = json.load(open(os.environ["PIPSTOCK_TG_STATE"]))
+        with open(os.environ["PIPSTOCK_TG_STATE"]) as f:
+            saved = json.load(f)
         self.assertEqual((saved["chat"], saved["offset"]), (42, 3))
 
     def test_stranger_cannot_take_over(self):
@@ -157,6 +158,14 @@ class Bot(unittest.TestCase):
         st, _ = self.run_once(bot)
         self.assertEqual((st["linked"], st["sent"]), (True, 1))
         self.assertEqual(bot.sent[0][0], 42)
+
+    def test_greeting_once_when_chat_is_a_secret(self):
+        os.environ["TELEGRAM_CHAT_ID"] = "42"
+        bot = FakeBot()
+        self.run_once(bot)
+        self.run_once(bot)
+        self.assertEqual(len(bot.sent), 1)
+        self.assertIn("Pipstock is connected", bot.sent[0][1])
 
     def test_no_token_no_bot(self):
         os.environ["PIPSTOCK_ALERTS"] = json.dumps([{"sym": "GP", "above": 250}])

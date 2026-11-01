@@ -40,6 +40,10 @@ HELP = ("Pipstock alerts. Send:\n"
 
 
 # ------------------------------------------------------------------ rules
+GREETING = ("✅ Pipstock সংযুক্ত হয়েছে। আপনার অ্যালার্ট এখন থেকে এখানে আসবে।\n"
+            "✅ Pipstock is connected. Your alerts will arrive here.")
+
+
 def _rule(sym, above=None, below=None, move=None, news=False):
     return {"sym": sym.upper(), "above": schema.pos(above), "below": schema.pos(below), "move": schema.pos(move), "news": news is True}
 
@@ -226,7 +230,8 @@ def load_state():
     chat = s.get("chat")
     return {"offset": int(schema.num(s.get("offset")) or 0), "chat": chat if isinstance(chat, int) else None,
             "rules": clean_rules(s.get("rules")) if s.get("rules") is not None else None,
-            "seen": {k: v for k, v in schema.as_dict(s.get("seen")).items() if isinstance(v, str)}}
+            "seen": {k: v for k, v in schema.as_dict(s.get("seen")).items() if isinstance(v, str)},
+            "greeted": s.get("greeted") if isinstance(s.get("greeted"), int) else None}
 
 
 def save_state(s):
@@ -257,6 +262,7 @@ def handle_messages(bot, state, fixed_chat=None):
             if owner is None:
                 state["chat"] = cid
                 done["new_links"] += 1
+                state["greeted"] = cid
                 bot.send(cid, "Linked to Pipstock. Your alerts will come here.\n\n" + HELP)
             elif owner == cid:
                 bot.send(cid, "This chat is already linked to Pipstock.\n\n" + HELP)
@@ -300,6 +306,9 @@ def run(stories=None, dse=None, analysis=None, us=None, bot=None):
     try:
         done = handle_messages(bot, state, fixed) if bot else {}
         chat = fixed or state["chat"]
+        if bot and chat is not None and state.get("greeted") != chat:
+            bot.send(chat, GREETING)  # once per chat, so the owner sees the connection works
+            state["greeted"] = chat
         rules = state["rules"] if state["rules"] is not None else load_rules()
         status = {"linked": chat is not None, "rules": len(rules), "fired": 0, "sent": 0, **done}
         if rules:
