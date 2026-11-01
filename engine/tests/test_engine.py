@@ -677,7 +677,10 @@ class ShariahScreen(unittest.TestCase):
         from pipstock.analytics import shariah as sh
         self.assertEqual(sh.screen("BRACBANK", "BRAC Bank PLC.", "Bank", {}, 1e10)["r"], ["conv_bank"])
         self.assertEqual(sh.screen("ISLAMIBANK", "Islami Bank Bangladesh PLC.", "Bank", {"loan_long_mn": 9e9}, 1e10)["s"], "pass")
-        self.assertEqual(sh.screen("EXIMBANK", "Export Import (Exim) Bank", "Bank", {}, 1)["s"], "pass")
+        self.assertEqual(sh.screen("EXIMBANK", "Export Import (Exim) Bank", "Bank", {}, 1)["r"], ["suspended_merger"])  # merged, shares at zero
+        self.assertEqual(sh.screen("UNIQUEHRL", "Unique Hotel & Resorts", "TravelLeisur", {"loan_short_mn": 0}, 1e9)["r"], ["hotel"])
+        avg = sh.screen("X", "X Ltd", "Textile", {"loan_short_mn": 300}, 1e9, avg_market_cap=2e9)   # average value is used when given
+        self.assertEqual((avg["s"], avg["d"], avg["b"]), ("pass", 15.0, "avg"))
         self.assertEqual(sh.screen("TAKAFULINS", "Takaful Islami Insurance PLC", "Insurance", {}, 1)["s"], "pass")
         self.assertEqual(sh.screen("BATBC", "British American Tobacco", "FoodAllied", {"loan_short_mn": 0}, 1e11)["r"], ["tobacco"])
         ok = sh.screen("X", "X Ltd", "Textile", {"loan_short_mn": 100, "loan_long_mn": 200}, 1e9)   # 300 mn of 1,000 mn = 30%

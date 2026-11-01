@@ -306,7 +306,13 @@ def build(folder):
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
                 live["dse"][code]["sx"] = screen_fields(det)
-            live["dse"][code]["sh"] = shariah.screen(code, c.get("name"), c.get("sector"), D(D((det or {}).get("profile")).get("capital")), c.get("market_cap"))
+            avg_mcap = None
+            if det and num(c.get("price")) and num(c.get("market_cap")):
+                closes = [r.get("c") for r in adj[-shariah.RULES.get("average_days", 250):] if isinstance(r, dict) and num(r.get("c"))]
+                if len(closes) >= 120:  # about six months or more of closes
+                    avg_mcap = sum(closes) / len(closes) * c["market_cap"] / c["price"]
+            live["dse"][code]["sh"] = shariah.screen(code, c.get("name"), c.get("sector"), D(D((det or {}).get("profile")).get("capital")),
+                                                     c.get("market_cap"), avg_market_cap=avg_mcap)
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("DSE company", e)
             continue
