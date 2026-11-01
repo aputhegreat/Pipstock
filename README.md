@@ -45,3 +45,18 @@ Engine output is published to the `data` branch, one commit that is replaced on 
 git fetch origin data && mkdir -p engine/output && git archive FETCH_HEAD | tar -x -C engine/output
 python3 prototype/build_live.py
 ```
+
+## Quality checks
+
+Every push runs `.github/workflows/checks.yml`: static checks, all engine tests (including
+`engine/tests/test_robustness.py`, which feeds broken and missing data to every job), an offline
+engine run that must finish with no job or item errors, the page build, and all browser tests
+(`prototype/tests/run_all.py`, including `fuzz.js`, which opens every screen with broken data).
+
+How the code stays safe with bad data:
+- **Validate at the edge**: `engine/pipstock/schema.py` turns every outside value (DSE, feeds,
+  saved files) into the expected type; the page does the same with `cleanLive` and `cleanDetail`.
+- **Isolate items**: one bad company, instrument or story is logged in `status.json`
+  (`item_errors`) and skipped; the rest of the job carries on.
+- **Guard publishing**: a run that cannot restore the last output stops, and a run whose DSE
+  data is much smaller than before is not published.

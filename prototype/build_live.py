@@ -82,6 +82,10 @@ def ntz_txt(z, price):
     return "–".join(f"{x:,.{nd}f}" for x in z)
 
 
+def warn(what, e):
+    print(f"warning: skipped one {what}: {type(e).__name__}: {str(e)[:100]}", file=sys.stderr)
+
+
 def build(folder):
     def clean_tree(v, depth=0):
         """Copy engine data keeping only plain values; strings lose angle brackets."""
@@ -107,6 +111,17 @@ def build(folder):
     us, _ = load(folder, "us")
     track, _ = load(folder, "track_record")
     dse, _ = load(folder, "dse")
+    # a file can hold the wrong type after a broken run: make every top-level value what the code below expects
+    D = lambda x: x if isinstance(x, dict) else {}
+    Ls = lambda x: [i for i in x if isinstance(i, dict)] if isinstance(x, list) else []
+    status, quotes, analysis, candles, news, brief, us, track, dse = (D(x) for x in (status, quotes, analysis, candles, news, brief, us, track, dse))
+    cal = Ls(cal)
+    for part in ("instruments",):
+        analysis[part] = D(analysis.get(part))
+    news["stories"] = Ls(news.get("stories"))
+    us["companies"] = {k: v for k, v in D(us.get("companies")).items() if isinstance(v, dict)}
+    track["signals"] = Ls(track.get("signals"))
+    dse["companies"] = {k: v for k, v in D(dse.get("companies")).items() if isinstance(v, dict)}
     if not gen or not analysis:
         raise SystemExit("engine output not found or incomplete: " + folder)
     now = datetime.fromisoformat(gen).astimezone(DHAKA)
@@ -115,134 +130,171 @@ def build(folder):
             "news": [], "cal": [], "us": {}, "brief": None, "status": {}, "signals": [], "dse": {}, "dse_sector_pe": {}}
 
     for k, a in (analysis.get("instruments") or {}).items():
-        price = num(a.get("price"))
-        if not price:
+        try:
+            price = num(a.get("price"))
+            if not price:
+                continue
+            chk = a.get("check") or {}
+            reg = a.get("regime") or {}
+            srcs = [txt(s, 40) for s in chk.get("sources") or []]
+            body = [txt(s, 300) for s in (a.get("body") or {}).get("en", [])][:3]
+            live["inst"][k] = {"price": price, "chg": num(a.get("change_pct"), 2) or 0, "src": srcs[0] if srcs else "—",
+                               "src2": srcs[1] if len(srcs) > 1 else "—", "xc": txt(chk.get("status"), 30) or "Single-source",
+                               "time": hm(dhaka(chk["ts"])) if num(chk.get("ts")) else "",
+                               "regime": txt(reg.get("label"), 60).capitalize(), "atr": num(a.get("atr")),
+                               "R": zones(a.get("zones"), price, "resistance"), "S": zones(a.get("zones"), price, "support"),
+                               "drivers": body, "headline": {l: txt((a.get("headline") or {}).get(l), 300) for l in ("en", "bn")},
+                               "summary": {l: txt((a.get("summary") or {}).get(l), 300) for l in ("en", "bn")},
+                               "bias": txt(a.get("bias"), 20), "ntz": ntz_txt(a.get("no_trade_zone"), price)}
+            cs = (candles or {}).get(k) or {}
+            live["candles"][k] = {tf: bars(cs.get(tf), 320) for tf in ("1H", "4H", "1D") if cs.get(tf)}
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("instrument", e)
             continue
-        chk = a.get("check") or {}
-        reg = a.get("regime") or {}
-        srcs = [txt(s, 40) for s in chk.get("sources") or []]
-        body = [txt(s, 300) for s in (a.get("body") or {}).get("en", [])][:3]
-        live["inst"][k] = {"price": price, "chg": num(a.get("change_pct"), 2) or 0, "src": srcs[0] if srcs else "—",
-                           "src2": srcs[1] if len(srcs) > 1 else "—", "xc": txt(chk.get("status"), 30) or "Single-source",
-                           "time": hm(dhaka(chk["ts"])) if num(chk.get("ts")) else "",
-                           "regime": txt(reg.get("label"), 60).capitalize(), "atr": num(a.get("atr")),
-                           "R": zones(a.get("zones"), price, "resistance"), "S": zones(a.get("zones"), price, "support"),
-                           "drivers": body, "headline": {l: txt((a.get("headline") or {}).get(l), 300) for l in ("en", "bn")},
-                           "summary": {l: txt((a.get("summary") or {}).get(l), 300) for l in ("en", "bn")},
-                           "bias": txt(a.get("bias"), 20), "ntz": ntz_txt(a.get("no_trade_zone"), price)}
-        cs = (candles or {}).get(k) or {}
-        live["candles"][k] = {tf: bars(cs.get(tf), 320) for tf in ("1H", "4H", "1D") if cs.get(tf)}
 
     us_codes = set((us or {}).get("companies", {}).keys())
     for s in (news or {}).get("stories", [])[:40]:
-        a = set(s.get("assets") or []) | set(s.get("impact") or {})
-        co = [c for c in s.get("companies") or [] if isinstance(c, str)][:6]
-        mk = s.get("markets") or []
-        tabs = []
-        if "dse" in a or "bd_macro" in a or (set(co) - us_codes) or "dse" in mk:
-            tabs.append("dse")
-        if a & FX:
-            tabs.append("fx")
-        if a & CRYPTO:
-            tabs.append("crypto")
-        if "us_stocks" in a or (set(co) & us_codes) or "us" in mk:
-            tabs.append("us")
-        card = s.get("card") or {}
-        link = s.get("link") if isinstance(s.get("link"), str) and s["link"].startswith("https://") else ""
-        live["news"].append({"t": txt(s.get("title"), 300), "src": txt(s.get("source"), 60), "time": txt(s.get("time_dhaka"), 40),
-                             "imp": {txt(k, 20): (1 if v > 0 else -1) for k, v in (s.get("impact") or {}).items() if num(v)},
-                             "co": co, "score": num(s.get("importance"), 3) or 0, "outlets": int(num(s.get("outlets")) or 1),
-                             "card": {l: {f: txt((card.get(l) or {}).get(f)) for f in ("news", "impact", "watch")} for l in ("en", "bn")},
-                             "tabs": tabs, "direct": [m for m in mk if m in ("dse", "fx", "crypto", "us")], "off": s.get("source_id") in OFFICIAL,
-                             "link": link})
+        try:
+            a = set(s.get("assets") or []) | set(s.get("impact") or {})
+            co = [c for c in s.get("companies") or [] if isinstance(c, str)][:6]
+            mk = s.get("markets") or []
+            tabs = []
+            if "dse" in a or "bd_macro" in a or (set(co) - us_codes) or "dse" in mk:
+                tabs.append("dse")
+            if a & FX:
+                tabs.append("fx")
+            if a & CRYPTO:
+                tabs.append("crypto")
+            if "us_stocks" in a or (set(co) & us_codes) or "us" in mk:
+                tabs.append("us")
+            card = s.get("card") or {}
+            link = s.get("link") if isinstance(s.get("link"), str) and s["link"].startswith("https://") else ""
+            live["news"].append({"t": txt(s.get("title"), 300), "src": txt(s.get("source"), 60), "time": txt(s.get("time_dhaka"), 40),
+                                 "imp": {txt(k, 20): (1 if v > 0 else -1) for k, v in (s.get("impact") or {}).items() if num(v)},
+                                 "co": co, "score": num(s.get("importance"), 3) or 0, "outlets": int(num(s.get("outlets")) or 1),
+                                 "card": {l: {f: txt((card.get(l) or {}).get(f)) for f in ("news", "impact", "watch")} for l in ("en", "bn")},
+                                 "tabs": tabs, "direct": [m for m in mk if m in ("dse", "fx", "crypto", "us")], "off": s.get("source_id") in OFFICIAL,
+                                 "link": link})
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("story", e)
+            continue
 
     for e in cal or []:
-        ts, imp, ccy = num(e.get("ts")), int(num(e.get("impact")) or 1), txt(e.get("country"), 5)
-        if not ts or not (ccy in CAL_CCY and imp >= 2 or imp >= 3):
+        try:
+            ts, imp, ccy = num(e.get("ts")), int(num(e.get("impact")) or 1), txt(e.get("country"), 5)
+            if not ts or not (ccy in CAL_CCY and imp >= 2 or imp >= 3):
+                continue
+            dt = dhaka(ts)
+            title = txt(e.get("title"), 120)
+            extra = " · ".join(f"{n} {txt(str(e[f]), 20)}" for f, n in (("actual", "actual"), ("forecast", "forecast"), ("previous", "previous")) if e.get(f) not in (None, ""))
+            live["cal"].append({"d": dt.strftime("%Y-%m-%d"), "t": hm(dt), "m": "eco", "k": "cb" if CB_WORDS.search(title) else "data",
+                                "ev": f"{ccy} {title}" + (f" ({extra})" if extra else ""), "imp": min(imp, 3), "real": 1})
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("calendar event", e)
             continue
-        dt = dhaka(ts)
-        title = txt(e.get("title"), 120)
-        extra = " · ".join(f"{n} {txt(str(e[f]), 20)}" for f, n in (("actual", "actual"), ("forecast", "forecast"), ("previous", "previous")) if e.get(f) not in (None, ""))
-        live["cal"].append({"d": dt.strftime("%Y-%m-%d"), "t": hm(dt), "m": "eco", "k": "cb" if CB_WORDS.search(title) else "data",
-                            "ev": f"{ccy} {title}" + (f" ({extra})" if extra else ""), "imp": min(imp, 3), "real": 1})
 
     for code, c in ((us or {}).get("companies") or {}).items():
-        price = num(c.get("price"))
-        if not price:
+        try:
+            price = num(c.get("price"))
+            if not price:
+                continue
+            live["us"][code] = {"price": price, "chg": num(c.get("chg_1d"), 2) or 0, "pe": num(c.get("pe"), 1),
+                                "yld": num(c.get("dividend_yield"), 2), "note": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:3]}
+            live["candles"][code.lower()] = {"1D": bars(c.get("candles"), 260)}
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("US company", e)
             continue
-        live["us"][code] = {"price": price, "chg": num(c.get("chg_1d"), 2) or 0, "pe": num(c.get("pe"), 1),
-                            "yld": num(c.get("dividend_yield"), 2), "note": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:3]}
-        live["candles"][code.lower()] = {"1D": bars(c.get("candles"), 260)}
 
-    if brief:
-        live["brief"] = {"title": {l: txt((brief.get("title") or {}).get(l), 200) for l in ("en", "bn")},
-                         "macro": {l: [txt(x, 300) for x in (brief.get("macro") or {}).get(l, [])][:6] for l in ("en", "bn")},
-                         "markets": [{"key": txt(m.get("key"), 20), "label": txt(m.get("label"), 20), "price": num(m.get("price")),
-                                      "bias": txt(m.get("bias"), 20), "plan": {l: txt((m.get("plan") or {}).get(l), 200) for l in ("en", "bn")}}
-                                     for m in brief.get("markets") or []][:8],
-                         "results": [txt(x, 120) for x in brief.get("results") or []][:6],
-                         "sessions": {k: [txt(x, 12) for x in v][:2] for k, v in (brief.get("sessions") or {}).items() if isinstance(v, list)},
-                         "weekly_close": txt(brief.get("weekly_close"), 40),
-                         "dse": {l: txt(((brief.get("dse") or {}).get(l)) or "", 900) for l in ("en", "bn")}}
+    try:
+        if brief:
+            live["brief"] = {"title": {l: txt((brief.get("title") or {}).get(l), 200) for l in ("en", "bn")},
+                             "macro": {l: [txt(x, 300) for x in (brief.get("macro") or {}).get(l, [])][:6] for l in ("en", "bn")},
+                             "markets": [{"key": txt(m.get("key"), 20), "label": txt(m.get("label"), 20), "price": num(m.get("price")),
+                                          "bias": txt(m.get("bias"), 20), "plan": {l: txt((m.get("plan") or {}).get(l), 200) for l in ("en", "bn")}}
+                                         for m in brief.get("markets") or []][:8],
+                             "results": [txt(x, 120) for x in brief.get("results") or []][:6],
+                             "sessions": {k: [txt(x, 12) for x in v][:2] for k, v in (brief.get("sessions") or {}).items() if isinstance(v, list)},
+                             "weekly_close": txt(brief.get("weekly_close"), 40),
+                             "dse": {l: txt(((brief.get("dse") or {}).get(l)) or "", 900) for l in ("en", "bn")}}
+    except Exception as e:  # noqa: BLE001 - leave this part out, keep the page
+        warn("brief section", e)
     setups = {"pullback": "Pullback to value", "range_fade": "Range fade", "breakout": "Breakout retest"}
     states = {"PENDING": "Pending", "TRIGGERED": "Triggered", "TP1": "TP1 hit", "TP2": "TP2 hit"}
     for g in (track or {}).get("signals", []):
-        if g.get("closed") or g.get("state") not in states or g.get("key") not in live["inst"]:
+        try:
+            if g.get("closed") or g.get("state") not in states or g.get("key") not in live["inst"]:
+                continue
+            entry = [num(x) for x in g.get("entry") or []]
+            tps = [num(x) for x in g.get("tps") or []]
+            if len(entry) != 2 or None in entry or None in tps or not num(g.get("sl")):
+                continue
+            ev = next((c.get("text") for c in g.get("checks") or [] if c.get("id") == "events"), "")
+            live["signals"].append({"id": txt(g.get("id"), 30), "inst": g["key"], "dir": "BUY" if g.get("direction") == "BUY" else "SELL",
+                                    "setup": setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()),
+                                    "tf": txt(g.get("tf"), 10), "entry": entry, "sl": num(g["sl"]), "tps": tps, "status": states[g["state"]],
+                                    "conv": txt(g.get("conviction"), 2) or "B",
+                                    "valid": dhaka(g["valid_until"]).strftime("%a %d %b, ") + hm(dhaka(g["valid_until"])) if num(g.get("valid_until")) else "—",
+                                    "trigger": "Price trades into the entry zone, then a 1H candle closes back in the plan's direction",
+                                    "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
+                                    "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("signal", e)
             continue
-        entry = [num(x) for x in g.get("entry") or []]
-        tps = [num(x) for x in g.get("tps") or []]
-        if len(entry) != 2 or None in entry or None in tps or not num(g.get("sl")):
-            continue
-        ev = next((c.get("text") for c in g.get("checks") or [] if c.get("id") == "events"), "")
-        live["signals"].append({"id": txt(g.get("id"), 30), "inst": g["key"], "dir": "BUY" if g.get("direction") == "BUY" else "SELL",
-                                "setup": setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()),
-                                "tf": txt(g.get("tf"), 10), "entry": entry, "sl": num(g["sl"]), "tps": tps, "status": states[g["state"]],
-                                "conv": txt(g.get("conviction"), 2) or "B",
-                                "valid": dhaka(g["valid_until"]).strftime("%a %d %b, ") + hm(dhaka(g["valid_until"])) if num(g.get("valid_until")) else "—",
-                                "trigger": "Price trades into the entry zone, then a 1H candle closes back in the plan's direction",
-                                "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
-                                "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
     st_names = {"PENDING": "Pending", "TRIGGERED": "Triggered", "TP1": "TP1", "TP2": "TP2", "TP3": "TP3", "STOPPED": "Stopped",
                 "BREAKEVEN": "Breakeven", "EXPIRED": "Expired", "INVALIDATED": "Invalidated", "CANCELLED": "Cancelled"}
     archive = []
     for g in sorted((track or {}).get("signals", []), key=lambda x: -(num(x.get("published_at") or x.get("created")) or 0)):
-        key = g.get("key")
-        if key not in live["inst"] or g.get("state") not in st_names:
+        try:
+            key = g.get("key")
+            if key not in live["inst"] or g.get("state") not in st_names:
+                continue
+            ts = num(g.get("published_at") or g.get("created"))
+            r = num(g.get("r")) if g.get("closed") else None
+            if g.get("closed") and r is None and g.get("state") in ("TP1", "TP2", "TP3", "BREAKEVEN"):
+                r = num(g.get("realised"))
+            archive.append([txt(g.get("id"), 30), dhaka(ts).strftime("%d %b") if ts else "—", key.upper(), "BUY" if g.get("direction") == "BUY" else "SELL",
+                            setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()), st_names[g["state"]],
+                            None if r is None else round(r, 2)])
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("archive row", e)
             continue
-        ts = num(g.get("published_at") or g.get("created"))
-        r = num(g.get("r")) if g.get("closed") else None
-        if g.get("closed") and r is None and g.get("state") in ("TP1", "TP2", "TP3", "BREAKEVEN"):
-            r = num(g.get("realised"))
-        archive.append([txt(g.get("id"), 30), dhaka(ts).strftime("%d %b") if ts else "—", key.upper(), "BUY" if g.get("direction") == "BUY" else "SELL",
-                        setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()), st_names[g["state"]],
-                        None if r is None else round(r, 2)])
     live["archive"] = archive
     bt, _ = load(folder, "backtest")
-    if bt and (bt.get("overall") or {}).get("published"):
-        eq = bt.get("equity") or []
-        step = max(1, len(eq) // 200)
-        live["backtest"] = clean_tree({"overall": bt.get("overall"), "by_setup": bt.get("by_setup"), "by_conviction": bt.get("by_conviction"),
-                                       "by_instrument": bt.get("by_instrument"), "assumptions": bt.get("assumptions"),
-                                       "equity": [r[1] for r in eq[::step]], "ran_at": bt.get("ran_at")})
-    if len(live["signals"]) > 1:
-        live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
+    try:
+        if bt and (bt.get("overall") or {}).get("published"):
+            eq = bt.get("equity") or []
+            step = max(1, len(eq) // 200)
+            live["backtest"] = clean_tree({"overall": bt.get("overall"), "by_setup": bt.get("by_setup"), "by_conviction": bt.get("by_conviction"),
+                                           "by_instrument": bt.get("by_instrument"), "assumptions": bt.get("assumptions"),
+                                           "equity": [r[1] for r in eq[::step]], "ran_at": bt.get("ran_at")})
+    except Exception as e:  # noqa: BLE001 - leave this part out, keep the page
+        warn("backtest section", e)
+    try:
+        if len(live["signals"]) > 1:
+            live["exposure"] = txt((analysis.get("exposure") or {}).get("summary"), 300)
+    except Exception as e:  # noqa: BLE001 - leave this part out, keep the page
+        warn("exposure note", e)
 
     live["_dse_detail"] = {}
     summary_keys = ("name", "sector", "category", "type", "price", "change_pct", "volume", "value_mn", "pe", "eps", "nav",
                     "dividend_yield", "market_cap", "free_float_pct", "score", "has_detail")
     for code, c in ((dse or {}).get("companies") or {}).items():
-        if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code) or not num(c.get("price")):
+        try:
+            if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code) or not num(c.get("price")):
+                continue
+            live["dse"][code] = clean_tree({k: c.get(k) for k in summary_keys})
+            det, _ = load(os.path.join(folder, "dse"), code) if c.get("has_detail") else (None, None)
+            if det:
+                d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
+                                                        "profile", "technicals", "adjustments", "events", "peers", "xcheck", "cash_flow")})
+                adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
+                d["candles"] = bars(adj, 260)
+                live["_dse_detail"][code] = d
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("DSE company", e)
             continue
-        live["dse"][code] = clean_tree({k: c.get(k) for k in summary_keys})
-        det, _ = load(os.path.join(folder, "dse"), code) if c.get("has_detail") else (None, None)
-        if det:
-            d = clean_tree({k: det.get(k) for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note",
-                                                    "profile", "technicals", "adjustments", "events", "peers", "xcheck", "cash_flow")})
-            adj, _ = adjust_candles([r for r in det.get("candles") or [] if isinstance(r, list) and len(r) >= 6])
-            d["candles"] = bars(adj, 260)
-            live["_dse_detail"][code] = d
-    live["dse_market"] = clean_tree((dse or {}).get("market") or {})
-    live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in ((dse or {}).get("sector_pe_median") or {}).items()}
+    live["dse_market"] = clean_tree(D(dse.get("market")))
+    live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in D(dse.get("sector_pe_median")).items()}
     for k, v in (status or {}).items():
         if isinstance(v, dict):
             live["status"][k] = bool(v.get("ok"))

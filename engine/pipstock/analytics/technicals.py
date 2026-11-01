@@ -17,7 +17,7 @@ def _ret(c, n):
 def summary(candles):
     if not candles or len(candles) < 30:
         return None
-    o = [x["o"] for x in candles]; h = [x["h"] for x in candles]; l = [x["l"] for x in candles]
+    h = [x["h"] for x in candles]; l = [x["l"] for x in candles]
     c = [x["c"] for x in candles]; v = [x.get("v") or 0 for x in candles]
     last = c[-1]
     out = {"bars": len(c), "last": last}

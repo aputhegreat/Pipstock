@@ -10,7 +10,7 @@ How it works (no AI model involved):
 
 from datetime import datetime, timezone
 
-from .realizer import Voice, num, signed, bp, join_en, join_bn, cap, hedge_en, hedge_bn, zone_txt, art, times, ordinal
+from .realizer import Voice, num, signed, bp, join_en, join_bn, cap, zone_txt, art, times, ordinal
 
 REG_BN = {"uptrend": "ঊর্ধ্বমুখী প্রবণতা", "downtrend": "নিম্নমুখী প্রবণতা", "weak uptrend": "দুর্বল ঊর্ধ্বমুখী প্রবণতা",
           "weak downtrend": "দুর্বল নিম্নমুখী প্রবণতা", "range": "নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)"}
@@ -384,9 +384,10 @@ def company_note(code, name, a, news):
     for f_ in a["flags"]:
         en.append(f_["text"] + ".")
         bn.append(FLAG_BN.get(f_["id"], f_["text"]) + "।")
-    for s in news[:2]:
-        en.append(f"Latest: {s['title']} ({s['source']}).")
-        bn.append(f"সর্বশেষ: {s['title']} ({s['source']})।")
+    for s in [s for s in news if isinstance(s, dict) and s.get("title")][:2]:
+        src = f" ({s['source']})" if s.get("source") else ""
+        en.append(f"Latest: {s['title']}{src}.")
+        bn.append(f"সর্বশেষ: {s['title']}{src}।")
     if a["score"] is not None:
         en.append(f"Quality score {a['score']}/100 from valuation, earnings quality, income and liquidity.")
         bn.append(f"মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর {a['score']}/100।")

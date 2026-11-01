@@ -1,11 +1,12 @@
-import re
 """DSE company analytics: valuation against sector peers, dividend maths in
 taka, liquidity, red flags and a 0-100 quality score with its parts."""
 
+import re
 import statistics
 
 from .. import load_config
 
+from .. import schema  # noqa: E402
 RL = load_config("rules")["dse"]
 SET = load_config("universe")["dse_settings"]
 
@@ -32,6 +33,8 @@ def sector_medians(companies):
 
 def analyse(code, c, medians, holding_qty=None):
     """c: merged dict of price + fundamentals for one company."""
+    c = schema.company(c)
+    medians = schema.as_dict(medians)
     price = c.get("close") or c.get("ltp")
     flags, parts, notes = [], {}, []
     pe, med = c.get("pe"), medians.get(c.get("sector"))
@@ -61,7 +64,7 @@ def analyse(code, c, medians, holding_qty=None):
                 break
         parts["income"] = max(0, min(1, (yld or 0) / 8 * 0.7 + min(streak, 10) / 10 * 0.3))
         c["dividend_taka"], c["yield_after_tax"], c["cash_dividend_streak"] = tk, yld, streak
-    ff = c.get("public", 0) + c.get("institute", 0) + c.get("foreign", 0) if c.get("public") is not None else None
+    ff = (c.get("public") or 0) + (c.get("institute") or 0) + (c.get("foreign") or 0) if c.get("public") is not None else None
     if ff is not None:
         c["free_float_pct"] = round(ff, 1)
         if ff <= RL["low_free_float_pct"]:
@@ -111,6 +114,8 @@ _EVENT_KINDS = [
 
 def group_events(announcements, dividends):
     """Sort DSE announcements into the company-page sections (first matching kind wins)."""
+    announcements = schema.announcements(announcements)
+    dividends = schema.dicts(dividends)
     out = {k: [] for k, _ in _EVENT_KINDS}
     out["other"] = []
     for a in announcements:
@@ -159,7 +164,7 @@ def adjust_candles(raw, min_gap=0.003):
     previous close. The ratio YCP / previous close is the adjustment; every earlier
     bar is multiplied by it (volume divided), so the chart and indicators show no
     false drop. Returns (bars as dicts, [{"t", "factor", "from", "to"}])."""
-    rows = [r for r in raw if isinstance(r, list) and len(r) >= 6]
+    rows = schema.candle_rows(raw)
     events, factors = [], [1.0] * len(rows)
     for i in range(1, len(rows)):
         prev_c = rows[i - 1][4]
@@ -182,6 +187,10 @@ def market_summary(hist, summary):
     """Indices and breadth for the DSE page, home strip and daily brief.
     hist: market_history() rows, oldest first. summary: per-company rows with change_pct, value_mn, sector, market_cap."""
     out = {}
+    hist = [dict(h, value_mn=schema.num(h.get("value_mn")), dsex=schema.pos(h.get("dsex")), ds30=schema.pos(h.get("ds30")),
+                 dses=schema.pos(h.get("dses")), market_cap=schema.pos(h.get("market_cap")))
+            for h in schema.dicts(hist) if schema.pos(h.get("dsex")) and schema.text(h.get("date"))]
+    summary = {k: v for k, v in schema.as_dict(summary).items() if isinstance(v, dict)}
     if hist:
         last, prev = hist[-1], hist[-2] if len(hist) > 1 else None
         pc = lambda a, b: round(100 * (a - b) / b, 2) if a and b else None
@@ -249,7 +258,7 @@ def cash_flow_per_share(announcements):
             except ValueError:
                 continue
         return datetime.min
-    for a in sorted(announcements or [], key=when, reverse=True):
+    for a in sorted(schema.announcements(announcements), key=when, reverse=True):
         body = a.get("body") or ""
         m = _NOCF_RE.search(body)
         if not m:

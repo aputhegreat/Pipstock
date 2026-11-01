@@ -7,10 +7,10 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 
-from . import load_config, store
+from . import load_config, store, schema
 from .http import FetchError
 from .sources import prices, macro as macro_src, news as news_src, dse as dse_src, us as us_src
-from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind, technicals, backtest as bt
+from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, technicals, backtest as bt
 from .news import dedupe, classify
 from .nlg import reports
 from .timeutil import sessions, fx_weekly_close, next_dse_open, dst_notes, fmt_dhaka, fx_open, us_stocks_closed_day
@@ -19,6 +19,26 @@ UNI = load_config("universe")
 INST = UNI["instruments"]
 RULES = load_config("rules")
 _status = {}
+
+
+_item_errors = []
+
+
+def _clean_news(news):
+    """Stories as the jobs expect them: dicts with list fields and text title/source/link."""
+    return [dict(s, companies=[c for c in schema.as_list(s.get("companies")) if isinstance(c, str)],
+                 assets=[c for c in schema.as_list(s.get("assets")) if isinstance(c, str)],
+                 impact={k: v for k, v in schema.as_dict(s.get("impact")).items() if schema.num(v) is not None},
+                 title=schema.text(s.get("title"), 300), source=schema.text(s.get("source"), 80), link=schema.text(s.get("link"), 500))
+            for s in schema.dicts(news)]
+
+
+def _item_error(job, item, e):
+    """One item (a company, an instrument, a story) failed: record it and let the job carry on."""
+    import traceback
+    where = traceback.extract_tb(e.__traceback__)[-1] if e.__traceback__ else None
+    _item_errors.append({"job": job, "item": str(item)[:60], "error": f"{type(e).__name__}: {str(e)[:120]}",
+                         "at": f"{where.name}:{where.lineno}" if where else ""})
 
 
 def _ok(job, **kw):
@@ -34,6 +54,8 @@ def save_status(merge=True):
     """A full run replaces the file; a single job only updates its own entries."""
     prev = (store.read("status", {}) or {}) if merge else {}
     prev.update(_status)
+    # items that failed on their own (the job carried on); visible here and in the run summary
+    prev["item_errors"] = {"ok": True, "count": len(_item_errors), "examples": _item_errors[:15]}
     store.write("status", prev)
 
 
@@ -120,12 +142,18 @@ def job_news(contexts=None):
     fresh = [x for x in raw if not x.get("ts") or now - x["ts"] <= ages.get(x.get("source_id"), ncfg["max_age_hours"]) * 3600]
     stories = classify.rank(dedupe.cluster(fresh, RULES["news"]["dedupe_jaccard"]), now)
     metas = {k: {**v} for k, v in INST.items()}
+    good = []
     for s in stories:
-        s["card"] = reports.news_card(s, contexts or {}, metas)
-        s["time_dhaka"] = fmt_dhaka(datetime.fromtimestamp(s["ts"], timezone.utc)) if s.get("ts") else None
+        try:
+            s["card"] = reports.news_card(s, contexts or {}, metas)
+            s["time_dhaka"] = fmt_dhaka(datetime.fromtimestamp(s["ts"], timezone.utc)) if s.get("ts") else None
+            good.append(s)
+        except Exception as e:  # noqa: BLE001 - one odd story must not drop the others
+            _item_error("news", (s.get("title") or "")[:60], e)
+    stories = good
     by_asset = {}
     for s in stories:
-        for a in s["assets"] + s["companies"]:
+        for a in (s.get("assets") or []) + (s.get("companies") or []):
             by_asset.setdefault(a, [])
             if len(by_asset[a]) < RULES["news"]["max_items_per_asset"]:
                 by_asset[a].append(s["link"])
@@ -151,7 +179,7 @@ def job_analysis(candles=None, quotes=None, events=None, news=None, macro=None):
     candles = candles or store.read("candles", {})
     quotes = quotes or store.read("quotes", {})
     events = events if events is not None else store.read("calendar", []) or []
-    news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
+    news = _clean_news(news if news is not None else (store.read("news", {}) or {}).get("stories", []))
     m = macro or store.read("macro", {}) or {}
     now = int(time.time())
     hist = store.read_history("signals")
@@ -161,35 +189,39 @@ def job_analysis(candles=None, quotes=None, events=None, news=None, macro=None):
     open_plans = [s for s in active.values() if not s.get("closed")]
     inst_out, contexts, new_signals = {}, {}, []
     for key, meta in INST.items():
-        cs = candles.get(key, {})
-        if "1H" not in cs or "4H" not in cs or len(cs["1H"]) < 80:
+        try:
+            cs = candles.get(key, {})
+            if "1H" not in cs or "4H" not in cs or len(cs["1H"]) < 80:
+                continue
+            q = quotes.get(key, {"status": "Unavailable"})
+            others = [p for p in open_plans if p["key"] == key]
+            plan, ctx = (None, None)
+            relevant = [e for e in events if e["country"] in ("USD", "EUR", "GBP", "JPY", "All") and (INST[key]["market"] != "crypto" or e["country"] == "USD")]
+            if not others:
+                plan, ctx = sigmod.build_plan(key, "1H", cs["1H"], cs["4H"], relevant, q, [], now)
+            else:
+                _, ctx = sigmod.build_plan(key, "1H", cs["1H"], cs["4H"], relevant, q, others, now)
+            contexts[key] = ctx
+            daily = cs.get("1D") or cs["4H"]
+            price = q.get("price") or cs["1H"][-1]["c"]
+            chg = 100 * (price - daily[-2]["c"]) / daily[-2]["c"] if len(daily) > 1 and daily[-2]["c"] else None
+            drv = reports.drivers_for(key, m.get("fred", {}), (m.get("cot") or {}).get(key), m.get("fear_greed"))
+            inews = [s for s in news if key in s.get("impact", {})][:3]
+            win = [e for e in relevant if now <= e["ts"] <= now + 24 * 3600 and e["impact"] >= 3]
+            rep = reports.instrument_report(key, meta, price, chg, ctx, plan, drv, inews, win, now, _extreme(daily) if cs.get("1D") else None)
+            if plan:
+                plan["published_at"] = now
+                plan["state"] = "PENDING"
+                store.append_history("signals", _serial(plan))
+                new_signals.append(plan)
+            inst_out[key] = {"label": meta["label"], "price": price, "change_pct": None if chg is None else round(chg, 2), "check": q,
+                             "bias": rep["bias"], "summary": rep["summary"], "headline": rep["headline"], "body": rep["body"],
+                             "regime": ctx["regime"], "htf_regime": ctx["htf_regime"], "momentum": ctx["momentum"],
+                             "zones": ctx["zones"], "no_trade_zone": ctx["no_trade_zone"], "atr": ctx["atr"], "patterns": ctx["patterns"],
+                             "plan": _serial(plan) if plan else (_serial(others[-1]) if others else None)}
+        except Exception as e:  # noqa: BLE001 - one bad item must not stop the rest
+            _item_error("analysis", key, e)
             continue
-        q = quotes.get(key, {"status": "Unavailable"})
-        others = [p for p in open_plans if p["key"] == key]
-        plan, ctx = (None, None)
-        relevant = [e for e in events if e["country"] in ("USD", "EUR", "GBP", "JPY", "All") and (INST[key]["market"] != "crypto" or e["country"] == "USD")]
-        if not others:
-            plan, ctx = sigmod.build_plan(key, "1H", cs["1H"], cs["4H"], relevant, q, [], now)
-        else:
-            _, ctx = sigmod.build_plan(key, "1H", cs["1H"], cs["4H"], relevant, q, others, now)
-        contexts[key] = ctx
-        daily = cs.get("1D") or cs["4H"]
-        price = q.get("price") or cs["1H"][-1]["c"]
-        chg = 100 * (price - daily[-2]["c"]) / daily[-2]["c"] if len(daily) > 1 and daily[-2]["c"] else None
-        drv = reports.drivers_for(key, m.get("fred", {}), (m.get("cot") or {}).get(key), m.get("fear_greed"))
-        inews = [s for s in news if key in s.get("impact", {})][:3]
-        win = [e for e in relevant if now <= e["ts"] <= now + 24 * 3600 and e["impact"] >= 3]
-        rep = reports.instrument_report(key, meta, price, chg, ctx, plan, drv, inews, win, now, _extreme(daily) if cs.get("1D") else None)
-        if plan:
-            plan["published_at"] = now
-            plan["state"] = "PENDING"
-            store.append_history("signals", _serial(plan))
-            new_signals.append(plan)
-        inst_out[key] = {"label": meta["label"], "price": price, "change_pct": None if chg is None else round(chg, 2), "check": q,
-                         "bias": rep["bias"], "summary": rep["summary"], "headline": rep["headline"], "body": rep["body"],
-                         "regime": ctx["regime"], "htf_regime": ctx["htf_regime"], "momentum": ctx["momentum"],
-                         "zones": ctx["zones"], "no_trade_zone": ctx["no_trade_zone"], "atr": ctx["atr"], "patterns": ctx["patterns"],
-                         "plan": _serial(plan) if plan else (_serial(others[-1]) if others else None)}
     plans_now = [p for p in [v["plan"] for v in inst_out.values()] if p]
     expo = exposure.net_legs(plans_now)
     store.write("analysis", {"instruments": inst_out, "exposure": expo}, ["Pipstock rules engine"])
@@ -215,11 +247,15 @@ def job_track(candles=None):
         if s.get("closed"):
             updated.append(s)
             continue
-        cs = (candles.get(s["key"]) or {}).get("1H") or []
-        e = tracker.evaluate(s, cs)
-        if e.get("state") != s.get("state"):
-            store.append_history("signals", _serial(e))
-        updated.append(e)
+        try:
+            cs = (candles.get(s["key"]) or {}).get("1H") or []
+            e = tracker.evaluate(s, cs)
+            if e.get("state") != s.get("state"):
+                store.append_history("signals", _serial(e))
+            updated.append(e)
+        except Exception as err:  # noqa: BLE001
+            _item_error("track", sid, err)
+            updated.append(s)
     st = tracker.stats(updated)
     store.write("track_record", {"signals": [_serial(x) for x in sorted(updated, key=lambda z: -z["created"])], "stats": st,
                                  "text": reports.performance_text(st)}, ["Pipstock signal log"])
@@ -233,11 +269,7 @@ CODE_RE = re.compile(r"[A-Z0-9&.\-]{1,20}")
 
 def _dse_doc(code):
     """A company's saved file, with empty (null) fields replaced by their defaults."""
-    d = store.read(f"dse/{code}", {}) or {}
-    for k, default in (("errors", {}), ("company", {}), ("candles", []), ("profile", {})):
-        if not isinstance(d.get(k), type(default)):
-            d[k] = default
-    return d
+    return schema.dse_doc(store.read(f"dse/{code}", {}))
 
 
 def _dse_session_bar(old, feed, now_dhaka):
@@ -281,6 +313,14 @@ def _dse_xcheck(d, feed, now_s, tol_pct=0.5):
     return {"status": "Single-source", "feed": fc}
 
 
+def _dse_minimal(code, rec):
+    """What a company page needs when its full analysis failed: today's price and nothing invented."""
+    price = rec.get("close") or rec.get("ltp")
+    return {"code": code, "price": price, "score": None, "parts": {}, "flags": [], "notes": [], "metrics": {}, "name": rec.get("name") or code,
+            "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"), "type": None, "mismatch": None,
+            "note": {"en": [], "bn": []}, "news": [], "profile": {}, "technicals": None, "adjustments": [], "events": {}, "peers": []}
+
+
 def job_dse(news=None):
     """Every company on DSE's main board. The price feed covers all of them each run; company pages and
     price history are refreshed in batches (stalest first), so each company is at most about a day old."""
@@ -288,6 +328,7 @@ def job_dse(news=None):
     cfg = load_config("sources")["dse"]
     t0 = _t.time()
     prices_, status = dse_src.dayend()
+    prices_ = {c: schema.feed_row(r) for c, r in schema.as_dict(prices_).items() if isinstance(c, str) and CODE_RE.fullmatch(c)}
     now_dhaka = datetime.now(timezone(timedelta(hours=6)))
     codes = sorted(c for c in prices_ if CODE_RE.fullmatch(c))
     if len(codes) < 50:  # feed down: keep the companies we already know
@@ -312,79 +353,98 @@ def job_dse(news=None):
     except ValueError:
         pass
     refreshed = 0
-    companies, summaries = {}, {}
+    companies = {}
     for code in queue:
-        d = dict(docs[code])
-        feed = prices_.get(code, {})
-        old_hist = bool(d.get("candles")) and len(d["candles"][-1]) < 7
-        stale = now_s - (d.get("profile_at") or 0) > 20 * 3600 or old_hist
-        if stale and refreshed < budget and _t.time() - t0 < limit_s:
-            refreshed += 1
-            try:
-                info = dse_src.company(code)
-                d["profile"], d["company"] = info.pop("profile", d.get("profile") or {}), info
-                d["profile_at"] = now_s
-            except (FetchError, FileNotFoundError, ValueError) as e:
-                d.setdefault("errors", {})["profile"] = str(e)[:120]
-            if not d.get("candles") or old_hist or now_s - (d.get("history_at") or 0) > 14 * 86400:
+        try:
+            d = dict(docs[code])
+            feed = prices_.get(code, {})
+            old_hist = bool(d.get("candles")) and len(d["candles"][-1]) < 7
+            stale = now_s - (d.get("profile_at") or 0) > 20 * 3600 or old_hist
+            if stale and refreshed < budget and _t.time() - t0 < limit_s:
+                refreshed += 1
                 try:
-                    h = dse_src.history(code)
-                    if h:
-                        d["candles"] = [[x["t"], x["o"], x["h"], x["l"], x["c"], x["v"], x.get("y")] for x in h][-400:]
-                        d["history_at"] = now_s
+                    info = schema.as_dict(dse_src.company(code))
+                    d["profile"] = schema.profile(info.pop("profile", None) or d.get("profile"))
+                    d["company"] = schema.company(info)
+                    d["profile_at"] = now_s
                 except (FetchError, FileNotFoundError, ValueError) as e:
-                    d.setdefault("errors", {})["history"] = str(e)[:120]
-        d["xcheck"] = _dse_xcheck(d, feed, now_s)
-        bar = _dse_session_bar(d.get("candles") or [], feed, now_dhaka)
-        if bar:
-            cs = [x for x in (d.get("candles") or []) if x[0] != bar[0]]
-            d["candles"] = (cs + [bar])[-400:]
-        rec = {**(d.get("company") or {}), **feed}
-        cf = dse_company.cash_flow_per_share(((d.get("profile") or {}).get("announcements")) or [])
-        if cf and cf.get("nocfps") is not None:
-            rec["nocfps"], rec["nocfps_eps"] = cf["nocfps"], cf.get("eps_same_period")
-            d["cash_flow"] = cf
-        rec["avg_volume_20"] = (sum(x[5] for x in (d.get("candles") or [])[-20:]) / min(20, len(d["candles"]))) if d.get("candles") else None
-        companies[code] = rec
-        docs[code] = d
+                    d.setdefault("errors", {})["profile"] = str(e)[:120]
+                if not d.get("candles") or old_hist or now_s - (d.get("history_at") or 0) > 14 * 86400:
+                    try:
+                        h = dse_src.history(code)
+                        if h:
+                            d["candles"] = schema.candle_rows([[x.get("t"), x.get("o"), x.get("h"), x.get("l"), x.get("c"), x.get("v"), x.get("y")]
+                                                           for x in schema.dicts(h)])[-400:]
+                            d["history_at"] = now_s
+                    except (FetchError, FileNotFoundError, ValueError) as e:
+                        d.setdefault("errors", {})["history"] = str(e)[:120]
+            d["xcheck"] = _dse_xcheck(d, feed, now_s)
+            bar = _dse_session_bar(d.get("candles") or [], feed, now_dhaka)
+            if bar:
+                cs = [x for x in (d.get("candles") or []) if x[0] != bar[0]]
+                d["candles"] = (cs + [bar])[-400:]
+            rec = schema.company({**(d.get("company") or {}), **feed})
+            cf = dse_company.cash_flow_per_share(((d.get("profile") or {}).get("announcements")) or [])
+            if cf and cf.get("nocfps") is not None:
+                rec["nocfps"], rec["nocfps_eps"] = cf["nocfps"], cf.get("eps_same_period")
+                d["cash_flow"] = cf
+            rec["avg_volume_20"] = (sum(x[5] for x in (d.get("candles") or [])[-20:]) / min(20, len(d["candles"]))) if d.get("candles") else None
+            companies[code] = rec
+            docs[code] = d
+        except Exception as e:  # noqa: BLE001 - one bad company must not stop the other 393
+            _item_error("dse", code, e)
+            companies[code] = {**((docs[code].get("company")) or {}), **prices_.get(code, {})}
     status["refreshed"] = refreshed
     status["companies"] = len(codes)
     status["with_profile"] = sum(1 for c in codes if docs[c].get("profile"))
     status["with_history"] = sum(1 for c in codes if docs[c].get("candles"))
     med = dse_company.sector_medians(companies)
-    news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
+    news = _clean_news(news if news is not None else (store.read("news", {}) or {}).get("stories", []))
+    news = _clean_news(news)
     full = {}
     for code in codes:
-        d, rec = docs[code], companies[code]
-        pr = d.get("profile") or {}
-        a = dse_company.analyse(code, rec, med)
-        cn = [s for s in news if code in s.get("companies", []) or s.get("code") == code]
-        nm = (pr.get("basic") or {}).get("name") or rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
-        cd, adj = dse_company.adjust_candles(d.get("candles") or [])
-        full[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
-                      "type": (pr.get("basic") or {}).get("type"), "mismatch": rec.get("mismatch"),
-                      "note": reports.company_note(code, nm, a, cn), "news": [s["link"] for s in cn[:5]], "profile": pr,
-                      "technicals": technicals.summary(cd), "adjustments": adj, "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
+        try:
+            d, rec = docs[code], companies[code]
+            pr = d.get("profile") or {}
+            a = dse_company.analyse(code, rec, med)
+            cn = [s for s in news if code in s["companies"] or s.get("code") == code]
+            nm = (pr.get("basic") or {}).get("name") or rec.get("name") or (UNI["dse_aliases"].get(code) or [code])[0].title()
+            cd, adj = dse_company.adjust_candles(d.get("candles") or [])
+            full[code] = {**a, "name": nm, "sector": rec.get("sector"), "category": rec.get("category"), "source": rec.get("source"),
+                          "type": (pr.get("basic") or {}).get("type"), "mismatch": rec.get("mismatch"),
+                          "note": reports.company_note(code, nm, a, cn), "news": [s["link"] for s in cn[:5]], "profile": pr,
+                          "technicals": technicals.summary(cd), "adjustments": adj, "events": dse_company.group_events(pr.get("announcements") or [], pr.get("dividends") or [])}
+        except Exception as e:  # noqa: BLE001 - one bad company must not stop the other 393
+            _item_error("dse", code, e)
+            full[code] = _dse_minimal(code, companies.get(code) or prices_.get(code, {}))
     for code, v in full.items():
-        v["peers"] = dse_company.peers(code, full)
+        try:
+            v["peers"] = dse_company.peers(code, full)
+        except Exception as e:  # noqa: BLE001 - one bad company must not stop the other 393
+            _item_error("dse", code, e)
+            v["peers"] = []
     summary = {}
     for code, v in full.items():
-        d, pr = docs[code], v["profile"] or {}
-        st_, ra = pr.get("stats") or {}, pr.get("ratios") or {}
-        feed = prices_.get(code, {})
-        chg = round(100 * (feed["close"] - feed["ycp"]) / feed["ycp"], 2) if feed.get("close") and feed.get("ycp") else st_.get("change_pct")
-        summary[code] = {"name": v["name"], "sector": v["sector"], "category": v["category"], "type": v["type"], "price": v["price"],
-                         "change_pct": chg, "volume": feed.get("volume"), "value_mn": feed.get("value_mn"),
-                         "pe": ra.get("pe") or v["metrics"].get("pe"), "eps": ra.get("eps"), "nav": ra.get("nav"),
-                         "dividend_yield": ra.get("dividend_yield"), "market_cap": st_.get("market_cap"),
-                         "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
-                         "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr),
-                         "xcheck": (d.get("xcheck") or {}).get("status")}
-        detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
-                                    "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
-        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"), "cash_flow": d.get("cash_flow"),
-                       "history_at": d.get("history_at"), "errors": d.get("errors")})
-        store.write_if_changed(f"dse/{code}", detail, ["DSE"])
+        try:
+            d, pr = docs[code], v["profile"] or {}
+            st_, ra = pr.get("stats") or {}, pr.get("ratios") or {}
+            feed = prices_.get(code, {})
+            chg = round(100 * (feed["close"] - feed["ycp"]) / feed["ycp"], 2) if feed.get("close") and feed.get("ycp") else st_.get("change_pct")
+            summary[code] = {"name": v["name"], "sector": v["sector"], "category": v["category"], "type": v["type"], "price": v["price"],
+                             "change_pct": chg, "volume": feed.get("volume"), "value_mn": feed.get("value_mn"),
+                             "pe": ra.get("pe") or v["metrics"].get("pe"), "eps": ra.get("eps"), "nav": ra.get("nav"),
+                             "dividend_yield": ra.get("dividend_yield"), "market_cap": st_.get("market_cap"),
+                             "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
+                             "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr),
+                             "xcheck": (d.get("xcheck") or {}).get("status")}
+            detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
+                                        "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
+            detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"), "cash_flow": d.get("cash_flow"),
+                           "history_at": d.get("history_at"), "errors": d.get("errors")})
+            store.write_if_changed(f"dse/{code}", detail, ["DSE"])
+        except Exception as e:  # noqa: BLE001 - one bad company must not stop the other 393
+            _item_error("dse", code, e)
+            continue
     try:
         hist = dse_src.market_history()
         status["market_history"] = {"ok": True, "days": len(hist)}
@@ -395,10 +455,10 @@ def job_dse(news=None):
     xs = [v.get("xcheck") for v in summary.values()]
     status["xcheck"] = {k: xs.count(k) for k in ("Verified", "Mismatch", "Single-source", "Unavailable")}
     feed_value = sum(v.get("value_mn") or 0 for v in summary.values())
-    if hist and hist[-1].get("value_mn") and feed_value:
+    total = schema.pos(schema.as_dict(hist[-1]).get("value_mn")) if hist else None
+    if total and feed_value:
         # the price feed covers the main (PUBLIC) board only; DSE's summary adds block trades, bonds and other boards
-        market["main_board"] = {"value_mn": round(feed_value, 1), "total_value_mn": hist[-1]["value_mn"],
-                                "share_pct": round(100 * feed_value / hist[-1]["value_mn"], 1)}
+        market["main_board"] = {"value_mn": round(feed_value, 1), "total_value_mn": total, "share_pct": round(100 * feed_value / total, 1)}
     try:
         market["phase"] = dse_src.market_phase()
     except (FetchError, FileNotFoundError, ValueError):
@@ -458,7 +518,7 @@ def job_us(news=None, force=False):
     if not force and us_stocks_closed_day() and (old.get("companies") or {}):
         _ok("us", skipped="weekend: no US session", companies=len(old["companies"]))
         return old
-    news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
+    news = _clean_news(news if news is not None else (store.read("news", {}) or {}).get("stories", []))
     out, srcs, errors = {}, set(), []
     try:
         ciks = us_src.cik_map()
@@ -492,6 +552,10 @@ def job_us(news=None, force=False):
                         "news": [s["link"] for s in cn[:5]], "candles": candles[-260:]}
         except FetchError as e:
             errors.append(f"{sym}: {e}")
+        except Exception as e:  # noqa: BLE001 - one odd company must not drop the others
+            _item_error("us", sym, e)
+            if (old.get("companies") or {}).get(sym):
+                out[sym] = old["companies"][sym]  # keep yesterday's page for it
     store.write("us", {"companies": out}, srcs)
     if errors:
         _fail("us", "; ".join(errors)[:200])

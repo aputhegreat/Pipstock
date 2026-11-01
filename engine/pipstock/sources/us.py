@@ -6,7 +6,6 @@ diluted EPS, dividends declared per share, revenue and net income."""
 
 import csv
 import io
-import os
 from datetime import date
 
 from .. import load_config

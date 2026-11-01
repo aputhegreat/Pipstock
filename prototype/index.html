@@ -1067,7 +1067,7 @@ function cfBars(pts,dec=2){const vs=pts.map(p=>p[1]).filter(v=>v!=null);if(vs.le
 const DSE_DETAIL={},DSE_LOADING={};
 function loadDse(c){if(DSE_DETAIL[c]||DSE_LOADING[c])return;DSE_LOADING[c]=1;
  fetch('dse/'+encodeURIComponent(c)+'.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
-  if(!d||typeof d!=='object'||Array.isArray(d))throw 'bad';DSE_DETAIL[c]=d;
+  d=cleanDetail(d);if(!d)throw 'bad';DSE_DETAIL[c]=d;
   if(Array.isArray(d.candles)&&d.candles.length)LIVE.candles[c.toLowerCase()]={'1D':d.candles.filter(x=>Array.isArray(x)&&x.length===6&&x.every(n=>typeof n==='number'))};
   if(route()==='company-'+c.toLowerCase())render(true)}).catch(()=>{DSE_DETAIL[c]={failed:1};if(route()==='company-'+c.toLowerCase())render(true)}).finally(()=>{delete DSE_LOADING[c]})}
 function companyLoading(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div>${dataBadge()}</div>
@@ -1164,7 +1164,8 @@ function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=
 }
 function companyView(code){
   const c=Object.keys(CO).find(x=>x.toLowerCase()===code);const o=CO[c];if(!o)return V.notfound();
-  if(LIVE&&LIVE.dse&&LIVE.dse[c]){if(!o.detail)return companyNoDetail(c);const dd=DSE_DETAIL[c];if(!dd){loadDse(c);return companyLoading(c)}return dd.failed?companyNoDetail(c):companyFull(c)}
+  if(LIVE&&LIVE.dse&&LIVE.dse[c]){if(!o.detail)return companyNoDetail(c);const dd=DSE_DETAIL[c];if(!dd){loadDse(c);return companyLoading(c)}if(dd.failed)return companyNoDetail(c);
+   try{return companyFull(c)}catch(err){console.error('company page failed',c,err);VIEW_ERRORS.push('company-'+c);return companyNoDetail(c)}}
   const pos=(o.price-o.lo)/(o.hi-o.lo)*100;
   const full=`<div class="g g2">
      <div class="card"><h2>Shareholding (monthly)</h2>${[['Sponsor / director',o.spon],['Institutional',Math.round((100-o.spon)*.55)],['Foreign',Math.round((100-o.spon)*.15)],['Public',100-o.spon-Math.round((100-o.spon)*.55)-Math.round((100-o.spon)*.15)]].map(([k,v])=>`<div class="row between"><span>${k}</span><span class="num">${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div>`).join('')}</div>
@@ -1760,7 +1761,12 @@ function superChart(host){
   const persist=()=>store.set('draw_'+key,st.draw);
   const snap=()=>{st.undo.push(JSON.stringify(st.draw));if(st.undo.length>60)st.undo.shift()};
 
-  function gen(){const g=scGen(M,st.tf);const sb=host.querySelector('.sc-srcb'),sn=host.querySelector('.sc-srcn');
+  function gen(){let g=scGen(M,st.tf);
+   const okBar=b=>b&&[b.time,b.open,b.high,b.low,b.close].every(v=>typeof v==='number'&&isFinite(v))&&b.open>0&&b.low>0&&b.close>0&&b.high>=Math.max(b.open,b.close)&&b.low<=Math.min(b.open,b.close);
+   if(g.bars.some(b=>!okBar(b))){g.bars=g.bars.filter(okBar);if(g.bars.length<10)g=scGen({...M,key:'__sample__'},st.tf)}
+   g.bars.forEach(b=>{if(!(typeof b.volume==='number'&&isFinite(b.volume)&&b.volume>=0))b.volume=0});
+   if(!(typeof g.bv==='number'&&isFinite(g.bv)&&g.bv>0))g.bv=M.vol||0.01;
+   if(!(typeof g.avgVol==='number'&&isFinite(g.avgVol)))g.avgVol=0;const sb=host.querySelector('.sc-srcb'),sn=host.querySelector('.sc-srcn');
    if(sb)sb.textContent=g.live?L('Real prices','আসল দাম'):L('Live · simulated','লাইভ · সিমুলেটেড');if(sn)sn.textContent=g.live?L('Real prices from the Pipstock engine · Dhaka time · drawings saved on this device','Pipstock ইঞ্জিনের আসল দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে'):L('Simulated prices for this timeframe · Dhaka time · drawings saved on this device','এই টাইমফ্রেমে সিমুলেটেড দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে');
    bars=g.bars;tfSec=g.tf;bv=g.bv;avgVol=g.avgVol;byTime=new Map(bars.map(b=>[b.time,b]));ts().applyOptions({timeVisible:tfSec<86400})}
   function indicators(){const cl=bars.map(b=>b.close);cache={ma:sma(cl,20),ema:ema(cl,50),bb:st.ind.bb?bbands(cl,20,2):null,rsi:st.ind.rsi?rsiF(cl,14):null}}
@@ -2115,14 +2121,17 @@ function bnApply(root){if(S.lang!=='bn'||!root)return;const w=document.createTre
  root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(e=>{const v=BN_ATTR[e.placeholder];if(v)e.placeholder=v});}
 const bnObserver=new MutationObserver(ms=>{if(S.lang!=='bn')return;for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType===1)bnApply(nd);else if(nd.nodeType===3&&nd.parentElement)bnApply(nd.parentElement)}});
 
+const VIEW_ERRORS=[];
 function route(){return (location.hash||'#home').slice(1)||'home'}
 function render(keepScroll){
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
   SCH.forEach(c=>c.destroy());SCH=[];
-  let html;if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else if(r.startsWith('lesson-'))html=lessonView(r.slice(7));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();
+  let html;try{if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else if(r.startsWith('lesson-'))html=lessonView(r.slice(7));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();}
+  catch(err){console.error('view failed',r,err);VIEW_ERRORS.push(String(r));html=`<div class="card"><h2>${L('This page could not be shown','এই পেজটি দেখানো যায়নি')}</h2><p class="note">${L('Some of its data is missing or in an unexpected form. The rest of Pipstock works; try another page or come back after the next data update.','এর কিছু তথ্য নেই বা অপ্রত্যাশিত রূপে আছে। Pipstock-এর বাকি অংশ ঠিক আছে; অন্য পেজ দেখুন বা পরের ডাটা আপডেটের পর আসুন।')}</p><a class="btn sm" href="#home">${L('Home','হোম')}</a></div>`}
   rail(r);topbar();$('#view').innerHTML=html;document.body.classList.remove('nav-open');
-  document.querySelectorAll('.sc-host').forEach(h=>SCH.push(superChart(h)));
+  document.querySelectorAll('.sc-host').forEach(h=>{try{SCH.push(superChart(h))}catch(err){console.error('chart failed',err);VIEW_ERRORS.push('chart');h.innerHTML=`<p class="note">${L('The chart could not be drawn for this data.','এই ডাটায় চার্ট আঁকা যায়নি।')}</p>`}});
   if(!keepScroll)window.scrollTo(0,0);
+  try{
   if(r==='screener'&&isPro())runScreener();
   if(r==='dse')runDseList();
   if(r==='archive')runArchive();
@@ -2130,6 +2139,7 @@ function render(keepScroll){
   if(r==='calculator')runCalc();
   if(r==='calculators'){runFx();runDse2();runUs();const first=$('#calc2Tabs button');if(first)first.click()}
   if(r==='learn')runGloss();
+  }catch(err){console.error('page tools failed',r,err);VIEW_ERRORS.push('tools:'+r)}
   if(S.consent===null)consentModal();
   bnApply(document.body);
 }
@@ -2262,7 +2272,55 @@ function search(q){const r=$('#sres');q=q.trim().toLowerCase();if(!q){r.hidden=t
   r.innerHTML=items.map(i=>`<a href="#${i[2]}"><b>${i[0]}</b><span class="note">${i[1]}</span></a>`).join('')||'<div class="note" style="padding:10px">No match</div>';r.hidden=false}
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sres').hidden=true},true);
 window.addEventListener('hashchange',()=>{if(S._preset&&route()==='calculator'){const p=S._preset;S._preset=null;setTimeout(()=>applyPreset(p),0)}});
-applyLive();
+/* ---------- type guards for data loaded into the page (LIVE and dse/CODE.json) ----------
+   The engine's output can be incomplete after a broken run. Everything is normalised once
+   here, so the screens can trust the shapes they read. */
+const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),O=x=>isO(x)?x:{},A=x=>Array.isArray(x)?x:[];
+const Nn=x=>typeof x==='number'&&isFinite(x)?x:null,Ts=x=>typeof x==='string'?x:(typeof x==='number'&&isFinite(x)?String(x):'');
+const numRows=(x,w)=>A(x).filter(r=>Array.isArray(r)&&r.length>=w&&r.slice(0,w).every(v=>typeof v==='number'&&isFinite(v)));
+const strs=x=>A(x).filter(s=>typeof s==='string');
+const candleRows=x=>numRows(x,6).filter(r=>r[1]>0&&r[2]>0&&r[3]>0&&r[4]>0&&r[5]>=0).map(r=>[r[0],r[1],Math.max(r[1],r[2],r[3],r[4]),Math.min(r[1],r[2],r[3],r[4]),r[4],r[5]]).sort((a,b)=>a[0]-b[0]).filter((r,i,a)=>!i||r[0]!==a[i-1][0]);
+const objs=x=>A(x).filter(isO);
+const mapO=(x,fn)=>{const o={};for(const [k,v] of Object.entries(O(x)))if(isO(v))o[k]=fn(v);return o};
+function nums(o,keys){o=O(o);const r={...o};keys.forEach(k=>{r[k]=Nn(o[k])});return r}
+function cleanLive(L){if(!isO(L))return null;
+ L.asof=Ts(L.asof);L.today=Ts(L.today);L.now_min=Nn(L.now_min)||0;
+ L.inst=mapO(L.inst,v=>({...nums(v,['price','chg','atr']),src:Ts(v.src)||'—',src2:Ts(v.src2)||'—',xc:Ts(v.xc)||'Single-source',time:Ts(v.time),regime:Ts(v.regime),
+   R:numRows(v.R,2),S:numRows(v.S,2),drivers:strs(v.drivers),headline:O(v.headline),summary:O(v.summary),bias:Ts(v.bias),ntz:Ts(v.ntz)}));
+ const cs={};for(const [k,v] of Object.entries(O(L.candles))){const t={};for(const [tf,rows] of Object.entries(O(v))){const r=candleRows(rows);if(r.length)t[tf]=r}cs[k]=t}L.candles=cs;
+ L.news=objs(L.news).map(x=>({...x,t:Ts(x.t),src:Ts(x.src),time:Ts(x.time),link:Ts(x.link),score:Nn(x.score)||0,outlets:Nn(x.outlets)||1,
+   imp:Object.fromEntries(Object.entries(O(x.imp)).filter(([,v])=>typeof v==='number')),co:strs(x.co),tabs:strs(x.tabs),direct:strs(x.direct),off:x.off===true,
+   card:{en:{news:Ts(O(O(x.card).en).news),impact:Ts(O(O(x.card).en).impact),watch:Ts(O(O(x.card).en).watch)},bn:{news:Ts(O(O(x.card).bn).news),impact:Ts(O(O(x.card).bn).impact),watch:Ts(O(O(x.card).bn).watch)}}}));
+ L.cal=objs(L.cal).filter(e=>/^\d{4}-\d{2}-\d{2}$/.test(Ts(e.d))).map(e=>({...e,t:Ts(e.t),ev:Ts(e.ev),m:Ts(e.m)||'eco',k:Ts(e.k)||'data',imp:Math.min(3,Math.max(1,Nn(e.imp)||1)),real:1}));
+ L.us=mapO(L.us,v=>({...nums(v,['price','chg','pe','yld']),note:strs(v.note)}));
+ L.signals=objs(L.signals).filter(s=>numRows([s.entry],2).length&&Nn(s.sl)&&A(s.tps).length&&A(s.tps).every(t=>Nn(t)!==null))
+   .map(s=>({...s,id:Ts(s.id),inst:Ts(s.inst),dir:s.dir==='BUY'?'BUY':'SELL',setup:Ts(s.setup),tf:Ts(s.tf),status:Ts(s.status),conv:Ts(s.conv)||'B',valid:Ts(s.valid),trigger:Ts(s.trigger),inval:Ts(s.inval),mgmt:Ts(s.mgmt),events:Ts(s.events),published:Ts(s.published)}));
+ L.archive=A(L.archive).filter(r=>Array.isArray(r)&&r.length===7&&typeof r[0]==='string').map(r=>[Ts(r[0]),Ts(r[1]),Ts(r[2]),r[3]==='BUY'?'BUY':'SELL',Ts(r[4]),Ts(r[5]),Nn(r[6])]);
+ if(L.brief!=null){const b=O(L.brief);L.brief={title:{en:Ts(O(b.title).en),bn:Ts(O(b.title).bn)},macro:{en:strs(O(b.macro).en),bn:strs(O(b.macro).bn)},
+   markets:objs(b.markets).map(m=>({key:Ts(m.key),label:Ts(m.label),price:Nn(m.price),bias:Ts(m.bias),plan:{en:Ts(O(m.plan).en),bn:Ts(O(m.plan).bn)}})),
+   results:strs(b.results),sessions:Object.fromEntries(Object.entries(O(b.sessions)).map(([k,v])=>[k,strs(v)])),weekly_close:Ts(b.weekly_close),dse:{en:Ts(O(b.dse).en),bn:Ts(O(b.dse).bn)}}}
+ L.dse=mapO(L.dse,v=>({...nums(v,['price','change_pct','volume','value_mn','pe','eps','nav','dividend_yield','market_cap','free_float_pct','score']),
+   name:Ts(v.name),sector:Ts(v.sector),category:Ts(v.category),type:Ts(v.type),has_detail:v.has_detail===true}));
+ const dm=O(L.dse_market);L.dse_market={...nums(dm,['dsex','dses','ds30','chg','chg_pct','ds30_chg_pct','dses_chg_pct','dsex_1m_pct','turnover_cr','turnover_avg_cr','advancers','decliners','unchanged']),
+   date:Ts(dm.date),phase:Ts(dm.phase),history:A(dm.history).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&Nn(r[1])!==null).map(r=>[r[0],r[1],Nn(r[2]),Nn(r[3])]),
+   sectors:objs(dm.sectors).filter(x=>Ts(x.sector)&&Nn(x.chg_pct)!==null),most_traded:objs(dm.most_traded).filter(x=>Ts(x.code)),
+   main_board:isO(dm.main_board)&&Nn(dm.main_board.value_mn)&&Nn(dm.main_board.total_value_mn)?dm.main_board:null};
+ L.dse_sector_pe=Object.fromEntries(Object.entries(O(L.dse_sector_pe)).filter(([,v])=>Nn(v)!==null));
+ if(L.backtest!=null){const bt=O(L.backtest),st=x=>nums(x,['published','triggered','closed','win_rate','expectancy_r','profit_factor','max_drawdown_r','avg_win_r','avg_loss_r','total_r','longest_losing_streak']);
+   L.backtest=isO(bt.overall)?{overall:{...st(bt.overall),enough_for_claims:bt.overall.enough_for_claims===true},by_setup:mapO(bt.by_setup,st),by_instrument:mapO(bt.by_instrument,v=>({...st(v),period:isO(v.period)&&Nn(v.period.from)&&Nn(v.period.to)?v.period:null})),equity:A(bt.equity).filter(x=>Nn(x)!==null)}:null}
+ L.exposure=Ts(L.exposure);return L}
+function cleanDetail(d){if(!isO(d))return null;const p=O(d.profile),t=d.technicals;
+ const prof={...p,basic:O(p.basic),stats:O(p.stats),capital:O(p.capital),ratios:O(p.ratios),contact:Object.assign(Object.fromEntries(Object.entries(O(p.contact)).filter(([k])=>k!=='secretary').map(([k,v])=>[k,Ts(v)])),{secretary:Object.fromEntries(Object.entries(O(O(p.contact).secretary)).map(([k,v])=>[k,Ts(v)]))}),
+   interim:{period_ends:O(O(p.interim).period_ends),rows:objs(O(p.interim).rows)},financials:objs(p.financials),dividends:objs(p.dividends).filter(x=>Nn(x.year)!==null),
+   shareholding:objs(p.shareholding),pe_trend:objs(p.pe_trend),announcements:objs(p.announcements),as_of:Ts(p.as_of)};
+ const tech=isO(t)?{...t,signals:A(t.signals).filter(s=>Array.isArray(s)&&s.length>=3&&typeof s[0]==='string'),support:numRows(t.support,2),resistance:numRows(t.resistance,2),
+   returns:O(t.returns),pivots:O(t.pivots),tally:{bullish:Nn(O(t.tally).bullish)||0,bearish:Nn(O(t.tally).bearish)||0,neutral:Nn(O(t.tally).neutral)||0},regime:isO(t.regime)?{label:Ts(t.regime.label)}:null}:null;
+ const ev={};for(const [k,v] of Object.entries(O(d.events)))ev[k]=objs(v);
+ return {...d,name:Ts(d.name),sector:Ts(d.sector),category:Ts(d.category),price:Nn(d.price),flags:objs(d.flags).map(f=>({...f,text:Ts(f.text),level:Ts(f.level)})),metrics:O(d.metrics),
+   note:{en:strs(O(d.note).en),bn:strs(O(d.note).bn)},profile:prof,technicals:tech,events:ev,peers:objs(d.peers).filter(x=>/^[A-Z0-9&.-]{1,20}$/.test(Ts(x.code))).map(x=>({...x,code:Ts(x.code),name:Ts(x.name),self:x.self===true})),adjustments:objs(d.adjustments).filter(a=>Nn(a.t)!==null&&Nn(a.factor)!==null),
+   xcheck:isO(d.xcheck)?{...d.xcheck,status:Ts(d.xcheck.status),checked:objs(d.xcheck.checked)}:null,cash_flow:isO(d.cash_flow)?d.cash_flow:null,candles:candleRows(d.candles)}}
+
+try{cleanLive(LIVE);applyLive()}catch(err){console.error('live data could not be applied',err);VIEW_ERRORS.push('live')}
 /* Values read back from browser storage are untrusted: keep only known symbols and real numbers. */
 S.portfolio=(Array.isArray(S.portfolio)?S.portfolio:[]).filter(h=>h&&CO[h.code]&&+h.qty>0&&+h.cost>0).map(h=>({code:h.code,qty:+h.qty,cost:+h.cost}));
 S.watch=(Array.isArray(S.watch)?S.watch:[]).filter(w=>typeof w==='string'&&wlItem(w));

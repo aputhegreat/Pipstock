@@ -1,0 +1,43 @@
+name: checks
+# Every push and pull request: engine tests (including the robustness tests that feed broken
+# data), static checks, an offline engine run, the page build, and every browser test
+# (including the fault test that opens all screens with broken data). A red check means a
+# change broke something; fix it before it reaches the live run.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: {python-version: "3.12"}
+      - name: Static checks
+        run: |
+          pip install --quiet pyflakes==3.2.0
+          python -m pyflakes engine/pipstock engine/run.py engine/tools prototype/build_live.py
+      - name: Engine tests (unit and robustness)
+        working-directory: engine
+        run: python -m unittest discover -s tests
+      - name: Offline engine run and page build
+        working-directory: engine
+        run: |
+          PIPSTOCK_OFFLINE=1 python run.py all
+          python3 -c "import json;d=json.load(open('output/status.json'))['data'];bad=[k for k,v in d.items() if not v.get('ok')];print('jobs with errors:',bad or 'none');print('item errors:',d['item_errors']['count']);raise SystemExit(1 if bad or d['item_errors']['count'] else 0)"
+          python ../prototype/build_live.py output ../prototype/live/index.html
+      - name: Browser tests
+        working-directory: prototype
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          mkdir -p /tmp/shots && TEST_OUT=/tmp/shots python3 tests/run_all.py
