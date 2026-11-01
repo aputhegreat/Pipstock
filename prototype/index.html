@@ -1643,6 +1643,45 @@ V.holders=()=>{const k=HOLD_TAB,{latest,prev,rows,other}=holdRows(k),up=rows.fil
  <li>${L('Block trades are not shown: no reliable source is connected yet.','ব্লক ট্রেড দেখানো হচ্ছে না: এখনও কোনো নির্ভরযোগ্য উৎস যুক্ত হয়নি।')}</li></ul>`:`<div class="card"><p class="note">${L('Needs the live engine data.','লাইভ ইঞ্জিন ডাটা দরকার।')}</p></div>`}`};
 function holdClick(d){if(!d.holdtab)return false;HOLD_TAB=HOLD_K[d.holdtab]?d.holdtab:'f';render(true);return true}
 
+/* ---------- backup and restore: everything Pipstock keeps in this browser, in one file ----------
+   Optional password: AES-GCM with a key from PBKDF2-SHA256 (250,000 rounds), all in the browser. */
+const BK_MAX=3e6;
+function downloadText(name,txt,mime){if(DL){DL.save({filename:name,data:txt}).catch(e=>{if(!e||e.code!=='declined')toast(L('The file could not be saved here.','এখানে ফাইল সেভ করা যায়নি।'))});return true}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime||'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return true}catch(e){return false}}
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bkKey(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function bkCollect(){const data={};try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&k!=='ps_consent').forEach(k=>{data[k]=localStorage.getItem(k)})}catch(e){}return data}
+async function bkMake(pw){const data=bkCollect(),out={app:'pipstock',v:1,created:new Date().toISOString(),keys:Object.keys(data).length};
+ if(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await bkKey(pw,salt);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(data)));out.enc={alg:'AES-GCM/PBKDF2-SHA256/250000',salt:b64(salt),iv:b64(iv),ct:b64(ct)}}
+ else out.data=data;return JSON.stringify(out)}
+async function bkOpen(txt,pw){if(txt.length>BK_MAX)throw new Error(L('The file is too large to be a Pipstock backup.','ফাইলটি Pipstock ব্যাকআপ হওয়ার জন্য অনেক বড়।'));
+ let o;try{o=JSON.parse(txt)}catch(e){throw new Error(L('This is not a Pipstock backup file.','এটি Pipstock ব্যাকআপ ফাইল নয়।'))}
+ if(!o||o.app!=='pipstock'||o.v!==1)throw new Error(L('This is not a Pipstock backup file.','এটি Pipstock ব্যাকআপ ফাইল নয়।'));
+ let data=o.data;if(o.enc){if(!pw)throw new Error(L('This backup has a password. Enter it and try again.','এই ব্যাকআপে পাসওয়ার্ড আছে। পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।'));
+  try{const key=await bkKey(pw,unb64(o.enc.salt));data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.enc.iv)},key,unb64(o.enc.ct))))}catch(e){throw new Error(L('Wrong password, or the file is damaged.','পাসওয়ার্ড ভুল, বা ফাইলটি নষ্ট।'))}}
+ if(!data||typeof data!=='object'||Array.isArray(data))throw new Error(L('The backup is empty.','ব্যাকআপটি খালি।'));
+ const clean={};for(const [k,v] of Object.entries(data)){if(!/^ps_[A-Za-z0-9_]{1,40}$/.test(k)||k==='ps_consent'||typeof v!=='string'||v.length>BK_MAX)continue;try{JSON.parse(v);clean[k]=v}catch(e){}}
+ if(!Object.keys(clean).length)throw new Error(L('The backup has no Pipstock data in it.','ব্যাকআপে কোনো Pipstock ডাটা নেই।'));
+ return {created:o.created,data:clean}}
+function backupCard(){return `<div class="card" id="backupCard"><h2>${L('Back up and move your data','ডাটা ব্যাকআপ ও অন্য ডিভাইসে নেওয়া')}</h2>
+ <p class="note">${L('Your portfolio, alerts, watchlist, saved screens, practice trades and settings live only in this browser. Save them to a file to keep a copy or to open them on another phone or computer. Pipstock never sees the file.','আপনার পোর্টফোলিও, অ্যালার্ট, ওয়াচলিস্ট, সেভ করা স্ক্রিন, অনুশীলনের ট্রেড ও সেটিং শুধু এই ব্রাউজারে থাকে। কপি রাখতে বা অন্য ফোন/কম্পিউটারে খুলতে একটি ফাইলে সেভ করুন। Pipstock ফাইলটি কখনো দেখে না।')}</p>
+ <div class="form"><div class="field"><label for="bk-pw">${L('Password for the file (optional, recommended)','ফাইলের পাসওয়ার্ড (ঐচ্ছিক, দেওয়া ভালো)')}</label><input id="bk-pw" type="password" autocomplete="new-password" minlength="6"></div></div>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn pri" data-bksave>${L('Download backup','ব্যাকআপ ডাউনলোড')}</button><label class="btn" for="bk-file" style="cursor:pointer">${L('Restore from a file…','ফাইল থেকে ফিরিয়ে আনুন…')}</label><input id="bk-file" type="file" accept=".json,application/json" hidden></div>
+ <p class="note" id="bk-msg" role="status"></p><p class="note">${L('With a password the file is encrypted (AES-256) in your browser; without the password it cannot be opened, so keep the password safe. A file without a password can be read by anyone who has it.','পাসওয়ার্ড দিলে ফাইলটি আপনার ব্রাউজারেই এনক্রিপ্ট হয় (AES-256); পাসওয়ার্ড ছাড়া খোলা যায় না, তাই পাসওয়ার্ড মনে রাখুন। পাসওয়ার্ড ছাড়া ফাইল যার কাছে থাকবে সে পড়তে পারবে।')}</p></div>`}
+let BK_PENDING=null;
+async function bkSave(){const m=$('#bk-msg'),pw=($('#bk-pw')||{}).value||'';if(pw&&pw.length<6){m.textContent=L('Use at least 6 characters, or leave it empty.','অন্তত ৬ অক্ষর দিন, অথবা খালি রাখুন।');m.style.color='var(--down)';return}
+ if(pw&&!(window.crypto&&crypto.subtle)){m.textContent=L('This browser cannot encrypt here; leave the password empty or use another browser.','এই ব্রাউজার এখানে এনক্রিপ্ট করতে পারে না; পাসওয়ার্ড খালি রাখুন বা অন্য ব্রাউজার ব্যবহার করুন।');m.style.color='var(--down)';return}
+ try{const txt=await bkMake(pw);downloadText(`pipstock-backup-${TODAY}.json`,txt);m.style.color='';m.textContent=L(`Backup ready (${Object.keys(bkCollect()).length} items${pw?', encrypted':''}).`,`ব্যাকআপ তৈরি (${Object.keys(bkCollect()).length}টি বিষয়${pw?', এনক্রিপ্টেড':''})।`)}catch(e){m.textContent=String(e.message||e);m.style.color='var(--down)'}}
+async function bkRestoreFile(file){const m=$('#bk-msg');if(!file)return;try{const txt=await file.text();const r=await bkOpen(txt,($('#bk-pw')||{}).value||'');BK_PENDING=r;
+ modal(`<h2>${L('Restore this backup?','এই ব্যাকআপ ফিরিয়ে আনবেন?')}</h2><p>${L(`Made on ${esc(String(r.created||'').slice(0,16).replace('T',' '))} UTC, ${Object.keys(r.data).length} items. It replaces the Pipstock data in this browser.`,`${esc(String(r.created||'').slice(0,16).replace('T',' '))} UTC-তে তৈরি, ${Object.keys(r.data).length}টি বিষয়। এই ব্রাউজারের Pipstock ডাটা এর বদলে যাবে।`)}</p><div class="row"><button class="btn pri" data-bkok>${L('Restore','ফিরিয়ে আনুন')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`)}
+ catch(e){if(m){m.textContent=String(e.message||e);m.style.color='var(--down)'}}finally{const f=$('#bk-file');if(f)f.value=''}}
+function bkApply(){if(!BK_PENDING)return;try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&k!=='ps_consent').forEach(k=>localStorage.removeItem(k));Object.entries(BK_PENDING.data).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){toast(L('Could not write to this browser’s storage.','এই ব্রাউজারের স্টোরেজে লেখা যায়নি।'));return}
+ BK_PENDING=null;closeModal();toast(L('Backup restored. Reloading…','ব্যাকআপ ফিরিয়ে আনা হয়েছে। আবার লোড হচ্ছে…'));setTimeout(()=>location.reload(),700)}
+function bkClick(d){if(d.bksave!==undefined){bkSave();return true}if(d.bkok!==undefined){bkApply();return true}return false}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='bk-file')bkRestoreFile(e.target.files&&e.target.files[0])});
+
 V.compare=()=>compareView();
 function shBadge(sh,small){if(sh&&(sh.r||[]).includes('suspended_merger'))return ` <span class="badge b-bad sh-b">${L('Trading suspended','লেনদেন বন্ধ')}</span>`;if(!sh||sh.s!=='pass')return '';return ` <span class="badge b-ok sh-b" title="${L('Passes the Pipstock Shariah screen','Pipstock শরিয়াহ স্ক্রিনে উত্তীর্ণ')}">${small?L('Shariah','শরিয়াহ'):L('Shariah screen: passes','শরিয়াহ স্ক্রিন: উত্তীর্ণ')}</span>`}
 function shText(code,sh){const R=(LIVE&&LIVE.shariah&&LIVE.shariah.reasons)||{},max=(LIVE&&LIVE.shariah&&LIVE.shariah.max)||33;return (sh.r||[]).map(k=>{const t=R[k];if(!t)return '';return L(t.en,t.bn||t.en).replace('{pct}',sh.d==null?'—':f(sh.d,1)).replace('{max}',max).replace('{basis}',sh.b==='avg'?'its 12-month average':'today’s').replace('{basis_bn}',sh.b==='avg'?'১২ মাসের গড়':'আজকের')}).filter(Boolean)}
@@ -2363,6 +2402,7 @@ V.plans=()=>`<div class="pagehead"><div><h1>${L('Plans','প্ল্যান')
 
 V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্রোফাইল ও সেটিং')}</h1><p>${L('Choose your markets and appearance, and set the risk limits that drive the portfolio review and calculators.','মার্কেট, থিম ও ঝুঁকির সীমা ঠিক করুন।')}</p></div></div>
  ${installCard()}
+ ${backupCard()}
  ${marketsCard()}
  <div class="card"><h2>${L('Your data on this device','এই ডিভাইসে আপনার ডাটা')}</h2><p class="note">${L('Your portfolio, journal, watchlist, alerts, drawings and settings are saved only in this browser. They are not sent to Pipstock in this prototype. Anyone using this browser can see them.','আপনার পোর্টফোলিও, জার্নাল, ওয়াচলিস্ট, অ্যালার্ট, ড্রয়িং ও সেটিং শুধু এই ব্রাউজারে সেভ থাকে; এই প্রোটোটাইপে কোথাও পাঠানো হয় না। এই ব্রাউজার যে ব্যবহার করবে সে দেখতে পাবে।')}</p><div class="row"><button class="btn" data-wipe>${L('Delete my data from this device','এই ডিভাইস থেকে আমার ডাটা মুছুন')}</button></div></div>
  <div class="card"><h2>${L('Appearance','চেহারা')}</h2><p class="note">${L('Light, dark, or follow your phone or computer setting automatically.','লাইট, ডার্ক, অথবা আপনার ফোন বা কম্পিউটারের সেটিং অনুযায়ী।')}</p><div class="seg theme-seg" role="group" aria-label="Theme">${['light','dark','system'].map(t=>`<button data-themeset="${t}" class="${S.theme===t?'on':''}" aria-pressed="${S.theme===t}">${L(THEME_LABEL[t][0],THEME_LABEL[t][1])}</button>`).join('')}</div></div>
@@ -2906,7 +2946,7 @@ document.addEventListener('click',e=>{
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
   if(d.skipto!==undefined){const v=$('#view');if(v){v.focus();v.scrollIntoView()}return}
   if(d.close!==undefined){closeModal();return}
-  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t)||moneyClick(d)||fundsClick(d)||holdClick(d))return;
+  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d)||ipoClick(d)||hmClick(d,t)||moneyClick(d)||fundsClick(d)||holdClick(d)||bkClick(d))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.calview){calView=d.calview;document.querySelectorAll('[data-calview]').forEach(b=>b.classList.toggle('on',b===t));calRender();return}
   if(d.calnav){const[y,m]=calMonth.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+(+d.calnav),1));calMonth=dt.toISOString().slice(0,7);calDay=calMonth===TODAY.slice(0,7)?TODAY:calMonth+'-01';calRender();return}
