@@ -11,7 +11,7 @@ const fail=[],errs=[];const check=(ok,w)=>{if(!ok)fail.push(w)};
  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
  await p.goto(base);await p.evaluate(()=>localStorage.setItem('ps_consent','false'));await p.reload();
  out.sw=await p.evaluate(async()=>{const r=await Promise.race([navigator.serviceWorker.ready.then(()=>'ready'),new Promise(r=>setTimeout(()=>r('timeout'),25000))]);if(r==='ready')return r;const regs=await navigator.serviceWorker.getRegistrations();return 'timeout; registrations='+regs.length+'; secure='+isSecureContext+'; state='+document.readyState+'; canSW='+(typeof canSW==='function'&&canSW())});
- check(out.sw==='ready','service worker not ready');
+ check(out.sw==='ready','service worker not ready: '+out.sw);
  const cdp=await ctx.newCDPSession(p);
  const man=await cdp.send('Page.getAppManifest');out.manifestErrors=man.errors;check(man.url&&man.url.endsWith('manifest.webmanifest')&&!man.errors.length,'manifest errors: '+JSON.stringify(man.errors));
  const inst=await cdp.send('Page.getInstallabilityErrors').catch(e=>({installabilityErrors:[{errorId:'cdp:'+e.message}]}));out.installErrors=inst.installabilityErrors.map(e=>e.errorId);
