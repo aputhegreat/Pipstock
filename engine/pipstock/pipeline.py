@@ -329,6 +329,10 @@ def job_dse(news=None):
             cs = [x for x in (d.get("candles") or []) if x[0] != bar[0]]
             d["candles"] = (cs + [bar])[-400:]
         rec = {**(d.get("company") or {}), **feed}
+        cf = dse_company.cash_flow_per_share(((d.get("profile") or {}).get("announcements")) or [])
+        if cf and cf.get("nocfps") is not None:
+            rec["nocfps"], rec["nocfps_eps"] = cf["nocfps"], cf.get("eps_same_period")
+            d["cash_flow"] = cf
         rec["avg_volume_20"] = (sum(x[5] for x in (d.get("candles") or [])[-20:]) / min(20, len(d["candles"]))) if d.get("candles") else None
         companies[code] = rec
         docs[code] = d
@@ -367,7 +371,7 @@ def job_dse(news=None):
                          "xcheck": (d.get("xcheck") or {}).get("status")}
         detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
                                     "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
-        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"),
+        detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"), "cash_flow": d.get("cash_flow"),
                        "history_at": d.get("history_at"), "errors": d.get("errors")})
         store.write_if_changed(f"dse/{code}", detail, ["DSE"])
     try:

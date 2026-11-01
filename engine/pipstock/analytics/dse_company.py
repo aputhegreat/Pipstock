@@ -1,3 +1,4 @@
+import re
 """DSE company analytics: valuation against sector peers, dividend maths in
 taka, liquidity, red flags and a 0-100 quality score with its parts."""
 
@@ -41,8 +42,8 @@ def analyse(code, c, medians, holding_qty=None):
             notes.append(f"P/E {pe:.1f} is {rel:.1f}× the {c['sector'].lower()} median of {med:.1f}")
         elif rel <= RL["pe_cheap_vs_sector"]:
             notes.append(f"P/E {pe:.1f} is below the {c['sector'].lower()} median of {med:.1f}")
-    eps, cf = c.get("eps"), c.get("nocfps")
-    if eps and cf is not None:
+    eps, cf = (c.get("nocfps_eps") if c.get("nocfps_eps") is not None else c.get("eps")), c.get("nocfps")
+    if eps and eps > 0 and cf is not None:
         ratio = cf / eps if eps else None
         parts["earnings_quality"] = max(0, min(1, (ratio or 0) / 1.2))
         if ratio is not None and ratio < RL["nocfps_eps_flag"]:
@@ -217,3 +218,47 @@ def market_summary(hist, summary):
 def _shift_date(day, n):
     from datetime import date, timedelta
     return (date.fromisoformat(day) + timedelta(days=n)).isoformat()
+
+
+_TK = r"Tk\.?\s*(\(?-?[\d,]*\.?\d+\)?)"
+_PERIOD = r"for\s+(?:the\s+)?(.{4,60}?)(?=\s+as against|[.;,]\s|$)"
+_NOCF_RE = re.compile(r"NOCFPS\s+(?:was|is)\s+" + _TK + r"\s+" + _PERIOD + r"(?:\s+as against\s+" + _TK + r")?", re.I)
+_EPS_RE = re.compile(r"\bEPS\s+(?:was|is)\s+" + _TK + r"\s+" + _PERIOD, re.I)
+
+
+def _tk(x):
+    if not x:
+        return None
+    neg = x.strip().startswith("(") and x.strip().endswith(")")
+    try:
+        v = float(x.strip("() ").replace(",", ""))
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+def cash_flow_per_share(announcements):
+    """Latest NOCFPS from DSE's results announcements, with EPS for the same period.
+    Bracketed amounts are negative. Returns None when no announcement states it."""
+    from datetime import datetime
+
+    def when(a):
+        for fmt in ("%d %b %Y", "%d %B %Y", "%Y-%m-%d"):
+            try:
+                return datetime.strptime((a.get("date") or "").strip(), fmt)
+            except ValueError:
+                continue
+        return datetime.min
+    for a in sorted(announcements or [], key=when, reverse=True):
+        body = a.get("body") or ""
+        m = _NOCF_RE.search(body)
+        if not m:
+            continue
+        period = " ".join(m.group(2).split())
+        eps = None
+        for e in _EPS_RE.finditer(body):
+            if " ".join(e.group(2).split()).lower() == period.lower():
+                eps = _tk(e.group(1))
+        return {"nocfps": _tk(m.group(1)), "nocfps_prev": _tk(m.group(3)), "period": period, "eps_same_period": eps,
+                "date": a.get("date"), "source": a.get("title")}
+    return None

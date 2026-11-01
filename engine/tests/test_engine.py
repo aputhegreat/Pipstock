@@ -486,6 +486,31 @@ class Backtest(unittest.TestCase):
             store.read = orig
 
 
+class DSECashFlow(unittest.TestCase):
+    def test_nocfps_from_announcement(self):
+        from pipstock.analytics import dse_company
+        body = ("(Q3 Un-audited): EPS was Tk. (0.35) for January-March 2026 as against Tk. 0.14 for January-March 2025; "
+                "EPS was Tk. (0.44) for July 2025-March 2026 as against Tk. 0.77 for July 2024-March 2025. "
+                "NOCFPS was Tk. (0.55) for July 2025-March 2026 as against Tk. 1.05 for July 2024-March 2025. NAV per share was Tk. 35.70")
+        cf = dse_company.cash_flow_per_share([{"title": "Q3 Financials", "date": "30 Apr 2026", "body": body}])
+        self.assertEqual(cf["nocfps"], -0.55)
+        self.assertEqual(cf["nocfps_prev"], 1.05)
+        self.assertEqual(cf["period"], "July 2025-March 2026")
+        self.assertEqual(cf["eps_same_period"], -0.44)  # the cumulative EPS, not the quarter's
+
+    def test_cash_flag_uses_same_period_eps(self):
+        from pipstock.analytics import dse_company
+        a = dse_company.analyse("X", {"close": 100, "eps": 20, "nocfps": 15.0, "nocfps_eps": 16.08}, {})
+        self.assertFalse(any(f["id"] == "cash_below_eps" for f in a["flags"]))  # 93% of same-period EPS: fine
+        # against the annual EPS of 20 the same cash would look like 75% and be flagged wrongly
+        b = dse_company.analyse("X", {"close": 100, "eps": 20, "nocfps": 2.0, "nocfps_eps": 16.08}, {})
+        self.assertTrue(any(f["id"] == "cash_below_eps" for f in b["flags"]))
+
+    def test_none_when_absent(self):
+        from pipstock.analytics import dse_company
+        self.assertIsNone(dse_company.cash_flow_per_share([{"body": "Dividend declared"}]))
+
+
 class DSEMarket(unittest.TestCase):
     def test_market_summary_and_brief(self):
         from pipstock.sources import dse
