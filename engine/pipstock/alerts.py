@@ -33,8 +33,8 @@ NEWS_MAX_AGE_S = 48 * 3600
 KEEP_DAYS = 30
 SYM = r"[A-Z0-9&.\-]{1,20}"
 HELP = ("Pipstock alerts. Send:\n"
-        "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800\n"
-        "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements\n"
+        "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800 XAUUSD:signals\n"
+        "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements, :signals new Pipstock signals\n"
         "/list shows your alerts, /stop removes them, /unlink disconnects this chat.\n"
         "The Alerts page on Pipstock writes the /alerts line for you. Replies come with the next data update.")
 
@@ -44,8 +44,9 @@ GREETING = ("✅ Pipstock সংযুক্ত হয়েছে। আপন�
             "✅ Pipstock is connected. Your alerts will arrive here.")
 
 
-def _rule(sym, above=None, below=None, move=None, news=False):
-    return {"sym": sym.upper(), "above": schema.pos(above), "below": schema.pos(below), "move": schema.pos(move), "news": news is True}
+def _rule(sym, above=None, below=None, move=None, news=False, signals=False):
+    return {"sym": sym.upper(), "above": schema.pos(above), "below": schema.pos(below), "move": schema.pos(move), "news": news is True,
+            "signals": signals is True}
 
 
 def clean_rules(rules):
@@ -54,10 +55,10 @@ def clean_rules(rules):
         sym = schema.text(r.get("sym"), 20)
         if not sym or not re.fullmatch(SYM, sym.upper()):
             continue
-        rule = _rule(sym, r.get("above"), r.get("below"), r.get("move"), r.get("news"))
+        rule = _rule(sym, r.get("above"), r.get("below"), r.get("move"), r.get("news"), r.get("signals"))
         if rule["move"] and rule["move"] > 50:
             rule["move"] = None
-        if rule["above"] or rule["below"] or rule["move"] or rule["news"]:
+        if rule["above"] or rule["below"] or rule["move"] or rule["news"] or rule["signals"]:
             out.append(rule)
     return out[:MAX_RULES]
 
@@ -93,12 +94,12 @@ def parse_alerts(text):
             continue
         t = tok.upper().replace("±", "~").replace("≥", ">").replace("≤", "<").replace(">=", ">").replace("<=", "<")
         m = re.fullmatch(rf"({SYM})(>|<|~)(\d+(?:\.\d+)?)%?", t)
-        n = re.fullmatch(rf"({SYM}):NEWS", t)
+        n = re.fullmatch(rf"({SYM}):(NEWS|SIGNALS?)", t)
         if m:
             r = by.setdefault(m.group(1), _rule(m.group(1)))
             r[{">": "above", "<": "below", "~": "move"}[m.group(2)]] = float(m.group(3)) or None
         elif n:
-            by.setdefault(n.group(1), _rule(n.group(1)))["news"] = True
+            by.setdefault(n.group(1), _rule(n.group(1)))["news" if n.group(2) == "NEWS" else "signals"] = True
         else:
             bad.append(tok[:30])
     return clean_rules(list(by.values())), bad
@@ -118,6 +119,8 @@ def describe(rules):
             p.append(f"moves {r['move']:g}% in a day")
         if r["news"]:
             p.append("new announcement")
+        if r.get("signals"):
+            p.append("new signal or signal update")
         lines.append(f"• {r['sym']}: " + ", ".join(p))
     return "\n".join(lines)
 
@@ -152,7 +155,7 @@ def _key(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def evaluate(rules, q, stories, today, seen, now_ts):
+def evaluate(rules, q, stories, today, seen, now_ts, signals=None):
     """Messages for alerts whose condition holds and that were not sent before. Returns (messages, keys)."""
     msgs, keys = [], []
 
@@ -185,6 +188,17 @@ def evaluate(rules, q, stories, today, seen, now_ts):
                 if not title:
                     continue
                 fire(f"{sym}|news|{link or title}", f"{sym} news: {title}" + (f" {link}" if link.startswith("https://") else ""))
+        if r.get("signals"):
+            for g in schema.dicts(signals):
+                key = schema.text(g.get("key"), 20) or ""
+                if key.upper() != sym:
+                    continue
+                when = max(schema.num(g.get("last_t")) or 0, schema.num(g.get("published_at")) or 0, schema.num(g.get("created")) or 0)
+                if not when or now_ts - when > NEWS_MAX_AGE_S:
+                    continue
+                sid, state = schema.text(g.get("id"), 30) or "?", schema.text(g.get("state"), 20) or "?"
+                side, stop = schema.text(g.get("direction"), 5) or "", schema.num(g.get("sl"))
+                fire(f"{sym}|signal|{sid}|{state}", f"{sym}: {side} signal {sid} is {state.lower()}" + (f" (stop {_fmt(stop)})." if stop else "."))
     return msgs, keys
 
 
@@ -320,7 +334,8 @@ def run(stories=None, dse=None, analysis=None, us=None, bot=None):
             today = to_dhaka(now).date().isoformat()
             oldest = _days_ago(today, KEEP_DAYS)
             state["seen"] = {k: v for k, v in state["seen"].items() if v >= oldest}
-            msgs, keys = evaluate(rules, quotes(dse, analysis, us), stories, today, state["seen"], now.timestamp())
+            track = schema.as_dict(store.read("track_record", {})).get("signals") if any(r.get("signals") for r in rules) else None
+            msgs, keys = evaluate(rules, quotes(dse, analysis, us), stories, today, state["seen"], now.timestamp(), signals=track)
             status["fired"] = len(msgs)
             if msgs and bot and chat is not None:
                 bot.send(chat, "Pipstock alerts\n" + "\n".join("• " + m for m in msgs))

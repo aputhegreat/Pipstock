@@ -907,7 +907,7 @@ function alSave(sym){const it=wlItem(sym),m=$('#al-msg');if(!it)return;const v=i
  if(!isNaN(mv)&&Number.isFinite(it.chg)&&Math.abs(it.chg)>=mv)S.alertSeen[`${sym}|move|${mv}|${TODAY}`]=TODAY;  // already true today: start from the next session
  alPrime(sym,a);S.alerts={...S.alerts,[sym]:a};save();closeModal();render(true);
  toast(L(`Alert saved for ${sym}`,`${sym}-এর অ্যালার্ট সেভ হয়েছে`))}
-function alRules(){return Object.entries(S.alerts).map(([sym,a])=>{const r={sym};['above','below','move'].forEach(k=>{if(a[k]!=null)r[k]=a[k]});if(a.news)r.news=true;return r}).filter(r=>Object.keys(r).length>1)}
+function alRules(){return Object.entries(S.alerts).map(([sym,a])=>{const r={sym};['above','below','move'].forEach(k=>{if(a[k]!=null)r[k]=a[k]});if(a.news)r.news=true;if(a.sig)r.signals=true;return r}).filter(r=>Object.keys(r).length>1)}
 V.alerts=()=>{const log=S.alertLog||[],al=Object.entries(S.alerts),unread=alUnread(),perm=('Notification' in window)?Notification.permission:'unsupported';
  return `<div class="pagehead"><div><div class="eyebrow">${L('Private to you · saved in this browser','শুধু আপনার জন্য · এই ব্রাউজারে সেভ')}</div><h1>${L('Alerts','অ্যালার্ট')}</h1>
   <p>${L('Price levels, big daily moves, DSE announcements and new signals. Checked every time Pipstock loads fresh data in this browser.','দামের লেভেল, দিনের বড় ওঠানামা, DSE ঘোষণা ও নতুন সিগন্যাল। এই ব্রাউজারে Pipstock নতুন ডাটা লোড করলেই যাচাই হয়।')}</p></div></div>
@@ -922,9 +922,9 @@ V.alerts=()=>{const log=S.alertLog||[],al=Object.entries(S.alerts),unread=alUnre
 </div>
  ${tgCard()}`};
 const REPO_URL='https://github.com/aputhegreat/Pipstock';
-function alLine(){const parts=[];for(const [sym,a] of Object.entries(S.alerts)){if(a.above!=null)parts.push(`${sym}>${+a.above}`);if(a.below!=null)parts.push(`${sym}<${+a.below}`);if(a.move)parts.push(`${sym}~${+a.move}`);if(a.news)parts.push(`${sym}:news`)}return ('/alerts '+parts.join(' ')).trim()}
+function alLine(){const parts=[];for(const [sym,a] of Object.entries(S.alerts)){if(a.above!=null)parts.push(`${sym}>${+a.above}`);if(a.below!=null)parts.push(`${sym}<${+a.below}`);if(a.move)parts.push(`${sym}~${+a.move}`);if(a.news)parts.push(`${sym}:news`);if(a.sig)parts.push(`${sym}:signals`)}return ('/alerts '+parts.join(' ')).trim()}
 function tgBotName(v){v=String(v||'').trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/^@/,'').split(/[/?#]/)[0];return /^[A-Za-z][A-Za-z0-9_]{2,29}bot$/i.test(v)?v:''}
-function tgCard(){const bot=S.tgBot,line=alLine(),sigOnly=Object.values(S.alerts).some(a=>a.sig);
+function tgCard(){const bot=S.tgBot,line=alLine();
  const step=(n,done,title,body)=>`<li class="tg-step${done?' done':''}"><span class="tg-n num">${done?icon('check'):n}</span><div style="flex:1;min-width:0"><b>${title}</b>${body}</div></li>`;
  return `<div class="card" id="tgCard"><div class="card-h"><h2>${L('Telegram','টেলিগ্রাম')}</h2>${S.tgLinkAt?`<span class="badge b-info">${L('Link opened','লিংক খোলা হয়েছে')} · ${esc(S.tgLinkAt)}</span>`:''}</div>
  <p class="note">${L('Messages even when the browser is closed. Your bot checks your alerts with every data update (about every 2 hours, and after the DSE close) and answers your commands at the same time.','ব্রাউজার বন্ধ থাকলেও বার্তা পাবেন। প্রতিবার ডাটা আপডেটে (প্রায় প্রতি ২ ঘণ্টায় ও DSE বন্ধের পরে) আপনার বট অ্যালার্ট যাচাই করে, আর একই সময়ে আপনার কমান্ডের উত্তর দেয়।')}</p>
@@ -934,11 +934,11 @@ function tgCard(){const bot=S.tgBot,line=alLine(),sigOnly=Object.values(S.alerts
  ${step(3,!!S.tgLinkAt,L('Link your Telegram','আপনার টেলিগ্রাম লিংক করুন'),`<div class="note">${L('Opens your bot. Press “Start”. The bot replies “Linked to Pipstock” with the next data update; to link right away, run the update yourself.','আপনার বট খুলবে। “Start” চাপুন। পরের ডাটা আপডেটে বট “Linked to Pipstock” লিখে উত্তর দেবে; এখনই লিংক করতে আপডেটটি নিজে চালান।')}</div>
    <div class="row" style="gap:6px;flex-wrap:wrap">${bot?`<a class="btn sm pri" href="https://t.me/${bot}?start=pipstock" target="_blank" rel="noopener noreferrer" data-tglink>${L('Link Telegram','টেলিগ্রাম লিংক করুন')}</a>`:`<button class="btn sm pri" disabled>${L('Link Telegram','টেলিগ্রাম লিংক করুন')}</button>`}<a class="btn sm ghost" href="${REPO_URL}/actions/workflows/pipstock-engine.yml" target="_blank" rel="noopener noreferrer">${L('Run the update now','এখনই আপডেট চালান')}</a></div>`)}
  ${step(4,false,L('Send your alerts','আপনার অ্যালার্ট পাঠান'),`<div class="note">${L('Copies this line and opens your bot: paste it in the chat and send. Do it again whenever you change your alerts here.','এই লাইনটি কপি করে আপনার বট খুলবে: চ্যাটে পেস্ট করে পাঠান। এখানে অ্যালার্ট বদলালে আবার পাঠাবেন।')}</div>
-   <code class="tg-line mono">${esc(line)}</code>${sigOnly?`<p class="note">${L('Signal alerts stay in this browser; Telegram gets price, move and news alerts.','সিগন্যাল অ্যালার্ট শুধু এই ব্রাউজারে; টেলিগ্রামে যায় দাম, ওঠানামা ও খবরের অ্যালার্ট।')}</p>`:''}
+   <code class="tg-line mono">${esc(line)}</code>
    <div class="row" style="gap:6px;flex-wrap:wrap">${bot?`<a class="btn sm pri" href="https://t.me/${bot}" target="_blank" rel="noopener noreferrer" data-tgsend>${L('Copy and open Telegram','কপি করে টেলিগ্রাম খুলুন')}</a>`:`<button class="btn sm pri" disabled>${L('Copy and open Telegram','কপি করে টেলিগ্রাম খুলুন')}</button>`}</div>`)}
  </ol>
  <details class="tg-more"><summary class="btn sm ghost">${L('Bot commands and other options','বটের কমান্ড ও অন্যান্য')}</summary><div class="note" style="margin-top:6px">
-  <p><b class="mono">/alerts GP&gt;250 GP&lt;230 GP~5 GP:news XAUUSD&lt;3800</b> — ${L('> at or above, < at or below, ~ daily move in %, :news new DSE announcements. You can also type it yourself.','> সমান বা ওপরে, < সমান বা নিচে, ~ দৈনিক ওঠানামা %, :news নতুন DSE ঘোষণা। নিজেও লিখে পাঠাতে পারেন।')}</p>
+  <p><b class="mono">/alerts GP&gt;250 GP&lt;230 GP~5 GP:news XAUUSD&lt;3800</b> — ${L('> at or above, < at or below, ~ daily move in %, :news new DSE announcements, :signals new Pipstock signals. You can also type it yourself.','> সমান বা ওপরে, < সমান বা নিচে, ~ দৈনিক ওঠানামা %, :news নতুন DSE ঘোষণা, :signals নতুন Pipstock সিগন্যাল। নিজেও লিখে পাঠাতে পারেন।')}</p>
   <p><b class="mono">/list</b> ${L('your alerts','আপনার অ্যালার্ট')} · <b class="mono">/stop</b> ${L('remove all','সব মুছুন')} · <b class="mono">/unlink</b> ${L('disconnect this chat','এই চ্যাট বিচ্ছিন্ন করুন')}</p>
   <p>${L('Only the first chat that presses Start is linked; anyone else who finds the bot is refused. Instead of linking, you can set TELEGRAM_CHAT_ID and PIPSTOCK_ALERTS (rules as JSON) as secrets.','যে চ্যাট প্রথম Start চাপে শুধু সেটিই লিংক হয়; অন্য কেউ বট খুঁজে পেলেও প্রত্যাখ্যাত হবে। লিংক না করে TELEGRAM_CHAT_ID ও PIPSTOCK_ALERTS (JSON নিয়ম) সিক্রেটও দিতে পারেন।')}</p>
   <button class="btn sm" data-alcopy ${alRules().length?'':'disabled'}>${L('Copy rules as JSON','JSON হিসেবে নিয়ম কপি')}</button></div></details></div>`}

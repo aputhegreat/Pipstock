@@ -77,6 +77,23 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(len(alerts.evaluate(rules, q, stories, "2026-11-02", {k: "x" for k in keys}, now)[0]), 3)
 
 
+class Signals(unittest.TestCase):
+    def test_signal_alerts(self):
+        now = time.time()
+        rules, bad = alerts.parse_alerts("/alerts XAUUSD:signals btcusd:signal")
+        self.assertEqual(([r["sym"] for r in rules], bad), (["XAUUSD", "BTCUSD"], []))
+        track = [{"id": "PS-1101-XAU", "key": "xauusd", "state": "PENDING", "direction": "SELL", "sl": 3901.2, "published_at": now - 600},
+                 {"id": "PS-1020-XAU", "key": "xauusd", "state": "TP2", "published_at": now - 9 * 86400, "last_t": now - 8 * 86400},
+                 {"id": "PS-1101-ETH", "key": "ethusd", "state": "PENDING", "published_at": now}]
+        msgs, keys = alerts.evaluate(rules, {}, [], "2026-11-01", {}, now, signals=track)
+        self.assertEqual(msgs, ["XAUUSD: SELL signal PS-1101-XAU is pending (stop 3,901.2)."])
+        track[0]["state"], track[0]["last_t"] = "TRIGGERED", now
+        again, _ = alerts.evaluate(rules, {}, [], "2026-11-01", {k: "x" for k in keys}, now, signals=track)
+        self.assertEqual(len(again), 1)
+        self.assertIn("is triggered", again[0])
+        self.assertIn("new signal", alerts.describe(rules))
+
+
 class Bot(unittest.TestCase):
     def setUp(self):
         self.env = {k: os.environ.get(k) for k in ("PIPSTOCK_ALERTS", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "PIPSTOCK_TG_STATE")}

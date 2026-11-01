@@ -98,7 +98,7 @@ async function download(p,sel){const [d]=await Promise.all([p.waitForEvent('down
  const tg=await p3.evaluate(()=>({bot:S.tgBot,link:(document.querySelector('[data-tglink]')||{}).href,send:(document.querySelector('[data-tgsend]')||{}).href,line:(document.querySelector('.tg-line')||{}).textContent}));out.tg=tg;
  check(tg.bot==='PipstockAlertsBot'&&tg.link==='https://t.me/PipstockAlertsBot?start=pipstock'&&tg.send==='https://t.me/PipstockAlertsBot','Telegram links');
  check(/^\/alerts /.test(tg.line)&&tg.line.includes(nsym?nsym+':news':'/alerts'),'alerts line');
- const engineLine=tg.line.split(' ').slice(1).every(x=>/^[A-Z0-9&.-]{1,20}(>|<|~)\d+(\.\d+)?$|^[A-Z0-9&.-]{1,20}:news$/.test(x));check(engineLine,'alerts line not in the bot format: '+tg.line);
+ const engineLine=tg.line.split(' ').slice(1).every(x=>/^[A-Z0-9&.-]{1,20}(>|<|~)\d+(\.\d+)?$|^[A-Z0-9&.-]{1,20}:(news|signals)$/.test(x));check(engineLine,'alerts line not in the bot format: '+tg.line);
  await p3.evaluate(()=>{window.open=()=>null});
  const [pop]=await Promise.all([ctx.waitForEvent('page',{timeout:3000}).catch(()=>null),p3.click('[data-tgsend]')]);if(pop)await pop.close();await p3.waitForTimeout(150);
  const clip=await p3.evaluate(()=>navigator.clipboard.readText()).catch(()=>null);out.tgClip=clip;check(clip===tg.line||await p3.$('.modal textarea'),'alerts line not copied');
