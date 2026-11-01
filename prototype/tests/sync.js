@@ -25,7 +25,8 @@ class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);retur
  await A.fill('#sy-user','rahim.test');await A.fill('#sy-pw','short');await A.click('[data-syncnew]');await A.waitForTimeout(200);check(/at least 10/.test(await A.innerText('#syncStatus')),'short password accepted');
  await A.evaluate(c=>{S.portfolio=[{code:c,qty:10,cost:20}];save()},code);
  await A.fill('#sy-pw','correct horse 12');await A.click('[data-syncnew]');await A.waitForFunction(()=>!!localStorage.getItem('ps_sync'),{timeout:20000});await A.waitForTimeout(1500);
- out.blob=kv.m.get('b:rahim.test');check(out.blob&&!out.blob.v.includes(code)&&!out.blob.v.includes('portfolio'),'server holds readable data');check([...kv.m.keys()].every(k=>!/correct horse/.test(k)),'password stored');
+ out.blob=kv.m.get('b:rahim.test');let blobOk=false;try{const o=JSON.parse(out.blob.v);const raw=Buffer.from(o.ct,'base64').toString('latin1');blobOk=Object.keys(o).sort().join()==='ct,iv,v'&&!raw.includes('ps_portfolio')&&!raw.includes('"'+code+'"')&&raw.length>20}catch(e){}
+ check(blobOk,'server holds readable data');check([...kv.m.keys()].every(k=>!/correct horse/.test(k)),'password stored');
  // device B signs in and gets A's data
  await goProfile(B);await B.fill('#sy-user','rahim.test');await B.fill('#sy-pw','wrong password 1');await B.click('[data-syncin]');await B.waitForTimeout(3000);check(/Wrong username or password/.test(await B.innerText('#syncStatus')),'wrong password not refused');
  await B.fill('#sy-pw','correct horse 12');await B.click('[data-syncin]');await B.waitForTimeout(5000);
