@@ -511,6 +511,41 @@ class DSECashFlow(unittest.TestCase):
         self.assertIsNone(dse_company.cash_flow_per_share([{"body": "Dividend declared"}]))
 
 
+class MarketHours(unittest.TestCase):
+    def test_fx_open(self):
+        from pipstock.timeutil import fx_open
+        from datetime import datetime, timezone
+        u = lambda *a: datetime(*a, tzinfo=timezone.utc)
+        self.assertTrue(fx_open(u(2026, 10, 30, 20, 0)))   # Fri 16:00 New York (EDT)
+        self.assertFalse(fx_open(u(2026, 10, 30, 21, 30)))  # Fri 17:30 New York
+        self.assertFalse(fx_open(u(2026, 10, 31, 12, 0)))   # Saturday
+        self.assertFalse(fx_open(u(2026, 11, 1, 21, 0)))    # Sun 16:00 New York (EST)
+        self.assertTrue(fx_open(u(2026, 11, 1, 22, 30)))    # Sun 17:30 New York
+        self.assertTrue(fx_open(u(2026, 11, 3, 3, 0)))      # Tuesday
+
+    def test_weekend_reuses_forex_quotes(self):
+        from pipstock import pipeline, store
+        from pipstock.sources import prices
+        old = {"xauusd": {"price": 3875.4, "status": "Verified", "sources": ["A"]}}
+        calls = []
+        o_read, o_write, o_quotes, o_open, o_app = store.read, store.write, prices.quotes, pipeline.fx_open, store.append_history
+        store.read = lambda name, default=None: old if name == "quotes" else o_read(name, default)
+        store.write = lambda *a, **k: None
+        store.append_history = lambda *a, **k: None
+        pipeline.fx_open = lambda: False
+        def q(key):
+            calls.append(key)
+            return o_quotes(key)
+        prices.quotes = q
+        try:
+            out = pipeline.job_prices()
+        finally:
+            store.read, store.write, prices.quotes, pipeline.fx_open, store.append_history = o_read, o_write, o_quotes, o_open, o_app
+        self.assertTrue(out["xauusd"]["market_closed"])
+        self.assertNotIn("xauusd", calls)          # no API call for gold on the weekend
+        self.assertIn("btcusd", calls)             # crypto trades every day
+
+
 class DSEMarket(unittest.TestCase):
     def test_market_summary_and_brief(self):
         from pipstock.sources import dse

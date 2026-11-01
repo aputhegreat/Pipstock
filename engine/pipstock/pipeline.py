@@ -13,7 +13,7 @@ from .sources import prices, macro as macro_src, news as news_src, dse as dse_sr
 from .analytics import crosscheck, signals as sigmod, tracker, exposure, dse_company, portfolio, us_company, indicators as ind, technicals, backtest as bt
 from .news import dedupe, classify
 from .nlg import reports
-from .timeutil import sessions, fx_weekly_close, next_dse_open, dst_notes, fmt_dhaka
+from .timeutil import sessions, fx_weekly_close, next_dse_open, dst_notes, fmt_dhaka, fx_open, us_stocks_closed_day
 
 UNI = load_config("universe")
 INST = UNI["instruments"]
@@ -40,7 +40,13 @@ def save_status(merge=True):
 # ------------------------------------------------------------------ prices
 def job_prices():
     out, srcs = {}, set()
+    old = store.read("quotes", {}) or {}
+    closed = not fx_open()
     for key in INST:
+        if closed and INST[key]["market"] != "crypto" and (old.get(key) or {}).get("price"):
+            out[key] = {**old[key], "market_closed": True}  # weekend: the last price stands, no API calls
+            srcs.update(out[key].get("sources", []))
+            continue
         a, b = prices.quotes(key)
         xc = crosscheck.verify(key, a, b)
         out[key] = xc
@@ -53,7 +59,12 @@ def job_prices():
 
 def job_candles(tfs=("1H", "4H", "1D")):
     out, srcs = {}, set()
+    old = store.read("candles", {}) or {}
+    closed = not fx_open()
     for key in INST:
+        if closed and INST[key]["market"] != "crypto" and all((old.get(key) or {}).get(tf) for tf in tfs):
+            out[key] = old[key]  # weekend: no new bars
+            continue
         out[key] = {}
         for tf in tfs:
             try:
@@ -442,7 +453,11 @@ def job_portfolio_reviews(companies):
 
 
 # ------------------------------------------------------------------ US stocks
-def job_us(news=None):
+def job_us(news=None, force=False):
+    old = store.read("us", {}) or {}
+    if not force and us_stocks_closed_day() and (old.get("companies") or {}):
+        _ok("us", skipped="weekend: no US session", companies=len(old["companies"]))
+        return old
     news = news if news is not None else (store.read("news", {}) or {}).get("stories", [])
     out, srcs, errors = {}, set(), []
     try:

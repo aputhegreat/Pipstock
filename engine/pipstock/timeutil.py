@@ -53,6 +53,20 @@ def fx_weekly_close(on=None):
     return close.astimezone(DHAKA)
 
 
+def fx_open(on=None):
+    """Forex and gold trade from Sunday 17:00 to Friday 17:00 New York time."""
+    d = (on or utcnow()).astimezone(NEW_YORK)
+    wd, h = d.weekday(), d.hour
+    if wd == 5 or (wd == 4 and h >= 17) or (wd == 6 and h < 17):
+        return False
+    return True
+
+
+def us_stocks_closed_day(on=None):
+    """Saturday or Sunday in New York: no regular US stock session that day."""
+    return (on or utcnow()).astimezone(NEW_YORK).weekday() >= 5
+
+
 def dse_is_trading_day(d):
     return to_dhaka(d).weekday() in (6, 0, 1, 2, 3)  # Sun..Thu
 

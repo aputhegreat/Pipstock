@@ -25,7 +25,7 @@ def main():
     from pipstock import pipeline as p  # import after the offline flag is set
     t0 = time.time()
     jobs = {"all": p.run_all, "prices": p.job_prices, "candles": p.job_candles, "macro": p.job_macro, "calendar": p.job_calendar,
-            "news": p.job_news, "analysis": p.job_analysis, "track": p.job_track, "dse": p.job_dse, "us": p.job_us, "brief": p.job_brief, "backtest": lambda: p.job_backtest(force=True)}
+            "news": p.job_news, "analysis": p.job_analysis, "track": p.job_track, "dse": p.job_dse, "us": lambda: p.job_us(force=True), "brief": p.job_brief, "backtest": lambda: p.job_backtest(force=True)}
     if a.job == "all":
         jobs[a.job]()
     else:
