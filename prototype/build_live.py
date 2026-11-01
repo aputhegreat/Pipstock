@@ -337,6 +337,12 @@ def build(folder):
             warn("DSE company", e)
             continue
     live["shariah"] = {"max": shariah.RULES["debt_max_pct"], "reasons": shariah.RULES["reasons"]}
+    try:
+        bdt, _ = load(folder, "bdt")
+        if isinstance(bdt, dict) and bdt:
+            live["bdt"] = clean_tree({k: bdt.get(k) for k in ("bdt", "updated", "alphavantage", "usd_check", "gold")})
+    except Exception as e:  # noqa: BLE001 - leave this part out, keep the page
+        warn("taka rates", e)
     live["dse_market"] = clean_tree(D(dse.get("market")))
     live["dse_sector_pe"] = {txt(k, 40): num(v) for k, v in D(dse.get("sector_pe_median")).items()}
     for k, v in (status or {}).items():

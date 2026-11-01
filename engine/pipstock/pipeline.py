@@ -587,6 +587,34 @@ def job_brief(inst=None, events=None, macro=None):
 
 
 # ------------------------------------------------------------------ all
+def job_bdt():
+    """Taka exchange rates (two sources compared) and the BAJUS gold reference -> output/bdt.json."""
+    from .sources import fx_bdt
+    out, used, errs = {}, [], {}
+    try:
+        out.update(fx_bdt.erapi())
+        used.append("open.er-api.com")
+    except Exception as e:  # noqa: BLE001
+        errs["exchangerate-api"] = str(e)[:120]
+    try:
+        av = fx_bdt.alphavantage_usdbdt()
+        if av:
+            out["alphavantage"] = av
+            used.append("alphavantage")
+    except Exception as e:  # noqa: BLE001
+        errs["alphavantage"] = str(e)[:120]
+    a, b = (out.get("bdt") or {}).get("USD"), (out.get("alphavantage") or {}).get("usd_bdt")
+    if a and b:
+        out["usd_check"] = {"diff_pct": round(100 * (a - b) / b, 2), "ok": abs(a - b) / b < 0.015}
+    out["gold"] = fx_bdt.gold_reference()
+    out["errors"] = errs
+    if not out.get("bdt") and not out.get("alphavantage"):
+        raise FetchError("no taka exchange rate source answered")
+    store.write("bdt", out, sources=used)
+    _ok("bdt", usd_bdt=a or b, check=(out.get("usd_check") or {}).get("diff_pct"))
+    return out
+
+
 def job_alerts(stories=None):
     """Telegram alerts from the PIPSTOCK_ALERTS rules (see pipstock/alerts.py)."""
     from . import alerts
@@ -620,10 +648,11 @@ def run_all():
     safe("track", job_track, c)
     dse_out, companies = safe("dse", job_dse, st, default=({}, {}))
     safe("us", job_us, st)
+    safe("bdt", job_bdt)
     safe("alerts", job_alerts, st)
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
     safe("backtest", job_backtest)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "status"],
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "bdt", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

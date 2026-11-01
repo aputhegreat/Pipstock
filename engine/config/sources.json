@@ -18,7 +18,8 @@
       "publicreporting.cftc.gov",
       "api.alternative.me",
       "fred.stlouisfed.org",
-      "nfs.faireconomy.media"
+      "nfs.faireconomy.media",
+      "open.er-api.com"
     ],
     "host_min_interval_s": {
       "api.twelvedata.com": 8.5,
