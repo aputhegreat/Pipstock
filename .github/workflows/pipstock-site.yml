@@ -52,7 +52,7 @@ jobs:
       - name: Publish to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}   # not secret, so a variable works too
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::notice title=Cloudflare::CLOUDFLARE_API_TOKEN is not set; the site was built but not published."
@@ -69,6 +69,8 @@ jobs:
           # what Cloudflare says about the token (status and messages only, never the token)
           curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify \
             | python3 -c "import json,sys;d=json.load(sys.stdin);print('token check: success=%s status=%s errors=%s' % (d.get('success'), (d.get('result') or {}).get('status'), [(e.get('code'), e.get('message')) for e in d.get('errors') or []]))" || true
+          CLOUDFLARE_ACCOUNT_ID=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -oiE '[0-9a-f]{32}' | head -1 | tr 'A-F' 'a-f')   # keep just the 32-character ID if more was pasted
+          export CLOUDFLARE_ACCOUNT_ID
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then   # not given: ask Cloudflare which account this token belongs to
             curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts?per_page=5" > "$RUNNER_TEMP/acc.json"
             python3 -c "import json;d=json.load(open('$RUNNER_TEMP/acc.json'));print('accounts: success=%s found=%d errors=%s' % (d.get('success'), len(d.get('result') or []), [(e.get('code'), e.get('message')) for e in d.get('errors') or []]))"
