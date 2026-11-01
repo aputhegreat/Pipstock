@@ -325,6 +325,23 @@ def build(folder):
     return live
 
 
+def write_pwa(folder, page):
+    """Manifest, service worker and icons next to index.html, so the site can be installed as an app.
+    The service worker's cache name changes with the page, so a new build replaces the old copy."""
+    import hashlib
+    import shutil
+    src = os.path.join(HERE, "pwa")
+    os.makedirs(os.path.join(folder, "icons"), exist_ok=True)
+    shutil.copyfile(os.path.join(src, "manifest.webmanifest"), os.path.join(folder, "manifest.webmanifest"))
+    for name in os.listdir(src):
+        if name.endswith(".png"):
+            shutil.copyfile(os.path.join(src, name), os.path.join(folder, "icons", name))
+    with open(os.path.join(src, "sw.js"), encoding="utf-8") as f:
+        sw = f.read().replace("__VERSION__", hashlib.sha256(page.encode("utf-8")).hexdigest()[:12])
+    with open(os.path.join(folder, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+
+
 def main():
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "engine", "output")
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "live", "index.html")
@@ -341,6 +358,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
+    write_pwa(os.path.dirname(os.path.abspath(out)), page)
     # one file per DSE company, loaded when its page opens
     ddir = os.path.join(os.path.dirname(os.path.abspath(out)), "dse")
     os.makedirs(ddir, exist_ok=True)

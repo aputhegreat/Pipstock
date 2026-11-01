@@ -1,5 +1,16 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pipstock Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2148C9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111826" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pipstock">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
@@ -494,6 +505,9 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 @media (min-width:1100px){.pf-grid>.card:last-child .row{max-width:520px}}
 .pf-key{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .al-new{background:var(--accent-soft)}
+.install-banner{display:flex;gap:12px;align-items:center;margin-bottom:var(--gap,14px)}.install-banner img{border-radius:10px;flex:none}
+.offline-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:999px;font-size:.8rem;box-shadow:var(--shadow-pop);max-width:calc(100vw - 32px);text-align:center}
+@media (min-width:901px){.offline-bar{bottom:16px}}
 .cmp-tbl th[scope=row]{font-weight:500;color:var(--ink-2);white-space:nowrap;text-transform:none;letter-spacing:0;font-size:.8rem}
 .cmp-tbl thead th{text-transform:none;letter-spacing:0}.cmp-tbl thead th b{font-size:.95rem}
 .cmp-best{font-weight:700;background:var(--up-soft);color:var(--up)}
@@ -556,9 +570,9 @@ const S={
   broker:store.get('broker',{market:'cfd',cfd:'exness-cent',dse:'midway',crypto:'binance-spot',platform:'MT5'}),
   profile:store.get('profile',{name:'Rahim A.',risk:'balanced',maxStock:20,maxSector:35,riskPct:1,tg:true}),
   portfolio:store.get('portfolio',null), journal:store.get('journal',null), watch:store.get('watch',['GP','XAUUSD']),
-  alerts:store.get('alerts',{}), alertLog:store.get('alertLog',[]), alertSeen:store.get('alertSeen',{}), notify:store.get('notify',false), realized:store.get('realized',[]), screens:store.get('screens',[]), compare:store.get('compare',[]), tgBot:store.get('tgBot',''), tgLinkAt:store.get('tgLinkAt',''), markets:store.get('markets',{fx:true,crypto:true,dse:true,us:true}), mainMarket:store.get('mainMarket','dse')
+  alerts:store.get('alerts',{}), alertLog:store.get('alertLog',[]), alertSeen:store.get('alertSeen',{}), notify:store.get('notify',false), realized:store.get('realized',[]), screens:store.get('screens',[]), compare:store.get('compare',[]), installHide:store.get('installHide',false), installDone:store.get('installDone',false), tgBot:store.get('tgBot',''), tgLinkAt:store.get('tgLinkAt',''), markets:store.get('markets',{fx:true,crypto:true,dse:true,us:true}), mainMarket:store.get('mainMarket','dse')
 };
-function save(){['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
+function save(){['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','installHide','installDone','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
 
 /* ---------- data (sample, dated 30 Oct 2026) ---------- */
 /*LIVE-START*/const LIVE=null;/*LIVE-END*/
@@ -834,6 +848,35 @@ function runUs(){const out=$('#usOut');if(!out)return;const g=id=>parseFloat($('
   ${kvs([['Total cost','$'+f(cost,2)],['Sale proceeds','$'+f(proc,2)],['Break-even sell price','$'+f(be,2)],['Return',(ret>=0?'+':'')+f(ret,2)+'%',ret>=0?'up':'down'],['Dividend a year (gross)','$'+f(dg,2)],['After '+f(wht*100,0)+'% withholding','$'+f(dn,2)+(r?' · ৳'+f(dn*r,0):''),'up'],['Dividend yield',f(y,2)+'%'],['Yield after withholding',f(y*(1-wht),2)+'%']])}
   <p class="note">Currency risk: your taka return also changes with the USD→BDT rate. Bank and transfer fees are not included.</p>`}
 
+/* ---------- install as an app (PWA) and offline use ----------
+   Works when Pipstock is served from its own https address; inside a frame (such as the
+   claude.ai preview) the browser does not allow installing, and the page explains that. */
+let INSTALL_EVT=null;
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const inFrame=()=>{try{return window.top!==window}catch(e){return true}};
+const canSW=()=>{try{return 'serviceWorker' in navigator&&window.isSecureContext&&!inFrame()&&/^https?:$/.test(location.protocol)}catch(e){return false}};
+if(canSW())window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(err=>console.warn('offline support unavailable:',err&&err.message))});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e;if(['home','profile'].includes(route()))render(true)});
+window.addEventListener('appinstalled',()=>{INSTALL_EVT=null;S.installDone=true;save();toast(L('Pipstock is installed. Open it from your home screen.','Pipstock ইনস্টল হয়েছে। হোম স্ক্রিন থেকে খুলুন।'));render(true)});
+function offlineBar(){let b=document.getElementById('offlineBar');if(navigator.onLine!==false){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='offlineBar';b.className='offline-bar';b.setAttribute('role','status');document.body.appendChild(b)}
+ b.textContent=L(`You are offline. Showing data saved on ${ASOF}.`,`আপনি অফলাইনে। ${ASOF}-এর সংরক্ষিত ডাটা দেখানো হচ্ছে।`)}
+window.addEventListener('online',offlineBar);window.addEventListener('offline',offlineBar);
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function installHow(){
+ if(isStandalone())return `<p class="note">${L('You are using the installed app.','আপনি ইনস্টল করা অ্যাপ ব্যবহার করছেন।')}</p>`;
+ if(INSTALL_EVT)return `<p class="note">${L('Adds a Pipstock icon to your home screen or desktop. It opens in its own window and works offline with the last data.','হোম স্ক্রিন বা ডেস্কটপে Pipstock আইকন যোগ হবে। নিজের উইন্ডোতে খুলবে, আর অফলাইনেও শেষ ডাটা দেখাবে।')}</p><button class="btn pri" data-install>${L('Install Pipstock','Pipstock ইনস্টল করুন')}</button>`;
+ if(inFrame())return `<p class="note">${L('This preview runs inside another page, where browsers do not allow installing. Open Pipstock from its own web address, then install it from here or from the browser menu.','এই প্রিভিউটি অন্য একটি পেজের ভেতরে চলছে, সেখানে ব্রাউজার ইনস্টল করতে দেয় না। Pipstock তার নিজের ওয়েব ঠিকানা থেকে খুলুন, তারপর এখান থেকে বা ব্রাউজারের মেনু থেকে ইনস্টল করুন।')}</p>`;
+ if(isIOS())return `<ol class="note al-steps"><li>${L('Open this page in Safari.','এই পেজটি Safari-তে খুলুন।')}</li><li>${L('Tap the Share button (square with an arrow).','Share বাটনে চাপুন (তীর-চিহ্নসহ বর্গ)।')}</li><li>${L('Choose “Add to Home Screen”, then “Add”.','“Add to Home Screen” বেছে নিন, তারপর “Add”।')}</li></ol>`;
+ return `<p class="note">${L('Open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.','ব্রাউজারের মেনু (⋮) খুলে “Install app” বা “Add to Home screen” বেছে নিন।')}</p>`}
+function installCard(){return `<div class="card" id="installCard"><div class="card-h"><h2>${L('Install the app','অ্যাপ ইনস্টল করুন')}</h2></div>${installHow()}</div>`}
+function installBanner(){if(isStandalone()||S.installHide||!(INSTALL_EVT||(isIOS()&&!inFrame())))return '';
+ return `<div class="card install-banner" role="region" aria-label="${L('Install the app','অ্যাপ ইনস্টল করুন')}"><img src="icons/icon-192.png" alt="" width="40" height="40"><div style="flex:1;min-width:0"><b>${L('Get Pipstock on your home screen','হোম স্ক্রিনে Pipstock রাখুন')}</b><div class="note">${L('Opens like an app and works offline with the last data.','অ্যাপের মতো খুলবে, অফলাইনেও শেষ ডাটা দেখাবে।')}</div></div>${INSTALL_EVT?`<button class="btn sm pri" data-install>${L('Install','ইনস্টল')}</button>`:`<a class="btn sm" href="#profile" data-jump="installCard">${L('How','কীভাবে')}</a>`}<button class="btn sm ghost" data-installhide aria-label="${L('Hide','লুকান')}">${icon('x')}</button></div>`}
+function installClick(d){
+ if(d.install!==undefined){if(!INSTALL_EVT){toast(L('Use the browser menu to install.','ইনস্টল করতে ব্রাউজারের মেনু ব্যবহার করুন।'));return true}
+  const ev=INSTALL_EVT;INSTALL_EVT=null;Promise.resolve(ev.prompt()).then(()=>ev.userChoice).then(c=>{if(c&&c.outcome!=='accepted')toast(L('Not installed. You can install later from Profile.','ইনস্টল হয়নি। পরে প্রোফাইল থেকে করতে পারবেন।'));render(true)}).catch(()=>render(true));return true}
+ if(d.installhide!==undefined){S.installHide=true;save();render(true);return true}
+ return false}
 /* ---------- watchlist ---------- */
 const WL_FREE=5;
 function wlItem(lbl){
@@ -1053,7 +1096,7 @@ function dayItems(d,ev){const de=ev.filter(e=>e.d===d),nn=newsOn(d);
 V.home=()=>{
   const act=SIGNALS.filter(s=>['Pending','Triggered'].includes(s.status)&&mOn(instMkt(s.inst)));
   return `<div class="pagehead"><div><div class="eyebrow"><span class="asof">${ASOF}</span></div><h1>${greet()}</h1><p>${LIVE&&LIVE.brief&&LIVE.brief.title.en?esc(L(LIVE.brief.title.en,LIVE.brief.title.bn)):L('Gold and BTC are weak, the dollar is firm, and DSE is closed until Sunday 10:00 AM.','গোল্ড ও বিটকয়েন দুর্বল, ডলার শক্ত। DSE রবিবার সকাল ১০টায় খুলবে।')}</p></div><div class="row">${mstates()}${dataBadge()}</div></div>
-  <div class="strip" role="list" aria-label="Market prices">${instKeys().map(k=>[k,INSTR[k]]).map(([k,I])=>`<a class="tick" role="listitem" href="#inst-${k}"><span class="s">${I.sym}</span><span class="p">${f(I.price,I.dec)}</span><span class="${cls(I.chg)} ch">${pct(I.chg)}</span><span class="src">${esc(I.src)} · ${I.time||'4:08 PM'}</span></a>`).join('')}
+  ${installBanner()}<div class="strip" role="list" aria-label="Market prices">${instKeys().map(k=>[k,INSTR[k]]).map(([k,I])=>`<a class="tick" role="listitem" href="#inst-${k}"><span class="s">${I.sym}</span><span class="p">${f(I.price,I.dec)}</span><span class="${cls(I.chg)} ch">${pct(I.chg)}</span><span class="src">${esc(I.src)} · ${I.time||'4:08 PM'}</span></a>`).join('')}
     ${mOn('dse')?dseTick():''}${mOn('us')?usTick():''}</div>
   ${watchCard()}
   <div class="g g-side">
@@ -1998,6 +2041,7 @@ V.plans=()=>`<div class="pagehead"><div><h1>${L('Plans','প্ল্যান')
  <p class="note">Payments: SSLCommerz in Bangladesh (cards, mobile banking). International: a merchant-of-record service. Nagad to be decided later.</p>`;
 
 V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্রোফাইল ও সেটিং')}</h1><p>${L('Choose your markets and appearance, and set the risk limits that drive the portfolio review and calculators.','মার্কেট, থিম ও ঝুঁকির সীমা ঠিক করুন।')}</p></div></div>
+ ${installCard()}
  ${marketsCard()}
  <div class="card"><h2>${L('Your data on this device','এই ডিভাইসে আপনার ডাটা')}</h2><p class="note">${L('Your portfolio, journal, watchlist, alerts, drawings and settings are saved only in this browser. They are not sent to Pipstock in this prototype. Anyone using this browser can see them.','আপনার পোর্টফোলিও, জার্নাল, ওয়াচলিস্ট, অ্যালার্ট, ড্রয়িং ও সেটিং শুধু এই ব্রাউজারে সেভ থাকে; এই প্রোটোটাইপে কোথাও পাঠানো হয় না। এই ব্রাউজার যে ব্যবহার করবে সে দেখতে পাবে।')}</p><div class="row"><button class="btn" data-wipe>${L('Delete my data from this device','এই ডিভাইস থেকে আমার ডাটা মুছুন')}</button></div></div>
  <div class="card"><h2>${L('Appearance','চেহারা')}</h2><p class="note">${L('Light, dark, or follow your phone or computer setting automatically.','লাইট, ডার্ক, অথবা আপনার ফোন বা কম্পিউটারের সেটিং অনুযায়ী।')}</p><div class="seg theme-seg" role="group" aria-label="Theme">${['light','dark','system'].map(t=>`<button data-themeset="${t}" class="${S.theme===t?'on':''}" aria-pressed="${S.theme===t}">${L(THEME_LABEL[t][0],THEME_LABEL[t][1])}</button>`).join('')}</div></div>
@@ -2534,7 +2578,7 @@ document.addEventListener('click',e=>{
   if(d.consent!==undefined){S.consent=d.consent==='1';save();closeModal();if(t.tagName!=='A')render(true);toast(S.consent?'Personalised ads allowed':'Only non-personalised ads');return}
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
   if(d.close!==undefined){closeModal();return}
-  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d))return;
+  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d)||installClick(d))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.calview){calView=d.calview;document.querySelectorAll('[data-calview]').forEach(b=>b.classList.toggle('on',b===t));calRender();return}
   if(d.calnav){const[y,m]=calMonth.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+(+d.calnav),1));calMonth=dt.toISOString().slice(0,7);calDay=calMonth===TODAY.slice(0,7)?TODAY:calMonth+'-01';calRender();return}
@@ -2845,6 +2889,7 @@ S.learned=(Array.isArray(S.learned)?S.learned:[]).filter(x=>typeof x==='string'&
  S.alertLog=(Array.isArray(S.alertLog)?S.alertLog:[]).filter(e=>e&&typeof e==='object'&&typeof e.id==='string'&&typeof e.en==='string').slice(0,100).map(e=>({id:e.id.slice(0,300),sym:String(e.sym||'').slice(0,20),en:e.en.slice(0,400),bn:String(e.bn||e.en).slice(0,400),at:String(e.at||'').slice(0,60),go:/^[a-z0-9-]{1,40}$/.test(e.go||'')?e.go:'',read:e.read===true}));
  S.alertSeen=S.alertSeen&&typeof S.alertSeen==='object'&&!Array.isArray(S.alertSeen)?Object.fromEntries(Object.entries(S.alertSeen).filter(([k,v])=>typeof v==='string'&&k.length<=300).slice(-400)):{};S.notify=S.notify===true;
  S.realized=(Array.isArray(S.realized)?S.realized:[]).filter(x=>x&&typeof x==='object'&&typeof x.code==='string'&&+x.qty>0&&Number.isFinite(+x.pl)).slice(0,200).map(x=>({d:String(x.d||'').slice(0,10),code:x.code.slice(0,20),qty:+x.qty,buy:+x.buy||0,sell:+x.sell||0,pl:+x.pl}));
+ S.installHide=S.installHide===true;S.installDone=S.installDone===true;
  S.compare=(Array.isArray(S.compare)?S.compare:[]).filter(c=>typeof c==='string'&&CO[c]).slice(0,4);S.tgBot=tgBotName(S.tgBot);S.tgLinkAt=typeof S.tgLinkAt==='string'?S.tgLinkAt.slice(0,40):'';
  S.screens=(Array.isArray(S.screens)?S.screens:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()).slice(-12).map(x=>({n:x.n.slice(0,30),f:scClean(x.f)}));
  const mk=S.markets&&typeof S.markets==='object'?S.markets:{};S.markets={fx:mk.fx!==false,crypto:mk.crypto!==false,dse:mk.dse!==false,us:mk.us!==false};if(!Object.values(S.markets).some(Boolean))S.markets.dse=true;
@@ -2887,6 +2932,7 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
   CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',type:d.type,price:d.price,chg:d.change_pct??0,pe:d.pe,pnav:d.nav?d.price/d.nav:null,yld:d.dividend_yield,
    turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null})});
 }
+try{offlineBar()}catch(e){}
 try{checkAlerts()}catch(err){console.error('alerts',err);VIEW_ERRORS.push('alerts')}
 applyTheme();
 render();
