@@ -12,7 +12,8 @@ const extra=(process.env.EXTRA_CODES||'').split(',').filter(Boolean);
    this.onresult&&this.onresult({results:[r]});this.onend&&this.onend()},50)}abort(){}stop(){}};for(const n of ['SpeechRecognition','webkitSpeechRecognition'])Object.defineProperty(window,n,{value:window.__noSR?undefined:FakeRec,configurable:true,writable:true})});
  await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://proto.local'))return r.fulfill({body:html,contentType:'text/html; charset=utf-8'});return r.abort()});
  await p.goto('http://proto.local/');await p.evaluate(()=>localStorage.setItem('ps_consent','false'));await p.reload();await p.waitForTimeout(300);
- const res=await p.evaluate(cs=>cs.map(([q,want])=>{const r=smartSearch(q);return [q,want,r.length?r[0].e.route:null,r.length?+r[0].sc.toFixed(2):0]}),CASES);
+ // only phrases whose target exists in this build (the offline test data has a few companies)
+ const res=await p.evaluate(cs=>{const have=new Set(searchIndex().map(e=>e.route));return cs.filter(([,w])=>have.has(w)).map(([q,want])=>{const r=smartSearch(q);return [q,want,r.length?r[0].e.route:null,r.length?+r[0].sc.toFixed(2):0]})},CASES);
  const wrong=res.filter(r=>r[1]!==r[2]);
  // every DSE company should be found by its own code and its own name
  const all=await p.evaluate(()=>{const bad=[];Object.entries(CO).forEach(([c,o])=>{const r1=smartSearch(c)[0],r2=o.name&&o.name!==c?smartSearch(o.name)[0]:r1;
@@ -25,10 +26,11 @@ const extra=(process.env.EXTRA_CODES||'').split(',').filter(Boolean);
  voice.en=await p.evaluate(()=>[window.__recStarted,(document.querySelector('#vsResults a b')||{}).textContent]);
  // the typed search box uses the same matcher and escapes names
  await p.click('[data-close]');await p.fill('#q','সোনা');await p.waitForTimeout(100);voice.typed=await p.evaluate(()=>(document.querySelector('#sres a b')||{}).textContent);
- console.log(JSON.stringify({cases:CASES.length,wrong,companies:all,voice}),'errors',errs);
+ console.log(JSON.stringify({cases:res.length,wrong,companies:all,voice}),'errors',errs);
  // a browser without speech recognition shows an explanation instead of failing
  const p2=await b.newPage();await p2.addInitScript(()=>{for(const n of ['SpeechRecognition','webkitSpeechRecognition'])Object.defineProperty(window,n,{value:undefined,configurable:true,writable:true})});
  await p2.route('**/*',r=>{const u=r.request().url();if(u.startsWith('http://proto.local'))return r.fulfill({body:html,contentType:'text/html; charset=utf-8'});return r.abort()});
  await p2.goto('http://proto.local/');await p2.evaluate(()=>localStorage.setItem('ps_consent','false'));await p2.reload();await p2.waitForTimeout(200);await p2.click('#vsBtn');await p2.waitForTimeout(200);
  console.log('unsupported:',await p2.evaluate(()=>(document.querySelector('.modal p')||{}).textContent.slice(0,60)));
- await b.close();process.exit(wrong.length||all[2]||errs.length?1:0)})();
+ await b.close();if(wrong.length||all[2])console.log('errors ["wrong first result: '+JSON.stringify(wrong).replace(/"/g,"'")+' companies: '+JSON.stringify(all[1]).replace(/"/g,"'")+'"]');
+ process.exit(wrong.length||all[2]||errs.length?1:0)})();

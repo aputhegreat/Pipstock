@@ -41,8 +41,9 @@ def main():
         r = subprocess.run(["node", path], capture_output=True, text=True, timeout=900, cwd=os.environ.get("TEST_OUT", HERE))
         out = r.stdout + r.stderr
         bad = problems(out)
-        if r.returncode != 0:
-            bad.append(f"exit code {r.returncode}: {out.strip().splitlines()[-1][:200] if out.strip() else ''}")
+        if r.returncode != 0 and not bad:
+            tail = " / ".join(l.strip() for l in out.strip().splitlines()[-4:])[:400] if out.strip() else ""
+            bad.append(f"exit code {r.returncode}: {tail}")
         elif not re.search(r"errors \[|nFallbacks|unsupported:", out):
             bad.append("no result printed")
         print(("FAIL " if bad else "ok   ") + name + ("" if not bad else ": " + " | ".join(bad)))
