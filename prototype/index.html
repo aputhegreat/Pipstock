@@ -2205,6 +2205,7 @@ document.addEventListener('click',e=>{
   if(d.sent!==undefined){closeModal();toast('Thanks. We check reports within 3 days.');return}
   if(d.platform&&PLATFORMS.includes(d.platform)){S.broker.platform=d.platform;save();render(true);toast(`Platform set to ${d.platform}`);return}
   if(d.voice!==undefined){voiceSearch();return}
+  if(d.vstart!==undefined){store.set('micIntro',true);voiceSearch(true);return}
   if(d.vlang){voiceLang=d.vlang;document.querySelectorAll('[data-vlang]').forEach(b=>b.classList.toggle('on',b.dataset.vlang===voiceLang));voiceStart();return}
   if(d.vagain!==undefined){voiceStart();return}
   {const a=t.closest('.sresults a[data-section]');if(a){PENDING_SECTION={id:a.dataset.section,route:a.getAttribute('href').slice(1)};
@@ -2369,8 +2370,22 @@ function searchResultsHtml(list){return list.map(({e,section})=>`<a href="#${esc
 /* ---------- voice search (browser speech recognition) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let voiceRec=null,voiceLang=null;
-function voiceSearch(){if(!SR){modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2><p>${L('This browser cannot turn speech into text. Use Chrome or Edge on a computer or Android phone, or Safari on iPhone.','এই ব্রাউজার কথা থেকে লেখা তৈরি করতে পারে না। কম্পিউটার বা অ্যান্ড্রয়েডে Chrome বা Edge, অথবা আইফোনে Safari ব্যবহার করুন।')}</p><button class="btn" data-close>${L('Close','বন্ধ')}</button>`);return}
+// Microphone permission: the browser remembers the user's choice for this site. We only ask
+// the browser to check it (no extra prompts), explain once before the first prompt, and help if blocked.
+async function micState(){try{if(!navigator.permissions||!navigator.permissions.query)return 'unknown';const st=await navigator.permissions.query({name:'microphone'});
+ if(!st.__watched){st.__watched=1;st.onchange=()=>{if(st.state==='granted')store.set('micOk',true)}}return st.state}catch(e){return 'unknown'}}
+function micHelp(){return L('To allow it: open the lock icon (or “site settings”) next to the address bar → Microphone → Allow. On a phone: browser settings → Site settings → Microphone.','চালু করতে: ঠিকানার পাশে তালার চিহ্ন (বা “site settings”) → Microphone → Allow। ফোনে: ব্রাউজার সেটিংস → Site settings → Microphone।')}
+async function voiceSearch(force){if(!SR){modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2><p>${L('This browser cannot turn speech into text. Use Chrome or Edge on a computer or Android phone, or Safari on iPhone.','এই ব্রাউজার কথা থেকে লেখা তৈরি করতে পারে না। কম্পিউটার বা অ্যান্ড্রয়েডে Chrome বা Edge, অথবা আইফোনে Safari ব্যবহার করুন।')}</p><button class="btn" data-close>${L('Close','বন্ধ')}</button>`);return}
  voiceLang=voiceLang||(S.lang==='bn'?'bn-BD':'en-US');
+ const st=await micState();
+ if(st==='granted')store.set('micOk',true);
+ if(st==='denied'){modal(`<h2>${L('Microphone is blocked','মাইক্রোফোন বন্ধ করা আছে')}</h2><p>${L('This site is not allowed to use the microphone, so the browser will not ask again until you allow it.','এই সাইটের মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ, তাই আপনি চালু না করা পর্যন্ত ব্রাউজার আর জিজ্ঞাসা করবে না।')}</p><p class="note">${micHelp()}</p>
+   <div class="row"><button class="btn pri" data-voice>${L('Try again','আবার চেষ্টা')}</button><button class="btn" data-close>${L('Close','বন্ধ')}</button></div>`,'vs-modal');return}
+ // first time only: say what the browser is about to ask, so the user picks the permanent option
+ if(st!=='granted'&&!store.get('micOk',false)&&!store.get('micIntro',false)&&!force){
+  modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2><p>${L('Your browser will ask once for the microphone. Choose “Allow on every visit” (or “Allow”) so it does not ask again.','আপনার ব্রাউজার একবার মাইক্রোফোনের অনুমতি চাইবে। “Allow on every visit” (বা “Allow”) বেছে নিন, তাহলে আর জিজ্ঞাসা করবে না।')}</p>
+   <p class="note">${L('Speech is turned into text by your browser’s speech service; Pipstock only uses the text to search.','কথাকে লেখায় রূপান্তর করে আপনার ব্রাউজারের স্পিচ সার্ভিস; Pipstock শুধু সেই লেখা দিয়ে খোঁজে।')}</p>
+   <div class="row"><button class="btn pri" data-vstart>${L('Start voice search','ভয়েস সার্চ শুরু')}</button><button class="btn" data-close>${L('Not now','এখন না')}</button></div>`,'vs-modal');return}
  modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2>
   <div class="seg" role="group" aria-label="${L('Language you speak','যে ভাষায় বলবেন')}"><button data-vlang="bn-BD" class="${voiceLang==='bn-BD'?'on':''}">বাংলা</button><button data-vlang="en-US" class="${voiceLang==='en-US'?'on':''}">English</button></div>
   <div class="vs-mic" id="vsMic" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
@@ -2390,7 +2405,8 @@ function voiceStart(){try{if(voiceRec)voiceRec.abort()}catch(e){}
  const rec=new SR();voiceRec=rec;rec.lang=voiceLang;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
  const biased=voiceBias(rec);
  const st=$('#vsStatus'),heard=$('#vsHeard'),res=$('#vsResults'),mic=$('#vsMic');if(mic)mic.classList.add('on');
- rec.onresult=ev=>{const r=ev.results[ev.results.length-1];const alts=[...r].map(a=>a.transcript);if(heard)heard.textContent='“'+alts[0]+'”';
+ rec.onstart=()=>{store.set('micOk',true)};
+ rec.onresult=ev=>{store.set('micOk',true);const r=ev.results[ev.results.length-1];const alts=[...r].map(a=>a.transcript);if(heard)heard.textContent='“'+alts[0]+'”';
   if(r.isFinal){// try every alternative the recogniser offered; keep the best-scoring results
    let best=[];alts.forEach(a=>{const x=smartSearch(a,6);if(x.length&&(!best.length||x[0].sc>best[0].sc))best=x});
    if(res){res.hidden=false;res.innerHTML=best.length?searchResultsHtml(best):`<div class="note" style="padding:10px">${L('No match. Try the company code or say it again.','মেলেনি। কোম্পানির কোড বলুন বা আবার বলুন।')}</div>`}
@@ -2401,7 +2417,8 @@ function voiceStart(){try{if(voiceRec)voiceRec.abort()}catch(e){}
    'no-speech':L('No speech heard. Tap “Speak again” and talk close to the microphone.','কোনো কথা শোনা যায়নি। “আবার বলুন” চেপে মাইক্রোফোনের কাছে বলুন।'),
    'network':L('Speech recognition needs an internet connection.','কথা চেনার জন্য ইন্টারনেট সংযোগ লাগে।'),'audio-capture':L('No microphone found.','কোনো মাইক্রোফোন পাওয়া যায়নি।'),
    'language-not-supported':L('This browser does not support that language for speech. Try the other language.','এই ব্রাউজারে ওই ভাষায় কথা চেনা যায় না। অন্য ভাষাটি চেষ্টা করুন।')};
-  if(st)st.textContent=m[ev.error]||L('Voice search stopped: ','ভয়েস সার্চ থেমে গেছে: ')+ev.error;if(mic)mic.classList.remove('on')};
+  if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){store.set('micOk',false);if(st)st.textContent=(m[ev.error]||'')+' '+micHelp()}
+  else if(st)st.textContent=m[ev.error]||L('Voice search stopped: ','ভয়েস সার্চ থেমে গেছে: ')+ev.error;if(mic)mic.classList.remove('on')};
  rec.onend=()=>{if(mic)mic.classList.remove('on')};
  try{rec.start()}catch(e){if(st)st.textContent=L('Could not start the microphone.','মাইক্রোফোন চালু করা যায়নি।')}}
 
