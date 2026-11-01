@@ -1,18 +1,26 @@
 """Price, daily-move and news alerts, sent by Telegram after each engine run.
 
-Rules come from the PIPSTOCK_ALERTS secret (JSON), or else from config/alerts.json:
+Setting up needs one GitHub secret, TELEGRAM_BOT_TOKEN. Everything else happens in Telegram:
 
-    [{"sym": "GP", "above": 250, "below": 230, "move": 5, "news": true},
-     {"sym": "XAUUSD", "below": 3800}]
+  /start            links the chat to Pipstock (the first chat to do so; the Alerts page
+                    opens this with a link)
+  /alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800
+                    replaces the alert list (> at or above, < at or below, ~ daily move in %,
+                    :news new DSE announcements). The Alerts page copies this line for you.
+  /list  /stop  /unlink  /help
 
-The Alerts screen on the site exports exactly this format. A price or move alert fires
-at most once per Dhaka day while its condition holds; a news alert fires once per story.
-output/alerts_state.json keeps only short hashes of what was sent, never the levels,
-because output/ is published."""
+The bot has no server: each engine run reads the messages sent since the last run, answers
+them, then checks the alerts. Replies therefore arrive with the next run.
+
+Instead of linking, TELEGRAM_CHAT_ID and PIPSTOCK_ALERTS (JSON rules) can be set as secrets.
+A price or move alert fires at most once per Dhaka day while its condition holds; a news alert
+once per story. The chat ID, the rules and what was sent are kept in engine/cache/telegram/
+(restored between runs by the Actions cache), never in output/, which is published."""
 
 import hashlib
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 
@@ -23,10 +31,35 @@ from .timeutil import to_dhaka, utcnow
 MAX_RULES = 200
 NEWS_MAX_AGE_S = 48 * 3600
 KEEP_DAYS = 30
+SYM = r"[A-Z0-9&.\-]{1,20}"
+HELP = ("Pipstock alerts. Send:\n"
+        "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800\n"
+        "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements\n"
+        "/list shows your alerts, /stop removes them, /unlink disconnects this chat.\n"
+        "The Alerts page on Pipstock writes the /alerts line for you. Replies come with the next data update.")
+
+
+# ------------------------------------------------------------------ rules
+def _rule(sym, above=None, below=None, move=None, news=False):
+    return {"sym": sym.upper(), "above": schema.pos(above), "below": schema.pos(below), "move": schema.pos(move), "news": news is True}
+
+
+def clean_rules(rules):
+    out = []
+    for r in schema.dicts(rules):
+        sym = schema.text(r.get("sym"), 20)
+        if not sym or not re.fullmatch(SYM, sym.upper()):
+            continue
+        rule = _rule(sym, r.get("above"), r.get("below"), r.get("move"), r.get("news"))
+        if rule["move"] and rule["move"] > 50:
+            rule["move"] = None
+        if rule["above"] or rule["below"] or rule["move"] or rule["news"]:
+            out.append(rule)
+    return out[:MAX_RULES]
 
 
 def load_rules(raw=None):
-    """Checked list of rules. Bad entries are dropped; text that is not JSON is an error."""
+    """Rules from the PIPSTOCK_ALERTS secret or config/alerts.json. Text that is not JSON is an error."""
     if raw is None:
         raw = os.environ.get("PIPSTOCK_ALERTS", "").strip()
     if not raw:
@@ -39,19 +72,53 @@ def load_rules(raw=None):
         data = json.loads(raw)
     except ValueError as e:
         raise ValueError(f"alert rules are not valid JSON: {e}") from None
-    rules = data.get("alerts") if isinstance(data, dict) else data
-    out = []
-    for r in schema.dicts(rules):
-        sym = schema.text(r.get("sym"), 20)
-        if not sym:
+    return clean_rules(data.get("alerts") if isinstance(data, dict) else data)
+
+
+def parse_alerts(text):
+    """'/alerts GP>250 GP~5 GP:news' (or a JSON list) -> (rules, unreadable parts)."""
+    body = re.sub(r"^/alerts(@\w+)?", "", text.strip(), flags=re.I).strip()
+    if body.startswith("["):
+        try:
+            return clean_rules(json.loads(body)), []
+        except ValueError:
+            return [], [body[:40]]
+    by, bad = {}, []
+    for tok in re.split(r"[\s,;]+", body):
+        if not tok:
             continue
-        rule = {"sym": sym.upper(), "above": schema.pos(r.get("above")), "below": schema.pos(r.get("below")),
-                "move": schema.pos(r.get("move")), "news": r.get("news") is True}
-        if rule["above"] or rule["below"] or rule["move"] or rule["news"]:
-            out.append(rule)
-    return out[:MAX_RULES]
+        t = tok.upper().replace("±", "~").replace("≥", ">").replace("≤", "<").replace(">=", ">").replace("<=", "<")
+        m = re.fullmatch(rf"({SYM})(>|<|~)(\d+(?:\.\d+)?)%?", t)
+        n = re.fullmatch(rf"({SYM}):NEWS", t)
+        if m:
+            r = by.setdefault(m.group(1), _rule(m.group(1)))
+            r[{">": "above", "<": "below", "~": "move"}[m.group(2)]] = float(m.group(3)) or None
+        elif n:
+            by.setdefault(n.group(1), _rule(n.group(1)))["news"] = True
+        else:
+            bad.append(tok[:30])
+    return clean_rules(list(by.values())), bad
 
 
+def describe(rules):
+    if not rules:
+        return "No alerts set."
+    lines = []
+    for r in rules:
+        p = []
+        if r["above"]:
+            p.append(f"at or above {r['above']:g}")
+        if r["below"]:
+            p.append(f"at or below {r['below']:g}")
+        if r["move"]:
+            p.append(f"moves {r['move']:g}% in a day")
+        if r["news"]:
+            p.append("new announcement")
+        lines.append(f"• {r['sym']}: " + ", ".join(p))
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ prices
 def quotes(dse=None, analysis=None, us=None):
     """{SYMBOL: {price, chg}} from the engine's own output files."""
     q = {}
@@ -117,45 +184,143 @@ def evaluate(rules, q, stories, today, seen, now_ts):
     return msgs, keys
 
 
-def send_telegram(token, chat, text, timeout=15):
-    body = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
-    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # noqa: S310 - fixed https host
-        return 200 <= r.status < 300
+# ------------------------------------------------------------------ Telegram
+class Telegram:
+    """Minimal Bot API client. Errors never contain the token."""
 
+    def __init__(self, token, timeout=15):
+        self.token, self.timeout = token, timeout
 
-def run(stories=None, dse=None, analysis=None, us=None, sender=send_telegram):
-    """Check every rule against the latest output and send what fired. Returns a status dict."""
-    rules = load_rules()
-    if not rules:
-        return {"rules": 0, "fired": 0, "sent": 0, "delivery": "none"}
-    dse = dse if dse is not None else store.read("dse", {})
-    analysis = analysis if analysis is not None else store.read("analysis", {})
-    us = us if us is not None else store.read("us", {})
-    stories = stories if stories is not None else schema.as_dict(store.read("news", {})).get("stories")
-    now = utcnow()
-    today = to_dhaka(now).date().isoformat()
-    state = schema.as_dict(store.read("alerts_state", {}))
-    seen = {k: v for k, v in schema.as_dict(state.get("seen")).items() if isinstance(v, str) and v >= _days_ago(today, KEEP_DAYS)}
-    msgs, keys = evaluate(rules, quotes(dse, analysis, us), stories, today, seen, now.timestamp())
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
-    delivery = "telegram" if token and chat else "none"
-    sent = 0
-    if msgs and delivery == "telegram" and not offline():
-        text = "Pipstock alerts\n" + "\n".join("• " + m for m in msgs)
-        if len(text) > 3900:
-            text = text[:3890] + "\n…"
+    def call(self, method, **params):
+        body = urllib.parse.urlencode({k: (json.dumps(v) if isinstance(v, (list, dict)) else v) for k, v in params.items()}).encode()
+        req = urllib.request.Request(f"https://api.telegram.org/bot{self.token}/{method}", data=body, method="POST")
         try:
-            ok = sender(token, chat, text)
-        except Exception as e:  # noqa: BLE001 - report without the token
-            raise RuntimeError(redact(f"Telegram send failed: {type(e).__name__}: {e}").replace(token, "***")) from None
-        if not ok:
-            raise RuntimeError("Telegram send failed")
-        sent = len(msgs)
-        for k in keys:
-            seen[k] = today
-    store.write("alerts_state", {"seen": seen})
-    return {"rules": len(rules), "fired": len(msgs), "sent": sent, "delivery": delivery}
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:  # noqa: S310 - fixed https host
+                data = json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(redact(f"Telegram {method} failed: {type(e).__name__}: {e}").replace(self.token, "***")) from None
+        if not isinstance(data, dict) or not data.get("ok"):
+            desc = str(data.get("description", "")) if isinstance(data, dict) else ""
+            raise RuntimeError(f"Telegram {method} refused: {desc.replace(self.token, '***')[:120]}")
+        return data.get("result")
+
+    def updates(self, offset):
+        return schema.dicts(self.call("getUpdates", offset=offset, timeout=0, allowed_updates=["message"]))
+
+    def send(self, chat, text):
+        self.call("sendMessage", chat_id=chat, text=text[:3900], disable_web_page_preview="true")
+        return True
+
+
+def state_file():
+    return os.environ.get("PIPSTOCK_TG_STATE") or path("cache", "telegram", "state.json")
+
+
+def load_state():
+    try:
+        with open(state_file(), encoding="utf-8") as f:
+            s = json.load(f)
+    except (OSError, ValueError):
+        s = {}
+    s = schema.as_dict(s)
+    chat = s.get("chat")
+    return {"offset": int(schema.num(s.get("offset")) or 0), "chat": chat if isinstance(chat, int) else None,
+            "rules": clean_rules(s.get("rules")) if s.get("rules") is not None else None,
+            "seen": {k: v for k, v in schema.as_dict(s.get("seen")).items() if isinstance(v, str)}}
+
+
+def save_state(s):
+    p = state_file()
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(s, f)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, p)
+
+
+def handle_messages(bot, state, fixed_chat=None):
+    """Answer the commands sent since the last run. Returns a count of what was done."""
+    done = {"new_links": 0, "updated": 0, "refused": 0}
+    for u in bot.updates(state["offset"]):
+        uid = schema.num(u.get("update_id"))
+        if uid is not None:
+            state["offset"] = max(state["offset"], int(uid) + 1)
+        msg = schema.as_dict(u.get("message"))
+        chat = schema.as_dict(msg.get("chat"))
+        cid, text = chat.get("id"), schema.text(msg.get("text"), 2000) or ""
+        if not isinstance(cid, int) or chat.get("type") != "private" or not text.startswith("/"):
+            continue
+        cmd = text.split()[0].split("@")[0].lower()
+        owner = fixed_chat or state["chat"]
+        if cmd == "/start":
+            if owner is None:
+                state["chat"] = cid
+                done["new_links"] += 1
+                bot.send(cid, "Linked to Pipstock. Your alerts will come here.\n\n" + HELP)
+            elif owner == cid:
+                bot.send(cid, "This chat is already linked to Pipstock.\n\n" + HELP)
+            else:
+                done["refused"] += 1
+                bot.send(cid, "This Pipstock bot is already linked to another chat.")
+            continue
+        if owner != cid:
+            bot.send(cid, "This chat is not linked. Open the link on the Pipstock Alerts page, or send /start.")
+            continue
+        if cmd == "/alerts":
+            rules, bad = parse_alerts(text)
+            if not rules and bad:
+                bot.send(cid, "Could not read: " + ", ".join(bad[:5]) + "\n\n" + HELP)
+                continue
+            state["rules"] = rules
+            done["updated"] += 1
+            bot.send(cid, "Alerts saved:\n" + describe(rules) + (("\nSkipped: " + ", ".join(bad[:5])) if bad else ""))
+        elif cmd == "/list":
+            bot.send(cid, describe(state["rules"] or []))
+        elif cmd == "/stop":
+            state["rules"] = []
+            bot.send(cid, "All alerts removed.")
+        elif cmd == "/unlink":
+            state["chat"], state["rules"] = None, None
+            bot.send(cid, "Unlinked. Send /start to link again.")
+        else:
+            bot.send(cid, HELP)
+    return done
+
+
+def run(stories=None, dse=None, analysis=None, us=None, bot=None):
+    """Answer bot commands, check every rule against the latest output and send what fired."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    fixed = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    fixed = int(fixed) if re.fullmatch(r"-?\d{1,20}", fixed) else None
+    state = load_state()
+    online = bool(token) and not offline()
+    if bot is None and online:
+        bot = Telegram(token)
+    try:
+        done = handle_messages(bot, state, fixed) if bot else {}
+        chat = fixed or state["chat"]
+        rules = state["rules"] if state["rules"] is not None else load_rules()
+        status = {"linked": chat is not None, "rules": len(rules), "fired": 0, "sent": 0, **done}
+        if rules:
+            dse = dse if dse is not None else store.read("dse", {})
+            analysis = analysis if analysis is not None else store.read("analysis", {})
+            us = us if us is not None else store.read("us", {})
+            stories = stories if stories is not None else schema.as_dict(store.read("news", {})).get("stories")
+            now = utcnow()
+            today = to_dhaka(now).date().isoformat()
+            oldest = _days_ago(today, KEEP_DAYS)
+            state["seen"] = {k: v for k, v in state["seen"].items() if v >= oldest}
+            msgs, keys = evaluate(rules, quotes(dse, analysis, us), stories, today, state["seen"], now.timestamp())
+            status["fired"] = len(msgs)
+            if msgs and bot and chat is not None:
+                bot.send(chat, "Pipstock alerts\n" + "\n".join("• " + m for m in msgs))
+                status["sent"] = len(msgs)
+                for k in keys:
+                    state["seen"][k] = today
+        return status
+    finally:
+        save_state(state)  # keeps the message offset and links even when a send failed
 
 
 def _days_ago(today, n):

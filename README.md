@@ -39,17 +39,25 @@ Optional Telegram alerts: create a bot with @BotFather, then add two repository 
 
 ## Price and news alerts by Telegram
 
-The Alerts page on the site checks alerts in the browser whenever fresh data loads. To get
-them by Telegram even when the browser is closed, add three repository secrets
-(Settings → Secrets and variables → Actions):
+The Alerts page checks alerts in the browser whenever fresh data loads. For Telegram messages
+when the browser is closed:
 
-- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`: your bot (from @BotFather) and your chat.
-- `PIPSTOCK_ALERTS`: the rules, copied with "Copy rules" on the Alerts page, for example
-  `[{"sym":"GP","above":250,"below":230,"move":5,"news":true},{"sym":"XAUUSD","below":3800}]`.
+1. Create a bot with @BotFather and add its token as the repository secret
+   `TELEGRAM_BOT_TOKEN` (Settings → Secrets and variables → Actions). This is the only step in
+   GitHub: the token is the bot's password and never goes into the page.
+2. On the Alerts page, enter the bot's username, press **Link Telegram** and press Start in
+   Telegram. The first chat that does this is linked; other chats are refused.
+3. Press **Copy and open Telegram** and send the copied line, for example
+   `/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800` (`>` at or above, `<` at or below,
+   `~` daily move in %, `:news` new DSE announcements). `/list`, `/stop` and `/unlink` also work.
 
-After every run the engine (`engine/pipstock/alerts.py`) sends what fired: price levels and
-daily moves at most once per Dhaka day, each DSE announcement once. `output/alerts_state.json`
-keeps only hashes of what was sent, never your levels.
+The bot has no server of its own: each engine run (`engine/pipstock/alerts.py`) reads the
+messages sent since the last run, answers them, checks the alerts and sends what fired. Replies
+therefore come with the next run; "Run workflow" on the engine makes it immediate. Price and
+move alerts fire at most once per Dhaka day, each announcement once. The linked chat, the rules
+and what was sent are kept in `engine/cache/telegram/` (restored between runs by the Actions
+cache), never in `output/`. Setting `TELEGRAM_CHAT_ID` and `PIPSTOCK_ALERTS` (JSON rules) as
+secrets works instead of linking.
 
 ## Where the data lives
 

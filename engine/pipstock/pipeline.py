@@ -590,6 +590,9 @@ def job_brief(inst=None, events=None, macro=None):
 def job_alerts(stories=None):
     """Telegram alerts from the PIPSTOCK_ALERTS rules (see pipstock/alerts.py)."""
     from . import alerts
+    old = store.path("output", "alerts_state.json")  # earlier versions published sent-alert hashes; nothing is published now
+    if os.path.exists(old):
+        os.remove(old)
     st = alerts.run(stories=stories)
     _ok("alerts", **st)
     return st
@@ -621,6 +624,6 @@ def run_all():
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
     safe("backtest", job_backtest)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "alerts_state", "status"],
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

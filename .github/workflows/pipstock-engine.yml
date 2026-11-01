@@ -133,6 +133,7 @@ jobs:
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          TG_CHAT="${TG_CHAT:-$(python3 -c "import json;print(json.load(open('cache/telegram/state.json')).get('chat') or '')" 2>/dev/null)}"   # the chat linked from Telegram, if no secret is set
           gh label create engine-failure --color B60205 --description "Engine run failed" --force >/dev/null 2>&1 || true
           status=$(python3 -c "import json;d=json.load(open('output/status.json'))['data'];print(', '.join(k for k,v in sorted(d.items()) if not v.get('ok')) or 'none')" 2>/dev/null || echo "status.json not written")
           body="The scheduled engine run failed: $RUN_URL
@@ -152,6 +153,7 @@ jobs:
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          TG_CHAT="${TG_CHAT:-$(python3 -c "import json;print(json.load(open('cache/telegram/state.json')).get('chat') or '')" 2>/dev/null)}"   # the chat linked from Telegram, if no secret is set
           gh label create source-down --color D93F0B --description "A core data source failed" --force >/dev/null 2>&1 || true
           down=$(python3 -c "import json;d=json.load(open('output/status.json'))['data'];print(', '.join(k for k in ('prices','analysis','dse','brief') if not d.get(k,{}).get('ok')))")
           open=$(gh issue list --label source-down --state open --json number -q '.[0].number' || true)

@@ -82,7 +82,20 @@ async function download(p,sel){const [d]=await Promise.all([p.waitForEvent('down
  if(nsym){await p3.evaluate(()=>{S.alertLog=[];save()});await p3.evaluate(s=>alertModal(s),nsym);await p3.check('#al-news');await p3.click(`[data-alsave="${nsym}"]`);await p3.waitForTimeout(100);
   await p3.reload();await p3.waitForTimeout(200);check(await p3.evaluate(()=>S.alertLog.length)===0,'old news fired a new news alert');out.news=nsym}
  await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:'http://proto.local'});
- await go(p3,'alerts');await p3.click('[data-alcopy]');await p3.waitForTimeout(150);
+ await go(p3,'alerts');
+ // Telegram linking from the page
+ check(await p3.$('#tgCard button[disabled]'),'link buttons active without a bot name');
+ await p3.fill('#tg-bot','not a bot');await p3.click('#tgForm button[type=submit]');await p3.waitForTimeout(80);check(/not a bot username/.test(await txt(p3,'#tg-msg')),'bad bot name accepted');
+ await p3.fill('#tg-bot','https://t.me/@PipstockAlertsBot');await p3.click('#tgForm button[type=submit]');await p3.waitForTimeout(150);
+ const tg=await p3.evaluate(()=>({bot:S.tgBot,link:(document.querySelector('[data-tglink]')||{}).href,send:(document.querySelector('[data-tgsend]')||{}).href,line:(document.querySelector('.tg-line')||{}).textContent}));out.tg=tg;
+ check(tg.bot==='PipstockAlertsBot'&&tg.link==='https://t.me/PipstockAlertsBot?start=pipstock'&&tg.send==='https://t.me/PipstockAlertsBot','Telegram links');
+ check(/^\/alerts /.test(tg.line)&&tg.line.includes(nsym?nsym+':news':'/alerts'),'alerts line');
+ const engineLine=tg.line.split(' ').slice(1).every(x=>/^[A-Z0-9&.-]{1,20}(>|<|~)\d+(\.\d+)?$|^[A-Z0-9&.-]{1,20}:news$/.test(x));check(engineLine,'alerts line not in the bot format: '+tg.line);
+ await p3.evaluate(()=>{window.open=()=>null});
+ const [pop]=await Promise.all([ctx.waitForEvent('page',{timeout:3000}).catch(()=>null),p3.click('[data-tgsend]')]);if(pop)await pop.close();await p3.waitForTimeout(150);
+ const clip=await p3.evaluate(()=>navigator.clipboard.readText()).catch(()=>null);out.tgClip=clip;check(clip===tg.line||await p3.$('.modal textarea'),'alerts line not copied');
+ if(await p3.$('[data-close]'))await p3.click('[data-close]').catch(()=>{});
+ await p3.click('.tg-more summary');await p3.click('[data-alcopy]');await p3.waitForTimeout(150);
  let rules=await p3.evaluate(()=>navigator.clipboard.readText()).catch(()=>null);if(!rules||rules[0]!=='[')rules=await p3.evaluate(()=>{const t=document.querySelector('.modal textarea');return t?t.value:null});out.rules=rules;
  check(rules&&Array.isArray(JSON.parse(rules))&&JSON.parse(rules).every(r=>typeof r.sym==='string'),'copied rules are not the engine format');
  // junk in storage must not break anything
