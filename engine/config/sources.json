@@ -176,7 +176,8 @@
         "markets": [
           "fx"
         ],
-        "note": "Standard WordPress category feed (published for syndication); replaces Kitco while Kitco has no public feed address"
+        "note": "403 Forbidden from GitHub servers on 1 Nov 2026: the site refuses automated server requests",
+        "enabled": false
       },
       {
         "id": "coindesk",

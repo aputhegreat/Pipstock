@@ -385,9 +385,9 @@ def job_dse(news=None):
     status["xcheck"] = {k: xs.count(k) for k in ("Verified", "Mismatch", "Single-source", "Unavailable")}
     feed_value = sum(v.get("value_mn") or 0 for v in summary.values())
     if hist and hist[-1].get("value_mn") and feed_value:
-        gap = abs(feed_value - hist[-1]["value_mn"]) / hist[-1]["value_mn"] * 100
-        market["value_check"] = {"feed_total_mn": round(feed_value, 1), "dse_summary_mn": hist[-1]["value_mn"], "gap_pct": round(gap, 2),
-                                 "status": "Verified" if gap <= 10 else "Mismatch"}
+        # the price feed covers the main (PUBLIC) board only; DSE's summary adds block trades, bonds and other boards
+        market["main_board"] = {"value_mn": round(feed_value, 1), "total_value_mn": hist[-1]["value_mn"],
+                                "share_pct": round(100 * feed_value / hist[-1]["value_mn"], 1)}
     try:
         market["phase"] = dse_src.market_phase()
     except (FetchError, FileNotFoundError, ValueError):
