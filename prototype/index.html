@@ -16,7 +16,7 @@
   --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#EEF1F5; --surface-3:#E3E8EF;
   --ink:#0F172A; --ink-2:#334155; --muted:#526075; --line:#DCE1E8; --line-2:#C5CDD8;
   --accent:#2148C9; --accent-ink:#FFFFFF; --accent-soft:#E7ECFB;
-  --gold:#8F6512; --gold-soft:#F5ECD9;
+  --gold:#8F6512; --gold-soft:#F5ECD9; --series3:#0F7C86; --series4:#9B3FA8;
   --up:#0B7A4B; --up-soft:#E2F3EA; --down:#C0362C; --down-soft:#FBE8E6; --warn:#A35800; --warn-soft:#FFF0D9;
   --scrim:rgba(15,23,42,.48);
   --shadow:0 1px 2px rgba(15,23,42,.05);
@@ -34,14 +34,14 @@
   --bg:#0A0F1A; --surface:#111826; --surface-2:#18212F; --surface-3:#212C3D;
   --ink:#E6EAF1; --ink-2:#C2CAD6; --muted:#97A3B6; --line:#253041; --line-2:#344155;
   --accent:#7C9DFF; --accent-ink:#0A1230; --accent-soft:#1B2645;
-  --gold:#E0B562; --gold-soft:#33280F;
+  --gold:#E0B562; --gold-soft:#33280F; --series3:#4FC3CF; --series4:#D58BE0;
   --up:#3DCB8A; --up-soft:#0F3026; --down:#FF7B70; --down-soft:#3B1B19; --warn:#F3B04F; --warn-soft:#3A2A10;
   --scrim:rgba(2,6,15,.66); --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-pop:0 12px 36px rgba(0,0,0,.55); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A0F1A; --surface:#111826; --surface-2:#18212F; --surface-3:#212C3D;
   --ink:#E6EAF1; --ink-2:#C2CAD6; --muted:#97A3B6; --line:#253041; --line-2:#344155;
   --accent:#7C9DFF; --accent-ink:#0A1230; --accent-soft:#1B2645;
-  --gold:#E0B562; --gold-soft:#33280F;
+  --gold:#E0B562; --gold-soft:#33280F; --series3:#4FC3CF; --series4:#D58BE0;
   --up:#3DCB8A; --up-soft:#0F3026; --down:#FF7B70; --down-soft:#3B1B19; --warn:#F3B04F; --warn-soft:#3A2A10;
   --scrim:rgba(2,6,15,.66); --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-pop:0 12px 36px rgba(0,0,0,.55); color-scheme:dark}
 *{box-sizing:border-box}
@@ -494,6 +494,11 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 @media (min-width:1100px){.pf-grid>.card:last-child .row{max-width:520px}}
 .pf-key{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .al-new{background:var(--accent-soft)}
+.cmp-tbl th[scope=row]{font-weight:500;color:var(--ink-2);white-space:nowrap;text-transform:none;letter-spacing:0;font-size:.8rem}
+.cmp-tbl thead th{text-transform:none;letter-spacing:0}.cmp-tbl thead th b{font-size:.95rem}
+.cmp-best{font-weight:700;background:var(--up-soft);color:var(--up)}
+.cmp-chip{gap:6px}.cmp-chip .pf-key{margin:0}
+.sc-act{white-space:nowrap}
 .sh-list{margin:4px 0 8px;padding-left:18px;display:grid;gap:4px}
 .sh-b{margin-left:4px;font-size:.62rem;vertical-align:middle}
 .tg-steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:12px}
@@ -551,9 +556,9 @@ const S={
   broker:store.get('broker',{market:'cfd',cfd:'exness-cent',dse:'midway',crypto:'binance-spot',platform:'MT5'}),
   profile:store.get('profile',{name:'Rahim A.',risk:'balanced',maxStock:20,maxSector:35,riskPct:1,tg:true}),
   portfolio:store.get('portfolio',null), journal:store.get('journal',null), watch:store.get('watch',['GP','XAUUSD']),
-  alerts:store.get('alerts',{}), alertLog:store.get('alertLog',[]), alertSeen:store.get('alertSeen',{}), notify:store.get('notify',false), realized:store.get('realized',[]), screens:store.get('screens',[]), tgBot:store.get('tgBot',''), tgLinkAt:store.get('tgLinkAt',''), markets:store.get('markets',{fx:true,crypto:true,dse:true,us:true}), mainMarket:store.get('mainMarket','dse')
+  alerts:store.get('alerts',{}), alertLog:store.get('alertLog',[]), alertSeen:store.get('alertSeen',{}), notify:store.get('notify',false), realized:store.get('realized',[]), screens:store.get('screens',[]), compare:store.get('compare',[]), tgBot:store.get('tgBot',''), tgLinkAt:store.get('tgLinkAt',''), markets:store.get('markets',{fx:true,crypto:true,dse:true,us:true}), mainMarket:store.get('mainMarket','dse')
 };
-function save(){['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
+function save(){['plan','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
 
 /* ---------- data (sample, dated 30 Oct 2026) ---------- */
 /*LIVE-START*/const LIVE=null;/*LIVE-END*/
@@ -661,12 +666,12 @@ const GLOSS=[
 
 /* ---------- i18n (labels) ---------- */
 const NAV=[
-  ['Markets',[['home','Home','হোম'],['brief','Daily brief','দৈনিক ব্রিফ'],['news','News','নিউজ'],['markets','Forex & gold','ফরেক্স ও গোল্ড',0,'fx'],['crypto','Crypto','ক্রিপ্টো',0,'crypto'],['dse','DSE market','ঢাকা স্টক এক্সচেঞ্জ',0,'dse'],['screener','DSE screener','স্ক্রিনার',0,'dse'],['us','US stocks','US স্টক',0,'us']]],
+  ['Markets',[['home','Home','হোম'],['brief','Daily brief','দৈনিক ব্রিফ'],['news','News','নিউজ'],['markets','Forex & gold','ফরেক্স ও গোল্ড',0,'fx'],['crypto','Crypto','ক্রিপ্টো',0,'crypto'],['dse','DSE market','ঢাকা স্টক এক্সচেঞ্জ',0,'dse'],['screener','DSE screener','স্ক্রিনার',0,'dse'],['compare','Compare companies','কোম্পানি তুলনা',0,'dse'],['us','US stocks','US স্টক',0,'us']]],
   ['Signals',[['signals','Active signals','সক্রিয় সিগন্যাল'],['archive','Archive & results','আর্কাইভ ও ফলাফল'],['calendar','Stock calendar','স্টক ক্যালেন্ডার']]],
   ['My tools',[['portfolio','My portfolio','আমার পোর্টফোলিও'],['alerts','Alerts','অ্যালার্ট'],['calculators','Calculators','ক্যালকুলেটর'],['calculator','Position size','পজিশন সাইজ'],['brokers','Brokers & platforms','ব্রোকার ও প্ল্যাটফর্ম'],['journal','Trading journal','ট্রেডিং জার্নাল','pro']]],
   ['Trust',[['learn','Learn','শিখুন'],['methodology','Method & sources','পদ্ধতি ও সোর্স'],['corrections','Corrections log','সংশোধন লগ'],['plans','Plans','প্ল্যান'],['profile','Profile & settings','প্রোফাইল ও সেটিং']]]
 ];
-const NAV_IC={"alerts": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "brief": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "news": "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v8a2 2 0 0 1-2 2\"/><path d=\"M8 9h5M8 13h5\"/>", "markets": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11\"/>", "crypto": "<path d=\"M9 6h5a3 3 0 0 1 0 6H9zM9 12h6a3 3 0 0 1 0 6H9zM9 4v16M12 4v2M12 18v2\"/>", "dse": "<path d=\"M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6\"/>", "screener": "<path d=\"M4 5h16l-6 7v6l-4 2v-8z\"/>", "us": "<path d=\"M4 20V4M4 5h14l-2 4 2 4H4\"/>", "signals": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "portfolio": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "calculators": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/>", "calculator": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/>", "brokers": "<path d=\"M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18\"/>", "journal": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/>", "methodology": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5M9 11l1.5 1.5L13.5 9\"/>", "corrections": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/>", "plans": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "profile": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>"};
+const NAV_IC={"compare": "<path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\"/><path d=\"M7 7l3-3 3 3\"/>", "alerts": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "home": "<path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>", "brief": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "news": "<path d=\"M4 5h13v14H6a2 2 0 0 1-2-2z\"/><path d=\"M17 9h3v8a2 2 0 0 1-2 2\"/><path d=\"M8 9h5M8 13h5\"/>", "markets": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11\"/>", "crypto": "<path d=\"M9 6h5a3 3 0 0 1 0 6H9zM9 12h6a3 3 0 0 1 0 6H9zM9 4v16M12 4v2M12 18v2\"/>", "dse": "<path d=\"M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6\"/>", "screener": "<path d=\"M4 5h16l-6 7v6l-4 2v-8z\"/>", "us": "<path d=\"M4 20V4M4 5h14l-2 4 2 4H4\"/>", "signals": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/>", "portfolio": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "calculators": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01\"/>", "calculator": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/>", "brokers": "<path d=\"M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18\"/>", "journal": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h11M9 8h6\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/>", "methodology": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"M20 20l-4.5-4.5M9 11l1.5 1.5L13.5 9\"/>", "corrections": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/>", "plans": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "profile": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>"};
 const GRP_BN={'Markets':'মার্কেট','Signals':'সিগন্যাল','My tools':'আমার টুলস','Trust':'বিশ্বাস ও তথ্য'};
 const L=(en,bn)=>S.lang==='bn'&&bn?bn:en;
 
@@ -1201,11 +1206,83 @@ function loadDse(c){if(DSE_DETAIL[c]||DSE_LOADING[c])return;DSE_LOADING[c]=1;
   if(route()==='company-'+c.toLowerCase())render(true)}).catch(()=>{DSE_DETAIL[c]={failed:1};if(route()==='company-'+c.toLowerCase())render(true)}).finally(()=>{delete DSE_LOADING[c]})}
 function companyLoading(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div>${dataBadge()}</div>
  <div class="card"><p class="note">${L('Loading company details…','কোম্পানির বিস্তারিত তথ্য লোড হচ্ছে…')}</p></div>`}
-function companyNoDetail(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div><div class="row">${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${esc(c)}">${BELL}${L('Alert','অ্যালার্ট')}</button></div></div>
+function companyNoDetail(c){const o=CO[c];return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(o.sector)}</div><h1>${esc(c)} · ${esc(o.name)}</h1><p><span class="num">৳${f(o.price,2)}</span> <span class="num ${cls(o.chg)}">${pct(o.chg)}</span></p></div><div class="row">${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${esc(c)}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-cmpadd="${esc(c)}">${L('Compare','তুলনা')}</button></div></div>
  <div class="card"><h2>${L('Details not loaded yet','বিস্তারিত তথ্য এখনো আসেনি')}</h2><p class="note">${L('The engine refreshes about 70 companies every two hours, so every company is updated within a day. Today’s price above is already live.','ইঞ্জিন প্রতি দুই ঘণ্টায় প্রায় ৭০টি কোম্পানির তথ্য হালনাগাদ করে, তাই একদিনের মধ্যে সব কোম্পানি আপডেট হয়। ওপরের আজকের দাম লাইভ।')}</p>${cfKv([[L('P/E','পি/ই'),f(o.pe,1)],[L('Dividend yield','ডিভিডেন্ড ইল্ড'),o.yld==null?'—':f(o.yld,2)+'%'],[L('Value traded','লেনদেনের মূল্য'),o.turn==null?'—':'৳'+f(o.turn,1)+' mn'],[L('Category','ক্যাটাগরি'),esc(o.cat)]])}</div>`}
 function xcBadge(x){if(!x||!x.status||x.status==='Unavailable')return '';const ok=x.status==='Verified',bad=x.status==='Mismatch';
  const tip=(x.checked||[]).map(c=>`${c.source}: ৳${f(c.price,2)} (${f(c.gap_pct,2)}%)`).join(' · ');
  return `<span class="badge ${ok?'b-ok':bad?'b-bad':'b-warn'}" title="${esc(tip)}">${ok?L('Price verified','দাম যাচাইকৃত'):bad?L('Price mismatch','দামে গরমিল'):L('Single source','এক সোর্স')}</span>`}
+/* ---------- company comparison (2 to 4 DSE companies) ---------- */
+const CMP_MAX=4,CMP_COL=['var(--accent)','var(--gold)','var(--series3)','var(--series4)'];
+function cmpList(){return (S.compare||[]).filter(c=>CO[c]).slice(0,CMP_MAX)}
+function cmpSet(list,go=true){S.compare=[...new Set(list.filter(c=>CO[c]))].slice(0,CMP_MAX);save();if(go){const h='compare'+(S.compare.length?'-'+S.compare.join(','):'');if(location.hash.slice(1)===h)render(true);else location.hash=h}}
+function cmpFromRoute(arg){const want=decodeURIComponent(arg||'').toUpperCase().split(',').map(x=>x.trim()).filter(c=>CO[c]);if(want.length){S.compare=[...new Set(want)].slice(0,CMP_MAX);save()}}
+const CMP_ROWS=[ // [en, bn, value, digits, suffix, better: 1 higher, -1 lower, 0 none]
+ ['Close ৳','ক্লোজ ৳',o=>o.price,2,'',0],['Today','আজ',o=>o.chg,2,'%',0],['Sector','খাত',o=>o.sector,null,'',0],['Category','ক্যাটাগরি',o=>o.cat,null,'',0],
+ ['P/E','পি/ই',o=>o.pe>0?o.pe:null,1,'',-1],['Price / NAV','দাম / NAV',o=>o.pnav>0?o.pnav:null,2,'',-1],['EPS ৳','ইপিএস ৳',o=>o.eps,2,'',1],['NAV per share ৳','শেয়ারপ্রতি NAV ৳',o=>o.nav,2,'',1],
+ ['Dividend yield','ডিভিডেন্ড ইল্ড',o=>o.yld>0?o.yld:null,1,'%',1],['Cash dividend years in a row','টানা নগদ ডিভিডেন্ড (বছর)',o=>sxOf(o).streak,0,'',1],
+ ['Market cap ৳ crore','বাজার মূলধন ৳ কোটি',o=>o.mcap>0?o.mcap/1e7:null,0,'',0],['Turnover today ৳ mn','আজকের লেনদেন ৳ মি.',o=>o.turn,1,'',1],['Free float','ফ্রি ফ্লোট',o=>o.ff,1,'%',1],
+ ['Quality score','কোয়ালিটি স্কোর',o=>o.score,0,'',1],['Loans / market value','ঋণ / বাজারমূল্য',o=>o.sh&&o.sh.d,1,'%',-1],
+ ['Return 1 month','রিটার্ন ১ মাস',o=>sxOf(o).r1m,1,'%',1],['Return 3 months','রিটার্ন ৩ মাস',o=>sxOf(o).r3m,1,'%',1],['Return 1 year','রিটার্ন ১ বছর',o=>sxOf(o).r1y,1,'%',1],
+ ['52-week position','৫২ সপ্তাহের অবস্থান',o=>sxOf(o).rp,0,'%',0],['RSI 14','RSI ১৪',o=>sxOf(o).rsi,0,'',0],['vs 200-day average','২০০ দিনের গড়ের তুলনায়',o=>sxOf(o).s200,1,'%',0]];
+function cmpCell(v,d,suf){if(v==null||v==='')return '—';if(typeof v==='string')return esc(v);if(!Number.isFinite(v))return '—';return f(v,d)+suf}
+function cmpSummary(list){const rows=list.map(c=>({c,...CO[c]})),out=[];
+ const pick=(get,dir,lab)=>{const xs=rows.map(o=>[o.c,get(o)]).filter(([,v])=>v!=null&&Number.isFinite(v));if(xs.length<2)return;xs.sort((a,b)=>(a[1]-b[1])*dir);out.push(lab(xs[0][0],xs[0][1]))};
+ pick(o=>o.pe>0?o.pe:null,1,(c,v)=>L(`Cheapest on earnings: ${c} (P/E ${f(v,1)}).`,`আয়ের তুলনায় সবচেয়ে সস্তা: ${c} (পি/ই ${f(v,1)})।`));
+ pick(o=>o.yld>0?o.yld:null,-1,(c,v)=>L(`Highest dividend yield: ${c} (${f(v,1)}%).`,`সর্বোচ্চ ডিভিডেন্ড ইল্ড: ${c} (${f(v,1)}%)।`));
+ pick(o=>sxOf(o).r1y,-1,(c,v)=>L(`Best 1-year return: ${c} (${pct(v,1)}).`,`১ বছরে সেরা রিটার্ন: ${c} (${pct(v,1)})।`));
+ pick(o=>o.score,-1,(c,v)=>L(`Highest quality score: ${c} (${f(v,0)}).`,`সর্বোচ্চ কোয়ালিটি স্কোর: ${c} (${f(v,0)})।`));
+ pick(o=>o.sh&&o.sh.d,1,(c,v)=>L(`Least borrowing: ${c} (loans ${f(v,1)}% of market value).`,`সবচেয়ে কম ঋণ: ${c} (বাজারমূল্যের ${f(v,1)}%)।`));
+ const sh=rows.filter(o=>o.sh&&o.sh.s==='pass').map(o=>o.c);if(rows.some(o=>o.sh))out.push(sh.length?L(`Pass the Shariah screen: ${sh.join(', ')}.`,`শরিয়াহ স্ক্রিনে উত্তীর্ণ: ${sh.join(', ')}।`):L('None of these pass the Shariah screen.','এগুলোর কোনোটিই শরিয়াহ স্ক্রিনে উত্তীর্ণ নয়।'));
+ const z=rows.filter(o=>o.cat==='Z').map(o=>o.c);if(z.length)out.push(L(`Z category (higher risk): ${z.join(', ')}.`,`Z ক্যাটাগরি (বেশি ঝুঁকি): ${z.join(', ')}।`));
+ return out}
+function compareView(arg){if(arg!==undefined)cmpFromRoute(arg);const list=cmpList(),n=list.length;
+ const sugg=n?[...new Set(list.flatMap(c=>Object.entries(CO).filter(([k,o])=>k!==c&&o.sector===CO[c].sector&&!list.includes(k)).sort((a,b)=>(b[1].mcap||0)-(a[1].mcap||0)).slice(0,3).map(([k])=>k)))].slice(0,6):['GP','ROBI','SQURPHARMA','BXPHARMA','BRACBANK','ISLAMIBANK'].filter(c=>CO[c]);
+ const head=`<div class="pagehead"><div><div class="eyebrow">DSE · <span class="asof">${ASOF}</span></div><h1>${L('Compare companies','কোম্পানি তুলনা')}</h1><p>${L('Put up to four DSE companies side by side: valuation, dividends, debt, returns and the Shariah screen. The best value in each row is marked.','সর্বোচ্চ চারটি DSE কোম্পানি পাশাপাশি রাখুন: মূল্যায়ন, ডিভিডেন্ড, ঋণ, রিটার্ন ও শরিয়াহ স্ক্রিন। প্রতিটি সারিতে সেরা মান চিহ্নিত থাকে।')}</p></div>${dataBadge()}</div>`;
+ const picker=`<div class="card"><form id="cmpForm" class="row" style="gap:8px;flex-wrap:wrap" novalidate><input id="cmp-add" list="cmp-codes" placeholder="${L('Add a company: code or name','কোম্পানি যোগ করুন: কোড বা নাম')}" aria-label="${L('Add a company','কোম্পানি যোগ করুন')}" ${n>=CMP_MAX?'disabled':''} style="flex:1;min-width:0;max-width:340px;padding:7px 10px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface)"><datalist id="cmp-codes">${Object.entries(CO).map(([c,o])=>`<option value="${esc(c)}">${esc(o.name||'')}</option>`).join('')}</datalist><button class="btn pri" type="submit" ${n>=CMP_MAX?'disabled':''}>${L('Add','যোগ করুন')}</button>${n?`<button class="btn ghost" type="button" data-cmpclear>${L('Clear all','সব মুছুন')}</button>`:''}</form>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${list.map((c,i)=>`<span class="chip cmp-chip" style="border-color:${CMP_COL[i]}"><i class="pf-key" style="background:${CMP_COL[i]}"></i><b class="mono">${esc(c)}</b><button class="linkbtn" data-cmprm="${esc(c)}" aria-label="${L('Remove','সরান')} ${esc(c)}">${icon('x')}</button></span>`).join('')}
+  ${n<CMP_MAX&&sugg.length?`<span class="note">${n?L('Same sector:','একই খাত:'):L('Try:','চেষ্টা করুন:')}</span>${sugg.map(c=>`<button class="chip" data-cmpadd="${esc(c)}">+ ${esc(c)}</button>`).join('')}`:''}</div><p class="note" id="cmp-msg"></p></div>`;
+ if(n<2)return head+picker+`<div class="card"><p class="note">${L('Add at least two companies to compare. You can also press “Compare” on any company page or in the screener.','তুলনা করতে অন্তত দুটি কোম্পানি যোগ করুন। যেকোনো কোম্পানির পেজে বা স্ক্রিনারে “তুলনা” চাপলেও যোগ হয়।')}</p></div>`;
+ const rows=list.map(c=>({c,...CO[c]}));
+ const tbl=`<div class="tbl-wrap"><table class="cmp-tbl"><thead><tr><th></th>${rows.map((o,i)=>`<th class="r"><a href="#company-${o.c.toLowerCase()}" style="color:${CMP_COL[i]}"><b class="mono">${esc(o.c)}</b></a><br><span class="note sc-nm">${esc(o.name||'')}</span></th>`).join('')}</tr></thead><tbody>
+  ${CMP_ROWS.map(([en,bn,get,d,suf,better])=>{const vals=rows.map(o=>{try{return get(o)}catch(e){return null}});const nums=vals.filter(v=>typeof v==='number'&&Number.isFinite(v));
+   const best=better&&nums.length>=2?(better>0?Math.max(...nums):Math.min(...nums)):null;
+   return `<tr><th scope="row">${L(en,bn)}</th>${vals.map(v=>`<td class="r num ${typeof v==='number'&&best!=null&&v===best?'cmp-best':''} ${suf==='%'&&(en.startsWith('Return')||en==='Today'||en.startsWith('vs'))?cls(v):''}">${typeof v==='number'&&(en.startsWith('Return')||en==='Today'||en.startsWith('vs'))?pct(v,d):cmpCell(v,d,suf)}</td>`).join('')}</tr>`}).join('')}
+  <tr><th scope="row">${L('Shariah screen','শরিয়াহ স্ক্রিন')}</th>${rows.map(o=>`<td class="r">${!o.sh?'—':o.sh.s==='pass'?`<span class="badge b-ok">${L('Passes','উত্তীর্ণ')}</span>`:o.sh.s==='fail'?`<span class="badge b-bad">${L('Does not pass','উত্তীর্ণ নয়')}</span>`:`<span class="badge b-warn">${(o.sh.r||[]).includes('suspended_merger')?L('Trading suspended','লেনদেন বন্ধ'):(o.sh.r||[]).includes('hotel')?L('Needs review','যাচাই দরকার'):L('Not enough data','তথ্য অপর্যাপ্ত')}</span>`}</td>`).join('')}</tr>
+  <tr><th scope="row"></th>${rows.map(o=>`<td class="r"><div class="row" style="gap:4px;justify-content:flex-end;flex-wrap:wrap"><button class="btn sm ghost" data-watch="${esc(o.c)}">${icon('star',S.watch.includes(o.c)?'fill':'')}</button><button class="btn sm ghost" data-wlalert="${esc(o.c)}">${BELL}</button></div></td>`).join('')}</tr>
+ </tbody></table></div><p class="note">${L('Marked: the better value in rows where higher or lower is clearly better. Loans / market value uses the Shariah screen’s figure. Data: DSE day-end; not a recommendation.','চিহ্নিত: যেসব সারিতে বেশি বা কম স্পষ্টভাবে ভালো, সেখানে ভালো মানটি। ঋণ / বাজারমূল্য শরিয়াহ স্ক্রিনের হিসাব থেকে। তথ্য: DSE দিনশেষ; কেনা-বেচার পরামর্শ নয়।')}</p>`;
+ const sum=cmpSummary(list);
+ return head+picker+(sum.length?`<div class="card"><h2>${L('At a glance','এক নজরে')}</h2><ul class="sh-list">${sum.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'')+
+  `<div class="card"><div class="card-h"><h2>${L('Price over one year','এক বছরে দাম')}</h2><span class="note">${L('Start = 100, adjusted for bonus and rights shares','শুরু = ১০০, বোনাস ও রাইট শেয়ারের জন্য সমন্বিত')}</span></div><div id="cmpChart"><p class="note">${LIVE?L('Loading price history…','দামের ইতিহাস লোড হচ্ছে…'):L('Needs the live engine data.','লাইভ ইঞ্জিন ডাটা দরকার।')}</p></div></div>`+tbl}
+let CMP_RUN=0;
+function cmpChartRun(){const el=$('#cmpChart'),list=cmpList();if(!el||!LIVE||list.length<2)return;const run=++CMP_RUN;
+ Promise.all(list.map(c=>dseDetail(c).then(d=>[c,d]))).then(res=>{if(run!==CMP_RUN)return;const box=$('#cmpChart');if(!box)return;
+  const ser=res.map(([c,d])=>{const m=new Map();(d&&!d.failed&&d.candles||[]).forEach(b=>m.set(new Date(b[0]*1000).toISOString().slice(0,10),b[4]));return [c,m]});
+  const missing=ser.filter(([,m])=>!m.size).map(([c])=>c);
+  const dates=[...new Set(ser.flatMap(([,m])=>[...m.keys()]))].sort().slice(-250);
+  const last={},lines=ser.filter(([,m])=>m.size).map(([c,m])=>{const pts=[];let base=null;dates.forEach((dt,i)=>{if(m.has(dt))last[c]=m.get(dt);if(last[c]!=null){if(base==null)base=last[c];pts.push([i,last[c]/base*100])}});return [c,pts]});
+  if(!dates.length||lines.every(([,p])=>p.length<5)){box.innerHTML=`<p class="note">${L('Not enough price history.','যথেষ্ট দামের ইতিহাস নেই।')}</p>`;return}
+  const W=900,H=240,P=30,all=lines.flatMap(([,p])=>p.map(x=>x[1])),lo=Math.min(...all),hi=Math.max(...all),sp=hi-lo||1;
+  const X=i=>P+i*(W-2*P)/Math.max(1,dates.length-1),Y=v=>H-P-(v-lo)/sp*(H-2*P);
+  const fmt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'});
+  box.innerHTML=`<div class="row" style="gap:14px;flex-wrap:wrap;margin-bottom:6px">${lines.map(([c,p])=>{const i=list.indexOf(c),e=p.length?p[p.length-1][1]-100:null;return `<span><i class="pf-key" style="background:${CMP_COL[i]}"></i><b class="mono">${esc(c)}</b> <b class="num ${cls(e)}">${pct(e,1)}</b></span>`}).join('')}</div>
+   <svg viewBox="0 0 ${W} ${H}" class="pf-perf" role="img" aria-label="${lines.map(([c,p])=>c+' '+pct(p.length?p[p.length-1][1]-100:null,1)).join(', ')}"><line x1="${P}" x2="${W-P}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--line-2)" stroke-dasharray="3 3"/>
+   ${lines.map(([c,p])=>`<path d="${p.map(([i,v],k)=>`${k?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${CMP_COL[list.indexOf(c)]}" stroke-width="2"/>`).join('')}
+   <text x="${P}" y="${H-8}" font-size="11" fill="var(--muted)">${fmt(dates[0])}</text><text x="${W-P}" y="${H-8}" font-size="11" fill="var(--muted)" text-anchor="end">${fmt(dates[dates.length-1])}</text></svg>
+   ${missing.length?`<p class="note">${L('No price history for','দামের ইতিহাস নেই:')} ${missing.map(esc).join(', ')}.</p>`:''}`;bnApply(box)})
+ .catch(err=>{console.error('compare chart',err);const box=$('#cmpChart');if(box)box.innerHTML=`<p class="note">${L('The chart could not be drawn.','চার্ট আঁকা যায়নি।')}</p>`})}
+function cmpAdd(code){code=String(code||'').trim().toUpperCase();const m=$('#cmp-msg');
+ if(!CO[code]){const hit=Object.entries(CO).find(([,o])=>String(o.name||'').toLowerCase()===code.toLowerCase());if(hit)code=hit[0]}
+ if(!CO[code]){if(m){m.textContent=L(`"${code||'(empty)'}" is not a DSE code. Pick one from the list.`,`"${code||'(খালি)'}" DSE কোড নয়। তালিকা থেকে বেছে নিন।`);m.style.color='var(--down)'}else toast(L('Not a DSE company','DSE কোম্পানি নয়'));return}
+ const list=cmpList();if(list.includes(code)){if(route().startsWith('compare'))return;location.hash='compare-'+list.join(',');return}
+ if(list.length>=CMP_MAX){toast(L(`Up to ${CMP_MAX} companies. Remove one first.`,`সর্বোচ্চ ${CMP_MAX}টি কোম্পানি। আগে একটি সরান।`));if(!route().startsWith('compare'))location.hash='compare-'+list.join(',');return}
+ cmpSet([...list,code],route().startsWith('compare')||list.length>=1);if(!route().startsWith('compare')&&list.length<1)toast(L(`${code} added to compare. Add one more.`,`${code} তুলনায় যোগ হয়েছে। আরও একটি যোগ করুন।`))}
+function cmpClick(d){
+ if(d.cmpadd){cmpAdd(d.cmpadd);return true}
+ if(d.cmprm){cmpSet(cmpList().filter(c=>c!==d.cmprm));return true}
+ if(d.cmpclear!==undefined){cmpSet([]);return true}
+ return false}
+
+V.compare=()=>compareView();
 function shBadge(sh,small){if(sh&&(sh.r||[]).includes('suspended_merger'))return ` <span class="badge b-bad sh-b">${L('Trading suspended','লেনদেন বন্ধ')}</span>`;if(!sh||sh.s!=='pass')return '';return ` <span class="badge b-ok sh-b" title="${L('Passes the Pipstock Shariah screen','Pipstock শরিয়াহ স্ক্রিনে উত্তীর্ণ')}">${small?L('Shariah','শরিয়াহ'):L('Shariah screen: passes','শরিয়াহ স্ক্রিন: উত্তীর্ণ')}</span>`}
 function shText(code,sh){const R=(LIVE&&LIVE.shariah&&LIVE.shariah.reasons)||{},max=(LIVE&&LIVE.shariah&&LIVE.shariah.max)||33;return (sh.r||[]).map(k=>{const t=R[k];if(!t)return '';return L(t.en,t.bn||t.en).replace('{pct}',sh.d==null?'—':f(sh.d,1)).replace('{max}',max).replace('{basis}',sh.b==='avg'?'its 12-month average':'today’s').replace('{basis_bn}',sh.b==='avg'?'১২ মাসের গড়':'আজকের')}).filter(Boolean)}
 function shariahCard(c){const sh=(CO[c]||{}).sh;if(!sh)return '';const st={pass:['up','Passes','উত্তীর্ণ'],fail:['down','Does not pass','উত্তীর্ণ নয়'],unknown:['warn',(sh.r||[]).includes('hotel')?'Needs review':(sh.r||[]).includes('suspended_merger')?'Trading suspended':'Not enough data',(sh.r||[]).includes('hotel')?'যাচাই দরকার':(sh.r||[]).includes('suspended_merger')?'লেনদেন বন্ধ':'তথ্য অপর্যাপ্ত']}[sh.s];
@@ -1293,7 +1370,7 @@ function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=
  const deep=fins+ratios+divs+share+peers;
  return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${esc(d.sector||'')}</div><h1>${esc(c)} · ${esc(d.name||b.name||c)}</h1>
    <p><span class="num">${cfTk(price)}</span> <span class="num ${cls(st.change_pct)}">${pct(st.change_pct)}</span> · ${L('Data','ডাটা')} ${esc(p.as_of||'')} · DSE (dse.com.bd)</p></div>
-   <div class="row"><span class="badge b-muted">${L('Category','ক্যাটাগরি')} ${esc(b.category||d.category||'—')}</span>${xcBadge(d.xcheck)}${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${esc(c)}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-addp="${esc(c)}">${L('Add to portfolio','পোর্টফোলিওতে যোগ')}</button></div></div>
+   <div class="row"><span class="badge b-muted">${L('Category','ক্যাটাগরি')} ${esc(b.category||d.category||'—')}</span>${xcBadge(d.xcheck)}${dataBadge()}<button class="btn sm" data-watch="${esc(c)}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${esc(c)}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-cmpadd="${esc(c)}">${L('Compare','তুলনা')}</button><button class="btn sm" data-addp="${esc(c)}">${L('Add to portfolio','পোর্টফোলিওতে যোগ')}</button></div></div>
   <nav class="cf-nav" aria-label="${L('Sections','অংশ')}">${nav}</nav>
   <div class="g">${overview}${shariahCard(c)}${tech}${lockBox(deep,L('Financials, ratios, dividends, shareholding and peers are part of Premium','আর্থিক বিবরণী, রেশিও, ডিভিডেন্ড, শেয়ারহোল্ডিং ও সমকক্ষ তুলনা প্রিমিয়ামে'))}${events}${board}${prof}${adSlot()}${disc()}</div>`;
 }
@@ -1309,7 +1386,7 @@ function companyView(code){
      <div class="card"><h2>Peers · ${o.sector}</h2><div class="tbl-wrap"><table><thead><tr><th>Code</th><th class="r">P/E</th><th class="r">Yield</th><th class="r">Free float</th></tr></thead><tbody>${Object.entries(CO).filter(([k,v])=>v.sector===o.sector).map(([k,v])=>`<tr class="link" data-go="company-${k.toLowerCase()}"><td>${k===c?'<b>'+k+'</b>':k}</td><td class="r num">${f(v.pe,1)}</td><td class="r num">${f(v.yld,1)}%</td><td class="r num">${v.ff}%</td></tr>`).join('')}</tbody></table></div></div>
      <div class="card"><h2>Buy zone (education)</h2>${c==='GP'?`<div class="lvls"><div class="lvl e"><span>Buy zone</span><b>৳236–238</b></div><div class="lvl sl"><span>Stop (daily close)</span><b>৳232</b></div><div class="lvl tp"><span>Target 1 · 1:2</span><b>৳247</b></div><div class="lvl tp"><span>Target 2 · 1:3</span><b>৳252</b></div></div><p class="note">Targets are the 50-day (৳247) and 200-day (৳252) averages. Enter only after Sunday's first hour.</p>`:'<p class="note">No buy zone published yet.</p>'}${disc()}</div>
    </div>`;
-  return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${o.sector}</div><h1>${c} · ${o.name}</h1><p>Last official close Thu 29 Oct 2026 · ${o.real?'GP close ৳238.00 confirmed by two sources on 28 Oct; TradingView showed ৳245.50 (mismatch noted)':'Placeholder values for layout'}</p></div><div class="row">${o.real?'<span class="badge b-warn">Mismatch noted</span>':'<span class="sample">Placeholder</span>'}<button class="btn sm" data-watch="${c}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${c}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-addp="${c}">${icon('plus')}Add to portfolio</button></div></div>
+  return `<div class="pagehead"><div><div class="eyebrow"><a href="#dse">DSE</a> / ${o.sector}</div><h1>${c} · ${o.name}</h1><p>Last official close Thu 29 Oct 2026 · ${o.real?'GP close ৳238.00 confirmed by two sources on 28 Oct; TradingView showed ৳245.50 (mismatch noted)':'Placeholder values for layout'}</p></div><div class="row">${o.real?'<span class="badge b-warn">Mismatch noted</span>':'<span class="sample">Placeholder</span>'}<button class="btn sm" data-watch="${c}">${S.watch.includes(c)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${c}">${BELL}${L('Alert','অ্যালার্ট')}</button><button class="btn sm" data-cmpadd="${c}">${L('Compare','তুলনা')}</button><button class="btn sm" data-addp="${c}">${icon('plus')}Add to portfolio</button></div></div>
    <div class="sc-host" data-sym="${code}" data-h="420"></div>
    <div class="kv">
     <div><span>Close</span><b>৳${f(o.price,2)}</b></div><div><span>Change</span><b class="${cls(o.chg)}">${pct(o.chg)}</b></div><div><span>Category</span><b>${o.cat}</b></div><div><span>P/E</span><b>${f(o.pe,1)}</b></div><div><span>P/NAV</span><b>${f(o.pnav,1)}</b></div><div><span>Yield after tax</span><b>${f(o.yld*0.9,1)}%</b></div><div><span>Free float</span><b>${o.ff}%</b></div><div><span>20-day turnover</span><b>৳${f(o.turn,1)} mn</b></div>
@@ -1403,7 +1480,7 @@ function runScreener(){const b=$('#sc-body');if(!b)return;scReadForm();
  b.innerHTML=rows.slice(0,n).map(o=>{const x=sxOf(o),w=S.watch.includes(o.code);return `<tr class="link" data-go="company-${o.code.toLowerCase()}"><td><b class="mono">${esc(o.code)}</b>${shBadge(o.sh,true)}<br><span class="note sc-nm">${esc(o.name||'')}</span></td><td>${esc(o.sector||'—')}</td><td>${o.cat==='Z'?'<span class="badge b-bad">Z</span>':esc(o.cat||'—')}</td>
   <td class="r num">${f(o.price,1)}</td><td class="r num ${cls(o.chg)}">${pct(o.chg,1)}</td><td class="r num">${o.pe>0?f(o.pe,1):'—'}</td><td class="r num">${o.pnav>0?f(o.pnav,2):'—'}</td><td class="r num">${o.yld>0?f(o.yld,1)+'%':'—'}</td><td class="r num">${f(o.turn,1)}</td>
   <td class="r num">${pc(x.rp)}</td><td class="r num ${x.rsi<30?'up':x.rsi>70?'down':''}">${x.rsi==null?'—':f(x.rsi,0)}</td><td class="r num ${cls(x.r3m)}">${x.r3m==null?'—':pct(x.r3m,1)}</td><td class="r num">${o.score==null?'—':f(o.score,0)}</td>
-  <td><button class="btn sm ghost" data-watch="${esc(o.code)}" aria-label="${w?L('Remove from watchlist','ওয়াচলিস্ট থেকে সরান'):L('Add to watchlist','ওয়াচলিস্টে যোগ করুন')} ${esc(o.code)}">${icon('star',w?'fill':'')}</button></td></tr>`}).join('')||`<tr><td colspan="14" class="muted">${L('No company matches. Loosen a filter.','কোনো কোম্পানি মেলেনি। একটি ফিল্টার শিথিল করুন।')}</td></tr>`;
+  <td class="sc-act"><button class="btn sm ghost" data-cmpadd="${esc(o.code)}" title="${L('Compare','তুলনা')}" aria-label="${L('Compare','তুলনা')} ${esc(o.code)}">${L('Compare','তুলনা')}</button><button class="btn sm ghost" data-watch="${esc(o.code)}" aria-label="${w?L('Remove from watchlist','ওয়াচলিস্ট থেকে সরান'):L('Add to watchlist','ওয়াচলিস্টে যোগ করুন')} ${esc(o.code)}">${icon('star',w?'fill':'')}</button></td></tr>`}).join('')||`<tr><td colspan="14" class="muted">${L('No company matches. Loosen a filter.','কোনো কোম্পানি মেলেনি। একটি ফিল্টার শিথিল করুন।')}</td></tr>`;
  const more=document.querySelector('[data-scmore]');if(more){more.hidden=rows.length<=n;more.textContent=L(`Show more (${rows.length-n} left)`,`আরও দেখুন (${rows.length-n}টি বাকি)`)}}
 function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 let DL=null;try{if(window.claude&&typeof window.claude.use==='function')Promise.resolve(window.claude.use('downloads')).then(d=>{DL=d||null}).catch(()=>{})}catch(e){}
@@ -2216,7 +2293,7 @@ function chartRoute(k){return INSTR[k]?MKT[instMkt(k)].route:US[k.toUpperCase()]
 function chartOrPage(r){if(r.startsWith('inst-'))return MKT[instMkt(r.slice(5))].route;if(r.startsWith('company-')||r==='screener')return 'dse';if(r.startsWith('us-'))return 'us';if(r.startsWith('chart-'))return chartRoute(r.slice(6));return r}
 function rail(route){
   $('#rail').innerHTML=`<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="var(--accent)"/><line x1="11" y1="5" x2="11" y2="25" stroke="var(--accent-ink)" stroke-width="1.6"/><rect x="8" y="8" width="6" height="11" rx="1" fill="var(--accent-ink)"/><path d="M14 9 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="var(--accent-ink)" stroke-width="2.2"/></svg><span><b>Pipstock</b><small>${L('Every pip. Every stock.','প্রতিটি পিপ, প্রতিটি শেয়ার।')}</small></span></a>`+
-  NAV.map(([g,items])=>`<nav class="navgrp"><span class="lbl">${L(g,GRP_BN[g])}</span>${items.filter(it=>!it[4]||mOn(it[4])).map(([id,en,bn,pro])=>`<a class="nav ${route===id||(route.startsWith('inst-')&&id===MKT[instMkt(route.slice(5))].route)||(route.startsWith('company-')&&id==='dse')||(route.startsWith('us-')&&id==='us')||(route.startsWith('lesson-')&&id==='learn')||(route.startsWith('chart-')&&id===chartRoute(route.slice(6)))?'on':''}" href="#${id}"><span class="nav-l"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[id]||''}</svg><span>${L(en,bn)}</span></span>${pro&&!isPro()?'<span class="tag">Pro</span>':''}</a>`).join('')}</nav>`).join('')+
+  NAV.map(([g,items])=>`<nav class="navgrp"><span class="lbl">${L(g,GRP_BN[g])}</span>${items.filter(it=>!it[4]||mOn(it[4])).map(([id,en,bn,pro])=>`<a class="nav ${route===id||(route.startsWith('inst-')&&id===MKT[instMkt(route.slice(5))].route)||(route.startsWith('company-')&&id==='dse')||(route.startsWith('compare-')&&id==='compare')||(route.startsWith('us-')&&id==='us')||(route.startsWith('lesson-')&&id==='learn')||(route.startsWith('chart-')&&id===chartRoute(route.slice(6)))?'on':''}" href="#${id}"><span class="nav-l"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[id]||''}</svg><span>${L(en,bn)}</span></span>${pro&&!isPro()?'<span class="tag">Pro</span>':''}</a>`).join('')}</nav>`).join('')+
   `<div class="rail-plan"><span class="lbl">${L('Preview as','যেভাবে দেখবেন')}</span><div class="seg" role="group" aria-label="Preview plan"><button data-plan="free" class="${S.plan==='free'?'on':''}">${L('Free','ফ্রি')}</button><button data-plan="premium" class="${S.plan==='premium'?'on':''}">${L('Premium','প্রিমিয়াম')}</button></div></div>`+
   `<div class="card" style="padding:12px;gap:6px;margin-top:auto"><span class="eyebrow">Prototype</span><span class="note">UI only. All figures are samples dated 30 Oct 2026.</span></div>`;
   const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',signals:'<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>',dse:'<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/>',portfolio:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
@@ -2415,7 +2492,7 @@ function route(){return (location.hash||'#home').slice(1)||'home'}
 function render(keepScroll){
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
   SCH.forEach(c=>c.destroy());SCH=[];
-  let html;try{if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else if(r.startsWith('lesson-'))html=lessonView(r.slice(7));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();}
+  let html;try{if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else if(r.startsWith('compare-'))html=compareView(r.slice(8));else if(r.startsWith('lesson-'))html=lessonView(r.slice(7));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();}
   catch(err){console.error('view failed',r,err);VIEW_ERRORS.push(String(r));html=`<div class="card"><h2>${L('This page could not be shown','এই পেজটি দেখানো যায়নি')}</h2><p class="note">${L('Some of its data is missing or in an unexpected form. The rest of Pipstock works; try another page or come back after the next data update.','এর কিছু তথ্য নেই বা অপ্রত্যাশিত রূপে আছে। Pipstock-এর বাকি অংশ ঠিক আছে; অন্য পেজ দেখুন বা পরের ডাটা আপডেটের পর আসুন।')}</p><a class="btn sm" href="#home">${L('Home','হোম')}</a></div>`}
   rail(r);topbar();$('#view').innerHTML=html;document.body.classList.remove('nav-open');
   document.querySelectorAll('.sc-host').forEach(h=>{try{SCH.push(superChart(h))}catch(err){console.error('chart failed',err);VIEW_ERRORS.push('chart');h.innerHTML=`<p class="note">${L('The chart could not be drawn for this data.','এই ডাটায় চার্ট আঁকা যায়নি।')}</p>`}});
@@ -2423,6 +2500,7 @@ function render(keepScroll){
   try{
   if(r==='screener')runScreener();
   if(r==='portfolio')pfPerfRun();
+  if(r==='compare'||r.startsWith('compare-'))cmpChartRun();
   if(r==='alerts'&&alUnread()){S.alertLog.forEach(x=>x.read=true);save();setTimeout(topbar,0)}
   if(r==='dse')runDseList();
   if(r==='archive')runArchive();
@@ -2456,7 +2534,7 @@ document.addEventListener('click',e=>{
   if(d.consent!==undefined){S.consent=d.consent==='1';save();closeModal();if(t.tagName!=='A')render(true);toast(S.consent?'Personalised ads allowed':'Only non-personalised ads');return}
   if(d.consentOpen!==undefined){S.consent=null;consentModal();return}
   if(d.close!==undefined){closeModal();return}
-  if(scClick(d,t)||pfClick(d,t)||alClick(d,t))return;
+  if(scClick(d,t)||pfClick(d,t)||alClick(d,t)||cmpClick(d))return;
   if(d.calday){calDay=d.calday;calRender();const c=$('#calDayCard');if(c&&innerWidth<=900)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.calview){calView=d.calview;document.querySelectorAll('[data-calview]').forEach(b=>b.classList.toggle('on',b===t));calRender();return}
   if(d.calnav){const[y,m]=calMonth.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+(+d.calnav),1));calMonth=dt.toISOString().slice(0,7);calDay=calMonth===TODAY.slice(0,7)?TODAY:calMonth+'-01';calRender();return}
@@ -2552,6 +2630,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
     if(!(qty>0)||!(cost>0)){m.textContent='Enter a quantity and an average cost above zero.';m.style.color='var(--down)';return}
     if(!isPro()&&S.portfolio.length>=10&&!S.portfolio.some(h=>h.code===code)){m.textContent=L('Free plan holds up to 10 holdings. Premium removes the limit.','ফ্রি প্ল্যানে ১০টি পর্যন্ত হোল্ডিং রাখা যায়।');m.style.color='var(--down)';return}
     const had=S.portfolio.some(h=>h.code===code),h=pfAdd(code,qty,cost);save();render(true);toast(had?L(`${code}: ${f(h.qty,0)} shares, average cost now ৳${f(h.cost,2)}`,`${code}: ${f(h.qty,0)}টি শেয়ার, গড় খরচ এখন ৳${f(h.cost,2)}`):L(`${code} added — review updated`,`${code} যোগ হয়েছে`));return}
+  if(t.id==='cmpForm'){cmpAdd($('#cmp-add').value);return}
   if(t.id==='tgForm'){const v=tgBotName($('#tg-bot').value),m=$('#tg-msg');if(!v){m.textContent=L('That is not a bot username. It ends in “bot”, for example PipstockAlertsBot.','এটি বটের ইউজারনেম নয়। নামটি “bot” দিয়ে শেষ হয়, যেমন PipstockAlertsBot।');m.style.color='var(--down)';return}S.tgBot=v;save();render(true);toast(L(`Bot saved: @${v}`,`বট সেভ হয়েছে: @${v}`));return}
   if(t.id==='alForm'){const v=($('#al-sym').value||'').trim().toUpperCase();if(!wlItem(v)){toast(L(`"${v||'(empty)'}" is not a known symbol. Pick one from the list.`,`"${v||'(খালি)'}" পরিচিত সিম্বল নয়। তালিকা থেকে বেছে নিন।`));return}alertModal(v);return}
   if(t.id==='jForm'){S.journal.unshift({d:'30 Oct',sym:$('#j-sym').value,side:$('#j-side').value,plan:$('#j-plan').value,r:+$('#j-r').value,rule:$('#j-rule').value==='1',note:$('#j-note').value||'—'});save();render(true);toast('Trade saved');return}
@@ -2766,7 +2845,7 @@ S.learned=(Array.isArray(S.learned)?S.learned:[]).filter(x=>typeof x==='string'&
  S.alertLog=(Array.isArray(S.alertLog)?S.alertLog:[]).filter(e=>e&&typeof e==='object'&&typeof e.id==='string'&&typeof e.en==='string').slice(0,100).map(e=>({id:e.id.slice(0,300),sym:String(e.sym||'').slice(0,20),en:e.en.slice(0,400),bn:String(e.bn||e.en).slice(0,400),at:String(e.at||'').slice(0,60),go:/^[a-z0-9-]{1,40}$/.test(e.go||'')?e.go:'',read:e.read===true}));
  S.alertSeen=S.alertSeen&&typeof S.alertSeen==='object'&&!Array.isArray(S.alertSeen)?Object.fromEntries(Object.entries(S.alertSeen).filter(([k,v])=>typeof v==='string'&&k.length<=300).slice(-400)):{};S.notify=S.notify===true;
  S.realized=(Array.isArray(S.realized)?S.realized:[]).filter(x=>x&&typeof x==='object'&&typeof x.code==='string'&&+x.qty>0&&Number.isFinite(+x.pl)).slice(0,200).map(x=>({d:String(x.d||'').slice(0,10),code:x.code.slice(0,20),qty:+x.qty,buy:+x.buy||0,sell:+x.sell||0,pl:+x.pl}));
- S.tgBot=tgBotName(S.tgBot);S.tgLinkAt=typeof S.tgLinkAt==='string'?S.tgLinkAt.slice(0,40):'';
+ S.compare=(Array.isArray(S.compare)?S.compare:[]).filter(c=>typeof c==='string'&&CO[c]).slice(0,4);S.tgBot=tgBotName(S.tgBot);S.tgLinkAt=typeof S.tgLinkAt==='string'?S.tgLinkAt.slice(0,40):'';
  S.screens=(Array.isArray(S.screens)?S.screens:[]).filter(x=>x&&typeof x.n==='string'&&x.n.trim()).slice(-12).map(x=>({n:x.n.slice(0,30),f:scClean(x.f)}));
  const mk=S.markets&&typeof S.markets==='object'?S.markets:{};S.markets={fx:mk.fx!==false,crypto:mk.crypto!==false,dse:mk.dse!==false,us:mk.us!==false};if(!Object.values(S.markets).some(Boolean))S.markets.dse=true;
  if(!own(MKT,S.mainMarket)||!S.markets[S.mainMarket])S.mainMarket=Object.keys(MKT).find(m=>S.markets[m]);
