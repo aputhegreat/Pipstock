@@ -479,6 +479,15 @@ section.card{scroll-margin-top:110px}
 #gl-q{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .lz-links a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.lz-links a:first-child{border-top:0}.lz-links a:hover{color:var(--accent)}
 @media (max-width:640px){.lz-fig{overflow-x:auto;padding:10px 8px}.lz-fig svg{min-width:500px}.lz-fig figcaption{position:sticky;left:0}.lz-kv{grid-template-columns:repeat(2,minmax(0,1fr))}.lz-kv div{padding:8px}}
+.search{position:relative}.search input{padding-right:40px}
+.vs-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.vs-btn:hover,.vs-btn:focus-visible{background:var(--surface-2);color:var(--accent)}
+.vs-modal{max-width:440px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.vs-mic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--accent);border:2px solid var(--line)}
+.vs-mic.on{background:var(--accent);color:#fff;border-color:var(--accent);animation:vsPulse 1.2s ease-in-out infinite}
+@keyframes vsPulse{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}50%{box-shadow:0 0 0 12px var(--accent-soft)}}
+.vs-heard{font-size:1.1rem;font-weight:600;min-height:1.4em;margin:0}.vs-status{margin:0;color:var(--muted);font-size:.88rem}
+.vs-results{position:static;width:100%;box-shadow:none;max-height:260px;text-align:left}
 </style>
 
 <div class="shell">
@@ -490,6 +499,7 @@ section.card{scroll-margin-top:110px}
       <div class="search">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search XAUUSD, GP, SQURPHARMA…" autocomplete="off" aria-label="Search">
+        <button class="vs-btn" id="vsBtn" type="button" data-voice aria-label="Voice search" title="Voice search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <div class="sresults" id="sres" hidden></div>
       </div>
       <div class="seg" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-bn" data-lang="bn">বাং</button></div>
@@ -647,7 +657,7 @@ const IC={expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',x:'<path d
 const icon=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function modal(html,cls=''){$('#modalRoot').innerHTML=`<div class="modal-bg" data-close-bg><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div></div>`}
-function closeModal(){$('#modalRoot').innerHTML=''}
+function closeModal(){try{if(voiceRec)voiceRec.abort()}catch(e){}$('#modalRoot').innerHTML=''}
 function rr(s,tp){const m=(s.entry[0]+s.entry[1])/2;return Math.abs(tp-m)/Math.abs(m-s.sl)}
 function decOf(inst){return INSTR[inst].dec}
 function lockBox(inner,what){return isPro()?inner:`<div class="lock"><div class="blur" aria-hidden="true">${inner}</div><div class="over"><span class="tag">Premium</span><b>${what}</b><a class="btn pri sm" href="#plans">See plans</a></div></div>`}
@@ -2157,7 +2167,7 @@ document.addEventListener('click',e=>{
   if(t.id==='menuBtn'||d.menu!==undefined){document.body.classList.toggle('nav-open');return}
   if(t.id==='fsBtn'){setFocus(!document.body.classList.contains('focus'));return}
   if(d.chartfs){const c=t.closest('.chart').cloneNode(true);c.querySelector('.chart-fs').remove();modal(`<div class="row between"><h2>${esc(d.chartfs)} · chart</h2><button class="btn sm" data-close>Close</button></div>${c.outerHTML}<p class="note">Rotate your phone for a wider chart.</p>`,'wide');return}
-  if(d.lang){S.lang=d.lang;save();render(true);return}
+  if(d.lang){S.lang=d.lang;SEARCH_INDEX=null;save();render(true);return}
   if(d.themeset){S.theme=d.themeset;save();applyTheme();render(true);toast(L(`Theme: ${THEME_LABEL[S.theme][0]}`,`থিম: ${THEME_LABEL[S.theme][1]}`));return}
   if(d.plan){S.plan=d.plan;save();render(true);toast(`Previewing as ${d.plan==='premium'?'Premium':'Free'} user`);return}
   if(d.go){location.hash=d.go;return}
@@ -2192,6 +2202,10 @@ document.addEventListener('click',e=>{
   if(d.report!==undefined){modal(`<h2>Report a fee change</h2><div class="field"><label for="rep-b">Broker</label><input id="rep-b" placeholder="e.g. UCB Stock Brokerage"></div><div class="field"><label for="rep-f">New fee and where you saw it</label><textarea id="rep-f" rows="3"></textarea></div><div class="row"><button class="btn pri" data-sent>Send report</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.sent!==undefined){closeModal();toast('Thanks. We check reports within 3 days.');return}
   if(d.platform&&PLATFORMS.includes(d.platform)){S.broker.platform=d.platform;save();render(true);toast(`Platform set to ${d.platform}`);return}
+  if(d.voice!==undefined){voiceSearch();return}
+  if(d.vlang){voiceLang=d.vlang;document.querySelectorAll('[data-vlang]').forEach(b=>b.classList.toggle('on',b.dataset.vlang===voiceLang));voiceStart();return}
+  if(d.vagain!==undefined){voiceStart();return}
+  if(t.closest('.vs-results')&&t.closest('a')){try{voiceRec&&voiceRec.abort()}catch(e){}closeModal();return}
   if(d.lztrack){lzTrack=d.lztrack;render(true);return}
   if(d.lzans){const [lid,qi,oi]=d.lzans.split(':'),l=LESSONS.find(x=>x.id===lid);if(!l)return;const q=l.quiz[+qi];if(!q)return;const fs=t.closest('.lz-q');
    fs.querySelectorAll('.lz-opt').forEach((b,k)=>{b.disabled=true;b.classList.toggle('right',k===q.a);b.classList.toggle('wrong',k===+oi&&k!==q.a)});
@@ -2268,9 +2282,94 @@ $('#scrim').addEventListener('click',()=>document.body.classList.remove('nav-ope
 function applyPreset(id,keepInst){const s=SIGNALS.find(x=>x.id===id);if(!s)return;const d=decOf(s.inst);if(!$('#c-inst'))return;$('#c-inst').value=s.inst;$('#c-entry').value=((s.entry[0]+s.entry[1])/2).toFixed(d);$('#c-sl').value=s.sl;$('#c-tp').value=s.tps[0];$('#c-spr').value={xauusd:0.3,btcusd:15,eurusd:0.0001,gbpusd:0.00012,usdjpy:0.015}[s.inst];runCalc();if(!keepInst)toast(`Filled from ${id}`)}
 function importCsv(txt){const rows=txt.trim().split(/\r?\n/).map(l=>l.split(',').map(x=>x.trim()));const ok=[],bad=[];rows.forEach(r=>{if(/code/i.test(r[0]))return;const c=(r[0]||'').toUpperCase();if(CO[c]&&+r[1]>0&&+r[2]>0)ok.push({code:c,qty:+r[1],cost:+r[2]});else if(r[0])bad.push(r[0])});S.portfolio.push(...ok);save();render(true);toast(`${ok.length} rows imported${bad.length?` · skipped: ${bad.join(', ')}`:''}`)}
 function doScan(){const o=$('#scanOut');if(!o)return;o.innerHTML='<p class="note" style="margin-top:10px">Reading statement…</p>';setTimeout(()=>{o.innerHTML=scanResult()},900)}
-function search(q){const r=$('#sres');q=q.trim().toLowerCase();if(!q){r.hidden=true;return}
-  const items=[...Object.entries(INSTR).map(([k,I])=>[I.sym,I.name,'inst-'+k]),...Object.entries(CO).map(([c,o])=>[c,o.name,'company-'+c.toLowerCase()]),...Object.entries(US).map(([c,o])=>[c,o.name,'us-'+c.toLowerCase()]),...NAV.flatMap(g=>g[1]).map(n=>[n[1],'Section',n[0]])].filter(i=>(i[0]+' '+i[1]).toLowerCase().includes(q)).slice(0,8);
-  r.innerHTML=items.map(i=>`<a href="#${i[2]}"><b>${i[0]}</b><span class="note">${i[1]}</span></a>`).join('')||'<div class="note" style="padding:10px">No match</div>';r.hidden=false}
+/* ---------- smart search (typed or spoken; Bangla and English) ---------- */
+const BN_LAT={'অ':'o','আ':'a','ই':'i','ঈ':'i','উ':'u','ঊ':'u','ঋ':'ri','এ':'e','ঐ':'oi','ও':'o','ঔ':'ou','া':'a','ি':'i','ী':'i','ু':'u','ূ':'u','ৃ':'ri','ে':'e','ৈ':'oi','ো':'o','ৌ':'ou',
+ 'ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'ng','চ':'ch','ছ':'ch','জ':'j','ঝ':'jh','ঞ':'n','ট':'t','ঠ':'th','ড':'d','ঢ':'dh','ণ':'n','ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'f','ব':'b','ভ':'bh','ম':'m',
+ 'য':'j','র':'r','ল':'l','শ':'sh','ষ':'sh','স':'s','হ':'h','ড়':'r','ঢ়':'rh','য়':'y','ৎ':'t','ং':'ng','ঃ':'h','ঁ':'','্':'','০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+const BN_LETTER={'এ':'a','বি':'b','সি':'c','ডি':'d','ই':'e','এফ':'f','জি':'g','এইচ':'h','আই':'i','জে':'j','কে':'k','এল':'l','এম':'m','এন':'n','ও':'o','পি':'p','কিউ':'q','আর':'r','এস':'s','টি':'t','ইউ':'u','ভি':'v','ডাবলিউ':'w','ডব্লিউ':'w','এক্স':'x','ওয়াই':'y','জেড':'z'};
+function bnToLat(s){let o='';for(const ch of String(s).normalize('NFC'))o+=BN_LAT[ch]!==undefined?BN_LAT[ch]:ch;return o}
+// consonant pattern: spelling and vowel differences between Bangla and English names mostly disappear
+function skel(s){return bnToLat(String(s).toLowerCase()).replace(/ph/g,'f').replace(/[qc](?!h)/g,'k').replace(/x/g,'ks').replace(/v/g,'b').replace(/z/g,'j').replace(/w/g,'o').replace(/ee|ea/g,'i')
+ .replace(/[^a-z0-9]/g,'').replace(/[aeiouyh]/g,'').replace(/(.)\1+/g,'$1')}
+const compact=s=>bnToLat(String(s).toLowerCase()).replace(/[^a-z0-9ঀ-৿]/g,'');
+function lev(a,b){if(a===b)return 0;if(!a.length)return b.length;if(!b.length)return a.length;let p=[...Array(b.length+1).keys()];
+ for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+// spoken letters: "জি পি" / "g p" -> "gp"
+function spokenLetters(q){const parts=q.trim().split(/[\s.,-]+/).filter(Boolean);if(parts.length<2)return null;let out='';
+ for(const w of parts){if(BN_LETTER[w])out+=BN_LETTER[w];else if(/^[a-z0-9]$/i.test(w))out+=w.toLowerCase();else return null}return out}
+const SEARCH_ALIASES={
+ 'inst-xauusd':['gold','সোনা','স্বর্ণ','গোল্ড','xau'],'inst-btcusd':['bitcoin','বিটকয়েন','বিটকয়েন','btc'],'inst-ethusd':['ether','ethereum','ইথার','ইথেরিয়াম','ইথেরিয়াম','eth'],
+ 'inst-eurusd':['euro','ইউরো','eur usd'],'inst-gbpusd':['pound','sterling','পাউন্ড','gbp usd'],'inst-usdjpy':['yen','japanese yen','ইয়েন','ইয়েন','জাপানি ইয়েন','usd jpy'],
+ 'company-gp':['grameenphone','গ্রামীণফোন','গ্রামীণ ফোন','জিপি'],'company-squrpharma':['square pharma','square pharmaceuticals','স্কয়ার','স্কয়ার ফার্মা','স্কয়ার'],'company-batbc':['british american tobacco','বিএটি','ব্রিটিশ আমেরিকান টোব্যাকো'],
+ 'company-bracbank':['brac bank','ব্র্যাক ব্যাংক','ব্রাক ব্যাংক'],'company-robi':['robi','রবি'],'company-waltonhil':['walton','ওয়ালটন','ওয়ালটন'],'company-renata':['renata','রেনাটা'],
+ 'company-beximco':['beximco','বেক্সিমকো'],'company-lhb':['lafargeholcim','lafarge holcim','লাফার্জ','লাফার্জ হোলসিম'],'company-islamibank':['islami bank','ইসলামী ব্যাংক','ইসলামি ব্যাংক'],
+ 'company-bxpharma':['beximco pharma','বেক্সিমকো ফার্মা'],'company-olympic':['olympic','অলিম্পিক'],'company-unilevercl':['unilever','ইউনিলিভার'],'company-marico':['marico','ম্যারিকো'],
+ 'company-bergerpbl':['berger','বার্জার'],'company-aci':['এসিআই'],'company-citybank':['city bank','সিটি ব্যাংক'],'company-primebank':['prime bank','প্রাইম ব্যাংক'],'company-ebl':['eastern bank','ইস্টার্ন ব্যাংক'],
+ 'company-dutchbangl':['dutch bangla','ডাচ বাংলা','ডাচ-বাংলা'],'company-titasgas':['titas gas','তিতাস গ্যাস'],'company-powergrid':['power grid','পাওয়ার গ্রিড','পাওয়ার গ্রিড'],'company-singerbd':['singer','সিঙ্গার'],
+ 'us-aapl':['apple','অ্যাপল','এপল'],'us-msft':['microsoft','মাইক্রোসফট'],'us-nvda':['nvidia','এনভিডিয়া','এনভিডিয়া'],'us-amzn':['amazon','অ্যামাজন','আমাজন'],'us-googl':['google','alphabet','গুগল'],
+ 'us-meta':['meta','facebook','মেটা','ফেসবুক'],'us-tsla':['tesla','টেসলা'],'us-jpm':['jp morgan','jpmorgan','জেপি মরগান'],'us-ko':['coca cola','coke','কোকাকোলা','কোকা কোলা'],'us-jnj':['johnson','জনসন'],
+ 'calculators':['calculator','calculators','ক্যালকুলেটর','হিসাব','dividend calculator','ডিভিডেন্ড ক্যালকুলেটর','forex calculator','ফরেক্স ক্যালকুলেটর'],'calculator':['position size','lot size','পজিশন সাইজ','লট সাইজ'],
+ 'news':['news','খবর','নিউজ','সংবাদ'],'calendar':['calendar','ক্যালেন্ডার','ক্যালেন্ডার','events','ইভেন্ট'],'portfolio':['portfolio','পোর্টফোলিও','আমার শেয়ার'],'learn':['learn','lesson','শিখুন','শিক্ষা','পাঠ'],
+ 'signals':['signal','signals','সিগন্যাল','সিগনাল'],'dse':['dse','ঢাকা স্টক এক্সচেঞ্জ','ডিএসই','স্টক মার্কেট','শেয়ার বাজার','শেয়ারবাজার'],'markets':['forex','ফরেক্স'],'crypto':['crypto','ক্রিপ্টো'],
+ 'us':['us stocks','american stocks','মার্কিন শেয়ার','আমেরিকান শেয়ার'],'brief':['brief','daily brief','ব্রিফ','দৈনিক ব্রিফ'],'archive':['archive','results','আর্কাইভ','ফলাফল'],'brokers':['broker','brokers','ব্রোকার'],
+ 'screener':['screener','স্ক্রিনার'],'journal':['journal','জার্নাল'],'profile':['profile','settings','প্রোফাইল','সেটিং','সেটিংস']};
+let SEARCH_INDEX=null;
+function searchIndex(){if(SEARCH_INDEX)return SEARCH_INDEX;const out=[];const add=(label,sub,route,keys)=>{const ks=[...new Set(keys.filter(Boolean).map(String))];out.push({label,sub,route,keys:ks,c:ks.map(compact),s:ks.map(skel)})};
+ Object.entries(INSTR).forEach(([k,I])=>add(I.sym,I.name,'inst-'+k,[I.sym,I.name,...(SEARCH_ALIASES['inst-'+k]||[])]));
+ Object.entries(CO).forEach(([c,o])=>add(c,o.name||'','company-'+c.toLowerCase(),[c,o.name,...(SEARCH_ALIASES['company-'+c.toLowerCase()]||[])]));
+ Object.entries(US).forEach(([c,o])=>add(c,o.name||'','us-'+c.toLowerCase(),[c,o.name,...(SEARCH_ALIASES['us-'+c.toLowerCase()]||[])]));
+ NAV.flatMap(g=>g[1]).forEach(n=>add(L(n[1],n[2]),L('Page','পেজ'),n[0],[n[1],n[2],...(SEARCH_ALIASES[n[0]]||[])]));
+ (typeof LESSONS!=='undefined'?LESSONS:[]).forEach(l=>add(L(...l.t),L('Lesson','পাঠ'),'lesson-'+l.id,[l.t[0],l.t[1]]));
+ return SEARCH_INDEX=out}
+// score 0..1 for one query against one entry
+function scoreEntry(e,q,qc,qs,letters){let best=0;
+ e.keys.forEach((k,i)=>{const kc=e.c[i],ks=e.s[i];if(!kc)return;
+  if(kc===qc||(letters&&kc===letters))best=Math.max(best,1);
+  else if(qc.length>=2&&kc.startsWith(qc))best=Math.max(best,.9-Math.min(.2,(kc.length-qc.length)/40));
+  else if(qc.length>=3&&kc.includes(qc))best=Math.max(best,.75);
+  if(qs.length>=2&&ks){if(ks===qs)best=Math.max(best,.85);else if(qs.length>=3&&ks.startsWith(qs))best=Math.max(best,.72);
+   else if(qs.length>=4){const d=lev(qs,ks.slice(0,qs.length+1));const r=1-d/Math.max(qs.length,1);if(r>=.7)best=Math.max(best,.5+.3*r)}}
+  if(qc.length>=4&&kc.length>=4&&Math.abs(kc.length-qc.length)<=3){const r=1-lev(qc,kc)/Math.max(qc.length,kc.length);if(r>=.75)best=Math.max(best,.45+.4*r)}});
+ return best}
+function smartSearch(raw,limit=8){const q=String(raw||'').trim().toLowerCase().replace(/[।?!,]+/g,' ').replace(/\s+/g,' ');if(!q)return [];
+ const qs0=q.replace(/^(show|open|search|find|দেখাও|খুলুন|খোঁজ|সার্চ)\s+/,'').replace(/\s+(দেখাও|দেখান|খুলুন|খোঁজো|খুঁজুন|এর দাম|দাম|price|share|শেয়ার|শেয়ার)$/,'').trim()||q;
+ // Bangla possessive endings (গোল্ডের, জিপির, অ্যাপলের) are tried with and without the ending
+ const variants=[...new Set([qs0,qs0.replace(/(\S{2,}?)(য়ের|য়ের|ের|এর|র)(?=\s|$)/g,'$1')])];
+ const scored=searchIndex().map(e=>({e,sc:Math.max(...variants.map(v=>scoreEntry(e,v,compact(v),skel(v),spokenLetters(v))))}));
+ return scored.filter(x=>x.sc>=.5).sort((a,b)=>b.sc-a.sc||a.e.label.length-b.e.label.length).slice(0,limit)}
+function searchResultsHtml(list){return list.map(({e})=>`<a href="#${esc(e.route)}"><b>${esc(e.label)}</b><span class="note">${esc(e.sub)}</span></a>`).join('')}
+
+/* ---------- voice search (browser speech recognition) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voiceRec=null,voiceLang=null;
+function voiceSearch(){if(!SR){modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2><p>${L('This browser cannot turn speech into text. Use Chrome or Edge on a computer or Android phone, or Safari on iPhone.','এই ব্রাউজার কথা থেকে লেখা তৈরি করতে পারে না। কম্পিউটার বা অ্যান্ড্রয়েডে Chrome বা Edge, অথবা আইফোনে Safari ব্যবহার করুন।')}</p><button class="btn" data-close>${L('Close','বন্ধ')}</button>`);return}
+ voiceLang=voiceLang||(S.lang==='bn'?'bn-BD':'en-US');
+ modal(`<h2>${L('Voice search','ভয়েস সার্চ')}</h2>
+  <div class="seg" role="group" aria-label="${L('Language you speak','যে ভাষায় বলবেন')}"><button data-vlang="bn-BD" class="${voiceLang==='bn-BD'?'on':''}">বাংলা</button><button data-vlang="en-US" class="${voiceLang==='en-US'?'on':''}">English</button></div>
+  <div class="vs-mic" id="vsMic" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+  <p class="vs-status" id="vsStatus" role="status" aria-live="polite">${L('Listening… say a share, a currency or a page, for example “Grameenphone”, “gold”, “dividend calculator”.','শুনছি… শেয়ার, মুদ্রা বা পেজের নাম বলুন, যেমন “গ্রামীণফোন”, “সোনা”, “ডিভিডেন্ড ক্যালকুলেটর”।')}</p>
+  <p class="vs-heard" id="vsHeard"></p><div class="sresults vs-results" id="vsResults" hidden></div>
+  <div class="row"><button class="btn pri" data-vagain>${L('Speak again','আবার বলুন')}</button><button class="btn" data-close>${L('Close','বন্ধ')}</button></div>`,'vs-modal');
+ voiceStart()}
+function voiceStart(){try{if(voiceRec)voiceRec.abort()}catch(e){}
+ const rec=new SR();voiceRec=rec;rec.lang=voiceLang;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+ const st=$('#vsStatus'),heard=$('#vsHeard'),res=$('#vsResults'),mic=$('#vsMic');if(mic)mic.classList.add('on');
+ rec.onresult=ev=>{const r=ev.results[ev.results.length-1];const alts=[...r].map(a=>a.transcript);if(heard)heard.textContent='“'+alts[0]+'”';
+  if(r.isFinal){// try every alternative the recogniser offered; keep the best-scoring results
+   let best=[];alts.forEach(a=>{const x=smartSearch(a,6);if(x.length&&(!best.length||x[0].sc>best[0].sc))best=x});
+   if(res){res.hidden=false;res.innerHTML=best.length?searchResultsHtml(best):`<div class="note" style="padding:10px">${L('No match. Try the company code or say it again.','মেলেনি। কোম্পানির কোড বলুন বা আবার বলুন।')}</div>`}
+   if(st)st.textContent=best.length?L(`${best.length} result${best.length>1?'s':''}. Tap one to open.`,`${best.length}টি ফল। খুলতে একটিতে চাপুন।`):L('Nothing found.','কিছু পাওয়া যায়নি।')}};
+ rec.onerror=ev=>{const m={'not-allowed':L('Microphone access is blocked. Allow the microphone for this page in the browser settings (the lock icon next to the address).','মাইক্রোফোনের অনুমতি বন্ধ। ব্রাউজারের সেটিংসে (ঠিকানার পাশে তালার চিহ্ন) এই পেজের জন্য মাইক্রোফোন চালু করুন।'),
+   'service-not-allowed':L('Microphone access is blocked here. If this page is shown inside another app, open it directly in the browser.','এখানে মাইক্রোফোন ব্যবহার করা যাচ্ছে না। পেজটি অন্য অ্যাপের ভেতরে খোলা থাকলে সরাসরি ব্রাউজারে খুলুন।'),
+   'no-speech':L('No speech heard. Tap “Speak again” and talk close to the microphone.','কোনো কথা শোনা যায়নি। “আবার বলুন” চেপে মাইক্রোফোনের কাছে বলুন।'),
+   'network':L('Speech recognition needs an internet connection.','কথা চেনার জন্য ইন্টারনেট সংযোগ লাগে।'),'audio-capture':L('No microphone found.','কোনো মাইক্রোফোন পাওয়া যায়নি।'),
+   'language-not-supported':L('This browser does not support that language for speech. Try the other language.','এই ব্রাউজারে ওই ভাষায় কথা চেনা যায় না। অন্য ভাষাটি চেষ্টা করুন।')};
+  if(st)st.textContent=m[ev.error]||L('Voice search stopped: ','ভয়েস সার্চ থেমে গেছে: ')+ev.error;if(mic)mic.classList.remove('on')};
+ rec.onend=()=>{if(mic)mic.classList.remove('on')};
+ try{rec.start()}catch(e){if(st)st.textContent=L('Could not start the microphone.','মাইক্রোফোন চালু করা যায়নি।')}}
+
+function search(q){const r=$('#sres');if(!String(q).trim()){r.hidden=true;return}const list=smartSearch(q);
+  r.innerHTML=searchResultsHtml(list)||`<div class="note" style="padding:10px">${L('No match','মেলেনি')}</div>`;r.hidden=false}
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sres').hidden=true},true);
 window.addEventListener('hashchange',()=>{if(S._preset&&route()==='calculator'){const p=S._preset;S._preset=null;setTimeout(()=>applyPreset(p),0)}});
 /* ---------- type guards for data loaded into the page (LIVE and dse/CODE.json) ----------

@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TESTS = ["sweep2", "sweep3", "calc", "mkt", "theme", "wl", "news", "caltest", "learn", "bnfont", "live", "company", "fuzz"]
+TESTS = ["sweep2", "sweep3", "calc", "mkt", "theme", "wl", "news", "caltest", "learn", "bnfont", "live", "company", "voice", "fuzz"]
 IGNORED = ("Failed to load resource",)  # tests block outside requests on purpose (fonts, CDNs)
 
 
@@ -43,7 +43,7 @@ def main():
         bad = problems(out)
         if r.returncode != 0:
             bad.append(f"exit code {r.returncode}: {out.strip().splitlines()[-1][:200] if out.strip() else ''}")
-        elif not re.search(r"errors \[|nFallbacks", out):
+        elif not re.search(r"errors \[|nFallbacks|unsupported:", out):
             bad.append("no result printed")
         print(("FAIL " if bad else "ok   ") + name + ("" if not bad else ": " + " | ".join(bad)))
         if bad and os.environ.get("GITHUB_ACTIONS"):
