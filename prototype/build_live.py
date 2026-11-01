@@ -87,6 +87,15 @@ def warn(what, e):
     print(f"warning: skipped one {what}: {type(e).__name__}: {str(e)[:100]}", file=sys.stderr)
 
 
+def _int(x):
+    """A year such as "2024" or 2024 as an int, or None."""
+    try:
+        v = int(str(x).strip()[:4])
+    except (TypeError, ValueError):
+        return None
+    return v if 1950 <= v <= 2100 else None
+
+
 def screen_fields(det):
     """Small set of numbers the screener filters on, taken from a company's detail file."""
     D = lambda x: x if isinstance(x, dict) else {}  # noqa: E731
@@ -306,6 +315,12 @@ def build(folder):
                 d["candles"] = bars(adj, 260)
                 live["_dse_detail"][code] = d
                 live["dse"][code]["sx"] = screen_fields(det)
+                ly = num(_int(D(D(det.get("profile")).get("basic")).get("listing_year")))
+                if ly:
+                    live["dse"][code]["ly"] = int(ly)
+                    fv = num(D(D(det.get("profile")).get("stats")).get("face_value"))
+                    if fv:
+                        live["dse"][code]["fv"] = fv
             avg_mcap = None
             if det and num(c.get("price")) and num(c.get("market_cap")):
                 closes = [r.get("c") for r in adj[-shariah.RULES.get("average_days", 250):] if isinstance(r, dict) and num(r.get("c"))]

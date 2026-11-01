@@ -77,6 +77,17 @@ class Evaluate(unittest.TestCase):
         self.assertEqual(len(alerts.evaluate(rules, q, stories, "2026-11-02", {k: "x" for k in keys}, now)[0]), 3)
 
 
+class IpoNotices(unittest.TestCase):
+    def test_ipo_news(self):
+        now = time.time()
+        rules, _ = alerts.parse_alerts("/alerts IPO:news")
+        stories = [{"title": "Subscription for the IPO of ABC Ltd. will start on 10 Nov", "ts": now - 60, "link": "https://dse.com.bd/n1"},
+                   {"title": "GP declares dividend", "companies": ["GP"], "ts": now - 60}]
+        msgs, _ = alerts.evaluate(rules, {}, stories, "2026-11-01", {}, now)
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("IPO of ABC", msgs[0])
+
+
 class Signals(unittest.TestCase):
     def test_signal_alerts(self):
         now = time.time()

@@ -32,9 +32,10 @@ MAX_RULES = 200
 NEWS_MAX_AGE_S = 48 * 3600
 KEEP_DAYS = 30
 SYM = r"[A-Z0-9&.\-]{1,20}"
+IPO_WORDS = re.compile(r"\bIPOs?\b|initial public offer|public offer|subscription|lottery|prospectus|book[- ]?building|bidding|cut-?off price|newly listed|commence trading", re.I)
 HELP = ("Pipstock alerts. Send:\n"
-        "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800 XAUUSD:signals\n"
-        "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements, :signals new Pipstock signals\n"
+        "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800 XAUUSD:signals IPO:news\n"
+        "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements, :signals new Pipstock signals, IPO:news any IPO notice\n"
         "/list shows your alerts, /stop removes them, /unlink disconnects this chat.\n"
         "The Alerts page on Pipstock writes the /alerts line for you. Replies come with the next data update.")
 
@@ -178,7 +179,10 @@ def evaluate(rules, q, stories, today, seen, now_ts, signals=None):
                 fire(f"{sym}|move|{r['move']}|{today}", f"{sym} moved {x['chg']:+.2f}% today (your alert: {r['move']:g}% either way). Now {cur}{_fmt(p)}.")
         if r["news"]:
             for s in schema.dicts(stories):
-                if sym not in [str(c).upper() for c in schema.as_list(s.get("companies"))]:
+                if sym == "IPO":   # IPO:news = any IPO notice (subscription, lottery, first trading day)
+                    if not IPO_WORDS.search(f"{s.get('title') or ''} {s.get('summary') or ''}"):
+                        continue
+                elif sym not in [str(c).upper() for c in schema.as_list(s.get("companies"))]:
                     continue
                 ts = schema.num(s.get("ts"))
                 if ts is None or now_ts - ts > NEWS_MAX_AGE_S:
