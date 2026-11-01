@@ -133,7 +133,7 @@
           "gold"
         ],
         "enabled": false,
-        "note": "403 Forbidden from GitHub servers on 30 Oct 2026; find a permitted feed or licence"
+        "note": "403 Forbidden from GitHub servers since 30 Oct 2026: FXStreet refuses automated server requests, so it stays off unless licensed"
       },
       {
         "id": "investing-fx",
@@ -165,7 +165,18 @@
           "gold"
         ],
         "enabled": false,
-        "note": "404 on 30 Oct 2026: feed address changed"
+        "note": "404 since 30 Oct 2026 and no official replacement address found; MINING.COM Gold covers gold news instead"
+      },
+      {
+        "id": "mining-gold",
+        "name": "MINING.COM Gold",
+        "url": "https://www.mining.com/commodity/gold/feed/",
+        "weight": 0.75,
+        "lang": "en",
+        "markets": [
+          "fx"
+        ],
+        "note": "Standard WordPress category feed (published for syndication); replaces Kitco while Kitco has no public feed address"
       },
       {
         "id": "coindesk",
