@@ -60,6 +60,8 @@ jobs:
           fi
           CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')   # a pasted token often carries a newline or spaces
           export CLOUDFLARE_API_TOKEN
+          # shape only (length and kinds of characters), never the value: a Cloudflare API token is 40 letters, digits, - or _
+          python3 -c "import os,re;t=os.environ['CLOUDFLARE_API_TOKEN'];print('token shape: length=%d only_token_chars=%s starts_with_bearer=%s has_quotes=%s looks_like_32_hex_id=%s' % (len(t), bool(re.fullmatch(r'[A-Za-z0-9_-]+', t)), t.lower().startswith('bearer'), any(q in t for q in '\x22\x27'), bool(re.fullmatch(r'[0-9a-f]{32}', t)) or bool(re.fullmatch(r'[0-9a-f]{37}', t))))"
           # what Cloudflare says about the token (status and messages only, never the token)
           curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify \
             | python3 -c "import json,sys;d=json.load(sys.stdin);print('token check: success=%s status=%s errors=%s' % (d.get('success'), (d.get('result') or {}).get('status'), [(e.get('code'), e.get('message')) for e in d.get('errors') or []]))" || true
