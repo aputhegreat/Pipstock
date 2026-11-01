@@ -46,6 +46,9 @@ def main():
         elif not re.search(r"errors \[|nFallbacks", out):
             bad.append("no result printed")
         print(("FAIL " if bad else "ok   ") + name + ("" if not bad else ": " + " | ".join(bad)))
+        if bad and os.environ.get("GITHUB_ACTIONS"):
+            msg = " | ".join(bad).replace("%", "%25").replace("\n", " ")[:900]
+            print(f"::error title=browser test {name}::{msg}")
         failed += bool(bad)
     print(f"{len(TESTS) - failed}/{len(TESTS)} passed")
     sys.exit(1 if failed else 0)
