@@ -88,6 +88,34 @@ def warn(what, e):
     print(f"warning: skipped one {what}: {type(e).__name__}: {str(e)[:100]}", file=sys.stderr)
 
 
+def holding_change(rows):
+    """Foreign, institutional and sponsor holdings (% of shares) in DSE's latest two monthly snapshots."""
+    from datetime import datetime
+    snaps = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
+        t = str(r.get("date") or "")
+        ye = "year ended" in t.lower()
+        try:
+            d = datetime.strptime(t.split("(")[0].strip().rstrip(","), "%b %d, %Y").date()
+        except ValueError:
+            continue
+        vals = {k: num(r.get(k)) for k in ("foreign", "institution", "sponsor", "public", "government")}
+        if all(v is None for v in vals.values()):
+            continue
+        snaps.append((d, ye, vals))
+    months = sorted([x for x in snaps if not x[1]], key=lambda x: x[0])
+    if len(months) < 2:
+        return None
+    (d0, _, a), (d1, _, b) = months[-2], months[-1]
+    out = {"d": d1.isoformat(), "p": d0.isoformat()}
+    for k, short in (("foreign", "f"), ("institution", "i"), ("sponsor", "s")):
+        if a.get(k) is not None and b.get(k) is not None:
+            out[short] = [a[k], b[k]]   # [previous month, latest month], % of shares
+    return out if len(out) > 2 else None
+
+
 def _int(x):
     """A year such as "2024" or 2024 as an int, or None."""
     try:
@@ -327,6 +355,9 @@ def build(folder):
                     if navs:
                         live["dse"][code]["mf"] = {"n": navs[0]["market"], "c": navs[0]["cost"], "d": navs[0]["date"],
                                                    "h": [[x["date"], x["market"]] for x in navs[:40]][::-1]}
+                hold = holding_change(D(det.get("profile")).get("shareholding"))
+                if hold:
+                    live["dse"][code]["hold"] = hold
                 ly = num(_int(D(D(det.get("profile")).get("basic")).get("listing_year")))
                 if ly:
                     live["dse"][code]["ly"] = int(ly)
