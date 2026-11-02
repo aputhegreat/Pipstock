@@ -31,5 +31,12 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  // a DSE price outside the daily limit is marked unverified and gets no price alert
  const uv=await p.evaluate(()=>{const c=Object.keys(CO).find(k=>CO[k].detail&&CO[k].price>0);CO[c].pc=true;S.watch=[c];S.alerts={[c]:{above:0.01,below:null,move:null,news:false}};const before=S.alertLog.length;checkAlerts();return {c,fired:S.alertLog.length-before}});
  check(uv.fired===0,'alert fired on an unverified price');await p.evaluate(c=>{location.hash='company-'+c.toLowerCase()},uv.c);await p.waitForTimeout(900);check(/Unverified price/.test(await p.innerText('main')),'unverified price shown on the company page');
+ // live chart: TradingView in a sandboxed frame that cannot reach this page's data; the Pipstock chart is one tap away
+ await p.evaluate(()=>{localStorage.removeItem('ps_chartMode');location.hash='inst-xauusd'});await p.waitForTimeout(400);
+ const tv=await p.evaluate(()=>{const f=document.querySelector('iframe.tv-frame');return f?{sb:f.getAttribute('sandbox'),doc:f.getAttribute('srcdoc')}:null});
+ check(tv&&!/allow-same-origin/.test(tv.sb)&&/OANDA:XAUUSD/.test(tv.doc)&&/s3\.tradingview\.com\/external-embedding\/embed-widget-advanced-chart\.js/.test(tv.doc),'live chart frame: '+JSON.stringify(tv&&tv.sb));
+ check(/not live/.test(await p.innerText('main')),'Pipstock price marked as not live');
+ await p.click('[data-chartmode="analysis"]');await p.waitForTimeout(300);check(!(await p.$('iframe.tv-frame'))&&!!(await p.$('.sc-host')),'switch to Pipstock analysis');
+ await p.evaluate(()=>{location.hash='us-aapl'});await p.waitForTimeout(300);check(!!(await p.$('.sc-host')),'choice remembered');await p.click('[data-chartmode="live"]');await p.waitForTimeout(300);check(/NASDAQ:AAPL/.test(await p.evaluate(()=>(document.querySelector('iframe.tv-frame')||{}).getAttribute&&document.querySelector('iframe.tv-frame').getAttribute('srcdoc')||'')),'US stock live chart');
  await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});
