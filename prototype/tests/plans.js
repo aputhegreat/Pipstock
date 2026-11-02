@@ -5,10 +5,13 @@ const root=process.env.LIVE_DIR||path.join(__dirname,'..','live');const fail=[],
 async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='proto.local')return r.abort();const f=u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname);const file=path.join(root,f);
   if(!file.startsWith(root)||!fs.existsSync(file))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(file),contentType:f.endsWith('.json')?'application/json':'text/html; charset=utf-8'})});
- await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');['plan','trialEnd','paid','watch','alerts','compare','scf'].forEach(k=>localStorage.removeItem('ps_'+k))});await p.reload();await p.waitForTimeout(200);return p}
+ await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');['plan','trialEnd','paid','watch','alerts','compare','scf'].forEach(k=>localStorage.removeItem('ps_'+k));localStorage.setItem('ps_cur','"BDT"')});await p.reload();await p.waitForTimeout(200);return p}
 (async()=>{const b=await chromium.launch();const p=await page(b);const out={};
  await p.evaluate(()=>{location.hash='plans'});await p.waitForTimeout(300);let t=await p.innerText('main');
  check(t.includes('৳99')&&t.includes('৳999')&&t.includes('৳499')&&t.includes('৳799'),'prices on the plan page');check(/2 months free/.test(t)&&/Try free for 7 days/.test(t),'yearly saving and trial');
+ // US dollar prices for people outside Bangladesh
+ await p.click('[data-cur="USD"]');await p.waitForTimeout(200);t=await p.innerText('main');check(t.includes('$0.99')&&t.includes('$9.99')&&t.includes('$4.99')&&t.includes('$7.99')&&/international card/i.test(t),'US dollar prices');
+ await p.click('[data-cur="BDT"]');await p.waitForTimeout(200);check((await p.innerText('main')).includes('৳999'),'back to taka');
  const lim=await p.evaluate(()=>({...FREE,price:PRICE,pro:isPro()}));out.lim=lim;check(lim.watch===10&&lim.alerts===5&&lim.compare===2&&lim.scFilters===3&&lim.scRows===20&&!lim.pro,'free limits');
  // watchlist: 10
  const wl=await p.evaluate(()=>{const codes=Object.keys(CO).filter(c=>CO[c].price>0).slice(0,12);S.watch=[];save();render(true);

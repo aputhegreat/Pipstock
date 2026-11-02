@@ -918,7 +918,10 @@ function installClick(d){
 /* Free plan limits (the Plans page lists the same numbers) */
 const FREE={watch:10,alerts:5,scFilters:3,scRows:20,compare:2};
 const WL_FREE=FREE.watch;
-const PRICE={month:99,year:999,student:499,founder:799,trialDays:7};
+const PRICES={BDT:{month:99,year:999,student:499,founder:799},USD:{month:0.99,year:9.99,student:4.99,founder:7.99}};
+const PRICE={...PRICES.BDT,trialDays:7};
+// taka in Bangladesh, US dollars elsewhere; the Plans page lets anyone switch
+const planCur=()=>{const c=store.get('cur',null);if(c==='BDT'||c==='USD')return c;try{return Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka'?'BDT':'USD'}catch(e){return 'BDT'}};
 function wlItem(lbl){
   const ik=Object.keys(INSTR).find(k=>INSTR[k].sym===lbl);
   if(ik){const I=INSTR[ik];return{lbl,name:I.name,price:f(I.price,I.dec),raw:I.price,chg:I.chg,go:'inst-'+ik,mkt:instMkt(ik),cur:''}}
@@ -2824,7 +2827,9 @@ V.corrections=()=>`<div class="pagehead"><div><h1>${L('Corrections log','সং�
  <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>What changed</th></tr></thead><tbody>${CORRECTIONS.map(c=>`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td style="white-space:normal;min-width:280px">${c[2]}</td></tr>`).join('')}</tbody></table></div>`;
 
 const bnD=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
-const tkB=n=>'৳'+(S.lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace(/(\d|[০-৯])(?=([০-৯]{3})+$)/g,'$1,'):Number(n).toLocaleString('en-US'));
+const tkT=n=>'৳'+(S.lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]).replace(/(\d|[০-৯])(?=([০-৯]{3})+$)/g,'$1,'):Number(n).toLocaleString('en-US'));
+const tkB=n=>planCur()==='USD'?'$'+(n===0?'0':Number(n).toFixed(2)):tkT(n);
+const pp=k=>PRICES[planCur()][k];
 const PLAN_FREE=[['All market data: DSE, gold, taka rates, US stocks, news, calendar, funds, IPO','সব বাজার তথ্য: DSE, সোনা, টাকার রেট, US স্টক, খবর, ক্যালেন্ডার, ফান্ড, IPO'],['Every money tool: loan, DPS, savings, tax, zakat, goals, rent or buy, net worth','টাকার সব টুল: ঋণ, ডিপিএস, সঞ্চয়, কর, যাকাত, লক্ষ্য, ভাড়া-না-কেনা, নিট সম্পদ'],
  ['Signals for one instrument a day, with the full archive and results','দিনে একটি ইন্সট্রুমেন্টের সিগন্যাল, পুরো আর্কাইভ ও ফলাফলসহ'],[`Portfolio of 10 holdings, watchlist of ${FREE.watch}, ${FREE.alerts} alerts (also by Telegram and push)`,`১০টি শেয়ারের পোর্টফোলিও, ${bnD(FREE.watch)}টি ওয়াচলিস্ট, ${bnD(FREE.alerts)}টি অ্যালার্ট (টেলিগ্রাম ও পুশেও)`],
  [`Screener with ${FREE.scFilters} filters and the top ${FREE.scRows} results; compare ${FREE.compare} companies`,`${bnD(FREE.scFilters)}টি ফিল্টার ও শীর্ষ ${bnD(FREE.scRows)}টি ফলাফলের স্ক্রিনার; ${bnD(FREE.compare)}টি কোম্পানির তুলনা`],['Zakat, Shariah results, risk warnings and the corrections log: always free','যাকাত, শরিয়াহ ফলাফল, ঝুঁকির সতর্কতা ও সংশোধন লগ: সবসময় ফ্রি'],
@@ -2835,15 +2840,16 @@ const PLAN_PRO=[['No ads','বিজ্ঞাপন নেই'],['All signals wi
 V.plans=()=>{const trial=S.plan==='premium'&&S.trialEnd&&!S.paid,left=trial?Math.max(0,Math.ceil((S.trialEnd-Date.now())/864e5)):0;
  return `<div class="pagehead"><div><h1>${L('Plans','প্ল্যান')}</h1><p>${L('Pipstock is useful free. Premium is for regular investors who want everything, with no limits and no ads.','Pipstock ফ্রিতেই কাজের। প্রিমিয়াম নিয়মিত বিনিয়োগকারীদের জন্য: সব ফিচার, কোনো সীমা বা বিজ্ঞাপন ছাড়া।')}</p></div></div>
  ${trial?`<div class="card" style="border-color:var(--accent)"><b>${left?L(`Premium trial: ${left} day${left===1?'':'s'} left.`,`প্রিমিয়াম ট্রায়াল: আর ${left} দিন বাকি।`):L('Your Premium trial has ended.','আপনার প্রিমিয়াম ট্রায়াল শেষ হয়েছে।')}</b> <span class="note">${L('Nothing you added is deleted when it ends; items over the free limits stay visible.','শেষ হলে আপনার যোগ করা কিছুই মুছবে না; ফ্রি সীমার বেশি জিনিস দেখা যাবে।')}</span></div>`:''}
+ <div class="seg" role="group" aria-label="${L('Currency','মুদ্রা')}" style="align-self:flex-start;margin-bottom:12px">${['BDT','USD'].map(c=>`<button data-cur="${c}" class="${planCur()===c?'on':''}" aria-pressed="${planCur()===c}">${c==='BDT'?L('৳ Taka','৳ টাকা'):L('$ US dollar','$ ডলার')}</button>`).join('')}</div>
  <div class="g g2">
   <div class="plan"><span class="eyebrow">${L('Free','ফ্রি')}</span><h2 style="font-size:1.6rem">${tkB(0)}</h2><ul>${PLAN_FREE.map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul><button class="btn" data-setplan="free">${S.plan==='free'?L('Current plan','বর্তমান প্ল্যান'):L('Switch to Free','ফ্রিতে যান')}</button></div>
-  <div class="plan pro"><span class="eyebrow">${L('Premium','প্রিমিয়াম')}</span><h2 style="font-size:1.6rem" class="num" id="planPrice">${tkB(PRICE.month)}<small style="font-size:.9rem;font-weight:400"> / ${L('month','মাস')}</small></h2>
-   <p class="num"><b>${tkB(PRICE.year)}</b> / ${L('year','বছর')} <span class="badge b-ok">${L('2 months free','২ মাস ফ্রি')}</span></p><ul>${PLAN_PRO.map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul>
+  <div class="plan pro"><span class="eyebrow">${L('Premium','প্রিমিয়াম')}</span><h2 style="font-size:1.6rem" class="num" id="planPrice">${tkB(pp('month'))}<small style="font-size:.9rem;font-weight:400"> / ${L('month','মাস')}</small></h2>
+   <p class="num"><b>${tkB(pp('year'))}</b> / ${L('year','বছর')} <span class="badge b-ok">${L('2 months free','২ মাস ফ্রি')}</span></p><ul>${PLAN_PRO.map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul>
    <div class="row" style="gap:8px;flex-wrap:wrap">${isPro()?`<button class="btn pri" disabled>${L('Current plan','বর্তমান প্ল্যান')}</button>`:`<button class="btn pri" data-checkout>${L('Choose Premium','প্রিমিয়াম নিন')}</button>${S.trialEnd?'':`<button class="btn" data-trial>${L(`Try free for ${PRICE.trialDays} days`,`${bnD(PRICE.trialDays)} দিন ফ্রি ব্যবহার করুন`)}</button>`}`}</div></div>
  </div>
- <div class="card"><h2>${L('Offers','অফার')}</h2><div class="kv"><div><span>${L('Students (yearly, with a student ID)','শিক্ষার্থী (বার্ষিক, আইডি কার্ডসহ)')}</span><b class="num">${tkB(PRICE.student)}</b></div><div><span>${L('Founding members: the first 1,000, first year','প্রতিষ্ঠাতা সদস্য: প্রথম ১,০০০ জন, প্রথম বছর')}</span><b class="num">${tkB(PRICE.founder)}</b></div><div><span>${L('Free trial','ফ্রি ট্রায়াল')}</span><b>${L(`${PRICE.trialDays} days, no payment details`,`${bnD(PRICE.trialDays)} দিন, পেমেন্ট তথ্য ছাড়া`)}</b></div></div></div>
+ <div class="card"><h2>${L('Offers','অফার')}</h2><div class="kv"><div><span>${L('Students (yearly, with a student ID)','শিক্ষার্থী (বার্ষিক, আইডি কার্ডসহ)')}</span><b class="num">${tkB(pp('student'))}</b></div><div><span>${L('Founding members: the first 1,000, first year','প্রতিষ্ঠাতা সদস্য: প্রথম ১,০০০ জন, প্রথম বছর')}</span><b class="num">${tkB(pp('founder'))}</b></div><div><span>${L('Free trial','ফ্রি ট্রায়াল')}</span><b>${L(`${PRICE.trialDays} days, no payment details`,`${bnD(PRICE.trialDays)} দিন, পেমেন্ট তথ্য ছাড়া`)}</b></div></div></div>
  <div class="card"><h2>${L('Fair to you','আপনার প্রতি ন্যায্য')}</h2><ul class="sh-list note"><li>${L('If Premium ends, nothing is deleted. Items over the free limits stay visible; you can remove some or renew.','প্রিমিয়াম শেষ হলে কিছুই মুছবে না। ফ্রি সীমার বেশি জিনিস দেখা যাবে; কিছু সরাতে পারেন বা নবায়ন করতে পারেন।')}</li><li>${L('Backup and CSV export are free on every plan.','ব্যাকআপ ও CSV এক্সপোর্ট সব প্ল্যানে ফ্রি।')}</li><li>${L('Full refund within 7 days of paying.','টাকা দেওয়ার ৭ দিনের মধ্যে পুরো টাকা ফেরত।')}</li><li>${L('Signals are education about gold, forex and crypto, not advice to buy or sell DSE shares.','সিগন্যাল সোনা, ফরেক্স ও ক্রিপ্টো নিয়ে শিক্ষামূলক; DSE শেয়ার কেনা-বেচার পরামর্শ নয়।')}</li></ul></div>
- <p class="note">${L('Payments: bKash, Nagad and cards through SSLCommerz, coming soon. In this preview no payment is taken.','পেমেন্ট: SSLCommerz-এর মাধ্যমে bKash, Nagad ও কার্ড, শিগগিরই। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।')}</p>`};
+ <p class="note">${planCur()==='USD'?L('Payments in US dollars by international card, coming soon. Prices may include local tax where it applies. In this preview no payment is taken.','ডলারে পেমেন্ট আন্তর্জাতিক কার্ডে, শিগগিরই। যেখানে প্রযোজ্য সেখানে স্থানীয় কর যুক্ত হতে পারে। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।'):L('Payments: bKash, Nagad and cards through SSLCommerz, coming soon. In this preview no payment is taken.','পেমেন্ট: SSLCommerz-এর মাধ্যমে bKash, Nagad ও কার্ড, শিগগিরই। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।')}</p>`};
 
 V.profile=()=>`<div class="pagehead"><div><h1>${L('Profile & settings','প্রোফাইল ও সেটিং')}</h1><p>${L('Choose your markets and appearance, and set the risk limits that drive the portfolio review and calculators.','মার্কেট, থিম ও ঝুঁকির সীমা ঠিক করুন।')}</p></div></div>
  ${installCard()}
@@ -3450,11 +3456,12 @@ document.addEventListener('click',e=>{
   if(d.sort){scSort={k:d.sort,d:scSort.k===d.sort?-scSort.d:-1};runScreener();return}
   if(d.setplan){S.plan='free';S.paid=false;save();render(true);toast('You are on the Free plan');return}
   if(d.checkout!==undefined){if(isPro())return;modal(`<h2>${L('Choose Premium','প্রিমিয়াম নিন')}</h2><fieldset class="g" style="gap:8px;border:0;padding:0;margin:0"><legend class="note">${L('Billing','পরিশোধের ধরন')}</legend>
-   <label class="sugg"><input type="radio" name="bill" value="year" checked> <span><b class="num">${tkB(PRICE.year)}</b> / ${L('year','বছর')} · ${L('2 months free','২ মাস ফ্রি')}</span></label>
-   <label class="sugg"><input type="radio" name="bill" value="month"> <span><b class="num">${tkB(PRICE.month)}</b> / ${L('month','মাস')}</span></label>
-   <label class="sugg"><input type="radio" name="bill" value="student"> <span><b class="num">${tkB(PRICE.student)}</b> / ${L('year, students','বছর, শিক্ষার্থী')}</span></label></fieldset>
-   <p class="note">${L('bKash, Nagad and cards through SSLCommerz. This preview takes no payment.','SSLCommerz-এর মাধ্যমে bKash, Nagad ও কার্ড। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।')}</p><div class="row"><button class="btn pri" data-pay>${L('Continue','এগিয়ে যান')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`);return}
+   <label class="sugg"><input type="radio" name="bill" value="year" checked> <span><b class="num">${tkB(pp('year'))}</b> / ${L('year','বছর')} · ${L('2 months free','২ মাস ফ্রি')}</span></label>
+   <label class="sugg"><input type="radio" name="bill" value="month"> <span><b class="num">${tkB(pp('month'))}</b> / ${L('month','মাস')}</span></label>
+   <label class="sugg"><input type="radio" name="bill" value="student"> <span><b class="num">${tkB(pp('student'))}</b> / ${L('year, students','বছর, শিক্ষার্থী')}</span></label></fieldset>
+   <p class="note">${planCur()==='USD'?L('International card, in US dollars. This preview takes no payment.','আন্তর্জাতিক কার্ড, ডলারে। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।'):L('bKash, Nagad and cards through SSLCommerz. This preview takes no payment.','SSLCommerz-এর মাধ্যমে bKash, Nagad ও কার্ড। এই প্রিভিউতে কোনো টাকা নেওয়া হয় না।')}</p><div class="row"><button class="btn pri" data-pay>${L('Continue','এগিয়ে যান')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`);return}
   if(d.pay!==undefined){S.plan='premium';S.paid=true;S.trialEnd=null;save();closeModal();render(true);toast(L('Premium is on (preview, no payment taken). Ads removed.','প্রিমিয়াম চালু (প্রিভিউ, কোনো টাকা নেওয়া হয়নি)। বিজ্ঞাপন বন্ধ।'));return}
+  if(d.cur==='BDT'||d.cur==='USD'){store.set('cur',d.cur);render(true);return}
   if(d.trial!==undefined){if(S.trialEnd||isPro())return;S.plan='premium';S.trialEnd=Date.now()+PRICE.trialDays*864e5;S.paid=false;save();render(true);toast(L(`Premium trial on for ${PRICE.trialDays} days.`,`${PRICE.trialDays} দিনের প্রিমিয়াম ট্রায়াল চালু।`));return}
   if(d.lesson){modal(`<h2>${esc(d.lesson)}</h2><p class="note">Lesson content goes here in the full build: a short article with diagrams, in Bangla and English.</p><button class="btn" data-close>Close</button>`);return}
   if(d.quiz){S.profile.risk=d.quiz;save();toast(`Risk profile set to ${d.quiz}`);render(true);return}
