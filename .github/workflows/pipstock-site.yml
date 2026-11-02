@@ -10,7 +10,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "prototype/functions/**", "engine/config/**", ".github/workflows/pipstock-site.yml"]
+    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "prototype/functions/**", "engine/config/**", "engine/pipstock/webpush.py", "engine/pipstock/alerts.py", "engine/tools/push_send.py", ".github/workflows/pipstock-site.yml"]
   workflow_dispatch:
 concurrency:
   group: pipstock-site
@@ -116,4 +116,12 @@ jobs:
             echo "::notice title=Live page::https://${PROJECT}.pages.dev serves the new page (${got} of ${built} characters)"
           else
             echo "::warning title=Live page::the live page does not look like this build yet (${got} characters)"
+          fi
+          # web push: send the alerts that fired to the browsers that asked for them (keys and subscriptions are in the same KV namespace)
+          if [ -n "$NS" ]; then
+            if python3 -m pip install -q --disable-pip-version-check "cryptography==44.0.0"; then
+              (cd engine && PUSH_KV_NS="$NS" python3 tools/push_send.py) || echo "::warning title=Push::sending the push alerts failed (see above)"
+            else
+              echo "::warning title=Push::could not install cryptography; push alerts not sent this time"
+            fi
           fi

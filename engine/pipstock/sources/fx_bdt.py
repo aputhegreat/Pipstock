@@ -47,7 +47,9 @@ def alphavantage_usdbdt():
 def gold_reference():
     g = schema.as_dict(load_config("gold_bd"))
     prices = {k: schema.pos(v) for k, v in schema.as_dict(g.get("bajus_per_bhori")).items()}
-    return {"bajus_per_bhori": {k: v for k, v in prices.items() if v}, "effective": schema.text(g.get("effective"), 40),
+    silver = {k: schema.pos(v) for k, v in schema.as_dict(g.get("silver_per_bhori")).items()}
+    return {"bajus_per_bhori": {k: v for k, v in prices.items() if v}, "silver_per_bhori": {k: v for k, v in silver.items() if v},
+            "effective": schema.text(g.get("effective"), 40),
             "sources": [s for s in schema.dicts(g.get("sources")) if str(s.get("url", "")).startswith("https://")],
             "note": schema.text(g.get("note"), 300)}
 

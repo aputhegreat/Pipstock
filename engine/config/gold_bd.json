@@ -1,11 +1,40 @@
 {
   "_comment": "Latest BAJUS retail gold price per bhori (11.664 g), VAT included. Update when BAJUS announces a change; keep the date and at least two sources.",
   "effective": "2026-10-31 10:00",
-  "bajus_per_bhori": {"22K": 217592, "21K": 207794, "18K": 178459, "traditional": 145800},
+  "bajus_per_bhori": {
+    "22K": 217592,
+    "21K": 207794,
+    "18K": 178459,
+    "traditional": 145800
+  },
   "note": "BAJUS cut the price by Tk 5,482 per bhori from 10am on Saturday, 31 October 2026.",
   "sources": [
-    {"name": "Bangladesh Post", "url": "https://bangladeshpost.net/posts/gold-prices-drop-again-22-carat-gold-now-tk217-592-175041"},
-    {"name": "Bangladesh Pratidin", "url": "https://en.bd-pratidin.com/tech/2026/10/31/72668"},
-    {"name": "Views Bangladesh", "url": "https://viewsbangladesh.com/gold-price-falls-by-tk-5482-per-bhori/"}
-  ]
+    {
+      "name": "Bangladesh Post",
+      "url": "https://bangladeshpost.net/posts/gold-prices-drop-again-22-carat-gold-now-tk217-592-175041"
+    },
+    {
+      "name": "Bangladesh Pratidin",
+      "url": "https://en.bd-pratidin.com/tech/2026/10/31/72668"
+    },
+    {
+      "name": "Views Bangladesh",
+      "url": "https://viewsbangladesh.com/gold-price-falls-by-tk-5482-per-bhori/"
+    },
+    {
+      "name": "TBS (gold and silver)",
+      "url": "https://www.tbsnews.net/economy/gold-prices-slashed-tk5481-bhori-bangladesh-1588226"
+    },
+    {
+      "name": "bdnews24 (gold and silver)",
+      "url": "https://bdnews24.com/bangladesh/5ai65q0q89"
+    }
+  ],
+  "silver_per_bhori": {
+    "22K": 3499,
+    "21K": 3383,
+    "18K": 2916,
+    "traditional": 2216
+  },
+  "silver_note": "BAJUS cut 22-carat silver by Tk 175 to Tk 3,499 per bhori from 10am on 31 October 2026."
 }

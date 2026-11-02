@@ -61,6 +61,10 @@ Each output file has `generated_at` and `sources`. `output/status.json` records 
 - `deploy/crontab.txt`: a server schedule that stays inside Twelve Data's free limit.
 - `.github/workflows/pipstock-engine.yml`: the same on GitHub Actions every 2 hours (to stay inside the 2,000 free Actions minutes a month of a private repository), plus the DSE close, US close and daily-brief times; it runs the tests, then the engine, then commits `output/`.
 
+## Web push alerts
+
+The Alerts page can turn on notifications for a device. The browser subscribes with the site's VAPID key (made on first use by `prototype/functions/api/push` and kept in the `pipstock-sync` KV namespace), and the subscription is stored with the person's alert rules, nothing else. After every deploy the `pipstock-site` workflow runs `tools/push_send.py`: it reads the subscriptions through the Cloudflare API, checks each one's rules with the same code as the Telegram alerts (`pipstock/alerts.py`), and sends one notification per browser whose alerts fired, encrypted for that browser (`pipstock/webpush.py`, RFC 8291 and RFC 8292; tested against the RFC's own example). A browser that unsubscribed is removed; an alert is sent at most once per Dhaka day. No new secret is needed: the existing Cloudflare token is used.
+
 ## Not yet covered
 
 - Dividend history per company: the parser reads the DSE company page but has no dividend table yet, so yields show only when dividends are entered.

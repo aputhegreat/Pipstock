@@ -48,3 +48,24 @@ self.addEventListener('fetch', e => {
     e.respondWith(cacheFirst(req));
   }
 });
+
+/* Web push: alerts sent after each data update (see functions/api/push and engine/pipstock/webpush.py).
+   The message is encrypted end to end between the sender and this browser. */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = {body: e.data ? e.data.text() : ''}; }
+  const title = String(d.title || 'Pipstock').slice(0, 80);
+  const url = /^#[\w-]{0,40}$/.test(d.url || '') ? './' + d.url : './#alerts';
+  e.waitUntil(self.registration.showNotification(title, {
+    body: String(d.body || '').slice(0, 400), tag: String(d.tag || 'pipstock').slice(0, 64), renotify: true,
+    icon: './icons/icon-192.png', badge: './icons/icon-192.png', data: {url}, lang: d.lang === 'bn' ? 'bn' : 'en'}));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
+    for (const c of list) if (c.url.startsWith(self.registration.scope) && 'focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); }
+    return self.clients.openWindow(url);
+  }));
+});

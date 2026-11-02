@@ -24,7 +24,7 @@ jobs:
         with: {python-version: "3.12"}
       - name: Static checks
         run: |
-          pip install --quiet pyflakes==3.2.0
+          pip install --quiet pyflakes==3.2.0 cryptography==44.0.0
           python -m pyflakes engine/pipstock engine/run.py engine/tools prototype/build_live.py
       - name: Engine tests (unit and robustness)
         working-directory: engine
