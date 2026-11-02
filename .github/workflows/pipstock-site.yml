@@ -102,3 +102,10 @@ jobs:
           (cd "$D" && npx --yes wrangler@3.90.0 pages deploy --project-name "$PROJECT" --branch main --commit-dirty=true) | tee "$RUNNER_TEMP/deploy.txt"
           addr=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -1)
           echo "::notice title=Published::${addr:-see the log above} (the permanent address is shown in Cloudflare: Workers & Pages -> ${PROJECT})"
+          # check the live site: the page and the sync server answer
+          for i in 1 2 3 4 5 6; do
+            ping=$(curl -s -m 10 "https://${PROJECT}.pages.dev/api/sync/ping" || true)
+            case "$ping" in *'"ready":true'*) echo "::notice title=Sync::sync server is live at https://${PROJECT}.pages.dev"; break;; esac
+            sleep 10
+          done
+          case "$ping" in *'"ready":true'*) ;; *) echo "::warning title=Sync::sync server not ready yet (answer: ${ping:0:120})";; esac
