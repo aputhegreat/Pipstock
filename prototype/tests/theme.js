@@ -4,7 +4,7 @@ const LIB=fs.readFileSync((d=>[d,require('path').join(d,'dist')].map(x=>require(
 for(const [w,h,scheme] of [[1440,900,'light'],[390,844,'dark']]){
  const p=await b.newPage({viewport:{width:w,height:h},colorScheme:scheme});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/*',r=>{const u=r.request().url();if(u.includes('lightweight-charts'))return r.fulfill({body:LIB,contentType:'application/javascript'});if(u.startsWith('http://proto.local'))return r.fulfill({body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+html+'</body></html>',contentType:'text/html'});if(u.startsWith('http'))return r.abort();return r.continue()});
- await p.goto('http://proto.local/');await p.waitForTimeout(300);await p.click('[data-consent="0"]');
+ await p.goto('http://proto.local/');await p.waitForTimeout(300);await p.check('#agree18').catch(()=>{});await p.click('[data-consent="0"]');
  const bg=()=>p.evaluate(()=>[document.documentElement.getAttribute('data-theme'),getComputedStyle(document.body).backgroundColor]);
  const res={start:await bg()};
  await p.evaluate(()=>location.hash='company-gp');await p.waitForTimeout(600);
