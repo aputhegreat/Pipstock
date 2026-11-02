@@ -28,5 +28,8 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  await p.evaluate(()=>{location.hash='calculators'});await p.waitForTimeout(300);
  const src=await p.evaluate(()=>{const t=document.querySelector('[data-tab="dse"],[data-pane="dse"]');if(t)t.click();return (document.getElementById('ds-src')||{}).textContent||''});
  if(dv)check(!/sample figure|placeholder/i.test(src)||src==='', 'calculator uses DSE dividends: '+src);
+ // a DSE price outside the daily limit is marked unverified and gets no price alert
+ const uv=await p.evaluate(()=>{const c=Object.keys(CO).find(k=>CO[k].detail&&CO[k].price>0);CO[c].pc=true;S.watch=[c];S.alerts={[c]:{above:0.01,below:null,move:null,news:false}};const before=S.alertLog.length;checkAlerts();return {c,fired:S.alertLog.length-before}});
+ check(uv.fired===0,'alert fired on an unverified price');await p.evaluate(c=>{location.hash='company-'+c.toLowerCase()},uv.c);await p.waitForTimeout(900);check(/Unverified price/.test(await p.innerText('main')),'unverified price shown on the company page');
  await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

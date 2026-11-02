@@ -338,7 +338,7 @@ def build(folder):
 
     live["_dse_detail"] = {}
     summary_keys = ("name", "sector", "category", "type", "price", "change_pct", "volume", "value_mn", "pe", "eps", "nav",
-                    "dividend_yield", "market_cap", "free_float_pct", "score", "has_detail")
+                    "dividend_yield", "market_cap", "free_float_pct", "score", "has_detail", "price_check")
     for code, c in ((dse or {}).get("companies") or {}).items():
         try:
             if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", code) or not num(c.get("price")):
@@ -439,6 +439,9 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     write_pwa(os.path.dirname(os.path.abspath(out)), page)
+    # when the data was made, for the outside health check (functions/api/health)
+    with open(os.path.join(os.path.dirname(os.path.abspath(out)), "health.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated": live.get("generated"), "dse_companies": len(live.get("dse") or {})}, f)
     # one file per DSE company, loaded when its page opens
     ddir = os.path.join(os.path.dirname(os.path.abspath(out)), "dse")
     os.makedirs(ddir, exist_ok=True)

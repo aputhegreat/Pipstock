@@ -329,6 +329,8 @@ def job_dse(news=None):
     t0 = _t.time()
     prices_, status = dse_src.dayend()
     prices_ = {c: schema.feed_row(r) for c, r in schema.as_dict(prices_).items() if isinstance(c, str) and CODE_RE.fullmatch(c)}
+    from .analytics import dse_quality
+    status["quality"] = dse_quality.check(prices_)   # raises when the feed as a whole looks wrong: the last good output stays
     now_dhaka = datetime.now(timezone(timedelta(hours=6)))
     codes = sorted(c for c in prices_ if CODE_RE.fullmatch(c))
     if len(codes) < 50:  # feed down: keep the companies we already know
@@ -436,7 +438,7 @@ def job_dse(news=None):
                              "dividend_yield": ra.get("dividend_yield"), "market_cap": st_.get("market_cap"),
                              "free_float_pct": st_.get("free_float_pct"), "score": v["score"], "flags": v["flags"], "metrics": v["metrics"],
                              "note": v["note"], "updated": d.get("profile_at"), "has_detail": bool(pr),
-                             "xcheck": (d.get("xcheck") or {}).get("status")}
+                             "xcheck": (d.get("xcheck") or {}).get("status"), "price_check": feed.get("price_check")}
             detail = {k: v[k] for k in ("name", "sector", "category", "type", "price", "score", "flags", "metrics", "note", "news",
                                         "profile", "technicals", "adjustments", "events", "peers", "mismatch")}
             detail.update({"candles": d.get("candles") or [], "company": d.get("company") or {}, "profile_at": d.get("profile_at"), "xcheck": d.get("xcheck"), "cash_flow": d.get("cash_flow"),

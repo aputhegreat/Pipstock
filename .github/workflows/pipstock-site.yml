@@ -22,6 +22,9 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write       # to open and close the "site deploy failed" issue
     env:
       PROJECT: pipstock
     steps:
@@ -132,3 +135,22 @@ jobs:
               echo "::warning title=Push::could not install cryptography; push alerts not sent this time"
             fi
           fi
+      - name: Report a failed deploy
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create site-deploy-failure --color B60205 --description "Site build or deploy failed" --force >/dev/null 2>&1 || true
+          open=$(gh issue list --label site-deploy-failure --state open --json number -q '.[0].number' || true)
+          if [ -n "$open" ]; then gh issue comment "$open" --body "Failed again: $RUN_URL"
+          else gh issue create --title "Pipstock site deploy failed" --label site-deploy-failure --body "The site was not updated: $RUN_URL. Visitors keep seeing the last published version, with its data time. This issue closes itself after the next successful deploy."; fi
+      - name: Close the deploy-failure issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label site-deploy-failure --state open --json number -q '.[].number' || true); do gh issue close "$n" --comment "Recovered in $RUN_URL"; done

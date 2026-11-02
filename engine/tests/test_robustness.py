@@ -78,7 +78,8 @@ class DSEJobSurvivesJunk(unittest.TestCase):
         codes = [f"CO{i:03d}" for i in range(60)]
         feed = {}
         for c in codes:
-            row = {"close": rng.choice([10.0, 25.5, 100.0]), "ycp": 10.0, "volume": 1000, "value_mn": 1.5, "high": 11, "low": 9}
+            close = rng.choice([10.0, 25.5, 100.0])   # within DSE's daily limit of the previous close, like a real day
+            row = {"close": close, "ycp": round(close / rng.choice([0.95, 1.0, 1.05]), 2), "volume": 1000, "value_mn": 1.5, "high": 11, "low": 9}
             if feed_junk:
                 for k in list(row):
                     if rng.random() < 0.3:

@@ -960,7 +960,8 @@ function alDesc(sym,a){const it=wlItem(sym),cur=it&&it.mkt==='dse'?'৳':it&&it.
 function alPrime(sym,a){if(a.news)alNews(sym).forEach(x=>{S.alertSeen[`${sym}|news|${x.link||x.t}`]=TODAY});if(a.sig)alSigs(sym).forEach(s=>{S.alertSeen[`${sym}|sig|${s.id}|${s.status}`]=TODAY})}
 function checkAlerts(){const fresh=[];
  const add=(key,sym,en,bn,go)=>{if(S.alertSeen[key])return;S.alertSeen[key]=TODAY;const e={id:key,sym,en,bn,at:ASOF,go,read:false};S.alertLog.unshift(e);fresh.push(e)};
- for(const [sym,a] of Object.entries(S.alerts)){const it=wlItem(sym);if(!it||!Number.isFinite(it.raw))continue;const p=it.raw;
+ for(const [sym,a] of Object.entries(S.alerts)){const it=wlItem(sym);if(!it||!Number.isFinite(it.raw))continue;const p=it.raw,unver=!!(CO[sym]&&CO[sym].pc);  // a DSE price outside the daily limit is unverified: no price alerts on it
+  if(unver&&(a.above!=null||a.below!=null||a.move)){if(a.news)alNews(sym).forEach(x=>add(`${sym}|news|${x.link||x.t}`,sym,`${sym}: ${x.t}`,`${sym}: ${x.t}`,it.go));continue}
   if(a.above!=null&&p>=a.above){add(`${sym}|above|${a.above}|${TODAY}`,sym,`${sym} is at ${it.price}, at or above your ${f(a.above,2)} level.`,`${sym} এখন ${it.price}, আপনার ${f(a.above,2)} লেভেলের সমান বা ওপরে।`,it.go);a.above=null}
   if(a.below!=null&&p<=a.below){add(`${sym}|below|${a.below}|${TODAY}`,sym,`${sym} is at ${it.price}, at or below your ${f(a.below,2)} level.`,`${sym} এখন ${it.price}, আপনার ${f(a.below,2)} লেভেলের সমান বা নিচে।`,it.go);a.below=null}
   if(a.move&&Number.isFinite(it.chg)&&Math.abs(it.chg)>=a.move)add(`${sym}|move|${a.move}|${TODAY}`,sym,`${sym} moved ${pct(it.chg,2)} today (your alert: ${f(a.move,1)}% either way).`,`${sym} আজ ${pct(it.chg,2)} বদলেছে (আপনার অ্যালার্ট: যেকোনো দিকে ${f(a.move,1)}%)।`,it.go);
@@ -2279,7 +2280,8 @@ function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=
 function companyView(code){
   const c=Object.keys(CO).find(x=>x.toLowerCase()===code);const o=CO[c];if(!o)return V.notfound();
   if(LIVE&&LIVE.dse&&LIVE.dse[c]){if(!o.detail)return companyNoDetail(c);const dd=DSE_DETAIL[c];if(!dd){loadDse(c);return companyLoading(c)}if(dd.failed)return companyNoDetail(c);
-   try{return companyFull(c)}catch(err){console.error('company page failed',c,err);VIEW_ERRORS.push('company-'+c);return companyNoDetail(c)}}
+   const pcw=o.pc?`<div class="card" role="status" style="border-color:var(--warn);background:var(--warn-soft)"><b>${L('Unverified price','যাচাই না করা দাম')}</b> <span class="note">${L('Today\'s price moved more than DSE\'s daily limit allows, so it may be a data error, a first trading day or a price adjustment. Price alerts skip it until it is confirmed. Check with your broker.','আজকের দাম DSE-র দৈনিক সীমার চেয়ে বেশি বদলেছে, তাই এটা ডাটার ভুল, প্রথম লেনদেন দিবস বা দাম সমন্বয় হতে পারে। নিশ্চিত না হওয়া পর্যন্ত এতে দামের অ্যালার্ট কাজ করবে না। ব্রোকারের কাছে যাচাই করুন।')}</span></div>`:'';
+   try{return pcw+companyFull(c)}catch(err){console.error('company page failed',c,err);VIEW_ERRORS.push('company-'+c);return companyNoDetail(c)}}
   const pos=(o.price-o.lo)/(o.hi-o.lo)*100;
   const full=`<div class="g g2">
      <div class="card"><h2>Shareholding (monthly)</h2>${[['Sponsor / director',o.spon],['Institutional',Math.round((100-o.spon)*.55)],['Foreign',Math.round((100-o.spon)*.15)],['Public',100-o.spon-Math.round((100-o.spon)*.55)-Math.round((100-o.spon)*.15)]].map(([k,v])=>`<div class="row between"><span>${k}</span><span class="num">${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div>`).join('')}</div>
@@ -3788,6 +3790,7 @@ function cleanLive(L){if(!isO(L))return null;
    markets:objs(b.markets).map(m=>({key:Ts(m.key),label:Ts(m.label),price:Nn(m.price),bias:Ts(m.bias),plan:{en:Ts(O(m.plan).en),bn:Ts(O(m.plan).bn)}})),
    results:strs(b.results),sessions:Object.fromEntries(Object.entries(O(b.sessions)).map(([k,v])=>[k,strs(v)])),weekly_close:Ts(b.weekly_close),dse:{en:Ts(O(b.dse).en),bn:Ts(O(b.dse).bn)}}}
  L.dse=mapO(L.dse,v=>({...nums(v,['price','change_pct','volume','value_mn','pe','eps','nav','dividend_yield','market_cap','free_float_pct','score','ly','fv']),
+   price_check:v.price_check==='outside_daily_limit'?'outside_daily_limit':null,
    dv:isO(v.dv)&&Nn(v.dv.y)>1990&&Nn(v.dv.c)!==null&&Nn(v.dv.s)!==null?{y:Nn(v.dv.y),c:Math.max(0,Nn(v.dv.c)),s:Math.max(0,Nn(v.dv.s))}:null,
    hold:isO(v.hold)&&/^\d{4}-\d{2}-\d{2}$/.test(Ts(v.hold.d))?{d:Ts(v.hold.d),p:Ts(v.hold.p),...Object.fromEntries(['f','i','s'].filter(k=>numRows([v.hold[k]],2).length).map(k=>[k,v.hold[k]]))}:null,
    mf:isO(v.mf)&&Nn(v.mf.n)>0&&/^\d{4}-\d{2}-\d{2}$/.test(Ts(v.mf.d))?{n:v.mf.n,c:Nn(v.mf.c),d:Ts(v.mf.d),h:numRows(A(v.mf.h).map(x=>Array.isArray(x)?[Date.parse(x[0])/1000,x[1]]:x),2).map(x=>[new Date(x[0]*1000).toISOString().slice(0,10),x[1]])}:null,
@@ -3885,7 +3888,7 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
  if(LIVE.dse&&Object.keys(LIVE.dse).length>50)Object.keys(CO).forEach(k=>{if(!LIVE.dse[k])delete CO[k]});  // the full list replaces the samples
  Object.entries(LIVE.dse||{}).forEach(([k,d])=>{if(!/^[A-Z0-9&.-]{1,20}$/.test(k)||!(d.price>0))return;
   CO[k]=Object.assign(CO[k]||{},{name:d.name||k,sector:d.sector||'—',cat:d.category||'—',type:d.type,price:d.price,chg:d.change_pct??0,pe:d.pe,pnav:d.nav?d.price/d.nav:null,yld:d.dividend_yield,
-   turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null,ly:d.ly,fv:d.fv,mf:d.mf||null,hold:d.hold||null});
+   turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null,ly:d.ly,fv:d.fv,mf:d.mf||null,hold:d.hold||null,pc:d.price_check==='outside_daily_limit'});
   if(d.dv&&Number.isFinite(+d.dv.y)&&+d.dv.c>=0&&+d.dv.s>=0)DIV[k]={cash:+d.dv.c,stock:+d.dv.s,year:String(+d.dv.y),real:true,live:true}});
 }
 try{offlineBar()}catch(e){}

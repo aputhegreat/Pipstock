@@ -133,7 +133,7 @@ def quotes(dse=None, analysis=None, us=None):
     for code, c in schema.as_dict(schema.as_dict(dse).get("companies")).items():
         c = schema.as_dict(c)
         p = schema.pos(c.get("price"))
-        if p:
+        if p and not c.get("price_check"):   # a price outside DSE's daily limit is unverified: no alert on it
             q[str(code).upper()] = {"price": p, "chg": schema.num(c.get("change_pct")), "cur": "Tk "}
     for key, i in schema.as_dict(schema.as_dict(analysis).get("instruments")).items():
         i = schema.as_dict(i)
