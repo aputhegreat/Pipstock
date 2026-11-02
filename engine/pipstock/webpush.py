@@ -12,6 +12,7 @@ update and calls send() for each browser whose alerts fired."""
 import base64
 import json
 import os
+import re
 import struct
 import time
 import urllib.error
@@ -20,6 +21,23 @@ import urllib.request
 
 SUBJECT = "https://pipstock.pages.dev"   # who to contact about these pushes (RFC 8292 "sub")
 RECORD_SIZE = 4096
+# the browser vendors' push services; the same list as the Pages Function that stores subscriptions
+PUSH_HOST = re.compile(r"^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com)$")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """A push service never redirects; following one could send the message somewhere else."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def endpoint_ok(endpoint):
+    u = urllib.parse.urlsplit(str(endpoint))
+    return u.scheme == "https" and not u.port and not u.username and bool(PUSH_HOST.match(u.hostname or ""))
 
 
 def b64u_dec(s):
@@ -95,14 +113,14 @@ def send(sub, message, key, pub_b64u, ttl=86400, opener=None):
     """POST one encrypted message. Returns the HTTP status; 404 and 410 mean the browser unsubscribed.
     Errors never include the endpoint (it works like a password for that browser)."""
     endpoint = sub["endpoint"]
-    if not endpoint.startswith("https://"):
+    if not endpoint_ok(endpoint):
         raise ValueError("bad endpoint")
     body = encrypt(json.dumps(message, ensure_ascii=False), sub["keys"]["p256dh"], sub["keys"]["auth"])
     req = urllib.request.Request(endpoint, data=body, method="POST", headers={
         "TTL": str(ttl), "Urgency": "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
         "Authorization": vapid_header(endpoint, key, pub_b64u)})
     try:
-        with (opener or urllib.request.urlopen)(req, timeout=20) as r:
+        with (opener or _OPENER.open)(req, timeout=20) as r:
             return r.status
     except urllib.error.HTTPError as e:
         return e.code

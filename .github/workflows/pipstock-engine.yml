@@ -53,7 +53,12 @@ jobs:
             # remember the size of the restored output; the publish step refuses to publish a much smaller one
             python3 -c "import json;d=json.load(open('output/dse.json'))['data']['companies'];print(json.dumps({'companies':len(d),'with_detail':sum(1 for v in d.values() if isinstance(v,dict) and v.get('has_detail'))}))" > "$RUNNER_TEMP/before.json" || echo '{}' > "$RUNNER_TEMP/before.json"
           else
-            echo "::warning title=Restore::data branch not read: $(echo "$out" | tail -1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/')"
+            code=$?
+            msg=$(echo "$out" | tail -1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/')
+            # exit code 2 means the branch does not exist yet (the very first run); anything else is an error,
+            # and carrying on would publish a run from scratch over the good data
+            if [ "$code" -ne 2 ]; then echo "::error title=Restore::data branch could not be read (git exit $code): $msg; stopping so good data is not overwritten"; exit 1; fi
+            echo "::notice title=Restore::no data branch yet; this run starts it"
           fi
       - name: Tests
         run: python -m unittest discover -s tests

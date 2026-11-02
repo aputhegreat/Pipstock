@@ -1,0 +1,14 @@
+# Weekly check for security fixes in the pinned GitHub Actions and the test packages.
+# Dependabot opens a pull request; nothing changes until it is reviewed and merged.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /prototype
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

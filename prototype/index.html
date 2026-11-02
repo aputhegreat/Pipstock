@@ -721,7 +721,7 @@ const L=(en,bn)=>S.lang==='bn'&&bn?bn:en;
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=(n,d=2)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(n,d=2)=>n==null?'—':(n>0?'+':'')+f(n,d)+'%';
 const cls=n=>n>0?'up':n<0?'down':'muted';
@@ -1487,7 +1487,7 @@ const FIN={asof:'1 Nov 2026',inflation:8.34,
 const tkN=n=>'৳'+f(n,0);
 const realRate=(r,i)=>((1+r/100)/(1+i/100)-1)*100;
 function finSources(){return `<details class="tg-more"><summary class="btn sm ghost">${L('Rates and sources','হার ও সূত্র')} (${FIN.asof})</summary><ul class="sh-list note" style="margin-top:6px">${FIN.src.map(([u,t])=>`<li><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t)}</a></li>`).join('')}</ul><p class="note">${L('Rates change every six months and differ by bank. Check the current notice before you invest. This is general information, not advice.','হার প্রতি ছয় মাসে বদলায়, ব্যাংকভেদে আলাদা। বিনিয়োগের আগে সর্বশেষ বিজ্ঞপ্তি দেখে নিন। এটি সাধারণ তথ্য, পরামর্শ নয়।')}</p></details>`}
-const numIn=(id,label,val,step,extra='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="${step}" value="${val}" ${extra}></div>`;
+const numIn=(id,label,val,step,extra='')=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" step="${step}" value="${esc(val===''||val==null?'':Number.isFinite(+val)?+val:'')}" ${extra}></div>`;
 const val=(id,d=0)=>{const e=$('#'+id);if(!e)return d;const v=parseFloat(String(e.value).replace(/,/g,''));return Number.isFinite(v)?v:d};
 /* ----- 1. savings comparison ----- */
 let SV=Object.assign({amt:500000,yrs:5,infl:FIN.inflation,fdr:FIN.fdr,tin:true,stock:10},(()=>{try{return store.get('sv',{})||{}}catch(e){return {}}})());
@@ -1672,8 +1672,9 @@ function downloadText(name,txt,mime){if(DL){DL.save({filename:name,data:txt}).ca
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function bkKey(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-const PLAN_KEYS=['ps_plan','ps_trialEnd','ps_paid'];  // the plan belongs to the account and payment: never in backups or sync
-function bkCollect(){const data={};try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&k!=='ps_consent'&&!PLAN_KEYS.includes(k)).forEach(k=>{data[k]=localStorage.getItem(k)})}catch(e){}return data}
+const PLAN_KEYS=['ps_plan','ps_trialEnd','ps_paid'];
+const DEVICE_KEYS=['ps_sync','ps_syncmeta','ps_pushRules'];  // this device's sign-in and push state: never in a backup or the synced data  // the plan belongs to the account and payment: never in backups or sync
+function bkCollect(){const data={};try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&k!=='ps_consent'&&!PLAN_KEYS.includes(k)&&!DEVICE_KEYS.includes(k)).forEach(k=>{data[k]=localStorage.getItem(k)})}catch(e){}return data}
 async function bkMake(pw){const data=bkCollect(),out={app:'pipstock',v:1,created:new Date().toISOString(),keys:Object.keys(data).length};
  if(pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await bkKey(pw,salt);
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(data)));out.enc={alg:'AES-GCM/PBKDF2-SHA256/250000',salt:b64(salt),iv:b64(iv),ct:b64(ct)}}
@@ -1684,7 +1685,7 @@ async function bkOpen(txt,pw){if(txt.length>BK_MAX)throw new Error(L('The file i
  let data=o.data;if(o.enc){if(!pw)throw new Error(L('This backup has a password. Enter it and try again.','এই ব্যাকআপে পাসওয়ার্ড আছে। পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।'));
   try{const key=await bkKey(pw,unb64(o.enc.salt));data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.enc.iv)},key,unb64(o.enc.ct))))}catch(e){throw new Error(L('Wrong password, or the file is damaged.','পাসওয়ার্ড ভুল, বা ফাইলটি নষ্ট।'))}}
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error(L('The backup is empty.','ব্যাকআপটি খালি।'));
- const clean={};for(const [k,v] of Object.entries(data)){if(!/^ps_[A-Za-z0-9_]{1,40}$/.test(k)||k==='ps_consent'||typeof v!=='string'||v.length>BK_MAX)continue;try{JSON.parse(v);clean[k]=v}catch(e){}}
+ const clean={};for(const [k,v] of Object.entries(data)){if(!/^ps_[A-Za-z0-9_]{1,40}$/.test(k)||k==='ps_consent'||PLAN_KEYS.includes(k)||DEVICE_KEYS.includes(k)||typeof v!=='string'||v.length>BK_MAX)continue;try{JSON.parse(v);clean[k]=v}catch(e){}}
  if(!Object.keys(clean).length)throw new Error(L('The backup has no Pipstock data in it.','ব্যাকআপে কোনো Pipstock ডাটা নেই।'));
  return {created:o.created,data:clean}}
 function backupCard(){return `<div class="card" id="backupCard"><h2>${L('Back up and move your data','ডাটা ব্যাকআপ ও অন্য ডিভাইসে নেওয়া')}</h2>
@@ -1699,7 +1700,7 @@ async function bkSave(){const m=$('#bk-msg'),pw=($('#bk-pw')||{}).value||'';if(p
 async function bkRestoreFile(file){const m=$('#bk-msg');if(!file)return;try{const txt=await file.text();const r=await bkOpen(txt,($('#bk-pw')||{}).value||'');BK_PENDING=r;
  modal(`<h2>${L('Restore this backup?','এই ব্যাকআপ ফিরিয়ে আনবেন?')}</h2><p>${L(`Made on ${esc(String(r.created||'').slice(0,16).replace('T',' '))} UTC, ${Object.keys(r.data).length} items. It replaces the Pipstock data in this browser.`,`${esc(String(r.created||'').slice(0,16).replace('T',' '))} UTC-তে তৈরি, ${Object.keys(r.data).length}টি বিষয়। এই ব্রাউজারের Pipstock ডাটা এর বদলে যাবে।`)}</p><div class="row"><button class="btn pri" data-bkok>${L('Restore','ফিরিয়ে আনুন')}</button><button class="btn" data-close>${L('Cancel','বাতিল')}</button></div>`)}
  catch(e){if(m){m.textContent=String(e.message||e);m.style.color='var(--down)'}}finally{const f=$('#bk-file');if(f)f.value=''}}
-function bkApply(){if(!BK_PENDING)return;try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&!PLAN_KEYS.includes(k)&&k!=='ps_consent').forEach(k=>localStorage.removeItem(k));Object.entries(BK_PENDING.data).filter(([k])=>!PLAN_KEYS.includes(k)).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){toast(L('Could not write to this browser’s storage.','এই ব্রাউজারের স্টোরেজে লেখা যায়নি।'));return}
+function bkApply(){if(!BK_PENDING)return;try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&!PLAN_KEYS.includes(k)&&!DEVICE_KEYS.includes(k)&&k!=='ps_consent').forEach(k=>localStorage.removeItem(k));Object.entries(BK_PENDING.data).filter(([k])=>!PLAN_KEYS.includes(k)&&!DEVICE_KEYS.includes(k)).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){toast(L('Could not write to this browser’s storage.','এই ব্রাউজারের স্টোরেজে লেখা যায়নি।'));return}
  BK_PENDING=null;closeModal();toast(L('Backup restored. Reloading…','ব্যাকআপ ফিরিয়ে আনা হয়েছে। আবার লোড হচ্ছে…'));setTimeout(()=>location.reload(),700)}
 function bkClick(d){if(d.bksave!==undefined){bkSave();return true}if(d.bkok!==undefined){bkApply();return true}return false}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='bk-file')bkRestoreFile(e.target.files&&e.target.files[0])});
@@ -1725,7 +1726,7 @@ async function syncAvailable(){if(SYNC_READY!==null)return SYNC_READY;try{if(!wi
 async function syncEncrypt(ek,data){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syncKey(ek),new TextEncoder().encode(JSON.stringify(data)));return JSON.stringify({v:1,iv:b64(iv),ct:b64(ct)})}
 async function syncDecrypt(ek,blob){const o=JSON.parse(blob);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await syncKey(ek),unb64(o.ct));const d=JSON.parse(new TextDecoder().decode(pt));const clean={};
  for(const [k,v] of Object.entries(d&&typeof d==='object'?d:{}))if(/^ps_[A-Za-z0-9_]{1,40}$/.test(k)&&!['ps_sync','ps_syncmeta','ps_consent'].includes(k)&&typeof v==='string')clean[k]=v;return clean}
-function syncApply(data,ver,hash){try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&!['ps_sync','ps_syncmeta','ps_consent',...PLAN_KEYS].includes(k)).forEach(k=>localStorage.removeItem(k));Object.entries(data).filter(([k])=>!PLAN_KEYS.includes(k)).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){}
+function syncApply(data,ver,hash){try{Object.keys(localStorage).filter(k=>k.startsWith('ps_')&&!['ps_sync','ps_syncmeta','ps_consent',...PLAN_KEYS].includes(k)).forEach(k=>localStorage.removeItem(k));Object.entries(data).filter(([k])=>!PLAN_KEYS.includes(k)&&!DEVICE_KEYS.includes(k)).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){}
  store.set('syncmeta',{ver,hash,at:new Date().toISOString()});setTimeout(()=>location.reload(),300)}
 async function syncPush(force){const s=syncSess();if(!s||SYNC_BUSY)return;SYNC_BUSY=true;try{const d=syncData(),h=await hashData(d),m=syncMeta();if(!force&&h===m.hash){return}
   const r=await syncCall('push',{user:s.user,authKey:s.ak,blob:await syncEncrypt(s.ek,d),base:m.ver});
@@ -2818,12 +2819,26 @@ function runGloss(){const l=$('#gl-list');if(!l)return;const q=($('#gl-q').value
 V.methodology=()=>`<div class="pagehead"><div><h1>${L('Method & sources','পদ্ধতি ও সোর্স')}</h1><p>How every number and signal on Pipstock is made.</p></div></div>
  <div class="g g2">
   <div class="card"><h2>Rules we follow</h2><ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Every price is checked against a second source. Gaps over 0.05% (gold), 2–3 pips (forex), 0.15% (BTC) or any DSE difference are flagged.</li><li>Every number shows its source and the time it was taken, in Dhaka time.</li><li>Charts built from sample or derived data carry an ILLUSTRATIVE label. Results are never judged on them.</li><li>Signals are logged before entry and locked after publishing. Errors go to the corrections log.</li><li>Stops use market structure plus ATR; R:R is calculated from the middle of the entry zone.</li><li>One active plan per instrument, with an expiry time.</li></ol></div>
-  <div class="card"><h2>Data sources</h2><div class="tbl-wrap"><table><thead><tr><th>Market</th><th>Main</th><th>Cross-check</th></tr></thead><tbody><tr><td>Gold</td><td>Twelve Data / broker MT5</td><td>Alpha Vantage</td></tr><tr><td>Forex</td><td>Twelve Data</td><td>Alpha Vantage</td></tr><tr><td>BTC</td><td>Binance public data</td><td>CoinGecko</td></tr><tr><td>Macro</td><td>FRED</td><td>Central banks</td></tr><tr><td>DSE</td><td>DSE day-end (entered by hand)</td><td>Second public source</td></tr></tbody></table></div></div>
-  <div class="card"><h2>Disclosures</h2><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>Pipstock gives general education, not personal financial advice.</li><li>Analysis is AI-assisted and signed off by the analyst.</li><li>Any broker affiliate link is labelled next to the link.</li><li>The analyst discloses positions in any stock covered and does not trade it around publication.</li><li>Leveraged CFDs can lose more than you expect.</li></ul></div>
-  <div class="card"><h2>Ads & privacy</h2><p>Free users see at most ${S.adCap} ads a day, only after choosing a consent option. Ads never appear inside signal cards, calculators or results. Portfolios are private and encrypted; scanned statements are deleted after you confirm the rows.</p><button class="btn sm" data-consent-open style="align-self:start">Change ad consent</button></div>
+ <div class="card"><h2>${L('Data sources','ডাটার উৎস')}</h2><div class="tbl-wrap"><table><thead><tr><th>${L('Market','মার্কেট')}</th><th>${L('Main source','মূল উৎস')}</th><th>${L('Cross-check','মিলিয়ে দেখা')}</th></tr></thead><tbody>
+  <tr><td>${L('Gold, forex','সোনা, ফরেক্স')}</td><td>Twelve Data</td><td>Alpha Vantage</td></tr>
+  <tr><td>BTC, ETH</td><td>Binance</td><td>CoinGecko</td></tr>
+  <tr><td>${L('US stocks','US স্টক')}</td><td>Twelve Data; ${L('company filings: SEC','কোম্পানির ফাইলিং: SEC')}</td><td>Alpha Vantage</td></tr>
+  <tr><td>${L('DSE shares','DSE শেয়ার')}</td><td>${L('DSE website: day-end prices and company pages','DSE ওয়েবসাইট: দিন-শেষের দাম ও কোম্পানি পেজ')}</td><td>${L('None yet: a single source. Hand corrections win when we enter them.','এখনো নেই: একটিমাত্র উৎস। হাতে সংশোধন দিলে সেটাই অগ্রাধিকার পায়।')}</td></tr>
+  <tr><td>${L('Taka rates','টাকার রেট')}</td><td>ExchangeRate-API</td><td>Alpha Vantage</td></tr>
+  <tr><td>${L('Gold in Bangladesh','দেশে সোনার দাম')}</td><td>${L('BAJUS rates, as reported by named news sites','বাজুসের দর, নির্দিষ্ট সংবাদমাধ্যমের খবর থেকে')}</td><td>${L('Checked against the last known rate','আগের জানা দরের সঙ্গে মিলিয়ে দেখা')}</td></tr>
+  <tr><td>${L('Economy','অর্থনীতি')}</td><td>FRED, CFTC</td><td>—</td></tr></tbody></table></div>
+  <p class="note">${L('Prices are not real-time: the data updates about every 2 hours, and DSE prices are day-end. Each page shows when its data was made.','দাম রিয়েল-টাইম নয়: ডাটা প্রায় ২ ঘণ্টা পরপর আপডেট হয়, আর DSE-র দাম দিন-শেষের। প্রতিটি পেজে ডাটা কখন তৈরি তা লেখা থাকে।')}</p></div>
+ <div class="card"><h2>${L('Disclosures','প্রকাশ্য ঘোষণা')}</h2><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+  <li>${L('Pipstock gives general education, not personal financial advice. Decide for yourself, or ask a licensed adviser.','Pipstock সাধারণ শিক্ষামূলক তথ্য দেয়, ব্যক্তিগত আর্থিক পরামর্শ নয়। নিজে সিদ্ধান্ত নিন, বা লাইসেন্সপ্রাপ্ত উপদেষ্টার পরামর্শ নিন।')}</li>
+  <li>${L('Analysis, scores and signals are made automatically by fixed, published rules. No AI model writes them and no person picks or edits them.','বিশ্লেষণ, স্কোর ও সিগন্যাল নির্দিষ্ট প্রকাশিত নিয়মে স্বয়ংক্রিয়ভাবে তৈরি হয়। কোনো AI মডেল এগুলো লেখে না, কোনো মানুষও বাছাই বা সম্পাদনা করে না।')}</li>
+  <li>${L('Every signal and its result, including losses, stays in the public archive.','প্রতিটি সিগন্যাল ও তার ফলাফল, লোকসানসহ, প্রকাশ্য আর্কাইভে থাকে।')}</li>
+  <li>${L('Any broker affiliate link is labelled next to the link.','ব্রোকারের কোনো অ্যাফিলিয়েট লিংক থাকলে তার পাশেই তা লেখা থাকে।')}</li>
+  <li>${L('Leveraged CFDs can lose more than you expect.','লিভারেজসহ CFD-তে প্রত্যাশার চেয়ে বেশি লোকসান হতে পারে।')}</li></ul></div>
+ <div class="card"><h2>${L('Ads & privacy','বিজ্ঞাপন ও গোপনীয়তা')}</h2><p>${L(`Free users see at most ${S.adCap} ads a day, only after choosing a consent option. Ads never appear inside signal cards, calculators or results. Your portfolio, alerts and settings are kept in this browser. With cloud sync they are encrypted on your device before they leave, so the server cannot read them; push alerts send only your alert rules.`,`ফ্রি ব্যবহারকারীরা সম্মতি দেওয়ার পর দিনে সর্বোচ্চ ${S.adCap}টি বিজ্ঞাপন দেখেন। সিগন্যাল কার্ড, ক্যালকুলেটর বা ফলাফলের ভেতরে কখনো বিজ্ঞাপন থাকে না। আপনার পোর্টফোলিও, অ্যালার্ট ও সেটিং এই ব্রাউজারে থাকে। ক্লাউড সিঙ্কে এগুলো আপনার ডিভাইসেই এনক্রিপ্ট হয়ে যায়, তাই সার্ভার পড়তে পারে না; পুশ অ্যালার্টে শুধু অ্যালার্টের নিয়ম যায়।`)}</p><button class="btn sm" data-consent-open style="align-self:start">${L('Change ad consent','বিজ্ঞাপনের সম্মতি বদলান')}</button></div>
  </div>`;
 
-V.corrections=()=>`<div class="pagehead"><div><h1>${L('Corrections log','সংশোধন লগ')}</h1><p>Every error we find, when, and what changed. Newest first.</p></div></div>
+V.corrections=()=>`<div class="pagehead"><div><h1>${L('Corrections log','সংশোধন লগ')}</h1><p>${L('Every error we find, when, and what changed. Newest first.','যত ভুল পাই, কখন এবং কী বদলানো হলো। নতুনগুলো আগে।')}</p></div></div>
+ <p class="note">${L('The entries below correct the 30 Oct 2026 launch summary. Corrections to the automated data are added here as they happen.','নিচের সংশোধনগুলো ৩০ অক্টোবর ২০২৬-এর শুরুর সারাংশের। স্বয়ংক্রিয় ডাটায় কোনো সংশোধন হলে তা এখানে যোগ হবে।')}</p>
  <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>What changed</th></tr></thead><tbody>${CORRECTIONS.map(c=>`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td style="white-space:normal;min-width:280px">${c[2]}</td></tr>`).join('')}</tbody></table></div>`;
 
 const bnD=n=>S.lang==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
@@ -3148,11 +3163,14 @@ function chartView(k){const M=symMeta(k);if(!M)return V.notfound();
 /* ---------- render ---------- */
 function chartRoute(k){return INSTR[k]?MKT[instMkt(k)].route:US[k.toUpperCase()]?'us':'dse'}
 function chartOrPage(r){if(r.startsWith('inst-'))return MKT[instMkt(r.slice(5))].route;if(r.startsWith('company-')||r==='screener')return 'dse';if(r.startsWith('us-'))return 'us';if(r.startsWith('chart-'))return chartRoute(r.slice(6));return r}
-function rail(route){
+function staleBar(){let b=document.getElementById('staleBar');const h=LIVE?dataAgeH():null;if(h==null||h<=STALE_H){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='staleBar';b.setAttribute('role','status');b.style.cssText='background:var(--warn-soft);color:var(--ink);padding:8px 16px;font-size:.9rem;text-align:center';const m=document.querySelector('main')||document.body;m.parentNode.insertBefore(b,m)}
+ b.textContent=L(`These prices were last updated ${ageText(h)} (${ASOF}). New data has not arrived; check before you act.`,`এই দাম শেষ আপডেট হয়েছে ${ageText(h)} (${ASOF})। নতুন ডাটা আসেনি; কিছু করার আগে যাচাই করুন।`)}
+function rail(route){try{staleBar()}catch(e){}
   $('#rail').innerHTML=`<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="var(--accent)"/><line x1="11" y1="5" x2="11" y2="25" stroke="var(--accent-ink)" stroke-width="1.6"/><rect x="8" y="8" width="6" height="11" rx="1" fill="var(--accent-ink)"/><path d="M14 9 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="var(--accent-ink)" stroke-width="2.2"/></svg><span><b>Pipstock</b><small>${L('Every pip. Every stock.','প্রতিটি পিপ, প্রতিটি শেয়ার।')}</small></span></a>`+
   NAV.map(([g,items])=>`<nav class="navgrp"><span class="lbl">${L(g,GRP_BN[g])}</span>${items.filter(it=>(!it[4]||mOn(it[4]))&&!it[5]).map(([id,en,bn,pro])=>`<a class="nav ${route===id||(id==='tools'&&TOOL_ROUTES.includes(route)&&!items.some(x=>x[0]===route&&!x[5]))||(route.startsWith('inst-')&&id===MKT[instMkt(route.slice(5))].route)||(route.startsWith('company-')&&id==='dse')||(route.startsWith('compare-')&&id==='compare')||(route.startsWith('us-')&&id==='us')||(route.startsWith('lesson-')&&id==='learn')||(route.startsWith('chart-')&&id===chartRoute(route.slice(6)))?'on':''}" href="#${id}"><span class="nav-l"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[id]||''}</svg><span>${L(en,bn)}</span></span>${pro&&!isPro()?'<span class="tag">Pro</span>':''}</a>`).join('')}</nav>`).join('')+
   `<div class="rail-plan"><span class="lbl">${L('Preview as','যেভাবে দেখবেন')}</span><div class="seg" role="group" aria-label="Preview plan"><button data-plan="free" class="${S.plan==='free'?'on':''}">${L('Free','ফ্রি')}</button><button data-plan="premium" class="${S.plan==='premium'?'on':''}">${L('Premium','প্রিমিয়াম')}</button></div></div>`+
-  `<div class="card" style="padding:12px;gap:6px;margin-top:auto"><span class="eyebrow">Prototype</span><span class="note">UI only. All figures are samples dated 30 Oct 2026.</span></div>`;
+  (LIVE?`<div class="card" style="padding:12px;gap:6px;margin-top:auto"><span class="eyebrow">${L('Data','ডাটা')}</span><span class="note">${esc(ASOF)}${dataAgeH()!=null?' · '+ageText(dataAgeH()):''}. ${L('Updates about every 2 hours; DSE prices are day-end.','প্রায় ২ ঘণ্টা পরপর আপডেট হয়; DSE-র দাম দিন-শেষের।')}</span></div>`:`<div class="card" style="padding:12px;gap:6px;margin-top:auto"><span class="eyebrow">Prototype</span><span class="note">UI only. All figures are samples dated 30 Oct 2026.</span></div>`);
   const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',signals:'<path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/>',dse:'<path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/>',portfolio:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
   const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const mm=MKT[mOn(S.mainMarket)?S.mainMarket:Object.keys(MKT).find(mOn)];ic.mkt=mm.ic;
@@ -3715,7 +3733,7 @@ function cleanLive(L){if(!isO(L))return null;
    L.backtest=isO(bt.overall)?{overall:{...st(bt.overall),enough_for_claims:bt.overall.enough_for_claims===true},by_setup:mapO(bt.by_setup,st),by_instrument:mapO(bt.by_instrument,v=>({...st(v),period:isO(v.period)&&Nn(v.period.from)&&Nn(v.period.to)?v.period:null})),equity:A(bt.equity).filter(x=>Nn(x)!==null)}:null}
  L.exposure=Ts(L.exposure);return L}
 function cleanDetail(d){if(!isO(d))return null;const p=O(d.profile),t=d.technicals;
- const prof={...p,basic:O(p.basic),stats:O(p.stats),capital:O(p.capital),ratios:O(p.ratios),contact:Object.assign(Object.fromEntries(Object.entries(O(p.contact)).filter(([k])=>k!=='secretary').map(([k,v])=>[k,Ts(v)])),{secretary:Object.fromEntries(Object.entries(O(O(p.contact).secretary)).map(([k,v])=>[k,Ts(v)]))}),
+ const prof={...p,basic:O(p.basic),stats:O(p.stats),capital:O(p.capital),ratios:O(p.ratios),contact:Object.assign(Object.fromEntries(Object.entries(O(p.contact)).filter(([k])=>k!=='secretary').map(([k,v])=>[k,Ts(v)]).filter(([k,v])=>!/url|website/i.test(k)||/^https:\/\//i.test(v))),{secretary:Object.fromEntries(Object.entries(O(O(p.contact).secretary)).map(([k,v])=>[k,Ts(v)]))}),
    interim:{period_ends:O(O(p.interim).period_ends),rows:objs(O(p.interim).rows)},financials:objs(p.financials),dividends:objs(p.dividends).filter(x=>Nn(x.year)!==null),
    shareholding:objs(p.shareholding),pe_trend:objs(p.pe_trend),announcements:objs(p.announcements),as_of:Ts(p.as_of)};
  const tech=isO(t)?{...t,signals:A(t.signals).filter(s=>Array.isArray(s)&&s.length>=3&&typeof s[0]==='string'),support:numRows(t.support,2),resistance:numRows(t.resistance,2),
@@ -3748,7 +3766,12 @@ S.learned=(Array.isArray(S.learned)?S.learned:[]).filter(x=>typeof x==='string'&
 S.journal=(Array.isArray(S.journal)?S.journal:[]).filter(j=>j&&typeof j==='object').map(j=>({d:String(j.d||''),sym:String(j.sym||''),side:j.side==='SELL'?'SELL':'BUY',plan:String(j.plan||''),r:+j.r||0,rule:!!j.rule,note:String(j.note||'')}));
 
 /* ---------- live engine snapshot (prototype/build_live.py fills LIVE) ---------- */
-function dataBadge(){return LIVE?`<span class="sample" style="background:var(--up-bg,transparent);color:var(--up);border-color:var(--up)">${L('Live engine data','লাইভ ইঞ্জিন ডাটা')}</span>`:'<span class="sample">Sample data</span>'}
+/* how old the data is, from the engine's own time stamp and this device's clock */
+function dataAgeH(){try{const t=Date.parse(LIVE&&LIVE.generated);return Number.isFinite(t)?Math.max(0,(Date.now()-t)/3.6e6):null}catch(e){return null}}
+function ageText(h){if(h==null)return '';if(h<1)return L('under an hour ago','এক ঘণ্টার কম আগে');if(h<48)return L(`${Math.floor(h)} h ago`,`${bnD(Math.floor(h))} ঘণ্টা আগে`);return L(`${Math.floor(h/24)} days ago`,`${bnD(Math.floor(h/24))} দিন আগে`)}
+const STALE_H=6;  // the engine runs about every 2 hours; three missed runs is worth a warning
+function dataBadge(){if(!LIVE)return '<span class="sample">Sample data</span>';const h=dataAgeH(),old=h!=null&&h>STALE_H;
+ return `<span class="sample" style="background:var(--${old?'warn':'up'}-soft);color:var(--${old?'warn':'up'});border-color:var(--${old?'warn':'up'})" title="${esc(ASOF)}">${old?L('Data is ','ডাটা ')+ageText(h)+L(' old',' পুরোনো'):L('Live data','লাইভ ডাটা')+(h!=null?' · '+ageText(h):'')}</span>`}
 function atrOf(b,n=14){if(!b||b.length<n+1)return null;let s=0;for(let i=b.length-n;i<b.length;i++){const p=b[i-1][4];s+=Math.max(b[i][2]-b[i][3],Math.abs(b[i][2]-p),Math.abs(b[i][3]-p))}return s/n}
 
 function dhakaHour(){try{return +new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Dhaka'}).format(new Date())%24}catch(e){return new Date().getHours()}}

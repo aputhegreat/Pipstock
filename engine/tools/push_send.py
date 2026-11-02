@@ -21,6 +21,7 @@ from pipstock import alerts, schema, store, webpush  # noqa: E402
 from pipstock.timeutil import to_dhaka, utcnow  # noqa: E402
 
 KEEP_DAYS = 30
+MAX_SUBS = 5000
 
 
 class KV:
@@ -79,7 +80,7 @@ def run(kv, send=webpush.send, now=None, data=None):
         st["note"] = "no VAPID key yet (made when the first browser asks for it)"
         return st
     key = webpush.vapid_private(vap["d"])
-    names = kv.keys("push:s:")
+    names = kv.keys("push:s:")[:MAX_SUBS]   # a flood of fake subscriptions cannot stall the deploy
     st["subscriptions"] = len(names)
     if not names:
         return st

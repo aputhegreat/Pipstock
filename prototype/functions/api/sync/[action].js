@@ -11,8 +11,10 @@
    POST /api/sync/delete   {user, authKey}            -> {ok}
    GET  /api/sync/ping                                -> {ok, ready}
 
-   Limits: 60 requests an hour per IP for each action, 10 wrong passwords lock an account for
-   15 minutes, 3 new accounts a day per IP, 1 MB per blob. */
+   Limits: 60 requests an hour per IP for each action; 10 wrong passwords lock the username for
+   that network for 15 minutes (50 from anywhere stop all guesses; the right password still
+   works); an unknown username gets the
+   same answer as a wrong password; 3 new accounts a day per IP; 1 MB per blob. */
 
 const MAX_BLOB = 1_000_000;
 const USER_RX = /^[a-z0-9][a-z0-9._-]{2,31}$/;
@@ -27,26 +29,63 @@ const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, 
 async function sha256(text) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(text))); }
 function sameHex(a, b) { if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 
+// Counts one request; true when over the limit. Once over, it stops writing, so a flood of refused
+// requests cannot use up the day's KV writes and take the service down for everyone.
 async function bump(kv, key, ttl, max) {
   const n = parseInt(await kv.get(key) || "0", 10) + 1;
+  if (n > max + 1) return true;
   await kv.put(key, String(n), {expirationTtl: ttl});
   return n > max;
 }
 
-async function readBody(request) {
+// Reads at most `cap` bytes, so a huge or endless body is cut off instead of filling memory.
+async function readCapped(request, cap) {
   const len = parseInt(request.headers.get("content-length") || "0", 10);
-  if (len > MAX_BLOB + 4096) return null;
-  const text = await request.text();
-  if (text.length > MAX_BLOB + 4096) return null;
+  if (len > cap || !request.body) return len > cap ? null : "";
+  const reader = request.body.getReader(), parts = [];
+  let size = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > cap) { try { await reader.cancel(); } catch (e) {} return null; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.byteLength; }
+  return new TextDecoder().decode(all);
+}
+
+// The network an address belongs to: /24 for IPv4, /64 for IPv6 (written out in full first,
+// so "2001:db8::1" and "2001:db8:0:0::2" count as the same network).
+function netOf(ip) {
+  if (!ip.includes(":")) return ip.split(".").slice(0, 3).join(".");
+  const [head, tail] = ip.toLowerCase().split("::");
+  const h = head ? head.split(":") : [], t = tail !== undefined && tail ? tail.split(":") : [];
+  const full = tail !== undefined ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t] : h;
+  return full.slice(0, 4).map(x => x.replace(/^0+(?=.)/, "")).join(":");
+}
+
+async function readBody(request) {
+  const text = await readCapped(request, MAX_BLOB + 4096);
+  if (text === null) return null;
   try { const b = JSON.parse(text); return b && typeof b === "object" && !Array.isArray(b) ? b : null; } catch (e) { return null; }
 }
 
-async function checkAuth(kv, user, authKey) {
+// The same answer for an unknown username and a wrong password, so nobody can find out which
+// usernames exist. 10 wrong passwords from one network lock the username there for 15 minutes;
+// 50 from anywhere stop all further guesses, but the right password still works.
+async function checkAuth(kv, user, authKey, ip) {
+  const net = netOf(ip), locked = "too many wrong passwords; try again in 15 minutes";
+  if (await kv.get("lock:" + user + ":" + net)) return {status: 429, error: locked};
   const rec = JSON.parse(await kv.get("u:" + user) || "null");
-  if (!rec) return {status: 404, error: "no such account"};
-  if (await kv.get("lock:" + user)) return {status: 429, error: "too many wrong passwords; try again in 15 minutes"};
-  if (!sameHex(await sha256(rec.salt + authKey), rec.hash)) {
-    if (await bump(kv, "fail:" + user, 900, 9)) await kv.put("lock:" + user, "1", {expirationTtl: 900});
+  const ok = rec && sameHex(await sha256(rec.salt + authKey), rec.hash);
+  // the account-wide lock stops guessing but lets the right key through, so strangers cannot lock the owner out
+  if (!ok && await kv.get("lock:" + user)) return {status: 429, error: locked};
+  if (!ok) {
+    if (await bump(kv, "fail:" + user + ":" + net, 900, 9)) await kv.put("lock:" + user + ":" + net, "1", {expirationTtl: 900});
+    if (await bump(kv, "fail:" + user, 900, 49)) await kv.put("lock:" + user, "1", {expirationTtl: 900});
     return {status: 401, error: "wrong username or password"};
   }
   return {rec};
@@ -75,7 +114,7 @@ export async function onRequest(context) {
     await kv.put("u:" + user, JSON.stringify({salt, hash: await sha256(salt + authKey), created: new Date().toISOString(), ver: 0, updated: null, size: 0}));
     return json({ok: true, ver: 0});
   }
-  const a = await checkAuth(kv, user, authKey);
+  const a = await checkAuth(kv, user, authKey, ip);
   if (!a.rec) return fail(a.status, a.error);
   const rec = a.rec;
   if (action === "pull") return json({ok: true, ver: rec.ver, updated: rec.updated, blob: rec.ver ? await kv.get("b:" + user) : null});

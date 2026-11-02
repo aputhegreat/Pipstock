@@ -5,8 +5,9 @@
    every 2 hours, so it needs no headers, body or token of its own.
 
    The GitHub token (permission: Actions read and write on this repository only) is the Pages
-   secret ENGINE_DISPATCH_TOKEN, copied there by the site workflow from the GitHub secret of the
-   same name. It is never sent to the caller, and errors never include it. */
+   secret ENGINE_DISPATCH_TOKEN, added by the owner in the Cloudflare dashboard. It is never sent
+   to the caller, and errors never include it. If the Pages secret CRON_KEY is also set, the link
+   must carry it: /api/cron/engine?k=<CRON_KEY>. */
 
 const REPO = "aputhegreat/Pipstock";
 const WORKFLOW = "pipstock-engine.yml";
@@ -21,6 +22,13 @@ export async function onRequest(context) {
   if (request.method !== "GET" && request.method !== "POST") return json({ok: false, error: "use GET"}, 405);
   const token = String(env.ENGINE_DISPATCH_TOKEN || "").trim();
   if (!token || !env.SYNC) return json({ok: false, error: "not set up on this site yet"}, 503);
+  const want = String(env.CRON_KEY || "");
+  if (want) {   // compared in constant time
+    const got = new URL(request.url).searchParams.get("k") || "";
+    let d = got.length ^ want.length;
+    for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ (got.charCodeAt(i) || 0);
+    if (d) return json({ok: false, error: "wrong or missing key"}, 403);
+  }
   const kv = env.SYNC, now = Math.floor(Date.now() / 1000);
   const last = parseInt(await kv.get("cron:engine:last") || "0", 10);
   if (now - last < MIN_GAP_S) return json({ok: true, started: false, reason: "started recently", next_after: new Date((last + MIN_GAP_S) * 1000).toISOString()});

@@ -44,6 +44,13 @@ jobs:
           echo "/*" > site/_headers
           echo "  X-Content-Type-Options: nosniff" >> site/_headers
           echo "  Referrer-Policy: strict-origin-when-cross-origin" >> site/_headers
+          # no one may show Pipstock inside their own page (clickjacking); plugins, base-URL tricks and
+          # form posts to other sites are refused; HTTPS only; no camera or location (the microphone stays for voice search)
+          echo "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'" >> site/_headers
+          echo "  X-Frame-Options: DENY" >> site/_headers
+          echo "  Strict-Transport-Security: max-age=31536000; includeSubDomains" >> site/_headers
+          echo "  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" >> site/_headers
+          echo "  Cross-Origin-Opener-Policy: same-origin" >> site/_headers
           echo "/sw.js" >> site/_headers
           echo "  Cache-Control: no-cache" >> site/_headers
           echo "/index.html" >> site/_headers

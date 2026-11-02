@@ -11,7 +11,15 @@ class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);retur
  const k='a'.repeat(64),bad='b'.repeat(64);
  check((await call('register',{user:'unit_user',authKey:k})).status===200,'register');check((await call('register',{user:'unit_user',authKey:k})).status===409,'duplicate name');
  check((await call('register',{user:'x',authKey:k})).status===400,'short username');check((await call('push',{user:'unit_user',authKey:k,blob:'x'.repeat(1000001),base:0})).status>=400,'size limit');
- for(let i=0;i<10;i++)await call('pull',{user:'unit_user',authKey:bad},'2.2.2.'+i);check((await call('pull',{user:'unit_user',authKey:k},'3.3.3.3')).status===429,'lockout after wrong passwords');
+ // an unknown username gets exactly the same answer as a wrong password
+ const u1=await call('pull',{user:'nobody_here',authKey:bad},'4.4.4.4'),u2=await call('pull',{user:'unit_user',authKey:bad},'4.4.4.5');check(u1.status===401&&u2.status===401&&JSON.stringify(u1.j)===JSON.stringify(u2.j),'usernames can be found out: '+JSON.stringify([u1,u2]));
+ // 10 wrong passwords lock that network only; the owner elsewhere still gets in
+ for(let i=0;i<10;i++)await call('pull',{user:'unit_user',authKey:bad},'2.2.2.'+i);check((await call('pull',{user:'unit_user',authKey:k},'2.2.2.99')).status===429,'lockout after wrong passwords');
+ check((await call('pull',{user:'unit_user',authKey:k},'3.3.3.3')).status===200,'a stranger can lock the owner out');
+ // 50 wrong guesses from many networks stop guessing everywhere, but the right password still works
+ for(let i=0;i<50;i++)await call('pull',{user:'unit_user',authKey:bad},'6.6.'+(i%5)+'.'+i);check((await call('pull',{user:'unit_user',authKey:bad},'7.7.7.7')).status===429,'guessing not stopped');check((await call('pull',{user:'unit_user',authKey:k},'7.7.7.8')).status===200,'owner locked out by strangers');
+ // a flood of refused requests stops writing to KV
+ let puts=0;const put0=kv.put.bind(kv);kv.put=async(...a)=>{puts++;return put0(...a)};for(let i=0;i<200;i++)await call('pull',{user:'unit_user',authKey:k},'8.8.8.8');kv.put=put0;check(puts<=62,'KV writes not capped under a flood: '+puts);
  for(let i=0;i<3;i++)await call('register',{user:'many'+i,authKey:k},'9.9.9.9');check((await call('register',{user:'many9',authKey:k},'9.9.9.9')).status===429,'new accounts per IP');
  const b=await chromium.launch();
  async function device(){const ctx=await b.newContext();const p=await ctx.newPage({viewport:{width:1280,height:900}});await p.addInitScript(()=>{try{if(!localStorage.getItem('ps_plan'))localStorage.setItem('ps_plan','"premium"')}catch(e){}});  // sync is a Premium feature

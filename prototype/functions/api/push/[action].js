@@ -20,6 +20,7 @@ const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\
 async function sha256(text) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(text))); }
 async function bump(kv, key, ttl, max) {
   const n = parseInt(await kv.get(key) || "0", 10) + 1;
+  if (n > max + 1) return true;   // already over: no more writes, so a flood cannot use up the KV quota
   await kv.put(key, String(n), {expirationTtl: ttl});
   return n > max;
 }
@@ -32,7 +33,7 @@ const SYM = /^[A-Z0-9&.\-]{1,20}$/;
 function cleanSub(s) {
   if (!s || typeof s !== "object") return null;
   let u; try { u = new URL(String(s.endpoint || "")); } catch (e) { return null; }
-  if (u.protocol !== "https:" || !PUSH_HOST.test(u.hostname) || u.href.length > 1000) return null;
+  if (u.protocol !== "https:" || u.port || u.username || u.password || !PUSH_HOST.test(u.hostname) || u.href.length > 1000) return null;
   const k = s.keys || {}, p = String(k.p256dh || ""), a = String(k.auth || "");
   if (!B64U.test(p) || p.length < 80 || p.length > 100 || !B64U.test(a) || a.length < 16 || a.length > 32) return null;
   return {endpoint: u.href, keys: {p256dh: p, auth: a}};
@@ -71,8 +72,13 @@ export async function onRequest(context) {
     return json({ok: true, key: await vapidKey(kv)});
   }
   if (request.method !== "POST") return fail(405, "use POST");
-  const text = await request.text();
-  if (text.length > 20000) return fail(413, "too large");
+  const len = parseInt(request.headers.get("content-length") || "0", 10);
+  if (len > 20000) return fail(413, "too large");
+  let text = "";
+  if (request.body) {   // read at most 20 KB
+    const reader = request.body.getReader(), dec = new TextDecoder();
+    for (;;) { const {done, value} = await reader.read(); if (done) break; text += dec.decode(value, {stream: true}); if (text.length > 20000) { try { await reader.cancel(); } catch (e) {} return fail(413, "too large"); } }
+  }
   let body; try { body = JSON.parse(text); } catch (e) { return fail(400, "bad request"); }
   if (!body || typeof body !== "object") return fail(400, "bad request");
   if (action === "unsubscribe") {

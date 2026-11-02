@@ -16,4 +16,8 @@ class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);retur
  kv.m.set('cron:engine:last',String(Math.floor(Date.now()/1000)-101*60));gh=401;r=await call();
  check(r.s===502&&/token is wrong/.test(r.t)&&!r.t.includes('github_pat_TEST')&&!kv.m.has('cron:engine:last'),'bad token reported, token not shown, can retry: '+r.t);
  gh=204;r=await call();check(JSON.parse(r.t).started===true,'retry after a failure');
+ // with CRON_KEY set the link needs the key
+ kv.m.delete('cron:engine:last');const n0=calls.length;
+ r=await call('engine',{SYNC:kv,ENGINE_DISPATCH_TOKEN:'github_pat_TEST',CRON_KEY:'s3cret-key-123'});check(r.s===403&&calls.length===n0,'key required');
+ const r2=await onRequest({request:new Request('https://x/api/cron/engine?k=s3cret-key-123'),env:{SYNC:kv,ENGINE_DISPATCH_TOKEN:'github_pat_TEST',CRON_KEY:'s3cret-key-123'},params:{job:'engine'}});check(r2.status===200&&calls.length===n0+1,'right key starts the engine');
  console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(fail));process.exit(fail.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

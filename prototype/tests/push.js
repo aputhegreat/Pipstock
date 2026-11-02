@@ -18,6 +18,7 @@ const P256='BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7V
  check((await call('subscribe',{sub:{...good,endpoint:'https://evil.example/x'},rules:[]})).status===400,'only real push services');
  check((await call('subscribe',{sub:{...good,endpoint:'http://fcm.googleapis.com/x'},rules:[]})).status===400,'https only');
  check((await call('subscribe',{sub:{...good,keys:{p256dh:'x',auth:AUTH}},rules:[]})).status===400,'bad keys');
+ check((await call('subscribe',{sub:{...good,endpoint:'https://fcm.googleapis.com:8443/x'},rules:[]})).status===400,'other ports refused');
  const s=await call('subscribe',{sub:good,rules:[{sym:'gp',above:250},{sym:'<b>',above:1},{sym:'X'},{sym:'XAUUSD',move:99},...Array.from({length:80},(_,i)=>({sym:'S'+i,news:true}))],lang:'bn'});
  const rec=JSON.parse(await kv.get([...kv.m.keys()].find(k=>k.startsWith('push:s:'))));
  check(s.j.ok&&rec.rules[0].sym==='GP'&&rec.rules[0].above===250&&rec.rules.length===50&&!rec.rules.some(r=>r.sym==='X'||r.sym==='<B>')&&rec.lang==='bn','rules cleaned: '+JSON.stringify(rec.rules.slice(0,3)));
