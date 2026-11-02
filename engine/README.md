@@ -67,6 +67,6 @@ The Alerts page can turn on notifications for a device. The browser subscribes w
 
 ## Not yet covered
 
-- Dividend history per company: the parser reads the DSE company page but has no dividend table yet, so yields show only when dividends are entered.
-- DSE index level, turnover and breadth for the brief need a parser for the DSE home page (`dse_market`).
-- Live tests against the real sites: the build sandbox had no internet, so the fetchers are tested with fixtures in each source's documented format. Run `python3 run.py all` once on the server and check `output/status.json`.
+- US earnings dates, ex-dividend dates and analyst estimates: no free source that can be cross-checked, so the site shows none rather than guessing.
+- Block trades on the DSE: no reliable public feed; the "Who is buying" page says so.
+- Live tests against the real sites run in the GitHub workflows (this build sandbox has no access to most of them); `output/status.json` records every job's last success or error.

@@ -1,0 +1,32 @@
+// Real data in place of the samples: DSE record dates and AGMs in the calendar and the portfolio hint,
+// the US pages on engine data, the dividend calculator on the DSE page dividend, the privacy text.
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+const root=process.env.LIVE_DIR||path.join(__dirname,'..','live');const fail=[],errs=[];const check=(ok,w)=>{if(!ok)fail.push(w)};
+async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));
+ await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='proto.local')return r.abort();const f=u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname);const file=path.join(root,f);
+  if(!file.startsWith(root)||!fs.existsSync(file))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(file),contentType:f.endsWith('.json')?'application/json':'text/html; charset=utf-8'})});
+ await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.removeItem('ps_portfolio')});await p.reload();await p.waitForTimeout(200);return p}
+(async()=>{const b=await chromium.launch();const p=await page(b);const out={};
+ // a DSE record date for a holding, as build_live writes it from DSE news; applyLive runs again with it
+ const r=await p.evaluate(()=>{const code=Object.keys(CO).filter(c=>CO[c].price>0)[0];const d=new Date(Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10)+9)).toISOString().slice(0,10);
+  LIVE.cal=(LIVE.cal||[]).concat([{d,t:'—',m:'dse',k:'record',sym:code,ev:code+' record date (20% cash): hold the shares at the end of this day',imp:2,real:1},{d,t:'—',m:'dse',k:'agm',sym:'<img src=x onerror=alert(1)>',ev:'x',imp:1,real:1}]);
+  LIVE.us=LIVE.us||{};applyLive();S.portfolio=[{code,qty:10,cost:1}];save();
+  return {code,d,samples:CAL.filter(e=>!e.real&&e.k!=='mkt').map(e=>e.ev),bad:CAL.some(e=>e.sym&&/</.test(e.sym)),usSample:CAL.some(e=>e.m==='us'&&e.k!=='mkt')}});
+ out.r=r;check(r.samples.length===0,'no sample dates left: '+r.samples.slice(0,3));check(!r.bad,'symbol cleaned');check(!r.usSample,'no sample US dates');
+ await p.evaluate(()=>{location.hash='calendar'});await p.waitForTimeout(300);const cal=await p.innerText('main');
+ check(/From DSE company news/.test(cal)&&!/Mostly placeholder/.test(cal),'calendar says where the dates come from');
+ await p.evaluate(()=>{location.hash='portfolio'});await p.waitForTimeout(500);const pf=await p.innerText('main');
+ check(pf.includes(r.code+' record date is')&&pf.includes('(DSE)')&&!/\(sample\)/.test(pf),'portfolio hint uses the DSE date');
+ // US pages
+ const us=await p.evaluate(()=>usLive());
+ await p.evaluate(()=>{location.hash='us'});await p.waitForTimeout(300);const ut=await p.innerText('main');
+ if(us){check(!/Placeholder/i.test(ut)&&/EPS GROWTH|EPS growth/i.test(ut),'US list on engine data');
+  await p.evaluate(()=>{location.hash='us-aapl'});await p.waitForTimeout(300);const at=await p.innerText('main');check(!/placeholder|full build/i.test(at)&&/SEC/.test(at),'US company page on engine data')}
+ else check(/Placeholder/i.test(ut),'without engine data the US page says it is a sample');
+ // dividend calculator: the DSE page's last dividend when the data has it
+ const dv=await p.evaluate(()=>Object.values(DIV).some(x=>x.live));
+ await p.evaluate(()=>{location.hash='calculators'});await p.waitForTimeout(300);
+ const src=await p.evaluate(()=>{const t=document.querySelector('[data-tab="dse"],[data-pane="dse"]');if(t)t.click();return (document.getElementById('ds-src')||{}).textContent||''});
+ if(dv)check(!/sample figure|placeholder/i.test(src)||src==='', 'calculator uses DSE dividends: '+src);
+ await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
+ console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
 from pipstock.analytics.dse_company import adjust_candles, fund_navs  # same adjustment as the engine (bonus and rights issues)
 from pipstock.nlg.announce import summarise  # plain-language notice summaries
+from pipstock.analytics import dse_events  # dividend, record date and AGM dates from DSE news
 from pipstock.analytics import shariah  # Shariah screen (rules in engine/config/shariah.json)
 SRC = os.path.join(HERE, "index.html")
 DHAKA = timezone(timedelta(hours=6))
@@ -251,8 +252,15 @@ def build(folder):
             price = num(c.get("price"))
             if not price:
                 continue
+            chk = c.get("check") if isinstance(c.get("check"), dict) else {}
             live["us"][code] = {"price": price, "chg": num(c.get("chg_1d"), 2) or 0, "pe": num(c.get("pe"), 1),
-                                "yld": num(c.get("dividend_yield"), 2), "note": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:3]}
+                                "yld": num(c.get("dividend_yield"), 2), "note": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:3],
+                                "note_bn": [txt(x, 300) for x in (c.get("note") or {}).get("bn", [])][:6], "note_en": [txt(x, 300) for x in (c.get("note") or {}).get("en", [])][:6],
+                                "name": txt(c.get("name"), 60), "payout": num(c.get("payout_ratio"), 1), "eps_g": num(c.get("eps_growth"), 1),
+                                "rev_g": num(c.get("revenue_growth"), 1), "margin": num(c.get("margin"), 1), "score": num(c.get("score"), 0),
+                                "vs200": num(c.get("vs_200d"), 1), "range": num(c.get("range_pos"), 0), "fy": txt(c.get("fiscal_year_end"), 10),
+                                "regime": txt((c.get("regime") or {}).get("label") if isinstance(c.get("regime"), dict) else None, 40),
+                                "xc": txt(chk.get("status"), 20), "srcs": [txt(x, 30) for x in (chk.get("sources") or [])][:3], "ts": num(chk.get("ts"), 0)}
             live["candles"][code.lower()] = {"1D": bars(c.get("candles"), 260)}
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("US company", e)
@@ -355,6 +363,14 @@ def build(folder):
                     if navs:
                         live["dse"][code]["mf"] = {"n": navs[0]["market"], "c": navs[0]["cost"], "d": navs[0]["date"],
                                                    "h": [[x["date"], x["market"]] for x in navs[:40]][::-1]}
+                try:   # record dates, AGMs and declarations for the stock calendar, from the company's DSE news
+                    live["cal"] += dse_events.calendar(code, D(det.get("events")), now.date())
+                except Exception as e:  # noqa: BLE001 - leave this company's dates out, keep the page
+                    warn("DSE dates", e)
+                divs = sorted([x for x in D(det.get("profile")).get("dividends") or [] if isinstance(x, dict) and num(x.get("year"))],
+                              key=lambda x: -num(x.get("year")))
+                if divs:   # the last full year's dividend from the DSE company page, for the dividend calculator
+                    live["dse"][code]["dv"] = {"y": int(num(divs[0]["year"])), "c": num(divs[0].get("cash_pct"), 2) or 0, "s": num(divs[0].get("stock_pct"), 2) or 0}
                 hold = holding_change(D(det.get("profile")).get("shareholding"))
                 if hold:
                     live["dse"][code]["hold"] = hold
