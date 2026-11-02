@@ -1,7 +1,8 @@
 name: pipstock-engine
 on:
   schedule:
-    - cron: "17 */2 * * *"     # everything, every 2 hours (minute 17 avoids the busy top of the hour); stays inside 2,000 free Actions minutes a month
+    # The every-2-hours run comes from cron-job.org, which opens https://pipstock.pages.dev/api/cron/engine
+    # (prototype/functions/api/cron); GitHub's own timer was often 3-5 hours late. The fixed times stay here.
     - cron: "30 9 * * 0-4"     # DSE day-end, 3:30 PM Dhaka
     - cron: "45 7 * * *"       # daily brief, 1:45 PM Dhaka
     - cron: "30 21 * * 1-5"    # US stocks after the New York close (3:30 AM Dhaka)

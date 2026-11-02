@@ -59,7 +59,7 @@ Each output file has `generated_at` and `sources`. `output/status.json` records 
 ## Scheduling
 
 - `deploy/crontab.txt`: a server schedule that stays inside Twelve Data's free limit.
-- `.github/workflows/pipstock-engine.yml`: the same on GitHub Actions every 2 hours (to stay inside the 2,000 free Actions minutes a month of a private repository), plus the DSE close, US close and daily-brief times; it runs the tests, then the engine, then commits `output/`.
+- `.github/workflows/pipstock-engine.yml`: the same on GitHub Actions. The every-2-hours run is started by cron-job.org through `https://pipstock.pages.dev/api/cron/engine` (at most once in 100 minutes), because GitHub's own timer was often hours late; the DSE close, US close and daily-brief times stay on GitHub's timer. Each run tests, runs the engine, then publishes `output/`.
 
 ## Web push alerts
 
