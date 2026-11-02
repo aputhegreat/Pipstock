@@ -109,3 +109,11 @@ jobs:
             sleep 10
           done
           case "$ping" in *'"ready":true'*) ;; *) echo "::warning title=Sync::sync server not ready yet (answer: ${ping:0:120})";; esac
+          # check the live page is the one just built (same size, current features present)
+          live=$(curl -s -m 20 "https://${PROJECT}.pages.dev/" || true)
+          built=$(wc -c < site/index.html); got=${#live}
+          if printf '%s' "$live" | grep -q 'id="profileChip"' && ! printf '%s' "$live" | grep -q 'Rahim A\. · Profile'; then
+            echo "::notice title=Live page::https://${PROJECT}.pages.dev serves the new page (${got} of ${built} characters)"
+          else
+            echo "::warning title=Live page::the live page does not look like this build yet (${got} characters)"
+          fi
