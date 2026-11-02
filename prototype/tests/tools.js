@@ -8,7 +8,7 @@ async function serve(p){await p.route('**/*',r=>{const u=new URL(r.request().url
  const file=path.join(root,f);if(!file.startsWith(root)||!fs.existsSync(file))return r.fulfill({status:404,body:''});
  r.fulfill({body:fs.readFileSync(file),contentType:f.endsWith('.json')?'application/json':'text/html; charset=utf-8'})})}
 async function page(ctx,w=1280,init){const p=await ctx.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push(m.text())});
- await serve(p);await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false')});if(init)await p.evaluate(init);await p.reload();await p.waitForTimeout(200);return p}
+ await serve(p);await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.setItem('ps_plan','"premium"')});if(init)await p.evaluate(init);await p.reload();await p.waitForTimeout(200);return p}
 const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(250)};
 const txt=async(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);return e?e.innerText:null},sel);
 async function download(p,sel){const [d]=await Promise.all([p.waitForEvent('download',{timeout:5000}),p.click(sel)]);const f=await d.path();return {name:d.suggestedFilename(),body:fs.readFileSync(f,'utf8')}}

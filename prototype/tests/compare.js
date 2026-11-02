@@ -5,7 +5,7 @@ const root=process.env.LIVE_DIR||path.join(__dirname,'..','live');const fail=[],
 async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:900}});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push(m.text())});
  await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='proto.local')return r.abort();const f=u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname);const file=path.join(root,f);
   if(!file.startsWith(root)||!fs.existsSync(file))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(file),contentType:f.endsWith('.json')?'application/json':'text/html; charset=utf-8'})});
- await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.removeItem('ps_compare')});await p.reload();await p.waitForTimeout(200);return p}
+ await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.setItem('ps_plan','"premium"');localStorage.removeItem('ps_compare')});await p.reload();await p.waitForTimeout(200);return p}
 const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(300)};
 (async()=>{const b=await chromium.launch();const p=await page(b);const out={};
  const codes=await p.evaluate(()=>Object.keys(CO).filter(c=>CO[c].price>0).sort((a,b)=>(CO[b].mcap||0)-(CO[a].mcap||0)).slice(0,5));

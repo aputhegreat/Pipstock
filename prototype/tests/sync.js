@@ -14,7 +14,8 @@ class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);retur
  for(let i=0;i<10;i++)await call('pull',{user:'unit_user',authKey:bad},'2.2.2.'+i);check((await call('pull',{user:'unit_user',authKey:k},'3.3.3.3')).status===429,'lockout after wrong passwords');
  for(let i=0;i<3;i++)await call('register',{user:'many'+i,authKey:k},'9.9.9.9');check((await call('register',{user:'many9',authKey:k},'9.9.9.9')).status===429,'new accounts per IP');
  const b=await chromium.launch();
- async function device(){const ctx=await b.newContext();const p=await ctx.newPage({viewport:{width:1280,height:900}});p.on('pageerror',e=>errs.push(e.message));
+ async function device(){const ctx=await b.newContext();const p=await ctx.newPage({viewport:{width:1280,height:900}});await p.addInitScript(()=>{try{if(!localStorage.getItem('ps_plan'))localStorage.setItem('ps_plan','"premium"')}catch(e){}});  // sync is a Premium feature
+p.on('pageerror',e=>errs.push(e.message));
   await p.route('**/*',async r=>{const u=new URL(r.request().url());if(u.hostname!=='localhost')return r.abort();
    if(u.pathname.startsWith('/api/sync/')){const action=u.pathname.split('/').pop();const body=r.request().postData();const res=await onRequest({request:new Request(u.href,{method:r.request().method(),headers:{'content-type':'application/json','cf-connecting-ip':'5.5.5.'+(ipN++%200)},body:body||undefined}),env:{SYNC:kv},params:{action}});return r.fulfill({status:res.status,body:await res.text(),contentType:'application/json'})}
    const f=u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname);const file=path.join(root,f);if(!file.startsWith(root)||!fs.existsSync(file))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(file),contentType:f.endsWith('.json')?'application/json':'text/html; charset=utf-8'})});
