@@ -121,14 +121,15 @@ jobs:
             sleep 10
           done
           case "$ping" in *'"ready":true'*) ;; *) echo "::warning title=Sync::sync server not ready yet (answer: ${ping:0:120})";; esac
-          # check the live page is the one just built (same size, current features present)
-          live=$(curl -s -m 20 "https://${PROJECT}.pages.dev/" || true)
-          built=$(wc -c < site/index.html); got=${#live}
-          if printf '%s' "$live" | grep -q 'id="profileChip"' && ! printf '%s' "$live" | grep -q 'Rahim A\. · Profile'; then
-            echo "::notice title=Live page::https://${PROJECT}.pages.dev serves the new page (${got} of ${built} characters)"
-          else
-            echo "::warning title=Live page::the live page does not look like this build yet (${got} characters)"
-          fi
+          # check the live site is the build just made: health.json carries a build id; edge copies can take a minute to update
+          want=$(python3 -c "import json;print(json.load(open('site/health.json'))['build'])")
+          for i in 1 2 3 4 5 6 7 8; do
+            got=$(curl -s -m 15 "https://${PROJECT}.pages.dev/health.json?b=$want$i" | python3 -c "import json,sys;print(json.load(sys.stdin).get('build',''))" 2>/dev/null || true)
+            [ "$got" = "$want" ] && break
+            sleep 15
+          done
+          if [ "$got" = "$want" ]; then echo "::notice title=Live page::https://${PROJECT}.pages.dev serves this build ($want)"
+          else echo "::warning title=Live page::the live site does not serve this build yet (live: ${got:-unknown}, built: $want)"; fi
           # web push: send the alerts that fired to the browsers that asked for them (keys and subscriptions are in the same KV namespace)
           if [ -n "$NS" ]; then
             if python3 -m pip install -q --disable-pip-version-check "cryptography==44.0.0"; then

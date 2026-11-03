@@ -448,7 +448,8 @@ def main():
         json.dump(candles, f, separators=(",", ":"), allow_nan=False)
     # when the data was made, for the outside health check (functions/api/health)
     with open(os.path.join(os.path.dirname(os.path.abspath(out)), "health.json"), "w", encoding="utf-8") as f:
-        json.dump({"generated": live.get("generated"), "dse_companies": len(live.get("dse") or {})}, f)
+        json.dump({"generated": live.get("generated"), "dse_companies": len(live.get("dse") or {}),
+                   "build": __import__("hashlib").sha256(page.encode("utf-8")).hexdigest()[:12]}, f)   # tells which build is live
     # one file per DSE company, loaded when its page opens
     ddir = os.path.join(os.path.dirname(os.path.abspath(out)), "dse")
     os.makedirs(ddir, exist_ok=True)
