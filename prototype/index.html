@@ -589,7 +589,7 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 <nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
 <div id="modalRoot"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';s.integrity='sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP';s.crossOrigin='anonymous';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
+<script async src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.dispatchEvent(new Event('lwc-ready'))" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';s.integrity='sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP';s.crossOrigin='anonymous';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
 <script>
 /* ---------- state ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('ps_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps_'+k,JSON.stringify(v))}catch(e){}try{if(typeof syncSchedule==='function')syncSchedule()}catch(e){}}};
@@ -3042,14 +3042,21 @@ const rsiF=(v,n)=>{let g=0,l=0;return v.map((x,i)=>{if(i===0)return null;const d
 const heikin=b=>{let po,pc;return b.map((x,i)=>{const c=(x.open+x.high+x.low+x.close)/4,o=i?(po+pc)/2:(x.open+x.close)/2;po=o;pc=c;return{time:x.time,open:o,high:Math.max(x.high,o,c),low:Math.min(x.low,o,c),close:c}})};
 const fmtVol=v=>v>=1e6?f(v/1e6,2)+'M':v>=1e3?f(v/1e3,1)+'K':f(v,0);
 
+/* chart candles live in candles.json and load the first time a chart opens */
+let CLEAN_CANDLES=null,CANDLES_ST='idle';
+function loadCandles(){if(CANDLES_ST!=='idle'||!LIVE||!LIVE.candles_file)return;CANDLES_ST='loading';
+ fetch(LIVE.candles_file,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{const c=CLEAN_CANDLES?CLEAN_CANDLES(d):{};
+  LIVE.candles=Object.assign(c,LIVE.candles||{});CANDLES_ST='done'}).catch(()=>{CANDLES_ST='failed'}).finally(()=>window.dispatchEvent(new Event('lwc-ready')))}
 function superChart(host){
   const key=host.dataset.sym,M=symMeta(key),full=host.dataset.h==='full';
   if(!M){host.innerHTML='';return{destroy(){}}}
-  if(!window.LightweightCharts){host.innerHTML='<div class="card"><p class="note">Loading the chart… If it does not appear, check your internet connection.</p></div>';return{destroy(){}}}
+  const needData=LIVE&&LIVE.candles_file&&M.market!=='dse'&&(CANDLES_ST==='idle'||CANDLES_ST==='loading');if(needData)loadCandles();
+  if(!window.LightweightCharts||needData){host.innerHTML=`<div class="card"><p class="note">${L('Loading the chart… If it does not appear, check your internet connection.','চার্ট লোড হচ্ছে… না দেখালে ইন্টারনেট সংযোগ দেখুন।')}</p></div>`;return{destroy(){}}}
+  if(LIVE&&CANDLES_ST==='failed'&&M.market!=='dse'&&!(LIVE.candles||{})[M.key]){host.innerHTML=`<div class="card"><p class="note">${L('The chart data could not be loaded. Check your connection and open the page again.','চার্টের ডাটা আনা যায়নি। সংযোগ দেখে পেজটি আবার খুলুন।')}</p></div>`;return{destroy(){}}}
   const LW=window.LightweightCharts,css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const C={bg:css('--surface'),ink:css('--ink'),mut:css('--muted'),line:css('--line'),acc:css('--accent'),up:css('--up'),dn:css('--down'),warn:css('--warn'),gold:css('--gold')};
   const SW=[C.acc,C.up,C.dn,C.warn,C.ink];
-  const st={tf:store.get('tf_'+M.market,M.market==='dse'?'1D':'1H'),type:store.get('ctype','candles'),ind:Object.assign({vol:true,ma:true,ema:false,bb:false,rsi:false,lv:true},store.get('ind',{})),tool:'cursor',draw:store.get('draw_'+key,[]),sel:null,undo:[]};
+  const st={tf:store.get('tf_'+M.market,M.market==='dse'||M.market==='us'?'1D':'1H'),type:store.get('ctype','candles'),ind:Object.assign({vol:true,ma:true,ema:false,bb:false,rsi:false,lv:true},store.get('ind',{})),tool:'cursor',draw:store.get('draw_'+key,[]),sel:null,undo:[]};
   if(!TFS.some(x=>x[0]===st.tf))st.tf='1D';
   let bars=[],byTime=new Map(),tfSec=86400,bv=.01,avgVol=1000,chart,mainS,volS,lines={},rsiChart=null,rsiS=null,timer,raf,tick=0,act=null,eat=false,hover=false,dead=false,lastSel=null,cache={};
   const H=full?Math.max(360,innerHeight-(innerWidth<=640?330:260)):(+host.dataset.h||440);
@@ -3095,7 +3102,7 @@ function superChart(host){
    g.bars.forEach(b=>{if(!(typeof b.volume==='number'&&isFinite(b.volume)&&b.volume>=0))b.volume=0});
    if(!(typeof g.bv==='number'&&isFinite(g.bv)&&g.bv>0))g.bv=M.vol||0.01;
    if(!(typeof g.avgVol==='number'&&isFinite(g.avgVol)))g.avgVol=0;const sb=host.querySelector('.sc-srcb'),sn=host.querySelector('.sc-srcn');
-   if(sb)sb.textContent=g.live?L('Real prices','আসল দাম'):L('Live · simulated','লাইভ · সিমুলেটেড');if(sn)sn.textContent=g.live?L('Real prices from the Pipstock engine · Dhaka time · drawings saved on this device','Pipstock ইঞ্জিনের আসল দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে'):L('Simulated prices for this timeframe · Dhaka time · drawings saved on this device','এই টাইমফ্রেমে সিমুলেটেড দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে');
+   if(sb)sb.textContent=g.live?L('Real prices','আসল দাম'):L('Simulated, not real prices','সিমুলেটেড, আসল দাম নয়');if(sn)sn.textContent=g.live?L('Real prices from the Pipstock engine · Dhaka time · drawings saved on this device','Pipstock ইঞ্জিনের আসল দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে'):L('Simulated prices for this timeframe · Dhaka time · drawings saved on this device','এই টাইমফ্রেমে সিমুলেটেড দাম · ঢাকা সময় · ড্রয়িং এই ডিভাইসে সেভ থাকে');
    bars=g.bars;tfSec=g.tf;bv=g.bv;avgVol=g.avgVol;byTime=new Map(bars.map(b=>[b.time,b]));ts().applyOptions({timeVisible:tfSec<86400})}
   function indicators(){const cl=bars.map(b=>b.close);cache={ma:sma(cl,20),ema:ema(cl,50),bb:st.ind.bb?bbands(cl,20,2):null,rsi:st.ind.rsi?rsiF(cl,14):null}}
   function build(){
@@ -3800,7 +3807,8 @@ function cleanLive(L){if(!isO(L))return null;
  L.asof=Ts(L.asof);L.today=Ts(L.today);L.now_min=Nn(L.now_min)||0;
  L.inst=mapO(L.inst,v=>({...nums(v,['price','chg','atr']),src:Ts(v.src)||'—',src2:Ts(v.src2)||'—',xc:Ts(v.xc)||'Single-source',time:Ts(v.time),regime:Ts(v.regime),
    R:numRows(v.R,2),S:numRows(v.S,2),drivers:strs(v.drivers),headline:O(v.headline),summary:O(v.summary),bias:Ts(v.bias),ntz:Ts(v.ntz)}));
- const cs={};for(const [k,v] of Object.entries(O(L.candles))){const t={};for(const [tf,rows] of Object.entries(O(v))){const r=candleRows(rows);if(r.length)t[tf]=r}cs[k]=t}L.candles=cs;
+ const cleanCandles=o=>{const cs={};for(const [k,v] of Object.entries(O(o))){const t={};for(const [tf,rows] of Object.entries(O(v))){const r=candleRows(rows);if(r.length)t[tf]=r}cs[k]=t}return cs};
+ L.candles=cleanCandles(L.candles);L.cand_tail=cleanCandles(L.cand_tail);L.candles_file=L.candles_file==='candles.json'?'candles.json':null;CLEAN_CANDLES=cleanCandles;
  L.news=objs(L.news).map(x=>({...x,t:Ts(x.t),src:Ts(x.src),time:Ts(x.time),link:Ts(x.link),score:Nn(x.score)||0,outlets:Nn(x.outlets)||1,
    imp:Object.fromEntries(Object.entries(O(x.imp)).filter(([,v])=>typeof v==='number')),co:strs(x.co),tabs:strs(x.tabs),direct:strs(x.direct),off:x.off===true,
    card:{en:{news:Ts(O(O(x.card).en).news),impact:Ts(O(O(x.card).en).impact),watch:Ts(O(O(x.card).en).watch)},bn:{news:Ts(O(O(x.card).bn).news),impact:Ts(O(O(x.card).bn).impact),watch:Ts(O(O(x.card).bn).watch)}}}));
@@ -3895,7 +3903,7 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
  ASOF=String(LIVE.asof||ASOF);if(/^\d{4}-\d{2}-\d{2}$/.test(LIVE.today||'')){TODAY=LIVE.today;NOW_MIN=+LIVE.now_min||0;calMonth=TODAY.slice(0,7);calDay=TODAY}
  Object.entries(LIVE.inst||{}).forEach(([k,v])=>{const I=INSTR[k];if(!I||!(v.price>0))return;
   Object.assign(I,{price:v.price,chg:+v.chg||0,src:v.src,src2:v.src2,xc:v.xc,time:v.time,regime:v.regime||I.regime});
-  const c=(LIVE.candles||{})[k]||{};I.atr1=v.atr||atrOf(c['1H'])||I.atr1;I.atr4=atrOf(c['4H'])||I.atr4;
+  const c=(LIVE.candles||{})[k]||(LIVE.cand_tail||{})[k]||{};I.atr1=v.atr||atrOf(c['1H'])||I.atr1;I.atr4=atrOf(c['4H'])||I.atr4;
   const d=c['1D'];if(d&&d.length>15){const rg=d.slice(-15,-1).map(x=>x[2]-x[3]),avg=rg.reduce((a,b)=>a+b,0)/rg.length,t=d[d.length-1];I.adr=`${Math.round(100*(t[2]-t[3])/avg)}% of average daily range used`}
   if(v.R&&v.R.length)I.R=v.R;if(v.S&&v.S.length)I.S=v.S;if(v.drivers&&v.drivers.length)I.drivers=v.drivers;I.live=v});
  Object.entries(LIVE.us||{}).forEach(([k,v])=>{const o=US[k];if(!o||!(v.price>0))return;Object.assign(o,{price:v.price,chg:+v.chg||0});if(v.pe!=null)o.pe=v.pe;if(v.yld!=null)o.yld=v.yld;o.live=v});

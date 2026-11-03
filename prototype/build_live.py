@@ -427,6 +427,11 @@ def main():
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "live", "index.html")
     live = build(folder)
     details = live.pop("_dse_detail")
+    # chart candles go in their own file, loaded only when a chart opens (about half the data);
+    # the page keeps the last 20 bars of each, enough for the ATR and daily-range figures
+    candles = live.pop("candles")
+    live["cand_tail"] = {k: {tf: rows[-20:] for tf, rows in v.items()} for k, v in candles.items()}
+    live["candles_file"] = "candles.json"
     # Safe inside <script>: no "</script>", "<!--" or line separators can appear.
     blob = json.dumps(live, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     blob = blob.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -439,6 +444,8 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
     write_pwa(os.path.dirname(os.path.abspath(out)), page)
+    with open(os.path.join(os.path.dirname(os.path.abspath(out)), "candles.json"), "w", encoding="utf-8") as f:
+        json.dump(candles, f, separators=(",", ":"), allow_nan=False)
     # when the data was made, for the outside health check (functions/api/health)
     with open(os.path.join(os.path.dirname(os.path.abspath(out)), "health.json"), "w", encoding="utf-8") as f:
         json.dump({"generated": live.get("generated"), "dse_companies": len(live.get("dse") or {})}, f)

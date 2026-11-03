@@ -1,7 +1,8 @@
 /* Pipstock service worker: the app opens offline with the last data it saw.
    - The page (index.html, which carries the data) is network-first: fresh when online,
      the last copy when offline.
-   - Company files (dse/*.json) are network-first too, falling back to the last copy.
+   - Company files (dse/*.json) and the chart candles (candles.json) are network-first too,
+     falling back to the last copy.
    - Icons and the manifest are cache-first.
    Other sites (fonts, chart library) are left to the browser. VERSION is set by build_live.py. */
 const VERSION = 'pipstock-__VERSION__';
@@ -42,7 +43,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/') || /\/dse\/[^/]+\.json$/.test(url.pathname)) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/') || /\/dse\/[^/]+\.json$/.test(url.pathname) || url.pathname.endsWith('/candles.json')) {
     e.respondWith(networkFirst(req));
   } else if (/\/icons\/|manifest\.webmanifest$/.test(url.pathname)) {
     e.respondWith(cacheFirst(req));
