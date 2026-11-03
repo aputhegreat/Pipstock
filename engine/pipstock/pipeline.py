@@ -71,6 +71,11 @@ def job_prices():
             continue
         a, b = prices.quotes(key)
         xc = crosscheck.verify(key, a, b)
+        if xc.get("note") == "second source too old to compare":   # check the older quote against that hour's bar
+            try:
+                xc = crosscheck.verify_at_time(xc, key, b, prices.twelvedata_candles(key, "1H"))
+            except Exception:  # noqa: BLE001 - no candles: the price stays Single-source
+                pass
         out[key] = xc
         srcs.update(xc.get("sources", []))
         store.append_history("quotes", {"t": int(time.time()), "key": key, **{k: xc.get(k) for k in ("price", "status", "sources")}})
@@ -158,7 +163,9 @@ def job_news(contexts=None):
             if len(by_asset[a]) < RULES["news"]["max_items_per_asset"]:
                 by_asset[a].append(s["link"])
     store.write("news", {"stories": stories[:120], "by_asset": by_asset, "feeds": feed_status}, [s["source"] for s in stories])
-    _ok("news", stories=len(stories), feeds_ok=sum(1 for f in feed_status.values() if f["ok"]), feeds=len(feed_status))
+    off = [k for k, f in feed_status.items() if not f["ok"] and str(f.get("error", "")).startswith("disabled")]   # switched off on purpose
+    _ok("news", stories=len(stories), feeds_ok=sum(1 for f in feed_status.values() if f["ok"]), feeds=len(feed_status) - len(off),
+        feeds_off=len(off), failing=sorted(k for k, f in feed_status.items() if not f["ok"] and k not in off))
     return stories
 
 

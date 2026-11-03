@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: write
       issues: write       # to open and close the "engine run failed" issue
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to a new release on its own
     timeout-minutes: 45
     defaults:
       run:

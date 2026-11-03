@@ -45,3 +45,26 @@ def verify(key, a, b, now=None):
         res["status"] = "Mismatch"
         res["note"] = f"sources differ by {gap:.5g}, above the {tol:.5g} limit"
     return res
+
+
+def verify_at_time(res, key, b, candles):
+    """When the second quote is hours old, check it against the main source's own 1-hour candle for
+    that moment: the two sources agree if the second price lies inside that hour's low-high range
+    (plus the usual tolerance). This is a real comparison at the same time, not a guess.
+    `candles` are the main source's 1H bars as {t, o, h, l, c}. Returns the updated result."""
+    if res.get("note") != "second source too old to compare" or not b or not candles:
+        return res
+    t = b["ts"]
+    bar = next((c for c in candles if c["t"] <= t < c["t"] + 3600), None)
+    if not bar:
+        return res
+    tol = tolerance(key, b["price"])
+    lo, hi = bar["l"] - tol, bar["h"] + tol
+    res = dict(res, checked_at=int(t), check_range=[bar["l"], bar["h"]])
+    if lo <= b["price"] <= hi:
+        res["status"] = "Verified"
+        res["note"] = f"{b['source']} agreed at {time.strftime('%H:%M UTC', time.gmtime(t))} (inside that hour's range)"
+    else:
+        res["status"] = "Mismatch"
+        res["note"] = f"{b['source']} {b['price']:.5g} at {time.strftime('%H:%M UTC', time.gmtime(t))} is outside that hour's range {bar['l']:.5g}-{bar['h']:.5g}"
+    return res
