@@ -45,7 +45,7 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  await p.evaluate(()=>{location.hash='us-aapl'});await p.waitForTimeout(300);check(!!(await p.$('iframe.tv-frame-quote')),'live price box on US stocks');
  await p.evaluate(()=>{location.hash='inst-btcusd'});await p.waitForTimeout(300);check(!(await p.$('iframe.tv-frame-quote'))&&!!(await p.$('#livePx')),'crypto uses the Binance stream');
  const ws=await p.evaluate(()=>{const seen=[];const W=window.WebSocket;window.WebSocket=function(u){seen.push(u);return {close(){}}};liveCrypto('btcusd');window.WebSocket=W;return seen});
- check(ws[0]==='wss://stream.binance.com:9443/ws/btcusdt@ticker','Binance per-second stream: '+ws);
+ check(ws[0]==='wss://data-stream.binance.vision/ws/btcusdt@ticker','Binance per-second stream: '+ws);
  await p.evaluate(()=>{bnShow('btcusd',77550.5,1.2)});check(/77,55/.test(await p.innerText('#livePx'))&&/every second/.test(await p.innerText('#livePx')),'stream price shown');
  await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

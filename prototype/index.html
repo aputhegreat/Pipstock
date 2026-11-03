@@ -1215,18 +1215,19 @@ function tvFrame(k,h){const sym=TV_SYM[k];if(!sym)return '';const dark=document.
 function chartArea(k,h){if(!TV_SYM[k])return `<div class="sc-host" data-sym="${k}" data-h="${h}"></div>`;const live=chartMode()==='live';
  return `<div class="seg" role="group" aria-label="${L('Chart','চার্ট')}" style="margin-bottom:8px"><button data-chartmode="live" class="${live?'on':''}" aria-pressed="${live}">${L('Live chart','লাইভ চার্ট')}</button><button data-chartmode="analysis" class="${live?'':'on'}" aria-pressed="${!live}">${L('Pipstock analysis','Pipstock বিশ্লেষণ')}</button></div>
   ${live?tvFrame(k,h)+`<p class="note" style="margin-top:6px">${L(`Live chart by TradingView (${esc(TV_SYM[k])}). Your broker shows its own price, which can differ by its spread. Pipstock's analysis below uses its own data, updated about every 2 hours.`,`লাইভ চার্ট: TradingView (${esc(TV_SYM[k])})। আপনার ব্রোকার নিজের দাম দেখায়, যা spread-এর কারণে কিছুটা আলাদা হতে পারে। নিচের Pipstock বিশ্লেষণ নিজস্ব ডাটায়, প্রায় ২ ঘণ্টা পরপর আপডেট হয়।`)}</p>`:`<div class="sc-host" data-sym="${k}" data-h="${h}"></div>`}`}
-/* crypto: Binance's public 24-hour ticker stream sends a new price every second; if the stream
+/* crypto: Binance's public 24-hour ticker stream sends a new price every second (the market-data-only
+   addresses, *.binance.vision, which are not blocked by country the way binance.com is); if the stream
    cannot open (some networks block WebSockets), the page asks Binance's REST API every 15 seconds */
 let BN_T=0,BN_WS=null;
 function bnShow(k,p,c){const el=document.getElementById('livePx');if(!el||!(p>0))return;
  el.innerHTML=`<span class="badge b-ok">${L('Live','লাইভ')}</span> <span class="num">${f(p,INSTR[k].dec)}</span> <span class="num ${cls(c)}">${pct(c)}</span> <span class="note">Binance · ${L('every second','প্রতি সেকেন্ডে')}</span>`}
 function bnStop(){clearTimeout(BN_T);if(BN_WS){try{BN_WS.onclose=null;BN_WS.close()}catch(e){}BN_WS=null}}
 function bnPoll(k){clearTimeout(BN_T);const sym=BN_SYM[k];if(!sym||route()!=='inst-'+k)return;
- fetch('https://api.binance.com/api/v3/ticker/24hr?symbol='+sym,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>bnShow(k,+d.lastPrice,+d.priceChangePercent)).catch(()=>{})
+ fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol='+sym,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>bnShow(k,+d.lastPrice,+d.priceChangePercent)).catch(()=>{})
   .finally(()=>{if(route()==='inst-'+k)BN_T=setTimeout(()=>bnPoll(k),15000)})}
 function liveCrypto(k){bnStop();const sym=BN_SYM[k];if(!sym||!document.getElementById('livePx'))return;
  let opened=false;
- try{BN_WS=new WebSocket('wss://stream.binance.com:9443/ws/'+sym.toLowerCase()+'@ticker');
+ try{BN_WS=new WebSocket('wss://data-stream.binance.vision/ws/'+sym.toLowerCase()+'@ticker');
   BN_WS.onopen=()=>{opened=true};
   BN_WS.onmessage=ev=>{if(route()!=='inst-'+k){bnStop();return}try{const d=JSON.parse(ev.data);bnShow(k,+d.c,+d.P)}catch(e){}};
   BN_WS.onerror=()=>{if(!opened){bnStop();bnPoll(k)}};
