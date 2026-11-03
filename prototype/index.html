@@ -2451,7 +2451,7 @@ function btCard(){const B=LIVE&&LIVE.backtest;if(!B||!B.overall)return '';const 
   <p class="note">${L('How it was run: every closed 1-hour bar, the live rules saw only the data available then; each plan was followed with the live tracker (worse fill, stop counts first when one candle hits both). A typical spread is charged on every trade. Not modelled: news filter, slippage, swaps. Past results do not predict future results.','কীভাবে চালানো হয়েছে: প্রতিটি বন্ধ ১ ঘণ্টার বারে লাইভ নিয়মগুলো শুধু তখনকার ডাটা দেখেছে; প্রতিটি প্ল্যান লাইভ ট্র্যাকার দিয়ে অনুসরণ করা হয়েছে (খারাপ ফিল, একই ক্যান্ডেলে দুটো ছুঁলে স্টপ আগে)। প্রতিটি ট্রেডে সাধারণ স্প্রেড কাটা হয়েছে। হিসাবে নেই: খবরের ফিল্টার, স্লিপেজ, সোয়াপ। অতীতের ফলাফল ভবিষ্যতের নিশ্চয়তা নয়।')}</p></div>`}
 V.archive=()=>{const s=stats(ARCHIVE);
   let eq=0;const pts=[0,...[...ARCHIVE].reverse().filter(r=>r[6]!=null).map(r=>eq+=r[6])];const mx=Math.max(...pts,1),mn=Math.min(...pts,0);
-  const W=800,H=200,x=i=>20+i*(W-40)/(pts.length-1),y=v=>12+(mx-v)/(mx-mn)*(H-30);
+  const W=800,H=200,x=i=>pts.length>1?20+i*(W-40)/(pts.length-1):W/2,y=v=>12+(mx-v)/((mx-mn)||1)*(H-30);  // one point (nothing closed yet) must not divide by zero
   const path=pts.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
   return `<div class="pagehead"><div><div class="eyebrow">Every published signal, including losses</div><h1>${L('Archive & results','আর্কাইভ ও ফলাফল')}</h1><p>Each signal is logged with its publish time before entry and is never edited afterwards. If one candle hits both the stop and a target, the stop counts.</p></div>${LIVE&&LIVE.archive?dataBadge():'<span class="sample">Sample data</span>'}</div>
   <div class="g g4">
