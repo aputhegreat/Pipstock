@@ -34,18 +34,26 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  // live chart: TradingView in a sandboxed frame that cannot reach this page's data; the Pipstock chart is one tap away
  await p.evaluate(()=>{localStorage.removeItem('ps_chartMode');location.hash='inst-xauusd'});await p.waitForTimeout(400);
  const tv=await p.evaluate(()=>{const f=document.querySelector('iframe.tv-frame');return f?{sb:f.getAttribute('sandbox'),doc:f.getAttribute('srcdoc')}:null});
- check(tv&&!/allow-same-origin/.test(tv.sb)&&/OANDA:XAUUSD/.test(tv.doc)&&/s3\.tradingview\.com\/external-embedding\/embed-widget-advanced-chart\.js/.test(tv.doc),'live chart frame: '+JSON.stringify(tv&&tv.sb));
+ check(tv&&!/allow-same-origin/.test(tv.sb)&&/(EXNESS|OANDA):XAUUSD/.test(tv.doc)&&/s3\.tradingview\.com\/external-embedding\/embed-widget-advanced-chart\.js/.test(tv.doc),'live chart frame: '+JSON.stringify(tv&&tv.sb));
  check(/not live/.test(await p.innerText('main')),'Pipstock price marked as not live');
  await p.click('[data-chartmode="analysis"]');await p.waitForTimeout(300);check(!(await p.$('iframe.tv-frame'))&&!!(await p.$('.sc-host')),'switch to Pipstock analysis');
  await p.evaluate(()=>{location.hash='us-aapl'});await p.waitForTimeout(300);check(!!(await p.$('.sc-host')),'choice remembered');await p.click('[data-chartmode="live"]');await p.waitForTimeout(300);check(/NASDAQ:AAPL/.test(await p.evaluate(()=>(document.querySelector('iframe.tv-frame')||{}).getAttribute&&document.querySelector('iframe.tv-frame').getAttribute('srcdoc')||'')),'US stock live chart');
  // live price box: TradingView single quote for gold, forex and US stocks; crypto uses the Binance stream instead
  await p.evaluate(()=>{location.hash='inst-xauusd'});await p.waitForTimeout(300);
  const q=await p.evaluate(()=>{const f=document.querySelector('iframe.tv-frame-quote');return f?{sb:f.getAttribute('sandbox'),doc:f.getAttribute('srcdoc')}:null});
- check(q&&!/allow-same-origin/.test(q.sb)&&/embed-widget-single-quote\.js/.test(q.doc)&&/OANDA:XAUUSD/.test(q.doc),'live price box on gold');
+ check(q&&!/allow-same-origin/.test(q.sb)&&/embed-widget-single-quote\.js/.test(q.doc)&&/(EXNESS|OANDA):XAUUSD/.test(q.doc),'live price box on gold');
  await p.evaluate(()=>{location.hash='us-aapl'});await p.waitForTimeout(300);check(!!(await p.$('iframe.tv-frame-quote')),'live price box on US stocks');
  await p.evaluate(()=>{location.hash='inst-btcusd'});await p.waitForTimeout(300);check(!(await p.$('iframe.tv-frame-quote'))&&!!(await p.$('#livePx')),'crypto uses the Binance stream');
  const ws=await p.evaluate(()=>{const seen=[];const W=window.WebSocket;window.WebSocket=function(u){seen.push(u);return {close(){}}};liveCrypto('btcusd');window.WebSocket=W;return seen});
  check(ws[0]==='wss://data-stream.binance.vision/ws/btcusdt@ticker','Binance per-second stream: '+ws);
  await p.evaluate(()=>{bnShow('btcusd',77550.5,1.2)});check(/77,55/.test(await p.innerText('#livePx'))&&/every second/.test(await p.innerText('#livePx')),'stream price shown');
+ // live price source follows the broker in Profile and can be changed
+ const fd=await p.evaluate(()=>{S.broker.cfd='exness-std';S.broker.crypto='binance-spot';save();['feed_fx','feed_crypto'].forEach(k=>localStorage.removeItem('ps_'+k));return {g:tvSym('xauusd'),b:tvSym('btcusd'),u:tvSym('aapl')}});
+ check(fd.g==='EXNESS:XAUUSD'&&fd.b==='BINANCE:BTCUSDT'&&fd.u==='NASDAQ:AAPL','sources from Profile: '+JSON.stringify(fd));
+ await p.evaluate(()=>{location.hash='inst-xauusd'});await p.waitForTimeout(300);check(/your broker/.test(await p.innerText('main')),'shows it is your broker');
+ await p.selectOption('#feedSel','OANDA');await p.waitForTimeout(300);check(/OANDA:XAUUSD/.test(await p.evaluate(()=>document.querySelector('iframe.tv-frame-quote').getAttribute('srcdoc'))),'switch to OANDA');
+ await p.evaluate(()=>{location.hash='inst-ethusd'});await p.waitForTimeout(300);await p.selectOption('#feedSel','COINBASE');await p.waitForTimeout(300);
+ const cb=await p.evaluate(()=>({sym:tvSym('ethusd'),box:!!document.querySelector('iframe.tv-frame-quote'),bn:!!document.getElementById('livePx')}));check(cb.sym==='COINBASE:ETHUSD'&&cb.box&&!cb.bn,'Coinbase via TradingView: '+JSON.stringify(cb));
+ await p.evaluate(()=>{store.set('feed_crypto','BINANCE');store.set('feed_fx',null)});
  await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

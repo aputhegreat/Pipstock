@@ -1207,14 +1207,27 @@ V.markets=()=>`<div class="pagehead"><div><div class="eyebrow"><span class="asof
 const TV_SYM={xauusd:'OANDA:XAUUSD',eurusd:'OANDA:EURUSD',gbpusd:'OANDA:GBPUSD',usdjpy:'OANDA:USDJPY',btcusd:'BINANCE:BTCUSDT',ethusd:'BINANCE:ETHUSDT',
  aapl:'NASDAQ:AAPL',msft:'NASDAQ:MSFT',nvda:'NASDAQ:NVDA',amzn:'NASDAQ:AMZN',googl:'NASDAQ:GOOGL',meta:'NASDAQ:META',tsla:'NASDAQ:TSLA',jpm:'NYSE:JPM',ko:'NYSE:KO',jnj:'NYSE:JNJ'};
 const BN_SYM={btcusd:'BTCUSDT',ethusd:'ETHUSDT'};
+/* whose live price to show: TradingView carries many brokers' and exchanges' own feeds. The choice
+   starts from the broker in Profile and can be changed on the page. Not every broker is on
+   TradingView; if a box stays empty, another source can be picked. */
+const FEEDS={fx:[['EXNESS','Exness'],['OANDA','OANDA'],['FOREXCOM','FOREX.com'],['FXCM','FXCM'],['PEPPERSTONE','Pepperstone'],['ICMARKETS','IC Markets']],
+ crypto:[['BINANCE','Binance'],['BYBIT','Bybit'],['OKX','OKX'],['COINBASE','Coinbase'],['KUCOIN','KuCoin']]};
+const feedMkt=k=>BN_SYM[k]?'crypto':INSTR[k]?'fx':null;
+function feedOf(k){const m=feedMkt(k);if(!m)return null;const saved=store.get('feed_'+m,null);if(FEEDS[m].some(x=>x[0]===saved))return saved;
+ if(m==='fx')return /^exness/.test(S.broker&&S.broker.cfd||'')?'EXNESS':'OANDA';return 'BINANCE'}
+function tvSym(k){const m=feedMkt(k),f=feedOf(k);if(!m)return TV_SYM[k];
+ if(m==='crypto'){const base=k.slice(0,3).toUpperCase();return f+':'+base+(f==='COINBASE'?'USD':'USDT')}
+ return f+':'+k.toUpperCase()}
+function feedPicker(k){const m=feedMkt(k);if(!m)return '';const f=feedOf(k),mine=m==='fx'?/^exness/.test(S.broker&&S.broker.cfd||'')&&f==='EXNESS':f==='BINANCE'&&/^binance/.test(S.broker&&S.broker.crypto||'');
+ return `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px"><label for="feedSel" class="note">${L('Live price from','লাইভ দামের উৎস')}</label><select id="feedSel" data-feedmkt="${m}">${FEEDS[m].map(([id,n])=>`<option value="${id}" ${id===f?'selected':''}>${n}</option>`).join('')}</select>${mine?`<span class="badge b-ok">${L('your broker','আপনার ব্রোকার')}</span>`:''}<span class="note">${L('Empty box? That source may not be on TradingView; pick another.','বাক্স ফাঁকা? ওই উৎস TradingView-এ নাও থাকতে পারে; অন্যটা বেছে নিন।')}</span></div>`}
 const chartMode=()=>store.get('chartMode','live')==='analysis'?'analysis':'live';
-function tvFrame(k,h){const sym=TV_SYM[k];if(!sym)return '';const dark=document.documentElement.classList.contains('dark')||document.body.classList.contains('dark')||(S.theme==='dark')||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+function tvFrame(k,h){const sym=tvSym(k);if(!sym)return '';const dark=document.documentElement.classList.contains('dark')||document.body.classList.contains('dark')||(S.theme==='dark')||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const cfg={autosize:true,symbol:sym,interval:'60',timezone:'Asia/Dhaka',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:true,save_image:false,calendar:false,support_host:'https://www.tradingview.com'};
  const doc=`<!doctype html><html><head><meta charset="utf-8"><style>html,body,.tradingview-widget-container{margin:0;height:100%;background:transparent}</style></head><body><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget" style="height:100%"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>${JSON.stringify(cfg)}<\/script></div></body></html>`;
  return `<iframe class="tv-frame" title="${L('Live chart','লাইভ চার্ট')} ${esc(sym)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" style="width:100%;height:${h}px;border:0;border-radius:10px;background:var(--surface)" srcdoc="${esc(doc)}"></iframe>`}
 function chartArea(k,h){if(!TV_SYM[k])return `<div class="sc-host" data-sym="${k}" data-h="${h}"></div>`;const live=chartMode()==='live';
  return `<div class="seg" role="group" aria-label="${L('Chart','চার্ট')}" style="margin-bottom:8px"><button data-chartmode="live" class="${live?'on':''}" aria-pressed="${live}">${L('Live chart','লাইভ চার্ট')}</button><button data-chartmode="analysis" class="${live?'':'on'}" aria-pressed="${!live}">${L('Pipstock analysis','Pipstock বিশ্লেষণ')}</button></div>
-  ${live?tvFrame(k,h)+`<p class="note" style="margin-top:6px">${L(`Live chart by TradingView (${esc(TV_SYM[k])}). Your broker shows its own price, which can differ by its spread. Pipstock's analysis below uses its own data, updated about every 2 hours.`,`লাইভ চার্ট: TradingView (${esc(TV_SYM[k])})। আপনার ব্রোকার নিজের দাম দেখায়, যা spread-এর কারণে কিছুটা আলাদা হতে পারে। নিচের Pipstock বিশ্লেষণ নিজস্ব ডাটায়, প্রায় ২ ঘণ্টা পরপর আপডেট হয়।`)}</p>`:`<div class="sc-host" data-sym="${k}" data-h="${h}"></div>`}`}
+  ${live?tvFrame(k,h)+`<p class="note" style="margin-top:6px">${L(`Live chart by TradingView (${esc(tvSym(k))}). Your broker shows its own price, which can differ by its spread. Pipstock's analysis below uses its own data, updated about every 2 hours.`,`লাইভ চার্ট: TradingView (${esc(tvSym(k))})। আপনার ব্রোকার নিজের দাম দেখায়, যা spread-এর কারণে কিছুটা আলাদা হতে পারে। নিচের Pipstock বিশ্লেষণ নিজস্ব ডাটায়, প্রায় ২ ঘণ্টা পরপর আপডেট হয়।`)}</p>`:`<div class="sc-host" data-sym="${k}" data-h="${h}"></div>`}`}
 /* crypto: Binance's public 24-hour ticker stream sends a new price every second (the market-data-only
    addresses, *.binance.vision, which are not blocked by country the way binance.com is); if the stream
    cannot open (some networks block WebSockets), the page asks Binance's REST API every 15 seconds */
@@ -1235,14 +1248,14 @@ function liveCrypto(k){bnStop();const sym=BN_SYM[k];if(!sym||!document.getElemen
  catch(e){bnPoll(k)}}
 window.addEventListener('hashchange',()=>{if(!route().startsWith('inst-'))bnStop()});
 /* TradingView's live price box for gold, forex and US stocks (same sandboxed frame as the chart) */
-function tvQuote(k){const sym=TV_SYM[k];if(!sym||BN_SYM[k])return '';const dark=S.theme==='dark'||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+function tvQuote(k){const sym=tvSym(k);if(!sym||(BN_SYM[k]&&feedOf(k)==='BINANCE'))return '';const dark=S.theme==='dark'||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const cfg={symbol:sym,width:'100%',isTransparent:true,colorTheme:dark?'dark':'light',locale:'en'};
  const doc=`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>${JSON.stringify(cfg)}<\/script></div></body></html>`;
  return `<div class="tv-quote" style="margin:-4px 0 10px"><iframe class="tv-frame-quote" title="${L('Live price','লাইভ দাম')} ${esc(sym)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" style="width:100%;max-width:420px;height:96px;border:0;background:transparent" srcdoc="${esc(doc)}"></iframe><div class="note">${L(`Live price: TradingView (${esc(sym)}), updates every second while markets are open`,`লাইভ দাম: TradingView (${esc(sym)}), বাজার খোলা থাকলে প্রতি সেকেন্ডে আপডেট`)}</div></div>`}
 function instView(k){
   const I=Object.prototype.hasOwnProperty.call(INSTR,k)?INSTR[k]:null;if(!I)return V.notfound();const sig=SIGNALS.find(s=>s.inst===k);const locked=!isPro()&&k!=='xauusd';
   return `<div class="pagehead"><div><div class="eyebrow"><a href="#${MKT[instMkt(k)].route}">${MKT[instMkt(k)].en}</a> / ${I.name}</div><h1>${I.sym} <span class="num" style="font-weight:500">${f(I.price,I.dec)}</span> <span class="num ${cls(I.chg)}" style="font-size:1rem">${pct(I.chg)}</span></h1><p>${L('Pipstock price, not live','Pipstock-এর দাম, লাইভ নয়')}: ${ASOF} · ${I.src}${I.src2!=='—'?' + '+I.src2:''} · <span class="badge ${I.xc==='Verified'?'b-ok':'b-warn'}">${I.xc}</span></p></div><div class="row">${dataBadge()}<button class="btn sm" data-watch="${I.sym}">${S.watch.includes(I.sym)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${I.sym}">${BELL}${L('Alert','অ্যালার্ট')}</button></div></div>
-  ${BN_SYM[k]?'<p id="livePx" style="margin:-6px 0 10px"></p>':tvQuote(k)}
+  ${feedPicker(k)}${BN_SYM[k]&&feedOf(k)==='BINANCE'?'<p id="livePx" style="margin:-6px 0 10px"></p>':tvQuote(k)}
   ${chartArea(k,460)}
   <div class="g g-side">
    <div class="g">
@@ -1958,7 +1971,7 @@ function nwClick(d){
   nwList();runNetworth();return true}
  if(d.nwdel){NW.items=NW.items.filter(x=>x.id!==d.nwdel);nwList();runNetworth();return true}
  return false}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='nw-k'){const c=$('#nw-cat');if(c)c.innerHTML=NW_CAT[e.target.value==='debt'?'debt':'asset'].map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('')}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='feedSel'){const m=e.target.dataset.feedmkt;if(FEEDS[m]&&FEEDS[m].some(x=>x[0]===e.target.value)){store.set('feed_'+m,e.target.value);render(true)}return}if(e.target&&e.target.id==='nw-k'){const c=$('#nw-cat');if(c)c.innerHTML=NW_CAT[e.target.value==='debt'?'debt':'asset'].map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('')}});
 function nwInit(){NW=nwLoad();nwList();runNetworth()}
 
 /* ---------- DPS (monthly deposit scheme) ----------
@@ -2235,8 +2248,8 @@ function companyFull(c){const d=DSE_DETAIL[c],p=d.profile||{},st=p.stats||{},ra=
  const price=d.price??st.price,face=st.face_value||10,pos=st.high_52w&&st.low_52w?Math.round(100*(price-st.low_52w)/((st.high_52w-st.low_52w)||1)):null;
  const nav=CF_SECTIONS.map(([id,en,bn])=>`<button class="chip" data-jump="${id}">${L(en,bn)}</button>`).join('');
  // 1 overview
- const overview=`<section class="card" id="cf-overview"><h2>${L('Overview','সারসংক্ষেপ')}</h2>${cfKv([
-   [L('Last price','শেষ দাম'),cfTk(price)],[L('Change','পরিবর্তন'),`<span class="${cls(st.change)}">${st.change==null?'—':(st.change>0?'+':'')+f(st.change)} (${pct(st.change_pct)})</span>`],
+ const overview=`<section class="card" id="cf-overview"><h2>${L('Overview','সারসংক্ষেপ')}</h2><p class="note">${L('Every DSE broker shows the same exchange price. Live DSE prices need a data licence from DSE, so Pipstock shows the day-end price.','DSE-র সব ব্রোকার একই এক্সচেঞ্জের দাম দেখায়। DSE-র লাইভ দাম দেখাতে DSE-র ডাটা লাইসেন্স লাগে, তাই Pipstock দিন-শেষের দাম দেখায়।')}</p>${cfKv([
+   [L('Last price (day-end, not live)','শেষ দাম (দিন-শেষের, লাইভ নয়)'),cfTk(price)],[L('Change','পরিবর্তন'),`<span class="${cls(st.change)}">${st.change==null?'—':(st.change>0?'+':'')+f(st.change)} (${pct(st.change_pct)})</span>`],
    [L('Open','শুরু'),cfTk(st.open)],[L('Day high','দিনের সর্বোচ্চ'),cfTk(st.high)],[L('Day low','দিনের সর্বনিম্ন'),cfTk(st.low)],[L('Previous close','আগের ক্লোজ'),cfTk(st.prev_close)],
    [L('Volume','লেনদেনকৃত শেয়ার'),f(st.volume,0)],[L('Value','লেনদেনের মূল্য'),st.value_mn==null?'—':'৳'+f(st.value_mn,1)+' mn'],[L('Trades','ট্রেড সংখ্যা'),f(st.trades,0)],
    [L('Market cap','বাজার মূলধন'),cfCr(st.market_cap)],[L('Free-float market cap','ফ্রি-ফ্লোট বাজার মূলধন'),cfCr(st.free_float_mcap)],[L('Free float','ফ্রি ফ্লোট'),st.free_float_pct==null?'—':f(st.free_float_pct,1)+'%'],
