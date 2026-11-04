@@ -61,6 +61,24 @@ and what was sent are kept in `engine/cache/telegram/` (restored between runs by
 cache), never in `output/`. Setting `TELEGRAM_CHAT_ID` and `PIPSTOCK_ALERTS` (JSON rules) as
 secrets works instead of linking.
 
+## Premium payments and activation codes
+
+For now Premium is paid in USDT on BNB Smart Chain (BEP20) to the address on the Plans page; buyers
+send the transaction ID to @pipstock on Telegram. To switch a buyer's Premium on:
+
+1. Check the payment in Binance (Wallet > Deposit history): right coin, right network, enough USDT.
+2. GitHub > Actions > **premium-code** > Run workflow: choose the plan (month, year or student),
+   paste the TxID for your record, run it.
+3. Open the finished run; its summary shows the code (`PS1.…`). Send it to the buyer, who pastes it
+   on the Plans page under *Have an activation code?*. It works on every device they enter it on.
+
+Codes are signed (ECDSA P-256) with the private key in the secret `PIPSTOCK_LICENSE_KEY`; the site
+holds only the public key, so a code cannot be made or lengthened without that secret
+(`engine/tools/license.py`). On the live site the Free/Premium preview switch is gone; it still
+works on a local copy and in tests. The check runs in the browser, so someone who edits the page
+code on their own device can still get around it, and a shared code works for whoever has it;
+stopping that needs accounts on a server.
+
 ## Cloud sync (sign in on several devices)
 
 Profile → "Sync across devices" keeps the portfolio, alerts, watchlist and settings the same on
