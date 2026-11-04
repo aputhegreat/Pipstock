@@ -1211,16 +1211,16 @@ const BN_SYM={btcusd:'BTCUSDT',ethusd:'ETHUSDT'};
 /* whose live price to show: TradingView carries many brokers' and exchanges' own feeds. The choice
    starts from the broker in Profile and can be changed on the page. Not every broker is on
    TradingView; if a box stays empty, another source can be picked. */
-const FEEDS={fx:[['EXNESS','Exness'],['OANDA','OANDA'],['FOREXCOM','FOREX.com'],['FXCM','FXCM'],['PEPPERSTONE','Pepperstone'],['ICMARKETS','IC Markets']],
+const FEEDS={fx:[['OANDA','OANDA'],['FOREXCOM','FOREX.com'],['FXCM','FXCM'],['PEPPERSTONE','Pepperstone'],['ICMARKETS','IC Markets']],
  crypto:[['BINANCE','Binance'],['BYBIT','Bybit'],['OKX','OKX'],['COINBASE','Coinbase'],['KUCOIN','KuCoin']]};
 const feedMkt=k=>BN_SYM[k]?'crypto':INSTR[k]?'fx':null;
 function feedOf(k){const m=feedMkt(k);if(!m)return null;const saved=store.get('feed_'+m,null);if(FEEDS[m].some(x=>x[0]===saved))return saved;
- if(m==='fx')return /^exness/.test(S.broker&&S.broker.cfd||'')?'EXNESS':'OANDA';return 'BINANCE'}
+ return m==='fx'?'OANDA':'BINANCE'}
 function tvSym(k){const m=feedMkt(k),f=feedOf(k);if(!m)return TV_SYM[k];
  if(m==='crypto'){const base=k.slice(0,3).toUpperCase();return f+':'+base+(f==='COINBASE'?'USD':'USDT')}
  return f+':'+k.toUpperCase()}
-function feedPicker(k){const m=feedMkt(k);if(!m)return '';const f=feedOf(k),mine=m==='fx'?/^exness/.test(S.broker&&S.broker.cfd||'')&&f==='EXNESS':f==='BINANCE'&&/^binance/.test(S.broker&&S.broker.crypto||'');
- return `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px"><label for="feedSel" class="note">${L('Live price from','লাইভ দামের উৎস')}</label><select id="feedSel" data-feedmkt="${m}">${FEEDS[m].map(([id,n])=>`<option value="${id}" ${id===f?'selected':''}>${n}</option>`).join('')}</select>${mine?`<span class="badge b-ok">${L('your broker','আপনার ব্রোকার')}</span>`:''}<span class="note">${L('Empty box? That source may not be on TradingView; pick another.','বাক্স ফাঁকা? ওই উৎস TradingView-এ নাও থাকতে পারে; অন্যটা বেছে নিন।')}</span></div>`}
+function feedPicker(k){const m=feedMkt(k);if(!m)return '';const f=feedOf(k),exness=m==='fx'&&/^exness/.test(S.broker&&S.broker.cfd||''),mine=m==='crypto'&&f==='BINANCE'&&/^binance/.test(S.broker&&S.broker.crypto||'');
+ return `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px"><label for="feedSel" class="note">${L('Live price from','লাইভ দামের উৎস')}</label><select id="feedSel" data-feedmkt="${m}">${FEEDS[m].map(([id,n])=>`<option value="${id}" ${id===f?'selected':''}>${n}</option>`).join('')}</select>${mine?`<span class="badge b-ok">${L('your broker','আপনার ব্রোকার')}</span>`:''}<span class="note">${L('Empty box? That source may not be on TradingView; pick another.','বাক্স ফাঁকা? ওই উৎস TradingView-এ নাও থাকতে পারে; অন্যটা বেছে নিন।')}</span></div>${exness?`<p class="note" style="margin:0 0 8px">${L('Exness does not publish its live prices outside its own app and MetaTrader, so Pipstock cannot show them. The price above comes from another broker; your Exness price differs from it by about the spread of your account type. Check the exact price in your Exness app before you trade.','Exness তাদের লাইভ দাম নিজেদের অ্যাপ আর MetaTrader-এর বাইরে প্রকাশ করে না, তাই Pipstock তা দেখাতে পারে না। ওপরের দাম অন্য ব্রোকারের; আপনার Exness-এর দাম এর থেকে মোটামুটি আপনার অ্যাকাউন্টের spread পরিমাণ আলাদা হবে। ট্রেডের আগে Exness অ্যাপে সঠিক দাম দেখে নিন।')}</p>`:''}`}
 const chartMode=()=>store.get('chartMode','live')==='analysis'?'analysis':'live';
 function tvFrame(k,h){const sym=tvSym(k);if(!sym)return '';const dark=document.documentElement.classList.contains('dark')||document.body.classList.contains('dark')||(S.theme==='dark')||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const cfg={autosize:true,symbol:sym,interval:'60',timezone:'Asia/Dhaka',theme:dark?'dark':'light',style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:true,save_image:false,calendar:false,support_host:'https://www.tradingview.com'};
