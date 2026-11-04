@@ -439,10 +439,14 @@ def main():
         page = f.read()
     if not MARKER.search(page):
         raise SystemExit("LIVE marker missing in index.html")
-    page = MARKER.sub(lambda _: "/*LIVE-START*/const LIVE=" + blob + ";/*LIVE-END*/", page, count=1)
+    # the data goes in data.json, so the page (the code) only changes when the code changes and a phone can
+    # keep it (a 304 answer instead of a new download); the page fetches data.json when it opens
+    page = MARKER.sub(lambda _: '/*LIVE-START*/let LIVE=null;const LIVE_URL="data.json";/*LIVE-END*/', page, count=1)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)
+    with open(os.path.join(os.path.dirname(os.path.abspath(out)), "data.json"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(live, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     write_pwa(os.path.dirname(os.path.abspath(out)), page)
     with open(os.path.join(os.path.dirname(os.path.abspath(out)), "candles.json"), "w", encoding="utf-8") as f:
         json.dump(candles, f, separators=(",", ":"), allow_nan=False)

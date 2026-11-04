@@ -604,7 +604,8 @@ const S={
 function save(){try{if(typeof syncSchedule==='function')syncSchedule()}catch(e){}try{if(typeof pushResync==='function')pushResync()}catch(e){}['plan','trialEnd','paid','theme','lang','consent','broker','profile','portfolio','journal','watch','alerts','alertLog','alertSeen','notify','realized','screens','compare','installHide','ipoAlert','paper','installDone','tgBot','tgLinkAt','markets','mainMarket','learned'].forEach(k=>store.set(k,S[k]))}
 
 /* ---------- data (sample, dated 30 Oct 2026) ---------- */
-/*LIVE-START*/const LIVE=null;/*LIVE-END*/
+/*LIVE-START*/let LIVE=null;/*LIVE-END*/
+let BOOTED=false;  // set once the data has been loaded and applied (see psBoot at the end)
 let ASOF='Fri 30 Oct 2026 · 4:08 PM Dhaka time';
 const INSTR={
   xauusd:{sym:'XAUUSD',name:'Gold',price:3988.35,chg:-1.58,dec:2,units:100,quote:'USD',src:'Alpha Vantage',src2:'—',xc:'Single-source',regime:'Downtrend (descending channel)',atr1:9.8,atr4:24.6,adr:'61% of average daily range used',
@@ -3498,7 +3499,7 @@ const VIEW_ERRORS=[];let PENDING_SECTION=null;
 function route(){return (location.hash||'#home').slice(1)||'home'}
 function a11yTables(root){(root||document).querySelectorAll('.tbl-wrap').forEach(el=>{if(el.hasAttribute('tabindex')||el.closest('[inert]'))return;el.tabIndex=0;if(!el.getAttribute('aria-label')){const h=el.closest('.card,section');const t=h&&h.querySelector('h2,h3');el.setAttribute('role','region');el.setAttribute('aria-label',t?t.textContent.trim().slice(0,60):L('Table','টেবিল'))}})}
 try{new MutationObserver(()=>a11yTables()).observe(document.getElementById('view'),{childList:true,subtree:true})}catch(e){}
-function render(keepScroll){
+function render(keepScroll){if(!BOOTED){const v=document.getElementById('view');if(v&&!v.dataset.loading){v.dataset.loading='1';v.innerHTML='<p class="note" style="padding:24px">'+L('Loading the latest data…','সর্বশেষ ডাটা আনা হচ্ছে…')+'</p>'}return}
   const r=route();S.adsToday=Math.min(S.adsToday,S.adCap);
   SCH.forEach(c=>c.destroy());SCH=[];
   let html;try{if(r.startsWith('inst-'))html=instView(r.slice(5));else if(r.startsWith('company-'))html=companyView(r.slice(8));else if(r.startsWith('us-'))html=usView(r.slice(3));else if(r.startsWith('chart-'))html=chartView(r.slice(6));else if(r.startsWith('compare-'))html=compareView(r.slice(8));else if(r.startsWith('lesson-'))html=lessonView(r.slice(7));else html=(Object.prototype.hasOwnProperty.call(V,r)?V[r]:V.notfound)();}
@@ -3885,6 +3886,7 @@ function cleanDetail(d){if(!isO(d))return null;const p=O(d.profile),t=d.technica
    note:{en:strs(O(d.note).en),bn:strs(O(d.note).bn)},profile:prof,technicals:tech,events:ev,peers:objs(d.peers).filter(x=>/^[A-Z0-9&.-]{1,20}$/.test(Ts(x.code))).map(x=>({...x,code:Ts(x.code),name:Ts(x.name),self:x.self===true})),adjustments:objs(d.adjustments).filter(a=>Nn(a.t)!==null&&Nn(a.factor)!==null),
    xcheck:isO(d.xcheck)?{...d.xcheck,status:Ts(d.xcheck.status),checked:objs(d.xcheck.checked)}:null,cash_flow:isO(d.cash_flow)?d.cash_flow:null,candles:candleRows(d.candles)}}
 
+function psApplyData(){
 try{cleanLive(LIVE);applyLive()}catch(err){console.error('live data could not be applied',err);VIEW_ERRORS.push('live')}
 /* Values read back from browser storage are untrusted: keep only known symbols and real numbers. */
 {const raw=(Array.isArray(S.portfolio)?S.portfolio:[]).filter(h=>h&&CO[h.code]&&+h.qty>0&&+h.cost>0);S.portfolio=[];raw.forEach(h=>pfAdd(h.code,+h.qty,+h.cost))}
@@ -3906,6 +3908,7 @@ S.learned=(Array.isArray(S.learned)?S.learned:[]).filter(x=>typeof x==='string'&
  if(!own(MKT,S.mainMarket)||!S.markets[S.mainMarket])S.mainMarket=Object.keys(MKT).find(m=>S.markets[m]);
  if(!['light','dark','system'].includes(S.theme))S.theme='system';if(!['en','bn'].includes(S.lang))S.lang='en';if(!['free','premium'].includes(S.plan))S.plan='free';}
 S.journal=(Array.isArray(S.journal)?S.journal:[]).filter(j=>j&&typeof j==='object').map(j=>({d:String(j.d||''),sym:String(j.sym||''),side:j.side==='SELL'?'SELL':'BUY',plan:String(j.plan||''),r:+j.r||0,rule:!!j.rule,note:String(j.note||'')}));
+}
 
 /* ---------- live engine snapshot (prototype/build_live.py fills LIVE) ---------- */
 /* how old the data is, from the engine's own time stamp and this device's clock */
@@ -3955,11 +3958,17 @@ function applyLive(){if(!LIVE||typeof LIVE!=='object')return;
    turn:d.value_mn,ff:d.free_float_pct!=null?Math.round(d.free_float_pct):null,spon:null,lo:d.price,hi:d.price,mcap:d.market_cap,epsg:null,live:true,real:false,detail:!!d.has_detail,score:d.score,eps:d.eps,nav:d.nav,sx:d.sx||{},sh:d.sh||null,ly:d.ly,fv:d.fv,mf:d.mf||null,hold:d.hold||null,pc:d.price_check==='outside_daily_limit'});
   if(d.dv&&Number.isFinite(+d.dv.y)&&+d.dv.c>=0&&+d.dv.s>=0)DIV[k]={cash:+d.dv.c,stock:+d.dv.s,year:String(+d.dv.y),real:true,live:true}});
 }
-try{offlineBar()}catch(e){}
-syncAvailable().then(ok=>{if(route()==='profile')render(true);if(ok&&syncSess())syncPull()}).catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNC_READY&&syncSess())syncPull()});
-try{checkAlerts()}catch(err){console.error('alerts',err);VIEW_ERRORS.push('alerts')}
+/* start: the built site keeps its data in data.json, so the page itself (the code) only changes when
+   the code does and the phone can keep it; data.json is fetched fresh, or from the offline copy */
+async function psBoot(){
+ if(typeof LIVE_URL==='string'&&!LIVE){try{const r=await fetch(LIVE_URL,{cache:'no-cache'});if(r.ok)LIVE=await r.json()}catch(e){console.warn('data could not be loaded',e)}}
+ psApplyData();BOOTED=true;
+ try{offlineBar()}catch(e){}
+ syncAvailable().then(ok=>{if(route()==='profile')render(true);if(ok&&syncSess())syncPull()}).catch(()=>{});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNC_READY&&syncSess())syncPull()});
+ try{checkAlerts()}catch(err){console.error('alerts',err);VIEW_ERRORS.push('alerts')}
+ render()}
 applyTheme();
-render();
+psBoot();
 bnObserver.observe(document.body,{childList:true,subtree:true});
 </script>

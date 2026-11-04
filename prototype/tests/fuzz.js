@@ -10,17 +10,19 @@ const JUNK=[null,'',0,-1,'abc',[],{},[null],{x:null},true];const junk=()=>JSON.p
 function mangle(v,depth=0,p=0.15){if(depth>7)return v;if(rnd()<p)return junk();
  if(Array.isArray(v))return v.map(x=>mangle(x,depth+1,p));
  if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v)){if(rnd()<p/3)continue;o[k]=mangle(x,depth+1,p)}return o}return v}
-const html0=fs.readFileSync(src,'utf8');const m=html0.match(/\/\*LIVE-START\*\/const LIVE=([\s\S]*?);\/\*LIVE-END\*\//);
-if(!m){console.log('no LIVE block: build_live.py first');process.exit(1)}
-const live=JSON.parse(m[1]);const detailDir=path.join(path.dirname(src),'dse');
+const html0=fs.readFileSync(src,'utf8');const dataFile=path.join(path.dirname(src),'data.json'),candFile=path.join(path.dirname(src),'candles.json');
+if(!fs.existsSync(dataFile)){console.log('no data.json: build_live.py first');process.exit(1)}
+const live=JSON.parse(fs.readFileSync(dataFile,'utf8'));const cand=fs.existsSync(candFile)?JSON.parse(fs.readFileSync(candFile,'utf8')):{};const detailDir=path.join(path.dirname(src),'dse');
 const codes=Object.keys(live.dse||{}).filter(c=>fs.existsSync(path.join(detailDir,c+'.json'))).slice(0,25);
 const routes=['home','brief','news','markets','crypto','inst-xauusd','inst-btcusd','dse','screener','us','us-aapl','signals','archive','calendar','portfolio','calculators','calculator','learn','lesson-ratios','profile'];
 (async()=>{const b=await chromium.launch();let failed=false;
  for(const round of [0,1,2]){
-  const L2=round===0?live:mangle(live);const page=html0.replace(m[0],'/*LIVE-START*/const LIVE='+JSON.stringify(L2).replace(/</g,'\\u003c')+';/*LIVE-END*/');
+  const L2=round===0?live:mangle(live),C2=round===0?cand:mangle(cand),page=html0;
   const p=await b.newPage({viewport:{width:round===1?390:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.host==='proto.local'){if(u.pathname.startsWith('/dse/')){const f=path.join(detailDir,path.basename(decodeURIComponent(u.pathname)));
      if(!fs.existsSync(f))return r.fulfill({status:404,body:''});let d=JSON.parse(fs.readFileSync(f,'utf8'));if(round>0)d=mangle(d);return r.fulfill({body:JSON.stringify(d),contentType:'application/json'})}
+    if(u.pathname==='/data.json')return r.fulfill({body:JSON.stringify(L2),contentType:'application/json'});
+    if(u.pathname==='/candles.json')return r.fulfill({body:JSON.stringify(C2),contentType:'application/json'});
     return r.fulfill({body:page,contentType:'text/html; charset=utf-8'})}
    if(u.href.includes('lightweight-charts'))return r.fulfill({body:fs.readFileSync(lw),contentType:'application/javascript'});return r.abort()});
   await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');localStorage.setItem('ps_plan','"premium"')});await p.reload();await p.waitForTimeout(300);

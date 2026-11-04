@@ -58,6 +58,8 @@ jobs:
           echo "  Cache-Control: no-cache" >> site/_headers
           echo "/index.html" >> site/_headers
           echo "  Cache-Control: no-cache" >> site/_headers
+          echo "/data.json" >> site/_headers
+          echo "  Cache-Control: no-cache" >> site/_headers
           echo "/candles.json" >> site/_headers
           echo "  Cache-Control: no-cache" >> site/_headers
           ls site | head
