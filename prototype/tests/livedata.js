@@ -56,4 +56,9 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  const cb=await p.evaluate(()=>({sym:tvSym('ethusd'),box:!!document.querySelector('iframe.tv-frame-quote'),bn:!!document.getElementById('livePx')}));check(cb.sym==='COINBASE:ETHUSD'&&cb.box&&!cb.bn,'Coinbase via TradingView: '+JSON.stringify(cb));
  await p.evaluate(()=>{store.set('feed_crypto','BINANCE');store.set('feed_fx',null)});
  await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(300);check(!/in this prototype/.test(await p.innerText('main')),'privacy text is current');
+ // results by month on the archive page: built from the track record; broken rows are dropped, open signals never count
+ await p.evaluate(()=>{LIVE.archive_months=[['2026-10',7,5,0,-5],['2026-11',13,5,3,2.48],['<img>',1,1,1,1],['2026-12',1,5,9,1],['2027-01',NaN,0,0,0]];location.hash='home';location.hash='archive'});await p.waitForTimeout(300);
+ const am=await p.evaluate(()=>{const c=[...document.querySelectorAll('.card')].find(x=>/Results by month/.test(x.textContent));return c&&{bars:c.querySelectorAll('.ar-m').length,t:c.textContent,img:!!c.querySelector('img')}});
+ check(am&&am.bars===2&&/Oct 2026/.test(am.t)&&/\+2\.5R/.test(am.t)&&/−5\.0R/.test(am.t)&&/60%/.test(am.t)&&/Fewer than 30 closed/.test(am.t)&&!am.img,'results by month: '+JSON.stringify(am&&{bars:am.bars,img:am.img}));
+ await p.evaluate(()=>{LIVE.archive_months=[];location.hash='home';location.hash='archive'});await p.waitForTimeout(200);check(!/Results by month/.test(await p.innerText('main')),'no month card without data');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

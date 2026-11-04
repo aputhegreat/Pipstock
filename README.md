@@ -50,6 +50,8 @@ when the browser is closed:
 3. Press **Copy and open Telegram** and send the copied line, for example
    `/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800` (`>` at or above, `<` at or below,
    `~` daily move in %, `:news` new DSE announcements). `/list`, `/stop` and `/unlink` also work.
+   Every Friday after the DSE week the bot also sends a weekly summary (DSEX, your list with the
+   week's change, coming record dates and AGMs, the week's signals); `/weekly off` stops it.
 
 The bot has no server of its own: each engine run (`engine/pipstock/alerts.py`) reads the
 messages sent since the last run, answers them, checks the alerts and sends what fired. Replies

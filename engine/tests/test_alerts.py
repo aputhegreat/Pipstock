@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["PIPSTOCK_OFFLINE"] = "1"
 
-from pipstock import alerts  # noqa: E402
+from pipstock import alerts, weekly  # noqa: E402
 from test_robustness import Sandbox  # noqa: E402
 
 DSE = {"companies": {"GP": {"price": 251.0, "change_pct": 6.2}, "BATBC": {"price": 300, "change_pct": -1}}}
@@ -112,8 +112,11 @@ class Bot(unittest.TestCase):
             os.environ.pop(k, None)
         self.dir = tempfile.mkdtemp()
         os.environ["PIPSTOCK_TG_STATE"] = os.path.join(self.dir, "state.json")
+        self.week_key = weekly.week_key
+        weekly.week_key = lambda now: None   # these tests count messages; the Friday summary is tested below
 
     def tearDown(self):
+        weekly.week_key = self.week_key
         shutil.rmtree(self.dir, ignore_errors=True)
         for k, v in self.env.items():
             if v is None:
@@ -214,6 +217,79 @@ class Bot(unittest.TestCase):
         finally:
             urllib.request.urlopen = orig
         self.assertNotIn("123:secret", str(cm.exception))
+
+
+class Weekly(unittest.TestCase):
+    """The Friday summary: due once a week, built only from output files, and can be turned off."""
+
+    def test_due_from_friday_noon_dhaka(self):
+        from datetime import datetime, timezone
+        at = lambda *a: datetime(*a, tzinfo=timezone.utc)
+        self.assertIsNone(weekly.week_key(at(2026, 11, 5, 12)))          # Thursday 6 PM Dhaka
+        self.assertIsNone(weekly.week_key(at(2026, 11, 6, 5)))           # Friday 11 AM Dhaka
+        self.assertEqual(weekly.week_key(at(2026, 11, 6, 7, 45)), "2026-11-06")   # Friday 1:45 PM Dhaka
+        self.assertEqual(weekly.week_key(at(2026, 11, 7, 10)), "2026-11-06")      # Saturday, same week
+        self.assertIsNone(weekly.week_key(at(2026, 11, 8, 10)))          # Sunday: DSE is trading again
+
+    def test_build_from_output(self):
+        from datetime import date
+        day = 86400
+        t0 = 1793750400  # Thu 5 Nov 2026 00:00 UTC
+        hist = [["2026-10-29", 5400.0], ["2026-11-01", 5350.0], ["2026-11-05", 5292.0]]
+        with Sandbox() as sb:
+            sb.write("dse/GP", {"candles": [[t0 - 7 * day, 1, 1, 1, 250.0, 1, 1], [t0, 1, 1, 1, 255.0, 1, 1]],
+                                "events": {"dividend": [{"date": "05 Nov 2026", "title": "Dividend Declaration",
+                                                         "body": "The Board has recommended 10% cash dividend. Record Date: 12.11.2026."}]}})
+            text = weekly.build([{"sym": "GP"}, {"sym": "XAUUSD"}, {"sym": "IPO"}, {"sym": "ZZZ"}], date(2026, 11, 6), t0 + day,
+                                dse={"companies": {"GP": {"price": 255.0}}, "market": {"history": hist, "advancers": 50, "decliners": 300}},
+                                analysis={"instruments": {"xauusd": {"label": "XAUUSD", "price": 3800.0}}},
+                                us={}, candles={"xauusd": {"1D": [{"t": t0 - 7 * day, "c": 4000.0}, {"t": t0, "c": 3800.0}]}},
+                                track={"signals": [{"published_at": t0, "closed": True, "r": 1.5}, {"published_at": t0 - 30 * day, "closed": True, "r": -1}]})
+        self.assertIn("DSEX 5,292.0 (-2.0% this week) · last day 50 up, 300 down", text)
+        self.assertIn("• GP Tk 255.00 (+2.0%)", text)
+        self.assertIn("• XAUUSD 3,800.0 (-5.0%)", text)
+        self.assertIn("• ZZZ: no price", text)
+        self.assertNotIn("IPO", text)
+        self.assertIn("Thu 12 Nov: GP record date", text)
+        self.assertIn("Signals published this week: 1; 1 closed, total +1.5R", text)
+        self.assertIn("/weekly off", text)
+
+    def test_sent_once_and_can_be_stopped(self):
+        from datetime import datetime, timezone
+        friday = datetime(2026, 11, 6, 8, tzinfo=timezone.utc)
+        env = {k: os.environ.get(k) for k in ("PIPSTOCK_TG_STATE", "TELEGRAM_CHAT_ID", "PIPSTOCK_ALERTS")}
+        d = tempfile.mkdtemp()
+        os.environ["PIPSTOCK_TG_STATE"] = os.path.join(d, "state.json")
+        os.environ.pop("TELEGRAM_CHAT_ID", None)
+        os.environ.pop("PIPSTOCK_ALERTS", None)
+        orig = alerts.utcnow
+        alerts.utcnow = lambda: friday
+        try:
+            with Sandbox():
+                bot = FakeBot()
+                bot.say(7, "/start")
+                st = alerts.run(stories=[], dse=DSE, analysis=AN, us={}, bot=bot)
+                self.assertEqual(st["weekly"], "sent")
+                self.assertTrue(bot.sent[-1][1].startswith("Pipstock weekly summary"))
+                n = len(bot.sent)
+                alerts.run(stories=[], dse=DSE, analysis=AN, us={}, bot=bot)
+                self.assertEqual(len(bot.sent), n)                       # not twice in one week
+                alerts.utcnow = lambda: friday.replace(day=13)            # next Friday, but turned off first
+                bot.say(7, "/weekly off")
+                st = alerts.run(stories=[], dse=DSE, analysis=AN, us={}, bot=bot)
+                self.assertEqual(st["weekly"], "off")
+                self.assertIn("Weekly summary is off", bot.sent[-1][1])
+                bot.say(7, "/weekly on")
+                st = alerts.run(stories=[], dse=DSE, analysis=AN, us={}, bot=bot)
+                self.assertTrue(bot.sent[-1][1].startswith("Pipstock weekly summary"))
+        finally:
+            alerts.utcnow = orig
+            shutil.rmtree(d, ignore_errors=True)
+            for k, v in env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 if __name__ == "__main__":

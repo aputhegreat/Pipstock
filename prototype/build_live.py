@@ -320,6 +320,25 @@ def build(folder):
             warn("archive row", e)
             continue
     live["archive"] = archive
+    # results by the month a signal was published (Dhaka time): closed signals only, so open ones never count as wins or losses
+    months = {}
+    for g in (track or {}).get("signals", []):
+        try:
+            ts = num(g.get("published_at") or g.get("created"))
+            if not ts or g.get("key") not in live["inst"]:
+                continue
+            m = months.setdefault(dhaka(ts).strftime("%Y-%m"), {"n": 0, "closed": 0, "wins": 0, "r": 0.0})
+            m["n"] += 1
+            r = num(g.get("r")) if g.get("closed") else None
+            if g.get("closed") and r is None and g.get("state") in ("TP1", "TP2", "TP3", "BREAKEVEN"):
+                r = num(g.get("realised"))
+            if r is not None:
+                m["closed"] += 1
+                m["wins"] += 1 if r > 0 else 0
+                m["r"] += r
+        except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
+            warn("archive month", e)
+    live["archive_months"] = [[k, v["n"], v["closed"], v["wins"], round(v["r"], 2)] for k, v in sorted(months.items())][-24:]
     bt, _ = load(folder, "backtest")
     try:
         if bt and (bt.get("overall") or {}).get("published"):

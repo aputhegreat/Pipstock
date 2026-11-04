@@ -7,6 +7,7 @@ Setting up needs one GitHub secret, TELEGRAM_BOT_TOKEN. Everything else happens 
   /alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800
                     replaces the alert list (> at or above, < at or below, ~ daily move in %,
                     :news new DSE announcements). The Alerts page copies this line for you.
+  /weekly on|off    the Friday summary of the week (on by default; see pipstock/weekly.py)
   /list  /stop  /unlink  /help
 
 The bot has no server: each engine run reads the messages sent since the last run, answers
@@ -36,7 +37,7 @@ IPO_WORDS = re.compile(r"\bIPOs?\b|initial public offer|public offer|subscriptio
 HELP = ("Pipstock alerts. Send:\n"
         "/alerts GP>250 GP<230 GP~5 GP:news XAUUSD<3800 XAUUSD:signals IPO:news\n"
         "  > at or above, < at or below, ~ daily move in %, :news new DSE announcements, :signals new Pipstock signals, IPO:news any IPO notice\n"
-        "/list shows your alerts, /stop removes them, /unlink disconnects this chat.\n"
+        "/list shows your alerts, /stop removes them, /weekly off stops the Friday summary, /unlink disconnects this chat.\n"
         "The Alerts page on Pipstock writes the /alerts line for you. Replies come with the next data update.")
 
 
@@ -249,7 +250,9 @@ def load_state():
     return {"offset": int(schema.num(s.get("offset")) or 0), "chat": chat if isinstance(chat, int) else None,
             "rules": clean_rules(s.get("rules")) if s.get("rules") is not None else None,
             "seen": {k: v for k, v in schema.as_dict(s.get("seen")).items() if isinstance(v, str)},
-            "greeted": s.get("greeted") if isinstance(s.get("greeted"), int) else None}
+            "greeted": s.get("greeted") if isinstance(s.get("greeted"), int) else None,
+            "weekly_sent": s.get("weekly_sent") if isinstance(s.get("weekly_sent"), str) else None,
+            "weekly_off": s.get("weekly_off") is True}
 
 
 def save_state(s):
@@ -301,6 +304,12 @@ def handle_messages(bot, state, fixed_chat=None):
             bot.send(cid, "Alerts saved:\n" + describe(rules) + (("\nSkipped: " + ", ".join(bad[:5])) if bad else ""))
         elif cmd == "/list":
             bot.send(cid, describe(state["rules"] or []))
+        elif cmd == "/weekly":
+            arg = (text.split() + [""])[1].lower()
+            if arg in ("off", "on"):
+                state["weekly_off"] = arg == "off"
+            bot.send(cid, "Weekly summary is " + ("off. Send /weekly on to start it again." if state["weekly_off"]
+                                                 else "on. It comes every Friday after the DSE week. Send /weekly off to stop it."))
         elif cmd == "/stop":
             state["rules"] = []
             bot.send(cid, "All alerts removed.")
@@ -346,9 +355,25 @@ def run(stories=None, dse=None, analysis=None, us=None, bot=None):
                 status["sent"] = len(msgs)
                 for k in keys:
                     state["seen"][k] = today
+        status["weekly"] = _weekly(bot, chat, state, rules, now=utcnow())
         return status
     finally:
         save_state(state)  # keeps the message offset and links even when a send failed
+
+
+def _weekly(bot, chat, state, rules, now):
+    """Send this week's summary once, from Friday noon in Dhaka. Returns what happened, for status.json."""
+    from . import weekly
+    key = weekly.week_key(now)
+    if state.get("weekly_off"):
+        return "off"
+    if not key or state.get("weekly_sent") == key:
+        return "sent" if key else "not due"
+    if not bot or chat is None:
+        return "not linked"
+    bot.send(chat, weekly.build(rules, to_dhaka(now).date(), now.timestamp()))
+    state["weekly_sent"] = key
+    return "sent"
 
 
 def _days_ago(today, n):
