@@ -36,7 +36,8 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  const end=await p.evaluate(()=>{S.alerts[S.watch[5]]={above:1e9,below:null,move:null,news:false};S.trialEnd=Date.now()-1000;save();render(true);return {pro:isPro(),alerts:Object.keys(S.alerts).length,watch:S.watch.length}});
  check(!end.pro&&end.alerts===6&&end.watch===10,'after the trial nothing is deleted: '+JSON.stringify(end));check(!(await p.$('[data-trial]')),'no second trial');
  // choosing Premium (preview, no payment)
- await p.click('[data-checkout]');await p.waitForTimeout(200);check(/৳999/.test(await p.innerText('.modal, [role=dialog]').catch(()=>'')),'checkout shows the yearly price');await p.click('[data-pay]');await p.waitForTimeout(200);check(await p.evaluate(()=>isPro()&&S.paid),'premium on');
+ // the card checkout (still a preview); the USDT step that replaces it for now is tested in pay.js
+ await p.evaluate(()=>{PAY.tg=''}); await p.click('[data-checkout]');await p.waitForTimeout(200);check(/৳999/.test(await p.innerText('.modal, [role=dialog]').catch(()=>'')),'checkout shows the yearly price');await p.click('[data-pay]');await p.waitForTimeout(200);check(await p.evaluate(()=>isPro()&&S.paid),'premium on');
  const keep=await p.evaluate(()=>{const d=syncData(),bk=bkCollect();syncApply({ps_watch:'["GP"]',ps_plan:'"free"'},1,'x');return {inSync:'ps_plan' in d||'ps_paid' in d,inBk:'ps_plan' in bk,plan:localStorage.getItem('ps_plan')}});
  check(!keep.inSync&&!keep.inBk&&keep.plan==='"premium"','the plan stays out of sync and backups and survives a sync: '+JSON.stringify(keep));
  const ph=await page(b,360);for(const l of ['en','bn']){await ph.evaluate(l=>{S.lang=l;save();location.hash='plans'},l);await ph.waitForTimeout(150);await ph.evaluate(()=>render(true));await ph.waitForTimeout(200);if(await ph.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))fail.push('wider than a phone: '+l)}
