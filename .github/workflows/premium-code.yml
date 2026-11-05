@@ -62,4 +62,8 @@ jobs:
             echo
             echo "Payment TxID: ${tx:-not given}"
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "Code made for plan $PLAN, valid until $exp. Open the run summary to copy it."
+          # also in this step's log, because the GitHub phone app does not show run summaries
+          echo "=================== PREMIUM CODE ($PLAN, until $exp) ==================="
+          echo "$code"
+          echo "========================================================================="
+          echo "Copy the line above (it starts with PS1.) and send it to the buyer."
