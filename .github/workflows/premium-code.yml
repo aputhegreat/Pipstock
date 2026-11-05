@@ -45,6 +45,11 @@ jobs:
           fi
           tx=$(printf '%s' "$TXID" | tr -cd 'A-Za-z0-9' | cut -c1-80)
           code=$(python3 engine/tools/license.py issue "${args[@]}")
+          # the code must pass the same public key the site and the server use, or it would not work for the buyer
+          pub=$(grep -o "const LIC={pub:'[^']*'}" prototype/index.html | sed "s/const LIC={pub:'//; s/'}//")
+          if ! python3 engine/tools/license.py check "$code" --pub "$pub" >/dev/null; then
+            echo "::error::The code does not match the site's public key: the PIPSTOCK_LICENSE_KEY secret is not the right key. Nothing was issued."; exit 1
+          fi
           exp=$(python3 -c "import base64,json,sys,datetime;p=json.loads(base64.urlsafe_b64decode(sys.argv[1].split('.')[1]+'=='));print(datetime.datetime.fromtimestamp(p['exp'],datetime.timezone.utc).strftime('%d %b %Y'))" "$code")
           {
             echo "### Premium code ($PLAN, until $exp)"
