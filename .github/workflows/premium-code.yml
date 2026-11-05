@@ -87,9 +87,10 @@ jobs:
           TX: ${{ steps.make.outputs.tx }}
           PLAN: ${{ inputs.plan }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail   # a Telegram problem must not hide the code: it stays in the log and the summary
+          TG_TOKEN=$(printf '%s' "$TG_TOKEN" | tr -d '[:space:]'); TG_CHAT=$(printf '%s' "$TG_CHAT" | tr -d '[:space:]')   # as the engine does: a pasted secret can end in a newline
           TG_CHAT="${TG_CHAT:-$(python3 -c "import json;print(json.load(open('engine/cache/telegram/state.json')).get('chat') or '')" 2>/dev/null)}"
-          if [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT" ]; then
+          if ! [[ "$TG_TOKEN" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || ! [[ "$TG_CHAT" =~ ^-?[0-9]+$ ]]; then
             echo "::warning::Telegram is not linked, so the code was not sent there. Copy it from the 'Make the code' log or the run summary."; exit 0
           fi
           send() { curl -sS -o /tmp/tg.json -w '%{http_code}' -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
