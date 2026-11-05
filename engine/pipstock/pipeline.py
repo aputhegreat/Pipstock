@@ -643,6 +643,28 @@ def job_bdt():
     return out
 
 
+def job_treasury(today=None):
+    """Treasury bill and bond auction yields from Bangladesh Bank -> output/treasury.json.
+
+    Each run keeps the auctions seen before (by date and ISIN), so the page can show how the
+    yields moved; the newest 400 are kept."""
+    from .sources import bb_treasury
+    from .timeutil import to_dhaka
+    today = today or to_dhaka(datetime.now(timezone.utc)).date()
+    cur = bb_treasury.latest(today=today)
+    prev = schema.as_dict(store.read("treasury", {}))
+    hist = {}
+    for a in list(prev.get("history") or []) + cur["auctions"]:
+        if isinstance(a, dict) and isinstance(a.get("d"), str) and isinstance(a.get("cutoff"), (int, float)):
+            hist[(a["d"], a.get("isin") or a.get("name"))] = {k: a.get(k) for k in ("d", "isin", "name", "kind", "days", "cutoff")}
+    cur["history"] = sorted(hist.values(), key=lambda a: a["d"])[-400:]
+    cur["source_url"] = bb_treasury.URL
+    store.write("treasury", cur, sources=["Bangladesh Bank"])
+    bill91 = next((a["cutoff"] for a in cur["auctions"] if a["kind"] == "bill" and a["days"] == 91), None)
+    _ok("treasury", rows=len(cur["auctions"]), bill91=bill91, curve=len(cur["curve"]))
+    return cur
+
+
 def job_alerts(stories=None):
     """Telegram alerts from the PIPSTOCK_ALERTS rules (see pipstock/alerts.py)."""
     from . import alerts
@@ -677,10 +699,11 @@ def run_all():
     dse_out, companies = safe("dse", job_dse, st, default=({}, {}))
     safe("us", job_us, st)
     safe("bdt", job_bdt)
+    safe("treasury", job_treasury)
     safe("alerts", job_alerts, st)
     safe("portfolio", job_portfolio_reviews, companies)
     safe("brief", job_brief, inst, ev, m)
     safe("backtest", job_backtest)
-    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "bdt", "status"],
+    store.write("manifest", {"files": ["quotes", "candles", "macro", "calendar", "news", "analysis", "track_record", "dse", "us", "brief", "backtest", "bdt", "treasury", "status"],
                              "engine": "rules + templates (no AI model)"})
     save_status(merge=False)

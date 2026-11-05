@@ -411,6 +411,10 @@ def build(folder):
             continue
     live["shariah"] = {"max": shariah.RULES["debt_max_pct"], "reasons": shariah.RULES["reasons"]}
     try:
+        tr, _ = load(folder, "treasury")
+        if isinstance(tr, dict) and tr.get("auctions"):
+            live["treasury"] = clean_tree({"auctions": tr.get("auctions"), "curve": tr.get("curve"), "curve_date": tr.get("curve_date"),
+                                           "history": [h for h in (tr.get("history") or []) if isinstance(h, dict) and h.get("kind") == "bill"][-80:]})
         bdt, _ = load(folder, "bdt")
         if isinstance(bdt, dict) and bdt:
             live["bdt"] = clean_tree({k: bdt.get(k) for k in ("bdt", "updated", "alphavantage", "usd_check", "gold")})
