@@ -21,4 +21,7 @@ const CSP=fs.readFileSync(path.join(__dirname,'..','csp.txt'),'utf8').trim();
  check(await p.evaluate(()=>document.querySelectorAll('iframe.tv-frame, iframe.tv-frame-quote, iframe[srcdoc]').length>0),'TradingView frames present');
  check(refused.length===0,'refused by the policy: '+JSON.stringify([...new Set(refused)].slice(0,6)));
  console.log('third-party hosts that answered under the policy:',JSON.stringify(third));   // on GitHub's runners this lists TradingView, Binance, fonts
+ // on GitHub's runners the network is open: the live pieces must really have loaded under the policy, or the policy is wrong
+ if(process.env.CI==='true'){for(const h of ['s3.tradingview.com','fonts.googleapis.com','cdn.jsdelivr.net'])check(third[h]>0,'did not load under the policy: '+h+' '+JSON.stringify(third));
+  check(third['ws:data-stream.binance.vision']>0||third['data-api.binance.vision']>0,'Binance did not load under the policy: '+JSON.stringify(third))}
  console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.filter(e=>!/tradingview|cookie/i.test(e)).concat(fail)));await b.close();process.exit(fail.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});
