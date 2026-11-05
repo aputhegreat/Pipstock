@@ -46,6 +46,20 @@ const now=()=>Math.floor(Date.now()/1000);
  // 2. a code needs an account
  st=await redeem(p,y);check(!st.pro&&/sign in/i.test(st.msg),'asks to sign in first: '+st.msg);
  st=await redeem(p,forged);check(!st.pro&&/not valid/.test(st.msg),'changed code refused in the page');
+ // 2b. a free visitor makes an account right on the Plans page, then enters a code (the path a real buyer takes)
+ const pushes=[];const pc=await device(null);pc.on('request',r=>{if(/\/api\/sync\/push/.test(r.url()))pushes.push(r.url())});
+ await pc.evaluate(()=>{location.hash='plans'});await pc.waitForTimeout(300);
+ check(await pc.$('#planAcct [data-acctmode="new"]'),'plans page offers sign-in to a free visitor');
+ await pc.click('#planAcct [data-acctmode="new"]');await pc.waitForTimeout(200);
+ await pc.fill('#sy-user','carol_new');await pc.fill('#sy-pw','long enough pw 1');await pc.fill('#sy-pw2','long enough pw 1');await pc.press('#sy-pw2','Enter');
+ await pc.waitForFunction(()=>!!localStorage.getItem('ps_sync'),{timeout:20000});await pc.waitForTimeout(600);
+ check(await pc.evaluate(()=>!document.querySelector('#planAcct')&&!isPro()),'signed in, still Free, account box gone');
+ await pc.evaluate(()=>{S.watch=(S.watch||[]).concat(['BTCUSD']);save()});await pc.waitForTimeout(3800);   // a change that would start a sync for Premium
+ check(pushes.length===0,'a Free account does not upload data: '+pushes.length);
+ const cc=issue(K,'month');await pc.fill('#lic-code',cc);await pc.click('#licForm button');await pc.waitForTimeout(600);
+ check(await pc.evaluate(()=>isPro()&&S.license.user==='carol_new'),'free visitor got Premium with a code');
+ await pc.evaluate(()=>{location.hash='profile'});await pc.waitForTimeout(300);const prof=await pc.innerText('#syncCard');
+ check(/carol_new/.test(prof)&&/Premium until/.test(prof),'profile shows the account and the plan: '+prof.slice(0,120));
  // 3. Alice, signed in, enters the code
  const pa=await device(A);st=await redeem(pa,' '+y+'\n');
  check(st.pro&&st.lic&&st.lic.p==='year'&&st.lic.user===A.user&&Math.abs(st.lic.exp-(now()+366*86400))<120,'code accepted for the signed-in account: '+JSON.stringify(st));

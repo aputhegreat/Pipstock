@@ -28,7 +28,7 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  check(sc.rows<=20&&sc.used===3&&sc.all>3&&/first 3 filters/.test(sc.txt),'screener limits: '+JSON.stringify(sc));
  // dividend export and sync are Premium
  await p.evaluate(()=>{location.hash='dividends'});await p.waitForTimeout(400);await p.click('[data-dvics]');await p.waitForTimeout(200);check(await p.evaluate(()=>location.hash)==='#plans','calendar export sends Free users to Plans');
- await p.evaluate(()=>{SYNC_READY=true;location.hash='profile'});await p.waitForTimeout(300);await p.evaluate(()=>{SYNC_READY=true;render(true)});await p.waitForTimeout(200);check(!(await p.$('[data-syncnew]'))&&/Premium keeps your portfolio/.test(await p.innerText('#syncCard')),'sync sign-in is Premium');
+ await p.evaluate(()=>{SYNC_READY=true;location.hash='profile'});await p.waitForTimeout(300);await p.evaluate(()=>{SYNC_READY=true;render(true)});await p.waitForTimeout(200);check(!!(await p.$('[data-syncin]'))&&/My account/.test(await p.innerText('#syncCard')),'a free user can sign in (the account carries Premium codes)');
  // trial: 7 days, then back to the free limits without deleting anything
  await p.evaluate(()=>{location.hash='plans'});await p.waitForTimeout(200);await p.click('[data-trial]');await p.waitForTimeout(200);
  const tr=await p.evaluate(()=>({pro:isPro(),days:Math.round((S.trialEnd-Date.now())/864e5),cm:(cmpSet(Object.keys(CO).slice(0,4),false),cmpList().length)}));out.tr=tr;check(tr.pro&&tr.days===7&&tr.cm===4,'trial gives Premium for 7 days');

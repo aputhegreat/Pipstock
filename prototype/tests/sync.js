@@ -30,10 +30,11 @@ p.on('pageerror',e=>errs.push(e.message));
   await p.goto('http://localhost/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false')});await p.reload();await p.waitForTimeout(400);return p}
  const A=await device(),B=await device(),out={};const code=await A.evaluate(()=>Object.keys(CO).find(c=>CO[c].price>0));
  const goProfile=async p=>{await p.evaluate(()=>{location.hash='profile'});await p.waitForTimeout(400)};
- await goProfile(A);check(await A.$('[data-syncnew]'),'sign-in form');
- await A.fill('#sy-user','rahim.test');await A.fill('#sy-pw','short');await A.click('[data-syncnew]');await A.waitForTimeout(200);check(/at least 10/.test(await A.innerText('#syncStatus')),'short password accepted');
+ await goProfile(A);check(await A.$('[data-syncin]')&&await A.$('[data-acctmode="new"]'),'sign-in form');
+ await A.click('[data-acctmode="new"]');await A.waitForTimeout(200);await A.fill('#sy-user','rahim.test');await A.fill('#sy-pw','short');await A.fill('#sy-pw2','short');await A.click('[data-syncnew]');await A.waitForTimeout(200);check(/at least 10/.test(await A.innerText('#syncStatus')),'short password accepted');
  await A.evaluate(c=>{S.portfolio=[{code:c,qty:10,cost:20}];save()},code);
- await A.fill('#sy-pw','correct horse 12');await A.click('[data-syncnew]');await A.waitForFunction(()=>!!localStorage.getItem('ps_sync'),{timeout:20000});await A.waitForTimeout(1500);
+ await A.fill('#sy-pw','correct horse 12');await A.fill('#sy-pw2','correct horse 1');await A.click('[data-syncnew]');await A.waitForTimeout(200);check(/not the same/.test(await A.innerText('#syncStatus')),'mismatched passwords accepted');
+ await A.fill('#sy-pw2','correct horse 12');await A.click('[data-syncnew]');await A.waitForFunction(()=>!!localStorage.getItem('ps_sync'),{timeout:20000});await A.waitForTimeout(1500);
  out.blob=kv.m.get('b:rahim.test');let blobOk=false;try{const o=JSON.parse(out.blob.v);const raw=Buffer.from(o.ct,'base64').toString('latin1');blobOk=Object.keys(o).sort().join()==='ct,iv,v'&&!raw.includes('ps_portfolio')&&!raw.includes('"'+code+'"')&&raw.length>20}catch(e){}
  check(blobOk,'server holds readable data');check([...kv.m.keys()].every(k=>!/correct horse/.test(k)),'password stored');
  // device B signs in and gets A's data
