@@ -49,9 +49,9 @@ jobs:
           echo "  Referrer-Policy: strict-origin-when-cross-origin" >> site/_headers
           # no one may show Pipstock inside their own page (clickjacking); plugins, base-URL tricks and
           # form posts to other sites are refused; HTTPS only; no camera or location (the microphone stays for voice search)
-          echo "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'" >> site/_headers
-          # the full policy (prototype/csp.txt, tested by tests/csp.js) is reported first, then enforced once CI shows nothing is refused
-          echo "  Content-Security-Policy-Report-Only: $(tr -d '\n' < prototype/csp.txt)" >> site/_headers
+          # the policy (prototype/csp.txt): scripts, connections, frames and fonts only from the hosts the page needs, so even an
+          # injected script could not send data elsewhere; tests/csp.js loads every page under it, with the real third parties on CI
+          echo "  Content-Security-Policy: $(tr -d '\n' < prototype/csp.txt)" >> site/_headers
           echo "  X-Frame-Options: DENY" >> site/_headers
           echo "  Strict-Transport-Security: max-age=31536000; includeSubDomains" >> site/_headers
           echo "  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" >> site/_headers
