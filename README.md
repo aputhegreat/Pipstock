@@ -73,11 +73,17 @@ send the transaction ID to @pipstock on Telegram. To switch a buyer's Premium on
    on the Plans page under *Have an activation code?*. It works on every device they enter it on.
 
 Codes are signed (ECDSA P-256) with the private key in the secret `PIPSTOCK_LICENSE_KEY`; the site
-holds only the public key, so a code cannot be made or lengthened without that secret
-(`engine/tools/license.py`). On the live site the Free/Premium preview switch is gone; it still
-works on a local copy and in tests. The check runs in the browser, so someone who edits the page
-code on their own device can still get around it, and a shared code works for whoever has it;
-stopping that needs accounts on a server.
+and the server hold only the public key, so a code cannot be made or lengthened without that secret
+(`engine/tools/license.py`). The buyer enters the code while signed in to their free Pipstock
+account (Profile > Cloud sync). The server (`functions/api/sync`, actions `license` and `plan`)
+ties the code to that account: it works on every device signed in to it and is refused for any
+other account, even after the first account is deleted. A new code adds its full length to the
+time left. Each start asks the server again, so an edited date on a device is put back. On the live
+site the Free/Premium preview switch is gone; it still works on a local copy and in tests.
+
+The Premium features themselves run in the visitor's browser on public data, so a technical person
+who rewrites the page code on their own device can still unlock them for themselves; that does not
+affect anyone else, and stopping it would mean moving those features onto a server.
 
 ## Cloud sync (sign in on several devices)
 

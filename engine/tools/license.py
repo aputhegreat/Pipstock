@@ -91,7 +91,7 @@ def issue(plan, days=None, key=None, now=None):
     if not 1 <= d <= MAX_DAYS:
         raise SystemExit(f"days must be between 1 and {MAX_DAYS}")
     now = int(now if now is not None else time.time())
-    payload = json.dumps({"p": plan, "iat": now, "exp": now + d * 86400, "id": secrets.token_hex(4)}, separators=(",", ":")).encode()
+    payload = json.dumps({"p": plan, "iat": now, "exp": now + d * 86400, "id": secrets.token_hex(8)}, separators=(",", ":")).encode()
     body = b64u(payload)
     with tempfile.TemporaryDirectory() as tmp:
         kf = _key_file(key, tmp, private=True)
