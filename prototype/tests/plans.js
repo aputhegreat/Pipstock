@@ -10,7 +10,7 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  await p.evaluate(()=>{location.hash='plans'});await p.waitForTimeout(300);let t=await p.innerText('main');
  check(t.includes('৳99')&&t.includes('৳999')&&t.includes('৳499')&&t.includes('৳799'),'prices on the plan page');check(/2 months free/.test(t)&&/Try free for 7 days/.test(t),'yearly saving and trial');
  // US dollar prices for people outside Bangladesh
- await p.click('[data-cur="USD"]');await p.waitForTimeout(200);t=await p.innerText('main');check(t.includes('$0.99')&&t.includes('$9.99')&&t.includes('$4.99')&&t.includes('$7.99')&&/international card/i.test(t),'US dollar prices');
+ await p.click('[data-cur="USD"]');await p.waitForTimeout(200);t=await p.innerText('main');check(t.includes('$0.99')&&t.includes('$9.99')&&t.includes('$4.99')&&t.includes('$7.99')&&/USDT on BNB Smart Chain/.test(t)&&!/no payment is taken/.test(t),'US dollar prices, USDT note, no preview wording');
  await p.click('[data-cur="BDT"]');await p.waitForTimeout(200);check((await p.innerText('main')).includes('৳999'),'back to taka');
  const lim=await p.evaluate(()=>({...FREE,price:PRICE,pro:isPro()}));out.lim=lim;check(lim.watch===10&&lim.alerts===5&&lim.compare===2&&lim.scFilters===3&&lim.scRows===20&&!lim.pro,'free limits');
  // watchlist: 10

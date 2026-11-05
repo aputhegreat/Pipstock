@@ -32,3 +32,14 @@ class Change(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Exposure(unittest.TestCase):
+    def test_sentence_true_for_each_plan(self):
+        from pipstock.analytics import exposure
+        mixed = exposure.net_legs([{"key": "xauusd", "direction": "BUY"}, {"key": "eurusd", "direction": "BUY"},
+                                   {"key": "usdjpy", "direction": "BUY"}])
+        self.assertNotIn("all gain", mixed["summary"])
+        self.assertIn("1 gains if the dollar strengthens, 2 if it weakens", mixed["summary"])
+        same = exposure.net_legs([{"key": "xauusd", "direction": "BUY"}, {"key": "eurusd", "direction": "BUY"}])
+        self.assertIn("they all gain if the dollar weakens", same["summary"])

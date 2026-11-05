@@ -230,7 +230,8 @@ def job_analysis(candles=None, quotes=None, events=None, news=None, macro=None):
         except Exception as e:  # noqa: BLE001 - one bad item must not stop the rest
             _item_error("analysis", key, e)
             continue
-    plans_now = [p for p in [v["plan"] for v in inst_out.values()] if p]
+    # only plans still open (waiting or in the trade), the same set the home page lists as active
+    plans_now = [p for p in [v["plan"] for v in inst_out.values()] if p and p.get("state", "PENDING") in ("PENDING", "TRIGGERED")]
     expo = exposure.net_legs(plans_now)
     store.write("analysis", {"instruments": inst_out, "exposure": expo}, ["Pipstock rules engine"])
     _ok("analysis", instruments=len(inst_out), new_signals=[s["id"] for s in new_signals])
