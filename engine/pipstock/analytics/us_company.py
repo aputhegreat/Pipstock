@@ -11,7 +11,7 @@ def _growth(series):
     return 100 * (series[-1]["value"] - series[-2]["value"]) / abs(series[-2]["value"])
 
 
-def analyse(sym, price, f, candles):
+def analyse(sym, price, f, candles, prev_close=None, quote_ts=None):
     eps = f["eps"][-1]["value"] if f.get("eps") else None
     dps = f["dps"][-1]["value"] if f.get("dps") else 0.0
     out = {"symbol": sym, "price": price, "fiscal_year_end": f["eps"][-1]["end"] if f.get("eps") else None}
@@ -34,11 +34,16 @@ def analyse(sym, price, f, candles):
     if len(c) >= 60:
         out["regime"] = st.regime(h, l, c)
         out["momentum"] = st.momentum(c, h, l)
+        # the published price is the live quote, which can be a session newer than the last daily bar
+        last = price if price and price > 0 else c[-1]
+        newer = bool(quote_ts and candles[-1].get("t") and quote_ts - candles[-1]["t"] >= 20 * 3600)
         s200 = ind.sma(c, 200)[-1] if len(c) >= 200 else None
-        out["vs_200d"] = None if not s200 else round(100 * (c[-1] - s200) / s200, 1)
-        w = c[-252:]
-        out["range_pos"] = round(100 * (c[-1] - min(w)) / ((max(w) - min(w)) or 1))
-        out["chg_1d"] = round(100 * (c[-1] - c[-2]) / c[-2], 2)
+        out["vs_200d"] = None if not s200 else round(100 * (last - s200) / s200, 1)
+        w = c[-252:] + ([last] if newer else [])
+        out["range_pos"] = round(100 * (last - min(w)) / ((max(w) - min(w)) or 1))
+        # the day's change against the previous close: the quote's own when given, else the right daily bar
+        prev = prev_close if prev_close and prev_close > 0 else (c[-1] if newer else c[-2])
+        out["chg_1d"] = round(100 * (last - prev) / prev, 2)
     parts = {}
     if out["pe"]:
         parts["valuation"] = max(0, min(1, 1.4 - out["pe"] / 40))

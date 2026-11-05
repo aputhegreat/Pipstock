@@ -35,7 +35,8 @@ def quote_check(sym):
     js = fetch_json(f"{PX['alphavantage']['base']}?function=GLOBAL_QUOTE&symbol={sym}&apikey={_key(PX['alphavantage']['key_env'])}",
                     ttl=20 * 3600, fixture=f"alphavantage_us_{sym}.json")  # once a day per stock, after the close
     g = js["Global Quote"]
-    return {"price": px(g["05. price"]), "ts": _ts(g["07. latest trading day"]) + 20 * 3600, "source": "Alpha Vantage"}  # close ≈ 20:00 UTC
+    return {"price": px(g["05. price"]), "ts": _ts(g["07. latest trading day"]) + 20 * 3600, "source": "Alpha Vantage",  # close ≈ 20:00 UTC
+            "prev_close": px(g["08. previous close"]) if g.get("08. previous close") else None}
 
 
 def daily(sym, n=300):

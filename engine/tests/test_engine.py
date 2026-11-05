@@ -584,7 +584,10 @@ class DSEAllCompanies(unittest.TestCase):
         t = int(datetime(2026, 11, 1, tzinfo=timezone.utc).timestamp())
         old = [[t - 3 * 86400, 238, 238.5, 237, 237.3, 67443]]
         feed = {"close": 240.0, "ycp": 237.3, "high": 241, "low": 237.5, "volume": 90000}
-        self.assertEqual(pipeline._dse_session_bar(old, feed, sun), [t, 237.3, 241, 237.3, 240.0, 90000, 237.3])
+        # the day's range is the feed's own (low 237.5); the stand-in open stays inside it
+        self.assertEqual(pipeline._dse_session_bar(old, feed, sun), [t, 237.5, 241, 237.5, 240.0, 90000, 237.3])
+        gap = {**feed, "high": 199.0, "low": 189.0, "close": 190.3, "ycp": 201.1}   # opened below the previous close
+        self.assertEqual(pipeline._dse_session_bar(old, gap, sun)[1:5], [199.0, 199.0, 189.0, 190.3])
         same = {"close": 237.3, "volume": 67443}
         self.assertIsNone(pipeline._dse_session_bar(old, same, sun))  # holiday: nothing new
         self.assertIsNone(pipeline._dse_session_bar(old, feed, datetime(2026, 10, 31, 15, 0, tzinfo=dh)))  # Saturday

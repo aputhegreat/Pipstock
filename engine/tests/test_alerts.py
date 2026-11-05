@@ -147,6 +147,29 @@ class Bot(unittest.TestCase):
             saved = json.load(f)
         self.assertEqual((saved["chat"], saved["offset"]), (42, 3))
 
+    def test_unlink_does_not_free_the_bot_for_strangers(self):
+        bot = FakeBot()
+        bot.say(42, "/start")
+        bot.say(42, "/unlink")
+        bot.say(99, "/start")          # a stranger right after the owner unlinked
+        st, _ = self.run_once(bot)
+        self.assertFalse(st["linked"])
+        self.assertEqual(st["refused"], 1)
+        bot.say(42, "/start")          # the owner can link again
+        st, _ = self.run_once(bot)
+        self.assertTrue(st["linked"])
+
+    def test_a_failed_reply_does_not_stop_alerts(self):
+        bot = FakeBot()
+        bot.say(42, "/start")
+        bot.say(42, "/alerts GP>250")
+        self.run_once(bot)
+        sends = bot.send
+        bot.send = lambda chat, text: (_ for _ in ()).throw(RuntimeError("blocked")) if chat == 77 else sends(chat, text)
+        bot.say(77, "/help")           # a stranger who blocked the bot after writing to it
+        st, _ = self.run_once(bot)
+        self.assertEqual(st["reply_errors"], 1)
+
     def test_stranger_cannot_take_over(self):
         bot = FakeBot()
         bot.say(42, "/start")
@@ -217,6 +240,23 @@ class Bot(unittest.TestCase):
         finally:
             urllib.request.urlopen = orig
         self.assertNotIn("123:secret", str(cm.exception))
+
+
+class ClosedMarket(unittest.TestCase):
+    def test_move_alert_not_repeated_on_days_off(self):
+        rules = alerts.clean_rules([{"sym": "GP", "move": 1}])
+        dse = {"market": {"date": "2026-11-05"}, "companies": {"GP": {"price": 229.0, "change_pct": -1.43}}}
+        q, seen = alerts.quotes(dse, {}, {}), {}
+        sent = []
+        for today in ("2026-11-05", "2026-11-06", "2026-11-07"):     # Thursday, then DSE's Friday and Saturday
+            msgs, keys = alerts.evaluate(rules, q, [], today, seen, 0)
+            sent += msgs
+            seen.update({k: today for k in keys})
+        self.assertEqual(len(sent), 1)
+        self.assertIn("today", sent[0])
+        dse["market"]["date"], dse["companies"]["GP"]["change_pct"] = "2026-11-08", -2.0   # Sunday: a new session
+        msgs, _ = alerts.evaluate(rules, alerts.quotes(dse, {}, {}), [], "2026-11-08", seen, 0)
+        self.assertEqual(len(msgs), 1)
 
 
 class Weekly(unittest.TestCase):

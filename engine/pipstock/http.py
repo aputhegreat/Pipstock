@@ -116,14 +116,14 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
             return f.read()
     host = urllib.parse.urlsplit(url).netloc
     if _fails.get(host, 0) >= DEAD_AFTER:
-        return _stale_or_fail(cf, f"{host} skipped: failed {DEAD_AFTER} times in a row this run")
+        return _stale_or_fail(cf, f"{host} skipped: failed {DEAD_AFTER} times in a row this run", _stale_limit(ttl))
     if not _allowed(url):
         raise FetchError(f"robots.txt disallows {url}")
     last = None
     for attempt in range(_cfg["retries"]):
         _throttle(url, min_interval)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": _cfg["user_agent"], "Accept": "*/*", **(headers or {})})
+            req = urllib.request.Request(url, headers={"User-Agent": _ua(url), "Accept": "*/*", **(headers or {})})
             with _OPENER.open(req, timeout=_cfg["timeout_s"]) as r:
                 if not r.geturl().startswith("https://"):
                     raise FetchError(f"{url} redirected to a non-HTTPS address")
@@ -131,8 +131,9 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
                 if len(raw) > MAX_BYTES:
                     raise FetchError(f"{url}: response larger than {MAX_BYTES // 2**20} MB")
                 body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
-            with open(cf, "w", encoding="utf-8") as f:
-                f.write(body)
+            if not _api_error(body):   # an error sent with HTTP 200 (rate limit, bad key) is never cached as data
+                with open(cf, "w", encoding="utf-8") as f:
+                    f.write(body)
             _fails[host] = 0
             return body
         except FetchError:
@@ -145,11 +146,36 @@ def fetch(url, *, ttl=0, fixture=None, headers=None, min_interval=None):
             last = e
         time.sleep(_cfg["backoff_s"] * (2 ** attempt))
     _fails[host] = _fails.get(host, 0) + 1
-    return _stale_or_fail(cf, f"{url}: {last}")
+    return _stale_or_fail(cf, f"{url}: {last}", _stale_limit(ttl))
 
 
-def _stale_or_fail(cf, msg):
-    if os.path.exists(cf):  # stale cache beats nothing; caller marks it stale
+def _ua(url):
+    """Only SEC asks for a contact email in the User-Agent; every other site gets the site address."""
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    return _cfg.get("user_agent_sec") or _cfg["user_agent"] if host.endswith("sec.gov") else _cfg["user_agent"]
+
+
+def _api_error(body):
+    """True for the JSON error replies that Twelve Data, Alpha Vantage and CoinGecko send with HTTP 200."""
+    head = body.lstrip()[:1]
+    if head != "{":
+        return False
+    try:
+        js = json.loads(body)
+    except ValueError:
+        return False
+    return isinstance(js, dict) and (js.get("status") == "error" or any(k in js for k in ("Note", "Information", "Error Message")) or
+                                     (isinstance(js.get("status"), dict) and js["status"].get("error_code") not in (None, 0)))
+
+
+def _stale_limit(ttl):
+    """How old a cached copy may be when the source is down: twice its normal life, at least 3 hours.
+    Anything older fails, so an old page is never published as today's."""
+    return max(2 * (ttl or 0), 3 * 3600)
+
+
+def _stale_or_fail(cf, msg, max_age=3 * 3600):
+    if os.path.exists(cf) and time.time() - os.path.getmtime(cf) <= max_age:  # a recent copy beats nothing
         with open(cf, encoding="utf-8") as f:
             return f.read()
     raise FetchError(msg)

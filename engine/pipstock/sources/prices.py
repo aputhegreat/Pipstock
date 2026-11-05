@@ -96,8 +96,10 @@ def binance_candles(key, tf, n=500):
 
 
 def binance_quote(key):
-    js = fetch_json(f"{SRC['binance']['base']}/api/v3/ticker/price?symbol={UNI[key]['binance']}", ttl=10, fixture=f"binance_quote_{key}.json")
-    return {"price": px(js["price"]), "ts": int(time.time()), "source": "Binance"}
+    js = fetch_json(f"{SRC['binance']['base']}/api/v3/ticker/24hr?symbol={UNI[key]['binance']}", ttl=10, fixture=f"binance_quote_{key}.json")
+    # the time is Binance's own (closeTime of the 24h window, i.e. the last trade), so an old copy is seen as old
+    ts = int(js["closeTime"]) // 1000 if js.get("closeTime") else int(time.time())
+    return {"price": px(js.get("lastPrice") or js["price"]), "ts": ts, "source": "Binance"}
 
 
 # ---------- CoinGecko (crypto cross-check) ----------

@@ -19,10 +19,19 @@
    renewal loses nothing. The account record keeps {p, exp}; every device signed in to it gets
    Premium from here, so a code passed to someone else does not work for them.
 
-   Limits: 60 requests an hour per IP for each action; 10 wrong passwords lock the username for
-   that network for 15 minutes (50 from anywhere stop all guesses; the right password still
-   works); an unknown username gets the
-   same answer as a wrong password; 3 new accounts a day per IP; 1 MB per blob. */
+    Limits: 120 requests an hour per network (/24 for IPv4, /64 for IPv6) for all actions together,
+   counted in the Cloudflare cache so a flood cannot use up the day's KV writes; 10 wrong passwords
+   for an account from one network, or 50 from anywhere, stop further guesses for 15 minutes, but
+   the right password always works, so nobody can lock the owner out. Guesses at names that do not
+   exist are not counted (nothing to protect, and no KV writes). Signing in and the other actions
+   answer the same for an unknown name and a wrong password; creating an account necessarily says
+   when a name is taken. 3 new accounts a day per network; 1 MB per blob; storing data (push)
+   needs paid Premium on the account. Premium lives under its own key p:<user>, so a sync never
+   overwrites it.
+
+   Known limit: KV has no transactions. Two different accounts redeeming the same code within a
+   second or two (or from far-apart regions within about a minute) could both succeed; the code is
+   written, then read back, which closes most of that window. */
 
 const MAX_BLOB = 1_000_000;
 const USER_RX = /^[a-z0-9][a-z0-9._-]{2,31}$/;
@@ -92,7 +101,25 @@ async function codeCheck(code, pub) {
     return p;
   } catch (e) { return null; }
 }
-const planOut = rec => rec.lic && rec.lic.exp * 1000 > Date.now() ? {p: rec.lic.p, exp: rec.lic.exp} : null;
+const planOut = p => p && p.exp * 1000 > Date.now() ? {p: p.p, exp: p.exp} : null;
+
+// Rate limits counted in the Cloudflare cache (per data centre, free, no KV writes); KV where no
+// cache exists (local tests).
+async function hit(kv, key, ttl, max) {
+  const c = globalThis.caches && globalThis.caches.default;
+  if (!c) return bump(kv, key, ttl, max);
+  const url = "https://ratelimit.pipstock.invalid/" + encodeURIComponent(key);
+  const old = await c.match(url);
+  const n = (old ? parseInt(await old.text(), 10) || 0 : 0) + 1;
+  if (n > max + 1) return true;
+  await c.put(url, new Response(String(n), {headers: {"cache-control": "max-age=" + ttl}}));
+  return n > max;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function planOf(kv, user, rec) {
+  const p = JSON.parse(await kv.get("p:" + user) || "null") || (rec && rec.lic) || null;   // rec.lic: accounts from before p:<user>
+  return p && Number.isFinite(p.exp) && PLANS.includes(p.p) ? p : null;
+}
 
 async function readBody(request) {
   const text = await readCapped(request, MAX_BLOB + 4096);
@@ -100,22 +127,18 @@ async function readBody(request) {
   try { const b = JSON.parse(text); return b && typeof b === "object" && !Array.isArray(b) ? b : null; } catch (e) { return null; }
 }
 
-// The same answer for an unknown username and a wrong password, so nobody can find out which
-// usernames exist. 10 wrong passwords from one network lock the username there for 15 minutes;
-// 50 from anywhere stop all further guesses, but the right password still works.
+// The right password always works, so no lock can keep the owner out. Wrong ones are counted only
+// for accounts that exist: 10 from one network or 50 from anywhere stop guesses for 15 minutes.
 async function checkAuth(kv, user, authKey, ip) {
   const net = netOf(ip), locked = "too many wrong passwords; try again in 15 minutes";
-  if (await kv.get("lock:" + user + ":" + net)) return {status: 429, error: locked};
   const rec = JSON.parse(await kv.get("u:" + user) || "null");
-  const ok = rec && sameHex(await sha256(rec.salt + authKey), rec.hash);
-  // the account-wide lock stops guessing but lets the right key through, so strangers cannot lock the owner out
-  if (!ok && await kv.get("lock:" + user)) return {status: 429, error: locked};
-  if (!ok) {
+  if (rec && sameHex(await sha256(rec.salt + authKey), rec.hash)) return {rec};
+  if (rec) {
+    if (await kv.get("lock:" + user + ":" + net) || await kv.get("lock:" + user)) return {status: 429, error: locked};
     if (await bump(kv, "fail:" + user + ":" + net, 900, 9)) await kv.put("lock:" + user + ":" + net, "1", {expirationTtl: 900});
     if (await bump(kv, "fail:" + user, 900, 49)) await kv.put("lock:" + user, "1", {expirationTtl: 900});
-    return {status: 401, error: "wrong username or password"};
   }
-  return {rec};
+  return {status: 401, error: "wrong username or password"};
 }
 
 export async function onRequest(context) {
@@ -126,8 +149,8 @@ export async function onRequest(context) {
   if (!kv) return fail(503, "sync is not set up on this site");
   if (request.method !== "POST") return fail(405, "use POST");
   if (!["register", "pull", "push", "delete", "license", "plan"].includes(action)) return fail(404, "unknown action");
-  const ip = request.headers.get("cf-connecting-ip") || "unknown";
-  if (await bump(kv, `rl:${action}:${ip}:${Math.floor(Date.now() / 3.6e6)}`, 3700, 60)) return fail(429, "too many requests; try again later");
+  const net = netOf(request.headers.get("cf-connecting-ip") || "unknown");
+  if (await hit(kv, `rl:${net}:${Math.floor(Date.now() / 3.6e6)}`, 3700, 120)) return fail(429, "too many requests; try again later");
   const body = await readBody(request);
   if (!body) return fail(400, "bad request");
   const user = String(body.user || "").trim().toLowerCase();
@@ -135,17 +158,18 @@ export async function onRequest(context) {
   if (!USER_RX.test(user) || !HEX64.test(authKey)) return fail(400, "bad username or key");
 
   if (action === "register") {
+    if (await bump(kv, `new:${net}:${new Date().toISOString().slice(0, 10)}`, 90000, 3)) return fail(429, "too many new accounts today");
     if (await kv.get("u:" + user)) return fail(409, "this username is taken");
-    if (await bump(kv, `new:${ip}:${new Date().toISOString().slice(0, 10)}`, 90000, 3)) return fail(429, "too many new accounts today");
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     await kv.put("u:" + user, JSON.stringify({salt, hash: await sha256(salt + authKey), created: new Date().toISOString(), ver: 0, updated: null, size: 0}));
     return json({ok: true, ver: 0});
   }
-  const a = await checkAuth(kv, user, authKey, ip);
+  const a = await checkAuth(kv, user, authKey, net);
   if (!a.rec) return fail(a.status, a.error);
   const rec = a.rec;
   if (action === "pull") return json({ok: true, ver: rec.ver, updated: rec.updated, blob: rec.ver ? await kv.get("b:" + user) : null});
   if (action === "push") {
+    if (!planOut(await planOf(kv, user, rec))) return fail(402, "syncing data needs Premium");
     const blob = body.blob;
     if (typeof blob !== "string" || !blob || blob.length > MAX_BLOB) return fail(413, "the data is too large or empty");
     if (Number(body.base) !== rec.ver) return json({ok: false, error: "changed on another device", ver: rec.ver}, 409);
@@ -154,7 +178,7 @@ export async function onRequest(context) {
     await kv.put("u:" + user, JSON.stringify(rec));
     return json({ok: true, ver: rec.ver, updated: rec.updated});
   }
-  if (action === "plan") return json({ok: true, plan: planOut(rec)});
+  if (action === "plan") return json({ok: true, plan: planOut(await planOf(kv, user, rec))});
   if (action === "license") {
     const p = await codeCheck(String(body.code || "").replace(/\s+/g, ""), env.LICENSE_PUB || LICENSE_PUB);
     if (!p) return fail(400, "this code is not valid");
@@ -163,18 +187,32 @@ export async function onRequest(context) {
     const key = "lic:" + p.id;
     const used = JSON.parse(await kv.get(key) || "null");
     if (used && used.user !== user) return fail(409, "this code is already used by another account");
-    if (used) {   // the same account again: nothing is added; a lost account record gets its time back
-      if (!rec.lic || rec.lic.exp < used.exp) { rec.lic = {p: used.p, exp: used.exp}; await kv.put("u:" + user, JSON.stringify(rec)); }
-      return json({ok: true, plan: planOut(rec), again: true});
+    const cur = await planOf(kv, user, rec);
+    if (used) {   // the same account again: nothing is added; a lost Premium record gets its time back
+      let plan = cur;
+      if (!cur || cur.exp < used.exp) { plan = {p: used.p, exp: used.exp, ids: [p.id]}; await kv.put("p:" + user, JSON.stringify(plan)); }
+      return json({ok: true, plan: planOut(plan), again: true});
     }
-    const exp = Math.max(now, rec.lic && rec.lic.exp || 0) + (p.exp - p.iat);
-    await kv.put(key, JSON.stringify({user, p: p.p, exp, at: new Date().toISOString()}));   // kept even if the account is deleted, so the code stays used
-    rec.lic = {p: p.p, exp};
-    await kv.put("u:" + user, JSON.stringify(rec));
-    return json({ok: true, plan: planOut(rec)});
+    const exp = Math.max(now, cur && cur.exp || 0) + (p.exp - p.iat);
+    const mark = hex(crypto.getRandomValues(new Uint8Array(8)));
+    await kv.put(key, JSON.stringify({user, p: p.p, exp, at: new Date().toISOString(), mark}));   // kept even if the account is deleted, so the code stays used
+    await sleep(env.LICENSE_SETTLE_MS != null ? Number(env.LICENSE_SETTLE_MS) : 400);
+    const won = JSON.parse(await kv.get(key) || "null");   // another account wrote the same code at the same moment: only one keeps it
+    if (!won || won.mark !== mark) return fail(409, "this code is already used by another account");
+    const plan = {p: p.p, exp, ids: [...((cur && Array.isArray(cur.ids)) ? cur.ids : []), p.id].slice(-50)};
+    await kv.put("p:" + user, JSON.stringify(plan));
+    return json({ok: true, plan: planOut(plan)});
   }
   if (action === "delete") {
+    // codes this account used stay used, but no longer point at the name, so whoever takes the
+    // name later cannot get their time back by entering them again
+    const plan = await planOf(kv, user, rec);
+    for (const id of (plan && Array.isArray(plan.ids) ? plan.ids : []).filter(x => /^[0-9a-f]{8,32}$/.test(x))) {
+      const l = JSON.parse(await kv.get("lic:" + id) || "null");
+      if (l && l.user === user) await kv.put("lic:" + id, JSON.stringify({user: "", deleted: true, at: l.at}));
+    }
     await kv.delete("b:" + user);
+    await kv.delete("p:" + user);
     await kv.delete("u:" + user);
     return json({ok: true});
   }

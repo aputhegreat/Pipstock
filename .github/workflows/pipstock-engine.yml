@@ -52,7 +52,8 @@ jobs:
             echo "::notice title=Restore::restored $(find output -type f | wc -l) files, $n DSE company files"
             if [ "$n" -lt 1 ]; then echo "::error title=Restore::the data branch exists but no DSE company files came back; stopping so a run from scratch does not overwrite good data"; exit 1; fi
             # remember the size of the restored output; the publish step refuses to publish a much smaller one
-            python3 -c "import json;d=json.load(open('output/dse.json'))['data']['companies'];print(json.dumps({'companies':len(d),'with_detail':sum(1 for v in d.values() if isinstance(v,dict) and v.get('has_detail'))}))" > "$RUNNER_TEMP/before.json" || echo '{}' > "$RUNNER_TEMP/before.json"
+            # remember the size of the restored output; a file that cannot be read stops the run, so the size guard is never switched off
+            python3 -c "import json,os;d=json.load(open('output/dse.json'))['data']['companies'];print(json.dumps({'companies':len(d),'with_detail':sum(1 for v in d.values() if isinstance(v,dict) and v.get('has_detail')),'files':sum(len(f) for _,_,f in os.walk('output'))}))" > "$RUNNER_TEMP/before.json" || { echo "::error title=Restore::the restored dse.json could not be read; stopping so the size check is not skipped"; exit 1; }
           else
             code=$?
             msg=$(echo "$out" | tail -1 | sed 's/x-access-token:[^@]*@/x-access-token:***@/')
@@ -84,9 +85,11 @@ jobs:
           K1: ${{ secrets.TWELVEDATA_API_KEY }}
           K2: ${{ secrets.ALPHAVANTAGE_API_KEY }}
           K3: ${{ secrets.COINGECKO_API_KEY }}
+          K4: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          K5: ${{ secrets.PIPSTOCK_ALERTS }}
         run: |
           set -e
-          for k in "$K1" "$K2" "$K3"; do
+          for k in "$K1" "$K2" "$K3" "$K4" "$K5"; do
             if [ -n "$k" ] && grep -rqF -- "$k" output; then echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
           done
           # pattern check only where our own error messages go; news text could contain such a string by chance
@@ -100,7 +103,8 @@ jobs:
               d = json.load(open("output/dse.json"))["data"]["companies"]
           except Exception:
               d = {}
-          now = {"companies": len(d), "with_detail": sum(1 for v in d.values() if isinstance(v, dict) and v.get("has_detail"))}
+          now = {"companies": len(d), "with_detail": sum(1 for v in d.values() if isinstance(v, dict) and v.get("has_detail")),
+                 "files": sum(len(f) for _, _, f in os.walk("output"))}
           for k, v in before.items():
               if v and now.get(k, 0) < 0.8 * v:
                   print(f"::error::DSE {k} fell from {v} to {now.get(k, 0)}. Not publishing; the last good data stays live.")

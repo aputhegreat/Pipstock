@@ -12,6 +12,7 @@
 const REPO = "aputhegreat/Pipstock";
 const WORKFLOW = "pipstock-engine.yml";
 const MIN_GAP_S = 100 * 60;
+const RETRY_S = 10 * 60;   // after a failed start, the next try waits this long (one KV write per failure, not per call)
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: {"content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff"}});
@@ -41,11 +42,12 @@ export async function onRequest(context) {
                 "Content-Type": "application/json", "User-Agent": "pipstock-cron"},
       body: JSON.stringify({ref: "main"})});
   } catch (e) {
-    await kv.delete("cron:engine:last");
+    await kv.put("cron:engine:last", String(now - MIN_GAP_S + RETRY_S), {expirationTtl: 86400});
     return json({ok: false, error: "GitHub could not be reached"}, 502);
   }
   if (r.status === 204) return json({ok: true, started: true, at: new Date(now * 1000).toISOString()});
-  await kv.delete("cron:engine:last");   // let the next call try again
+  await kv.put("cron:engine:last", String(now - MIN_GAP_S + RETRY_S), {expirationTtl: 86400});   // try again in 10 minutes
+  if (!want) return json({ok: false, error: "the engine could not be started; try again later"}, 502);   // details only for a caller with the key
   const hint = r.status === 401 ? "the GitHub token is wrong or has expired"
     : r.status === 403 || r.status === 404 ? "the GitHub token needs Actions: Read and write on Pipstock"
     : "GitHub refused the request";

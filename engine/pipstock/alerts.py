@@ -128,24 +128,33 @@ def describe(rules):
 
 
 # ------------------------------------------------------------------ prices
+def _day(ts):
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(ts, timezone.utc).date().isoformat() if isinstance(ts, (int, float)) and ts > 0 else None
+
+
 def quotes(dse=None, analysis=None, us=None):
-    """{SYMBOL: {price, chg}} from the engine's own output files."""
+    """{SYMBOL: {price, chg, day}} from the engine's own output files. `day` is the trading day the
+    price belongs to, so a closed market (weekend, DSE Friday) does not repeat yesterday's alert."""
     q = {}
+    dse_day = schema.text(schema.as_dict(schema.as_dict(dse).get("market")).get("date"), 10)
     for code, c in schema.as_dict(schema.as_dict(dse).get("companies")).items():
         c = schema.as_dict(c)
         p = schema.pos(c.get("price"))
         if p and not c.get("price_check"):   # a price outside DSE's daily limit is unverified: no alert on it
-            q[str(code).upper()] = {"price": p, "chg": schema.num(c.get("change_pct")), "cur": "Tk "}
+            q[str(code).upper()] = {"price": p, "chg": schema.num(c.get("change_pct")), "cur": "Tk ", "day": dse_day}
     for key, i in schema.as_dict(schema.as_dict(analysis).get("instruments")).items():
         i = schema.as_dict(i)
         p = schema.pos(i.get("price"))
         if p:
-            q[(schema.text(i.get("label"), 20) or str(key)).upper()] = {"price": p, "chg": schema.num(i.get("change_pct")), "cur": ""}
+            q[(schema.text(i.get("label"), 20) or str(key)).upper()] = {"price": p, "chg": schema.num(i.get("change_pct")), "cur": "",
+                                                                       "day": _day(schema.num(schema.as_dict(i.get("check")).get("ts")))}
     for sym, c in schema.as_dict(schema.as_dict(us).get("companies")).items():
         c = schema.as_dict(c)
         p = schema.pos(c.get("price"))
         if p:
-            q[str(sym).upper()] = {"price": p, "chg": schema.num(c.get("chg_1d")), "cur": "$"}
+            q[str(sym).upper()] = {"price": p, "chg": schema.num(c.get("chg_1d")), "cur": "$",
+                                   "day": _day(schema.num(schema.as_dict(c.get("check")).get("ts")))}
     return q
 
 
@@ -172,12 +181,13 @@ def evaluate(rules, q, stories, today, seen, now_ts, signals=None):
         sym, x = r["sym"], q.get(r["sym"])
         if x:
             p, cur = x["price"], x["cur"]
+            day = x.get("day") or today   # the price's own trading day: the same day's alert is never sent twice
             if r["above"] and p >= r["above"]:
-                fire(f"{sym}|above|{r['above']}|{today}", f"{sym} is at {cur}{_fmt(p)}, at or above your {cur}{_fmt(r['above'])} level.")
+                fire(f"{sym}|above|{r['above']}|{day}", f"{sym} is at {cur}{_fmt(p)}, at or above your {cur}{_fmt(r['above'])} level.")
             if r["below"] and p <= r["below"]:
-                fire(f"{sym}|below|{r['below']}|{today}", f"{sym} is at {cur}{_fmt(p)}, at or below your {cur}{_fmt(r['below'])} level.")
+                fire(f"{sym}|below|{r['below']}|{day}", f"{sym} is at {cur}{_fmt(p)}, at or below your {cur}{_fmt(r['below'])} level.")
             if r["move"] and x["chg"] is not None and abs(x["chg"]) >= r["move"]:
-                fire(f"{sym}|move|{r['move']}|{today}", f"{sym} moved {x['chg']:+.2f}% today (your alert: {r['move']:g}% either way). Now {cur}{_fmt(p)}.")
+                fire(f"{sym}|move|{r['move']}|{day}", f"{sym} moved {x['chg']:+.2f}%{' today' if day == today else ' on ' + day} (your alert: {r['move']:g}% either way). Now {cur}{_fmt(p)}.")
         if r["news"]:
             for s in schema.dicts(stories):
                 if sym == "IPO":   # IPO:news = any IPO notice (subscription, lottery, first trading day)
@@ -252,7 +262,8 @@ def load_state():
             "seen": {k: v for k, v in schema.as_dict(s.get("seen")).items() if isinstance(v, str)},
             "greeted": s.get("greeted") if isinstance(s.get("greeted"), int) else None,
             "weekly_sent": s.get("weekly_sent") if isinstance(s.get("weekly_sent"), str) else None,
-            "weekly_off": s.get("weekly_off") is True}
+            "weekly_off": s.get("weekly_off") is True,
+            "prev_owner": s.get("prev_owner") if isinstance(s.get("prev_owner"), int) else None}
 
 
 def save_state(s):
@@ -267,7 +278,16 @@ def save_state(s):
 
 def handle_messages(bot, state, fixed_chat=None):
     """Answer the commands sent since the last run. Returns a count of what was done."""
-    done = {"new_links": 0, "updated": 0, "refused": 0}
+    done = {"new_links": 0, "updated": 0, "refused": 0, "reply_errors": 0}
+    told = set()
+
+    class _Safe:   # one reply that fails (a user blocked the bot, a rate limit) must not stop the alerts
+        def send(self, cid, text):
+            try:
+                bot.send(cid, text)
+            except Exception:  # noqa: BLE001
+                done["reply_errors"] += 1
+    reply = _Safe()
     for u in bot.updates(state["offset"]):
         uid = schema.num(u.get("update_id"))
         if uid is not None:
@@ -280,44 +300,50 @@ def handle_messages(bot, state, fixed_chat=None):
         cmd = text.split()[0].split("@")[0].lower()
         owner = fixed_chat or state["chat"]
         if cmd == "/start":
+            if owner is None and state.get("prev_owner") not in (None, cid):
+                done["refused"] += 1   # after /unlink only the same chat may link again; another owner needs TELEGRAM_CHAT_ID
+                reply.send(cid, "This Pipstock bot is already linked to another chat.")
+                continue
             if owner is None:
                 state["chat"] = cid
                 done["new_links"] += 1
                 state["greeted"] = cid
-                bot.send(cid, "Linked to Pipstock. Your alerts will come here.\n\n" + HELP)
+                reply.send(cid, "Linked to Pipstock. Your alerts will come here.\n\n" + HELP)
             elif owner == cid:
-                bot.send(cid, "This chat is already linked to Pipstock.\n\n" + HELP)
+                reply.send(cid, "This chat is already linked to Pipstock.\n\n" + HELP)
             else:
                 done["refused"] += 1
-                bot.send(cid, "This Pipstock bot is already linked to another chat.")
+                reply.send(cid, "This Pipstock bot is already linked to another chat.")
             continue
         if owner != cid:
-            bot.send(cid, "This chat is not linked. Open the link on the Pipstock Alerts page, or send /start.")
+            if cid not in told:   # strangers get one answer per run, so they cannot make the bot spend its limits
+                told.add(cid)
+                reply.send(cid, "This chat is not linked. Open the link on the Pipstock Alerts page, or send /start.")
             continue
         if cmd == "/alerts":
             rules, bad = parse_alerts(text)
             if not rules and bad:
-                bot.send(cid, "Could not read: " + ", ".join(bad[:5]) + "\n\n" + HELP)
+                reply.send(cid, "Could not read: " + ", ".join(bad[:5]) + "\n\n" + HELP)
                 continue
             state["rules"] = rules
             done["updated"] += 1
-            bot.send(cid, "Alerts saved:\n" + describe(rules) + (("\nSkipped: " + ", ".join(bad[:5])) if bad else ""))
+            reply.send(cid, "Alerts saved:\n" + describe(rules) + (("\nSkipped: " + ", ".join(bad[:5])) if bad else ""))
         elif cmd == "/list":
-            bot.send(cid, describe(state["rules"] or []))
+            reply.send(cid, describe(state["rules"] or []))
         elif cmd == "/weekly":
             arg = (text.split() + [""])[1].lower()
             if arg in ("off", "on"):
                 state["weekly_off"] = arg == "off"
-            bot.send(cid, "Weekly summary is " + ("off. Send /weekly on to start it again." if state["weekly_off"]
+            reply.send(cid, "Weekly summary is " + ("off. Send /weekly on to start it again." if state["weekly_off"]
                                                  else "on. It comes every Friday after the DSE week. Send /weekly off to stop it."))
         elif cmd == "/stop":
             state["rules"] = []
-            bot.send(cid, "All alerts removed.")
+            reply.send(cid, "All alerts removed.")
         elif cmd == "/unlink":
-            state["chat"], state["rules"] = None, None
-            bot.send(cid, "Unlinked. Send /start to link again.")
+            state["chat"], state["rules"], state["prev_owner"], state["greeted"] = None, None, cid, None
+            reply.send(cid, "Unlinked. Send /start to link again.")
         else:
-            bot.send(cid, HELP)
+            reply.send(cid, HELP)
     return done
 
 

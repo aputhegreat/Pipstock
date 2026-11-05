@@ -1,7 +1,8 @@
 name: premium-code
 # Run this from the Actions tab after you have checked a payment in Binance: it makes one Premium
-# activation code and the Pipstock bot sends it to your Telegram (the chat linked to the bot), ready
-# to forward to the buyer. The code is also in the run summary and in the "Make the code" log.
+# activation code and the Pipstock bot sends it to your Telegram chat (the TELEGRAM_CHAT_ID secret),
+# ready to forward to the buyer. The code is never written to the log, the summary or an output:
+# a code is as good as money until it is used, and run logs stay readable for 90 days.
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +16,7 @@ on:
         required: false
         default: ""
       txid:
-        description: "Transaction ID (TxID) of the payment, kept in this run's summary as your record"
+        description: "Transaction ID (TxID) of the payment, kept in this run's summary and the Telegram note as your record"
         required: false
         default: ""
 concurrency: premium-code
@@ -30,10 +31,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, pinned to a commit
         with:
           persist-credentials: false
-      - name: Make the code
-        id: make
+      - name: Make the code and send it to your Telegram
         env:
           PIPSTOCK_LICENSE_KEY: ${{ secrets.PIPSTOCK_LICENSE_KEY }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           PLAN: ${{ inputs.plan }}
           DAYS: ${{ inputs.days }}
           TXID: ${{ inputs.txid }}
@@ -42,69 +44,46 @@ jobs:
           case "$PLAN" in month|year|student) ;; *) echo "::error::unknown plan"; exit 1;; esac
           args=(--plan "$PLAN")
           if [ -n "$DAYS" ]; then
-            if ! [[ "$DAYS" =~ ^[0-9]{1,3}$ ]]; then echo "::error::days must be a whole number"; exit 1; fi
+            if ! [[ "$DAYS" =~ ^[0-9]{1,3}$ ]] || [ "$DAYS" -lt 1 ] || [ "$DAYS" -gt 800 ]; then echo "::error::days must be a whole number from 1 to 800"; exit 1; fi
             args+=(--days "$DAYS")
+          fi
+          # the chat must be the owner's, fixed in a secret: never the bot's cached link, which a stranger could take
+          TG_TOKEN=$(printf '%s' "$TG_TOKEN" | tr -d '[:space:]'); TG_CHAT=$(printf '%s' "$TG_CHAT" | tr -d '[:space:]')
+          if ! [[ "$TG_TOKEN" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || ! [[ "$TG_CHAT" =~ ^-?[0-9]+$ ]]; then
+            echo "::error::Set the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets first; the code is only ever sent there. Nothing was issued."; exit 1
           fi
           tx=$(printf '%s' "$TXID" | tr -cd 'A-Za-z0-9' | cut -c1-80)
           code=$(python3 engine/tools/license.py issue "${args[@]}")
+          echo "::add-mask::$code"
           # the code must pass the same public key the site and the server use, or it would not work for the buyer
           pub=$(grep -o "const LIC={pub:'[^']*'}" prototype/index.html | sed "s/const LIC={pub:'//; s/'}//")
           if ! python3 engine/tools/license.py check "$code" --pub "$pub" >/dev/null; then
             echo "::error::The code does not match the site's public key: the PIPSTOCK_LICENSE_KEY secret is not the right key. Nothing was issued."; exit 1
           fi
-          # Premium runs for $len days from the day the buyer enters the code; the code itself must be entered by $exp
-          read -r len exp < <(python3 -c "import base64,json,sys,datetime;p=json.loads(base64.urlsafe_b64decode(sys.argv[1].split('.')[1]+'=='));print((p['exp']-p['iat'])//86400, datetime.datetime.fromtimestamp(p['exp'],datetime.timezone.utc).strftime('%d-%b-%Y'))" "$code")
-          { echo "code=$code"; echo "len=$len"; echo "exp=$exp"; echo "tx=$tx"; } >> "$GITHUB_OUTPUT"
+          # Premium runs for $len days from the day the buyer enters the code; it must be entered by $exp
+          read -r len exp cid < <(python3 -c "import base64,json,sys,datetime;p=json.loads(base64.urlsafe_b64decode(sys.argv[1].split('.')[1]+'=='));print((p['exp']-p['iat'])//86400, datetime.datetime.fromtimestamp(p['exp'],datetime.timezone.utc).strftime('%d-%b-%Y'), p['id'][:6])" "$code")
+          send() { curl -sS -o /dev/null -w '%{http_code}' -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+                     --data-urlencode "chat_id=${TG_CHAT}" --data-urlencode "parse_mode=HTML" --data-urlencode "disable_web_page_preview=true" --data-urlencode "text=$1" 2>/dev/null || echo 000; }
+          note="✅ Premium code made: ${PLAN}, ${len} days (code ${cid}…). TxID: ${tx:-not given}. It must be entered by ${exp}.
+          Forward the next message to the buyer.
+          কোড তৈরি হয়েছে। পরের বার্তাটি ক্রেতাকে ফরওয়ার্ড করুন।"
+          buyer="Your Pipstock Premium code (${len} days from the day you enter it; enter it by ${exp}). Tap the code to copy it:
+          <code>${code}</code>
+          1. Open pipstock.pages.dev, then Plans. Sign in, or make a free account there.
+          2. Paste the code under “Have an activation code?”.
+
+          আপনার Pipstock প্রিমিয়াম কোড (কোড দেওয়ার দিন থেকে ${len} দিন; ${exp}-এর মধ্যে দিন)। কোডে চাপ দিলে কপি হবে।
+          ১. pipstock.pages.dev খুলে প্ল্যান পেজে যান। সাইন ইন করুন, বা সেখানেই ফ্রি অ্যাকাউন্ট খুলুন।
+          ২. “অ্যাক্টিভেশন কোড আছে?” ঘরে কোডটি বসান।"
+          a=$(send "$note"); b=$(send "$buyer")
+          if [ "$a" != "200" ] || [ "$b" != "200" ]; then
+            echo "::error::Telegram did not take the message (HTTP $a/$b). The code was not shown anywhere; run this again."; exit 1
+          fi
           {
-            echo "### Premium code: $PLAN, $len days from the day it is entered (enter by $exp)"
+            echo "### Premium code sent to your Telegram"
             echo
-            echo "Send this to the buyer. They open Plans on pipstock.pages.dev and paste it under *Have an activation code?*"
-            echo
-            echo '```'
-            echo "$code"
-            echo '```'
+            echo "Plan: $PLAN, $len days from the day it is entered; it must be entered by $exp. Code id: ${cid}…"
             echo
             echo "Payment TxID: ${tx:-not given}"
           } >> "$GITHUB_STEP_SUMMARY"
-          # also in this step's log, because the GitHub phone app does not show run summaries
-          echo "=================== PREMIUM CODE ($PLAN, $len days, enter by $exp) ==================="
-          echo "$code"
-          echo "========================================================================="
-          echo "Copy the line above (it starts with PS1.) and send it to the buyer."
-      - name: Find the Telegram chat linked to the bot
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0, the engine's cache (read only)
-        with:
-          path: engine/cache
-          key: pipstock-cache-none
-          restore-keys: pipstock-cache-
-      - name: Send the code to your Telegram
-        env:
-          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
-          CODE: ${{ steps.make.outputs.code }}
-          LEN: ${{ steps.make.outputs.len }}
-          EXP: ${{ steps.make.outputs.exp }}
-          TX: ${{ steps.make.outputs.tx }}
-          PLAN: ${{ inputs.plan }}
-        run: |
-          set +e -uo pipefail   # a Telegram problem must not hide the code: it stays in the log and the summary
-          TG_TOKEN=$(printf '%s' "$TG_TOKEN" | tr -d '[:space:]'); TG_CHAT=$(printf '%s' "$TG_CHAT" | tr -d '[:space:]')   # as the engine does: a pasted secret can end in a newline
-          TG_CHAT="${TG_CHAT:-$(python3 -c "import json;print(json.load(open('engine/cache/telegram/state.json')).get('chat') or '')" 2>/dev/null)}"
-          if ! [[ "$TG_TOKEN" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || ! [[ "$TG_CHAT" =~ ^-?[0-9]+$ ]]; then
-            echo "::warning::Telegram is not linked, so the code was not sent there. Copy it from the 'Make the code' log or the run summary."; exit 0
-          fi
-          send() { curl -sS -o /tmp/tg.json -w '%{http_code}' -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
-                     --data-urlencode "chat_id=${TG_CHAT}" --data-urlencode "parse_mode=HTML" --data-urlencode "disable_web_page_preview=true" --data-urlencode "text=$1"; }
-          note="✅ Premium code made: ${PLAN}, ${LEN} days. TxID: ${TX:-not given}. Must be entered by ${EXP}.
-          Forward the next message to the buyer.
-          কোড তৈরি হয়েছে। পরের বার্তাটি ক্রেতাকে ফরওয়ার্ড করুন।"
-          buyer="Your Pipstock Premium code (${LEN} days). Tap the code to copy it:
-          <code>${CODE}</code>
-          1. Open pipstock.pages.dev and sign in under Profile → Cloud sync (a free account).
-          2. Open Plans and paste the code under “Have an activation code?”.
-
-          আপনার Pipstock প্রিমিয়াম কোড (${LEN} দিন)। কোডে চাপ দিলে কপি হবে।
-          ১. pipstock.pages.dev খুলে প্রোফাইল → ক্লাউড সিঙ্কে সাইন ইন করুন (ফ্রি অ্যাকাউন্ট)।
-          ২. প্ল্যান পেজে “অ্যাক্টিভেশন কোড আছে?” ঘরে কোডটি বসান।"
-          a=$(send "$note"); b=$(send "$buyer")
-          if [ "$a" = "200" ] && [ "$b" = "200" ]; then echo "Sent to your Telegram."; else echo "::warning::Telegram did not take the message (HTTP $a/$b). Copy the code from the 'Make the code' log or the run summary."; fi
+          echo "Sent to your Telegram: plan $PLAN, $len days, code ${cid}…"

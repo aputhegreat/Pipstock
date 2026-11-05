@@ -37,7 +37,8 @@ def _item_error(job, item, e):
     """One item (a company, an instrument, a story) failed: record it and let the job carry on."""
     import traceback
     where = traceback.extract_tb(e.__traceback__)[-1] if e.__traceback__ else None
-    _item_errors.append({"job": job, "item": str(item)[:60], "error": f"{type(e).__name__}: {str(e)[:120]}",
+    from .http import redact
+    _item_errors.append({"job": job, "item": str(item)[:60], "error": redact(f"{type(e).__name__}: {e}")[:140],
                          "at": f"{where.name}:{where.lineno}" if where else ""})
 
 
@@ -78,7 +79,7 @@ def job_prices():
                 pass
         out[key] = xc
         srcs.update(xc.get("sources", []))
-        store.append_history("quotes", {"t": int(time.time()), "key": key, **{k: xc.get(k) for k in ("price", "status", "sources")}})
+        store.append_history("quotes", {"t": int(time.time()), "key": key, **{k: xc.get(k) for k in ("price", "status", "sources")}}, keep=6000)   # about 3 months
     store.write("quotes", out, srcs)
     _ok("prices", instruments=len(out), mismatches=[k for k, v in out.items() if v["status"] == "Mismatch"])
     return out
@@ -291,8 +292,11 @@ def _dse_session_bar(old, feed, now_dhaka):
     last = old[-1] if old else None
     if last and last[0] < t and abs(last[4] - c) < 1e-9 and last[5] == v:
         return None  # unchanged since the last stored session: a holiday
-    o = feed.get("open") or feed.get("ycp") or c
-    return [t, o, max(feed.get("high") or c, o, c), min(feed.get("low") or c, o, c), c, v, feed.get("ycp")]
+    hi, lo = max(feed.get("high") or c, c), min(feed.get("low") or c, c)   # the feed's own range, never stretched
+    # the feed has no opening price: the previous close stands in, held inside the day's real range,
+    # until the day-end archive (which has the real open) replaces this bar
+    o = feed.get("open") or min(max(feed.get("ycp") or c, lo), hi)
+    return [t, o, hi, lo, c, v, feed.get("ycp")]
 
 
 def _dse_xcheck(d, feed, now_s, tol_pct=0.5):
@@ -555,7 +559,8 @@ def job_us(news=None, force=False):
             except (FetchError, KeyError) as e:
                 fund = {"eps": [], "dps": [], "revenue": [], "net_income": []}
                 errors.append(f"{sym} SEC: {e}")
-            an = us_company.analyse(sym, price, fund, candles)
+            q_used = a if a and xc.get("price") == a.get("price") else (b if b and xc.get("price") == b.get("price") else None)
+            an = us_company.analyse(sym, price, fund, candles, prev_close=(q_used or {}).get("prev_close"), quote_ts=(q_used or {}).get("ts"))
             cn = [s for s in news if sym in s.get("companies", [])]
             out[sym] = {**an, "name": meta["name"], "check": xc, "note": reports.us_note(sym, meta["name"], an, cn),
                         "news": [s["link"] for s in cn[:5]], "candles": candles[-260:]}

@@ -76,12 +76,20 @@ def read(name, default=None):
         return json.load(f).get("data", default)
 
 
-def append_history(name, record):
-    """Append-only JSON-lines log (signals, snapshots) so nothing is edited later."""
+def append_history(name, record, keep=None):
+    """Append-only JSON-lines log (signals, snapshots) so nothing is edited later. With `keep`, only
+    the newest `keep` lines are kept, for logs that would otherwise grow without end."""
     d = path("output", "history")
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, name + ".jsonl"), "a", encoding="utf-8") as f:
+    p = os.path.join(d, name + ".jsonl")
+    with open(p, "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+    if keep:
+        with open(p, encoding="utf-8") as f:
+            lines = f.readlines()
+        if len(lines) > keep * 1.1:   # trimmed in steps, not on every write
+            with open(p, "w", encoding="utf-8") as f:
+                f.writelines(lines[-keep:])
 
 
 def read_history(name):

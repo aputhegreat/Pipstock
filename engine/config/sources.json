@@ -1,7 +1,8 @@
 {
   "_comment": "Every external source Pipstock reads. Keys come from environment variables named in key_env. Set enabled=false to switch a source off without touching code.",
   "http": {
-    "user_agent": "PipstockEngine/1.0 (bangla.apu@gmail.com)",
+    "user_agent": "PipstockEngine/1.0 (+https://pipstock.pages.dev)",
+    "user_agent_sec": "PipstockEngine/1.0 bangla.apu@gmail.com",
     "timeout_s": 15,
     "retries": 2,
     "backoff_s": 2,

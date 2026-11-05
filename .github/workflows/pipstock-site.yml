@@ -10,11 +10,11 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "prototype/functions/**", "engine/config/**", "engine/pipstock/webpush.py", "engine/pipstock/alerts.py", "engine/tools/push_send.py", ".github/workflows/pipstock-site.yml"]
+    paths: ["prototype/index.html", "prototype/build_live.py", "prototype/pwa/**", "prototype/functions/**", "prototype/csp.txt", "engine/config/**", "engine/pipstock/webpush.py", "engine/pipstock/alerts.py", "engine/tools/push_send.py", ".github/workflows/pipstock-site.yml"]
   workflow_dispatch:
 concurrency:
   group: pipstock-site
-  cancel-in-progress: true
+  cancel-in-progress: false   # a deploy is never cut off between publishing the site and sending push alerts
 permissions:
   contents: read
 jobs:
@@ -50,6 +50,8 @@ jobs:
           # no one may show Pipstock inside their own page (clickjacking); plugins, base-URL tricks and
           # form posts to other sites are refused; HTTPS only; no camera or location (the microphone stays for voice search)
           echo "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'" >> site/_headers
+          # the full policy (prototype/csp.txt, tested by tests/csp.js) is reported first, then enforced once CI shows nothing is refused
+          echo "  Content-Security-Policy-Report-Only: $(tr -d '\n' < prototype/csp.txt)" >> site/_headers
           echo "  X-Frame-Options: DENY" >> site/_headers
           echo "  Strict-Transport-Security: max-age=31536000; includeSubDomains" >> site/_headers
           echo "  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" >> site/_headers
@@ -134,7 +136,7 @@ jobs:
           else echo "::warning title=Live page::the live site does not serve this build yet (live: ${got:-unknown}, built: $want)"; fi
           # web push: send the alerts that fired to the browsers that asked for them (keys and subscriptions are in the same KV namespace)
           if [ -n "$NS" ]; then
-            if python3 -m pip install -q --disable-pip-version-check "cryptography==44.0.0"; then
+            if python3 -m pip install -q --disable-pip-version-check "cryptography==44.0.3"; then
               (cd engine && PUSH_KV_NS="$NS" python3 tools/push_send.py) || echo "::warning title=Push::sending the push alerts failed (see above)"
             else
               echo "::warning title=Push::could not install cryptography; push alerts not sent this time"

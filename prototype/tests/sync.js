@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const root=process.env.LIVE_DIR||path.join(__dirname,'..','live');const fail=[],errs=[];const check=(ok,w)=>{if(!ok)fail.push(w)};
 class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);return v&&(!v.e||v.e>Date.now())?v.v:null}async put(k,v,o){this.m.set(k,{v:String(v),e:o&&o.expirationTtl?Date.now()+o.expirationTtl*1000:0})}async delete(k){this.m.delete(k)}}
 (async()=>{const src=fs.readFileSync(path.join(__dirname,'..','functions','api','sync','[action].js'),'utf8');const tmp=path.join(os.tmpdir(),'pipstock-sync-fn.mjs');fs.writeFileSync(tmp,src);
- const {onRequest}=await import(tmp);const kv=new KV();let ipN=0;
+ const {onRequest}=await import(tmp);const kv=new KV();let ipN=0;await kv.put('p:rahim.test',JSON.stringify({p:'year',exp:Math.floor(Date.now()/1000)+86400*30}));
  const call=async(action,body,ip)=>{const r=await onRequest({request:new Request('http://localhost/api/sync/'+action,{method:body?'POST':'GET',headers:{'content-type':'application/json','cf-connecting-ip':ip||'1.1.1.1'},body:body?JSON.stringify(body):undefined}),env:{SYNC:kv},params:{action}});return {status:r.status,j:await r.json()}};
  // server rules on their own
  const k='a'.repeat(64),bad='b'.repeat(64);
@@ -14,12 +14,12 @@ class KV{constructor(){this.m=new Map()}async get(k){const v=this.m.get(k);retur
  // an unknown username gets exactly the same answer as a wrong password
  const u1=await call('pull',{user:'nobody_here',authKey:bad},'4.4.4.4'),u2=await call('pull',{user:'unit_user',authKey:bad},'4.4.4.5');check(u1.status===401&&u2.status===401&&JSON.stringify(u1.j)===JSON.stringify(u2.j),'usernames can be found out: '+JSON.stringify([u1,u2]));
  // 10 wrong passwords lock that network only; the owner elsewhere still gets in
- for(let i=0;i<10;i++)await call('pull',{user:'unit_user',authKey:bad},'2.2.2.'+i);check((await call('pull',{user:'unit_user',authKey:k},'2.2.2.99')).status===429,'lockout after wrong passwords');
+ for(let i=0;i<10;i++)await call('pull',{user:'unit_user',authKey:bad},'2.2.2.'+i);check((await call('pull',{user:'unit_user',authKey:bad},'2.2.2.98')).status===429,'lockout after wrong passwords');check((await call('pull',{user:'unit_user',authKey:k},'2.2.2.99')).status===200,'a neighbour on the same network can lock the owner out');
  check((await call('pull',{user:'unit_user',authKey:k},'3.3.3.3')).status===200,'a stranger can lock the owner out');
  // 50 wrong guesses from many networks stop guessing everywhere, but the right password still works
  for(let i=0;i<50;i++)await call('pull',{user:'unit_user',authKey:bad},'6.6.'+(i%5)+'.'+i);check((await call('pull',{user:'unit_user',authKey:bad},'7.7.7.7')).status===429,'guessing not stopped');check((await call('pull',{user:'unit_user',authKey:k},'7.7.7.8')).status===200,'owner locked out by strangers');
  // a flood of refused requests stops writing to KV
- let puts=0;const put0=kv.put.bind(kv);kv.put=async(...a)=>{puts++;return put0(...a)};for(let i=0;i<200;i++)await call('pull',{user:'unit_user',authKey:k},'8.8.8.8');kv.put=put0;check(puts<=62,'KV writes not capped under a flood: '+puts);
+ let puts=0;const put0=kv.put.bind(kv);kv.put=async(...a)=>{puts++;return put0(...a)};for(let i=0;i<200;i++)await call('pull',{user:'unit_user',authKey:k},'8.8.8.8');kv.put=put0;check(puts<=122,'KV writes not capped under a flood: '+puts);
  for(let i=0;i<3;i++)await call('register',{user:'many'+i,authKey:k},'9.9.9.9');check((await call('register',{user:'many9',authKey:k},'9.9.9.9')).status===429,'new accounts per IP');
  const b=await chromium.launch();
  async function device(){const ctx=await b.newContext();const p=await ctx.newPage({viewport:{width:1280,height:900}});await p.addInitScript(()=>{try{if(!localStorage.getItem('ps_plan'))localStorage.setItem('ps_plan','"premium"')}catch(e){}});  // sync is a Premium feature

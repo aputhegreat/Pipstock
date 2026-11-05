@@ -9,7 +9,7 @@ job fails, so the last good file stays."""
 
 import html
 import re
-from datetime import date
+from datetime import date, timedelta
 
 from ..http import FetchError, fetch
 
@@ -59,7 +59,7 @@ def parse(page, today=None):
                     d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
                 except ValueError:
                     continue
-                if not (today.replace(year=today.year - 2) <= d <= today.replace(year=today.year + 1)):
+                if not (today - timedelta(days=730) <= d <= today + timedelta(days=31)):   # timedelta: safe on 29 February
                     continue
                 name = c[3]
                 kind = _kind(name)
