@@ -25,5 +25,9 @@ const CSP=fs.readFileSync(path.join(__dirname,'..','csp.txt'),'utf8').trim();
  if(process.env.CI==='true'){for(const h of ['s3.tradingview.com','fonts.googleapis.com','cdn.jsdelivr.net'])check(third[h]>0,'did not load under the policy: '+h+' '+JSON.stringify(third));
   check(third['ws:data-stream.binance.vision']>0||third['data-api.binance.vision']>0,'Binance did not load under the policy: '+JSON.stringify(third));
   // the chart library came from the CDN and passed its integrity (SRI) check: a wrong hash would leave it missing
-  const v=await p.evaluate(()=>window.LightweightCharts&&LightweightCharts.version&&LightweightCharts.version());check(v==='5.2.1','chart library from the CDN: '+v)}
+  const v=await p.evaluate(()=>window.LightweightCharts&&LightweightCharts.version&&LightweightCharts.version());check(v==='5.2.1','chart library from the CDN: '+v);
+  // the TradingView chart itself (its own frame inside our sandboxed one) loads under the policy, and live gold gets real PAXG prices
+  await p.evaluate(()=>{location.hash='home'});await p.waitForTimeout(300);await p.evaluate(()=>{location.hash='inst-xauusd'});await p.waitForTimeout(9000);
+  check(p.frames().some(fr=>/^https:\/\/([a-z0-9-]+\.)?(tradingview|tradingview-widget)\.com\//.test(fr.url())),'TradingView chart frame did not load: '+JSON.stringify(p.frames().map(fr=>fr.url().slice(0,60))));
+  const tk=await p.evaluate(()=>{const e=document.querySelector('#tickPx');return e?e.textContent:''});check(/\d,\d{3}\.\d\d/.test(tk),'live gold got no real price: '+tk)}
  console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.filter(e=>!/tradingview|cookie/i.test(e)).concat(fail)));await b.close();process.exit(fail.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});

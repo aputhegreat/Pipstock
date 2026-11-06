@@ -1311,7 +1311,40 @@ function liveCrypto(k){bnStop();const sym=BN_SYM[k];if(!sym||!document.getElemen
   BN_WS.onerror=()=>{if(!opened){bnStop();bnPoll(k)}};
   BN_WS.onclose=()=>{BN_WS=null;if(route()==='inst-'+k)BN_T=setTimeout(()=>liveCrypto(k),opened?3000:15000)}}
  catch(e){bnPoll(k)}}
-window.addEventListener('hashchange',()=>{if(!route().startsWith('inst-'))bnStop()});
+window.addEventListener('hashchange',()=>{if(!route().startsWith('inst-'))bnStop();if(route()!=='inst-xauusd')tickStop()});
+/* gold, second by second, without TradingView: Binance's PAXG/USDT (a token backed by one ounce of
+   gold each, so it moves with gold) drawn on Pipstock's own chart. It is not the spot or a broker's
+   price: the gap to spot gold is usually a few dollars, and the card says so. */
+const TICK_SYM={xauusd:'PAXGUSDT'};
+let TK_WS=null,TK_T=0,TK_CH=null,TK_SER=null,TK_N=0,TK_LAST=null,TK_FIRST=null;
+function tickCard(k){const ex=/^exness/.test(S.broker&&S.broker.cfd||'');
+ return `<div class="card tick-card"><div class="card-h"><h2>${L('Gold, live every second','সোনা, প্রতি সেকেন্ডে লাইভ')}</h2><span id="tickPx" class="num" aria-live="off">…</span></div>
+  <div id="tickChart" style="height:180px" role="img" aria-label="${L('Live gold price, one point a second','সোনার লাইভ দাম, প্রতি সেকেন্ডে একটি বিন্দু')}"></div>
+  <p class="note" id="tickNote">${L('From Binance PAXG/USDT, a token backed by one ounce of gold, so it moves with gold second by second. It is not the spot price or your broker\'s: it is usually a few dollars (about 0.2%) away. Use it to watch the move; check the exact price with your broker before you trade.','Binance-এর PAXG/USDT থেকে, প্রতিটি টোকেনের পেছনে এক আউন্স সোনা, তাই এটি সেকেন্ডে সেকেন্ডে সোনার সঙ্গে নড়ে। এটি স্পট বা আপনার ব্রোকারের দাম নয়: সাধারণত কয়েক ডলার (প্রায় ০.২%) আলাদা থাকে। ওঠানামা দেখতে ব্যবহার করুন; ট্রেডের আগে আপনার ব্রোকারের কাছে ঠিক দাম দেখে নিন।')}</p>
+  ${ex?`<a class="btn sm" href="https://my.exness.com/webtrading/" target="_blank" rel="noopener noreferrer">${L('Exact price: open the Exness web terminal','ঠিক দাম: Exness ওয়েব টার্মিনাল খুলুন')}</a>`:''}</div>`}
+function tickStop(){clearTimeout(TK_T);if(TK_WS){try{TK_WS.onclose=null;TK_WS.close()}catch(e){}TK_WS=null}if(TK_CH){try{TK_CH.remove()}catch(e){}TK_CH=null;TK_SER=null}}
+function tickPoint(p,t){if(!(p>0))return;const el=$('#tickPx');if(!el)return;
+ if(TK_FIRST==null)TK_FIRST=p;const up=TK_LAST==null?0:p-TK_LAST;TK_LAST=p;
+ el.innerHTML=`<span class="badge b-ok">${L('Live','লাইভ')}</span> ${f(p,2)} <span class="${up>0?'up':up<0?'down':'muted'}">${up>0?'▲':up<0?'▼':'•'}</span>`;
+ if(TK_SER){const sec=Math.floor(t/1000);if(sec>TK_N){TK_N=sec;TK_SER.update({time:sec,value:p})}}}
+function tickStart(k){tickStop();const sym=TICK_SYM[k],host=$('#tickChart');if(!sym||!host)return;TK_LAST=null;TK_FIRST=null;TK_N=0;
+ const draw=()=>{const LW=window.LightweightCharts;if(!LW||!$('#tickChart')||TK_CH)return;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  TK_CH=lwcChart(LW,host,{height:180,layout:{background:{type:'solid',color:'transparent'},textColor:css('--muted')||'#888'},grid:{vertLines:{visible:false},horzLines:{color:css('--line')||'#eee'}},
+   timeScale:{timeVisible:true,secondsVisible:true,rightOffset:4},rightPriceScale:{borderVisible:false},handleScroll:false,handleScale:false,localization:{timeFormatter:t=>new Date(t*1000+6*36e5).toISOString().slice(11,19)}});
+  TK_SER=TK_CH.addLineSeries({color:css('--accent')||'#1d4ed8',lineWidth:2,priceFormat:{type:'price',precision:2,minMove:0.01}})};
+ draw();if(!TK_CH)window.addEventListener('lwc-ready',draw,{once:true});
+ const poll=()=>{clearTimeout(TK_T);if(route()!=='inst-'+k)return;
+  fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+sym,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>tickPoint(+d.price,Date.now())).catch(()=>{})
+   .finally(()=>{if(route()==='inst-'+k)TK_T=setTimeout(poll,5000)})};
+ const connect=()=>{let opened=false;   // a dropped stream reconnects; the chart keeps its points
+  try{TK_WS=new WebSocket('wss://data-stream.binance.vision/ws/'+sym.toLowerCase()+'@ticker');
+   TK_WS.onopen=()=>{opened=true};
+   TK_WS.onmessage=ev=>{if(route()!=='inst-'+k){tickStop();return}try{const d=JSON.parse(ev.data);tickPoint(+d.c,+d.E||Date.now())}catch(e){}};
+   TK_WS.onerror=()=>{if(!opened){try{TK_WS.onclose=null;TK_WS.close()}catch(e){}TK_WS=null;poll()}};
+   TK_WS.onclose=()=>{TK_WS=null;if(route()==='inst-'+k)TK_T=setTimeout(connect,3000)}}
+  catch(e){poll()}};
+ connect()}
 /* TradingView's live price box for gold, forex and US stocks (same sandboxed frame as the chart) */
 function tvQuote(k){const sym=tvSym(k);if(!sym||(BN_SYM[k]&&feedOf(k)==='BINANCE'))return '';const dark=S.theme==='dark'||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const cfg={symbol:sym,width:'100%',isTransparent:true,colorTheme:dark?'dark':'light',locale:'en'};
@@ -1321,6 +1354,7 @@ function instView(k){
   const I=Object.prototype.hasOwnProperty.call(INSTR,k)?INSTR[k]:null;if(!I)return V.notfound();const sig=SIGNALS.find(s=>s.inst===k);const locked=!isPro()&&k!=='xauusd';
   return `<div class="pagehead"><div><div class="eyebrow"><a href="#${MKT[instMkt(k)].route}">${MKT[instMkt(k)].en}</a> / ${I.name}</div><h1>${I.sym} <span class="num" style="font-weight:500">${f(I.price,I.dec)}</span> <span class="num ${cls(I.chg)}" style="font-size:1rem">${pct(I.chg)}</span></h1><p>${L('Pipstock price, not live','Pipstock-এর দাম, লাইভ নয়')}: ${esc(asofL())} · ${esc(I.src)}${I.src2!=='—'?' + '+I.src2:''} · <span class="badge ${I.xc==='Verified'?'b-ok':'b-warn'}">${esc(I.xc)}</span></p></div><div class="row">${dataBadge()}<button class="btn sm" data-watch="${I.sym}">${S.watch.includes(I.sym)?icon('star','fill')+'Watching':icon('star')+'Watch'}</button><button class="btn sm" data-wlalert="${I.sym}">${BELL}${L('Alert','অ্যালার্ট')}</button></div></div>
   ${feedPicker(k)}${BN_SYM[k]&&feedOf(k)==='BINANCE'?'<p id="livePx" style="margin:-6px 0 10px"></p>':tvQuote(k)}
+  ${TICK_SYM[k]?tickCard(k):''}
   ${chartArea(k,460)}
   <div class="g g-side">
    <div class="g">
@@ -3784,6 +3818,7 @@ function render(keepScroll){if(!BOOTED){const v=document.getElementById('view');
   if(r==='calculators'){runFx();runDse2();runUs();const first=$('#calc2Tabs button');if(first)first.click()}
   if(r==='learn')runGloss();
   if(r.startsWith('inst-'))liveCrypto(r.slice(5));
+  if(r.startsWith('inst-')&&TICK_SYM[r.slice(5)])try{tickStart(r.slice(5))}catch(err){console.error('live gold',err)}
   }catch(err){console.error('page tools failed',r,err);VIEW_ERRORS.push('tools:'+r)}
   if(PENDING_SECTION){const el=document.getElementById(PENDING_SECTION.id);if(el){setTimeout(()=>el.scrollIntoView({block:'start'}),60);PENDING_SECTION=null}
    else if(!r.startsWith(PENDING_SECTION.route))PENDING_SECTION=null}
