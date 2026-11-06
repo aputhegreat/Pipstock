@@ -89,9 +89,13 @@ jobs:
           K5: ${{ secrets.PIPSTOCK_ALERTS }}
         run: |
           set -e
+          i=0
           for k in "$K1" "$K2" "$K3" "$K4" "$K5"; do
+            i=$((i+1))
             # only values long enough to be a key or token: a short one (e.g. a tiny alert rule) also occurs in normal data
-            if [ ${#k} -ge 16 ] && grep -rqF -- "$k" output; then echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
+            if [ ${#k} -ge 16 ] && grep -rqF -- "$k" output; then
+              # which secret and which files, never the value
+              echo "::error::secret K$i (1-3 API keys, 4 Telegram token, 5 alert rules) found in: $(grep -rlF -- "$k" output | head -5 | tr '\n' ' ')" echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
           done
           # pattern check only where our own error messages go; news text could contain such a string by chance
           if grep -qiE '(api_?key|apikey|token)=[A-Za-z0-9]{8,}' output/status.json; then echo "::error::Something that looks like a key was found in output/status.json. Not publishing."; exit 1; fi
