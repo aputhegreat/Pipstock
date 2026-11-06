@@ -90,7 +90,8 @@ jobs:
         run: |
           set -e
           for k in "$K1" "$K2" "$K3" "$K4" "$K5"; do
-            if [ -n "$k" ] && grep -rqF -- "$k" output; then echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
+            # only values long enough to be a key or token: a short one (e.g. a tiny alert rule) also occurs in normal data
+            if [ ${#k} -ge 16 ] && grep -rqF -- "$k" output; then echo "::error::An API key value was found in output/. Not publishing."; exit 1; fi
           done
           # pattern check only where our own error messages go; news text could contain such a string by chance
           if grep -qiE '(api_?key|apikey|token)=[A-Za-z0-9]{8,}' output/status.json; then echo "::error::Something that looks like a key was found in output/status.json. Not publishing."; exit 1; fi
