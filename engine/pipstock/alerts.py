@@ -377,7 +377,7 @@ def run(stories=None, dse=None, analysis=None, us=None, bot=None):
             msgs, keys = evaluate(rules, quotes(dse, analysis, us), stories, today, state["seen"], now.timestamp(), signals=track)
             status["fired"] = len(msgs)
             if msgs and bot and chat is not None:
-                bot.send(chat, "Pipstock alerts\n" + "\n".join("• " + m for m in msgs))
+                bot.send(chat, "Pipstock alerts\n" + "\n".join("• " + m for m in msgs) + "\n\nFor research and education only, not advice to trade.")
                 status["sent"] = len(msgs)
                 for k in keys:
                     state["seen"][k] = today

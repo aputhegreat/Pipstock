@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TESTS = ["sweep2", "sweep3", "calc", "mkt", "theme", "wl", "news", "caltest", "learn", "bnfont", "live", "company", "voice", "voicemic", "tools", "compare", "ipo", "heatmap", "money", "funds", "bdt", "ann", "holders", "a11y", "backup", "sync", "greet", "loan", "zakat", "networth", "dps", "dividends", "rentbuy", "backtest", "pay", "license", "treasury", "serverhard", "csp", "audit2", "livegold", "push", "livedata", "plans", "cron", "security", "legal", "health", "perf", "values", "pwa", "fuzz"]
+TESTS = ["sweep2", "sweep3", "calc", "mkt", "theme", "wl", "news", "caltest", "learn", "bnfont", "live", "company", "voice", "voicemic", "tools", "compare", "ipo", "heatmap", "money", "funds", "bdt", "ann", "holders", "a11y", "backup", "sync", "greet", "loan", "zakat", "networth", "dps", "dividends", "rentbuy", "backtest", "pay", "license", "treasury", "serverhard", "csp", "audit2", "livegold", "international", "push", "livedata", "plans", "cron", "security", "legal", "health", "perf", "values", "pwa", "fuzz"]
 IGNORED = ("Failed to load resource",)  # tests block outside requests on purpose (fonts, CDNs)
 
 

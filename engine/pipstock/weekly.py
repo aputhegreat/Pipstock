@@ -145,5 +145,5 @@ def build(rules, today, now_ts, dse=None, analysis=None, us=None, candles=None, 
         tail = f"; {len(closed)} closed, total {sum(s['r'] for s in closed):+.1f}R" if closed else "; none closed yet"
         lines.append(f"\nSignals published this week: {len(sig)}{tail}. Every signal, including losses: {SITE}/#archive")
 
-    lines.append(f"\nDetails: {SITE} · Research only, not investment advice. Send /weekly off to stop this summary.")
+    lines.append(f"\nDetails: {SITE} · For research and education only, not advice to trade. Send /weekly off to stop this summary.")
     return "\n".join(lines)

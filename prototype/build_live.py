@@ -194,7 +194,7 @@ def build(folder):
             body = [txt(s, 300) for s in (a.get("body") or {}).get("en", [])][:3]
             live["inst"][k] = {"price": price, "chg": num(a.get("change_pct"), 2) or 0, "src": srcs[0] if srcs else "—",
                                "src2": srcs[1] if len(srcs) > 1 else "—", "xc": txt(chk.get("status"), 30) or "Single-source",
-                               "time": hm(dhaka(chk["ts"])) if num(chk.get("ts")) else "",
+                               "time": hm(dhaka(chk["ts"])) if num(chk.get("ts")) else "", "ts": int(num(chk.get("ts")) or 0),
                                "regime": txt(reg.get("label"), 60).capitalize(), "atr": num(a.get("atr")),
                                "R": zones(a.get("zones"), price, "resistance"), "S": zones(a.get("zones"), price, "support"),
                                "drivers": body, "headline": {l: txt((a.get("headline") or {}).get(l), 300) for l in ("en", "bn")},
@@ -241,7 +241,7 @@ def build(folder):
             dt = dhaka(ts)
             title = txt(e.get("title"), 120)
             extra = " · ".join(f"{n} {txt(str(e[f]), 20)}" for f, n in (("actual", "actual"), ("forecast", "forecast"), ("previous", "previous")) if e.get(f) not in (None, ""))
-            live["cal"].append({"d": dt.strftime("%Y-%m-%d"), "t": hm(dt), "m": "eco", "k": "cb" if CB_WORDS.search(title) else "data",
+            live["cal"].append({"d": dt.strftime("%Y-%m-%d"), "t": hm(dt), "ts": int(ts), "m": "eco", "k": "cb" if CB_WORDS.search(title) else "data",
                                 "ev": f"{ccy} {title}" + (f" ({extra})" if extra else ""), "imp": min(imp, 3), "real": 1})
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("calendar event", e)
@@ -301,7 +301,8 @@ def build(folder):
                                     "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
                                     "inval_bn": txt(g.get("invalidation_bn"), 120), "mgmt_bn": txt(g.get("management_bn"), 160), "events_bn": txt(ev_bn, 120),
                                     "why_bn": [txt(w, 160) for w in (g.get("why_bn") or [])][:4], "why": [txt(w, 160) for w in (g.get("why") or [])][:4],
-                                    "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
+                                    "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—",
+                                    "valid_ts": int(num(g.get("valid_until")) or 0), "published_ts": int(num(g.get("published_at")) or 0)})
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("signal", e)
             continue

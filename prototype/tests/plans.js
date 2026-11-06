@@ -8,10 +8,10 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  await p.goto('http://proto.local/');await p.evaluate(()=>{localStorage.setItem('ps_consent','false');['plan','trialEnd','paid','watch','alerts','compare','scf'].forEach(k=>localStorage.removeItem('ps_'+k));localStorage.setItem('ps_cur','"BDT"')});await p.reload();await p.waitForTimeout(200);return p}
 (async()=>{const b=await chromium.launch();const p=await page(b);const out={};
  await p.evaluate(()=>{location.hash='plans'});await p.waitForTimeout(300);let t=await p.innerText('main');
- check(t.includes('৳99')&&t.includes('৳999')&&t.includes('৳499')&&t.includes('৳799'),'prices on the plan page');check(/2 months free/.test(t)&&/Try free for 7 days/.test(t),'yearly saving and trial');
- // US dollar prices for people outside Bangladesh
- await p.click('[data-cur="USD"]');await p.waitForTimeout(200);t=await p.innerText('main');check(t.includes('$0.99')&&t.includes('$9.99')&&t.includes('$4.99')&&t.includes('$7.99')&&/USDT on BNB Smart Chain/.test(t)&&!/no payment is taken/.test(t),'US dollar prices, USDT note, no preview wording');
- await p.click('[data-cur="BDT"]');await p.waitForTimeout(200);check((await p.innerText('main')).includes('৳999'),'back to taka');
+ // one international price list in US dollars, the same for every visitor; no taka prices or local payment options
+ check(t.includes('$0.99')&&t.includes('$9.99')&&t.includes('$4.99')&&t.includes('$7.99')&&!/৳/.test(t)&&!/bKash|Nagad|SSLCommerz/.test(t),'US dollar prices only');
+ check(/USDT on BNB Smart Chain/.test(t)&&/Visa, Mastercard/.test(t)&&!/no payment is taken/.test(t)&&!(await p.$('[data-cur]')),'USDT and cards-later note, no currency switch');
+ check(/2 months free/.test(t)&&/Try free for 7 days/.test(t)&&/research and education subscription/.test(t),'yearly saving, trial, research-only note');
  const lim=await p.evaluate(()=>({...FREE,price:PRICE,pro:isPro()}));out.lim=lim;check(lim.watch===10&&lim.alerts===5&&lim.compare===2&&lim.scFilters===3&&lim.scRows===20&&!lim.pro,'free limits');
  // watchlist: 10
  const wl=await p.evaluate(()=>{const codes=Object.keys(CO).filter(c=>CO[c].price>0).slice(0,12);S.watch=[];save();render(true);
@@ -37,9 +37,9 @@ async function page(b,w=1280){const p=await b.newPage({viewport:{width:w,height:
  check(!end.pro&&end.alerts===6&&end.watch===10,'after the trial nothing is deleted: '+JSON.stringify(end));check(!(await p.$('[data-trial]')),'no second trial');
  // choosing Premium (preview, no payment)
  // the card checkout (still a preview); the USDT step that replaces it for now is tested in pay.js
- await p.evaluate(()=>{PAY.tg=''}); await p.click('[data-checkout]');await p.waitForTimeout(200);check(/৳999/.test(await p.innerText('.modal, [role=dialog]').catch(()=>'')),'checkout shows the yearly price');await p.click('[data-pay]');await p.waitForTimeout(200);check(await p.evaluate(()=>isPro()&&S.paid),'premium on');
+ await p.evaluate(()=>{PAY.tg=''}); await p.click('[data-checkout]');await p.waitForTimeout(200);check(/\$9\.99/.test(await p.innerText('.modal, [role=dialog]').catch(()=>'')),'checkout shows the yearly price');await p.click('[data-pay]');await p.waitForTimeout(200);check(await p.evaluate(()=>isPro()&&S.paid),'premium on');
  const keep=await p.evaluate(()=>{const d=syncData(),bk=bkCollect();syncApply({ps_watch:'["GP"]',ps_plan:'"free"'},1,'x');return {inSync:'ps_plan' in d||'ps_paid' in d,inBk:'ps_plan' in bk,plan:localStorage.getItem('ps_plan')}});
  check(!keep.inSync&&!keep.inBk&&keep.plan==='"premium"','the plan stays out of sync and backups and survives a sync: '+JSON.stringify(keep));
  const ph=await page(b,360);for(const l of ['en','bn']){await ph.evaluate(l=>{S.lang=l;save();location.hash='plans'},l);await ph.waitForTimeout(150);await ph.evaluate(()=>render(true));await ph.waitForTimeout(200);if(await ph.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))fail.push('wider than a phone: '+l)}
- check((await ph.innerText('main')).includes('৳৯৯৯'),'Bangla digits in Bangla');
+ check(/\$9\.99|\$৯\.৯৯/.test(await ph.innerText('main')),'prices in dollars on the Bangla page too (local copy only)');
  console.log(JSON.stringify(out));console.log('fail',JSON.stringify(fail));console.log('errors',JSON.stringify(errs.concat(fail)));await b.close();process.exit(fail.length||errs.length?1:0)})().catch(e=>{console.log('errors',JSON.stringify([String(e&&e.message||e)]));process.exit(1)});
