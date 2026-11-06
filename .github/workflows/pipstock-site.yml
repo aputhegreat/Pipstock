@@ -109,6 +109,19 @@ jobs:
             NS=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d '{"title":"pipstock-sync"}' "$API" | python3 -c "import json,sys;d=json.load(sys.stdin);print((d.get('result') or {}).get('id','') if d.get('success') else '')" 2>/dev/null || true)
           fi
           { echo "name = \"$PROJECT\""; echo 'pages_build_output_dir = "site"'; echo 'compatibility_date = "2024-11-01"'; } > "$D/wrangler.toml"
+          # Premium codes: a D1 database gives each code exactly one account, even for two at the same moment
+          # (needs "D1: Edit" on the token; without it the sync function keeps its KV check)
+          DAPI="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database"
+          DB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$DAPI?name=pipstock-codes" | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((x.get('uuid','') for x in d.get('result') or [] if x.get('name')=='pipstock-codes'),''))" 2>/dev/null || true)
+          if [ -z "$DB" ]; then
+            DB=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" -d '{"name":"pipstock-codes"}' "$DAPI" | python3 -c "import json,sys;d=json.load(sys.stdin);print((d.get('result') or {}).get('uuid','') if d.get('success') else '')" 2>/dev/null || true)
+          fi
+          if [ -n "$DB" ]; then
+            printf '[[d1_databases]]\nbinding = "DB"\ndatabase_name = "pipstock-codes"\ndatabase_id = "%s"\n' "$DB" >> "$D/wrangler.toml"
+            echo "::notice title=Codes::code database connected"
+          else
+            echo "::warning title=Codes::No D1 database: give the Cloudflare token 'D1: Edit' so each Premium code is tied to exactly one account even at the same moment. Until then the KV check is used."
+          fi
           if [ -n "$NS" ]; then
             printf '[[kv_namespaces]]\nbinding = "SYNC"\nid = "%s"\n' "$NS" >> "$D/wrangler.toml"
             echo "::notice title=Sync::cloud sync storage connected"

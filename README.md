@@ -72,12 +72,19 @@ send the transaction ID to @pipstock on Telegram. To switch a buyer's Premium on
 3. Open the finished run; its summary shows the code (`PS1.…`). Send it to the buyer, who pastes it
    on the Plans page under *Have an activation code?*. It works on every device they enter it on.
 
+After a refund, or to look a buyer up: GitHub > Actions > **premium-admin** > Run workflow, with
+their username and `revoke` (or `show`). Premium ends at once; the codes that account used are
+marked refunded and can never bring it back. The buyer's devices drop Premium the next time
+Pipstock opens. A Telegram note confirms it.
+
 Codes are signed (ECDSA P-256) with the private key in the secret `PIPSTOCK_LICENSE_KEY`; the site
 and the server hold only the public key, so a code cannot be made or lengthened without that secret
 (`engine/tools/license.py`). The buyer enters the code while signed in to their free Pipstock
 account (Profile > Cloud sync). The server (`functions/api/sync`, actions `license` and `plan`)
 ties the code to that account: it works on every device signed in to it and is refused for any
-other account, even after the first account is deleted. A new code adds its full length to the
+other account, even after the first account is deleted. A D1 database (created by the site
+workflow when the Cloudflare token has "D1: Edit") makes that hold even for two accounts entering
+one code at the same moment. A new code adds its full length to the
 time left. Each start asks the server again, so an edited date on a device is put back. On the live
 site the Free/Premium preview switch is gone; it still works on a local copy and in tests.
 

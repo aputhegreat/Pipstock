@@ -1,0 +1,87 @@
+name: premium-admin
+# Run this from the Actions tab to look up or end a buyer's Premium, e.g. after a refund.
+# "show" prints the account's plan and end date; "revoke" ends Premium now. The codes the account
+# used stay used, so they cannot be entered again. The buyer's devices drop Premium the next time
+# Pipstock opens. Uses the same Cloudflare token as the site deploy; codes are never printed.
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: "The buyer's Pipstock username (as shown on their Profile)"
+        required: true
+      action:
+        description: "show = look up, revoke = end Premium now"
+        type: choice
+        options: [show, revoke]
+        default: show
+      note:
+        description: "Why (e.g. the refund TxID), kept in this run's summary"
+        required: false
+        default: ""
+concurrency: premium-admin
+permissions:
+  contents: read
+jobs:
+  admin:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Look up or revoke
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          USERNAME: ${{ inputs.username }}
+          ACTION: ${{ inputs.action }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          set -euo pipefail
+          user=$(printf '%s' "$USERNAME" | tr 'A-Z' 'a-z' | tr -d '[:space:]')
+          if ! [[ "$user" =~ ^[a-z0-9][a-z0-9._-]{2,31}$ ]]; then echo "::error::That is not a Pipstock username."; exit 1; fi
+          case "$ACTION" in show|revoke) ;; *) echo "::error::unknown action"; exit 1;; esac
+          note=$(printf '%s' "$NOTE" | tr -cd 'A-Za-z0-9 .,:_-' | cut -c1-120)
+          CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]'); echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          H=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          acc=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | grep -oiE '[0-9a-f]{32}' | head -1 | tr 'A-F' 'a-f' || true)
+          if [ -z "$acc" ]; then
+            acc=$(curl -sS "${H[@]}" "https://api.cloudflare.com/client/v4/accounts?per_page=5" | python3 -c "import json,sys;d=json.load(sys.stdin);r=d.get('result') or [];print(r[0]['id'] if d.get('success') and len(r)==1 else '')")
+          fi
+          if [ -z "$acc" ]; then echo "::error::Could not find the Cloudflare account; add CLOUDFLARE_ACCOUNT_ID as a secret."; exit 1; fi
+          api="https://api.cloudflare.com/client/v4/accounts/$acc/storage/kv/namespaces"
+          ns=$(curl -sS "${H[@]}" "$api?per_page=100" | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((n['id'] for n in d.get('result') or [] if n.get('title')=='pipstock-sync'),''))")
+          if [ -z "$ns" ]; then echo "::error::The pipstock-sync storage was not found."; exit 1; fi
+          get() { curl -sS -o "$RUNNER_TEMP/v" -w '%{http_code}' "${H[@]}" "$api/$ns/values/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "$1")"; }
+          if [ "$(get "u:$user")" != "200" ]; then echo "::error::There is no account named $user."; exit 1; fi
+          code=$(get "p:$user")
+          plan=$( [ "$code" = "200" ] && cat "$RUNNER_TEMP/v" || echo null)
+          read -r p exp left n < <(python3 -c "
+          import json,sys,time,datetime
+          d=json.loads(sys.argv[1]) if sys.argv[1] not in ('','null') else None
+          if not isinstance(d,dict) or 'exp' not in d: print('none - 0 0'); sys.exit()
+          left=max(0,int((d['exp']-time.time())//86400))
+          print(d.get('p','?'), datetime.datetime.fromtimestamp(d['exp'],datetime.timezone.utc).strftime('%d-%b-%Y'), left, len(d.get('ids') or []))" "$plan")
+          {
+            echo "### Premium for $user"
+            echo
+            echo "Plan: $p · ends: $exp · days left: $left · codes used: $n"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Premium for $user: plan $p, ends $exp, $left days left, $n codes used"
+          if [ "$ACTION" = "show" ]; then exit 0; fi
+          if [ "$p" = "none" ] || [ "$left" = "0" ]; then echo "Nothing to revoke: $user has no Premium time left."; exit 0; fi
+          new=$(python3 -c "
+          import json,sys,time,datetime
+          d=json.loads(sys.argv[1]); now=int(time.time())
+          d['exp']=now; d['revoked']=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'); d['revoked_note']=sys.argv[2]
+          d['refunded']=sorted(set((d.get('refunded') or [])+(d.get('ids') or [])))   # these codes can never bring Premium back
+          print(json.dumps(d))" "$plan" "$note")
+          k=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=''))" "p:$user")
+          st=$(curl -sS -o "$RUNNER_TEMP/put" -w '%{http_code}' -X PUT "${H[@]}" -H "Content-Type: text/plain" --data-binary "$new" "$api/$ns/values/$k")
+          if [ "$st" != "200" ]; then echo "::error::Cloudflare did not take the change (HTTP $st)."; exit 1; fi
+          echo "Revoked: $user no longer has Premium (their devices drop it the next time Pipstock opens). Note: ${note:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+          TG_TOKEN=$(printf '%s' "$TG_TOKEN" | tr -d '[:space:]'); TG_CHAT=$(printf '%s' "$TG_CHAT" | tr -d '[:space:]')
+          if [[ "$TG_TOKEN" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] && [[ "$TG_CHAT" =~ ^-?[0-9]+$ ]]; then
+            curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" --data-urlencode "chat_id=${TG_CHAT}" \
+              --data-urlencode "text=Premium revoked for ${user} (had ${left} days left). Note: ${note:-none}" 2>/dev/null || true
+          fi

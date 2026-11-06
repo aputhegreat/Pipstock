@@ -35,11 +35,32 @@ const load=async f=>{const tmp=path.join(os.tmpdir(),'pipstock-hard-'+path.basen
  // with Premium, data can be stored, and storing it keeps Premium
  check((await call('push',{user:winner,authKey:wk,blob:'enc',base:0},wip)).s===200,'paid account can store data');
  check(!!(await call('plan',{user:winner,authKey:wk},wip)).j.plan,'a sync does not remove Premium');
+ // a revoke (premium-admin workflow after a refund) ends Premium, and the same code cannot bring it back
+ {const pl=JSON.parse(await kv.get('p:'+winner));await kv.put('p:'+winner,JSON.stringify({...pl,exp:Math.floor(Date.now()/1000),revoked:'2026-11-06'}));
+  check(!(await call('plan',{user:winner,authKey:wk},wip)).j.plan,'revoked: no Premium');
+  const again=await call('license',{user:winner,authKey:wk,code},wip);check(again.s===409&&!(await call('plan',{user:winner,authKey:wk},wip)).j.plan,'refunded code cannot restore Premium: '+again.s);
+  const fresh=issue('month');check((await call('license',{user:winner,authKey:wk,code:fresh},wip)).s===200&&!!(await call('plan',{user:winner,authKey:wk},wip)).j.plan,'a new code after a refund works');
+  const exp1=(await call('plan',{user:winner,authKey:wk},wip)).j.plan.exp;
+  check((await call('license',{user:winner,authKey:wk,code},wip)).s===409&&(await call('plan',{user:winner,authKey:wk},wip)).j.plan.exp===exp1,'the refunded code stays refunded after a new purchase');
+  check((await call('license',{user:winner,authKey:wk,code:fresh},wip)).s===200,'the new code entered again is fine')}
  // deleting the account: the code stays used and does not come back to a new account with the same name
  check((await call('delete',{user:winner,authKey:wk},wip)).s===200,'delete');
  await call('register',{user:winner,authKey:ak('new owner')},'6.6.6.6');
  const again=await call('license',{user:winner,authKey:ak('new owner'),code},'6.6.6.6');
  check(again.s===409&&!(await call('plan',{user:winner,authKey:ak('new owner')},'6.6.6.6')).j.plan,'new holder of a deleted name cannot reuse its code: '+again.s);
+ // with the D1 database bound, one code goes to one account even when KV is slow to agree (here: KV lags by a second)
+ {class D1{constructor(){this.rows=new Map()}prepare(sql){const db=this;let args=[];const o={bind:(...a)=>{args=a;return o},
+   run:async()=>{await new Promise(r=>setTimeout(r,1));if(/^INSERT/.test(sql)){if(db.rows.has(args[0]))return{meta:{changes:0}};db.rows.set(args[0],{user:args[1]});return{meta:{changes:1}}}
+     if(/^UPDATE/.test(sql)){for(const v of db.rows.values())if(v.user===args[0])v.user='';return{meta:{changes:1}}}return{meta:{changes:0}}},
+   first:async()=>db.rows.get(args[0])||null};return o}}
+  class SlowKV extends KV{async get(k){const v=await super.get(k);return k.startsWith('lic:')?null:v}}   // never sees the other region's claim in time
+  const kv2=new SlowKV(),db=new D1(),env2={SYNC:kv2,LICENSE_PUB:pub,DB:db,LICENSE_SETTLE_MS:0};
+  const c2=async(action,body,ip)=>{const r=await sync({request:new Request('http://x/api/sync/'+action,{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':ip},body:JSON.stringify(body)}),env:env2,params:{action}});return{s:r.status,j:await r.json()}};
+  await c2('register',{user:'dora1',authKey:ak('d')},'11.0.0.1');await c2('register',{user:'evan1',authKey:ak('e')},'12.0.0.1');
+  const cc=issue('year');const [x,y]=await Promise.all([c2('license',{user:'dora1',authKey:ak('d'),code:cc},'11.0.0.1'),c2('license',{user:'evan1',authKey:ak('e'),code:cc},'12.0.0.1')]);
+  check([x.s,y.s].sort().join()==='200,409','D1 decides one winner even when KV cannot: '+x.s+'/'+y.s);
+  const w=x.s===200?['dora1',ak('d'),'11.0.0.1']:['evan1',ak('e'),'12.0.0.1'];const e1=(await c2('plan',{user:w[0],authKey:w[1]},w[2])).j.plan.exp;
+  check((await c2('license',{user:w[0],authKey:w[1],code:cc},w[2])).s===200&&(await c2('plan',{user:w[0],authKey:w[1]},w[2])).j.plan.exp===e1,'entering the won code again adds nothing')}
  // push: keys must be real; wrong methods cost no writes
  const penv={SYNC:kv};const pcall=async(action,body,method='POST')=>{const r=await push({request:new Request('http://x/api/push/'+action,{method,headers:{'content-type':'application/json','cf-connecting-ip':'7.7.7.7'},body:method==='POST'?JSON.stringify(body):undefined}),env:penv,params:{action}});return r.status};
  p0=kv.puts;check(await pcall('subscribe',null,'GET')===405&&kv.puts===p0,'wrong method costs nothing');

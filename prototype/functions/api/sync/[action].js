@@ -29,9 +29,10 @@
    needs paid Premium on the account. Premium lives under its own key p:<user>, so a sync never
    overwrites it.
 
-   Known limit: KV has no transactions. Two different accounts redeeming the same code within a
-   second or two (or from far-apart regions within about a minute) could both succeed; the code is
-   written, then read back, which closes most of that window. */
+   One code, one account: when the D1 database is bound (env.DB, created by the site workflow), a
+   code is claimed with a UNIQUE row, so two accounts entering it at the same moment, anywhere,
+   cannot both win. Without D1 the code is written to KV and read back, which closes most of that
+   window but not all of it (KV has no transactions). */
 
 const MAX_BLOB = 1_000_000;
 const USER_RX = /^[a-z0-9][a-z0-9._-]{2,31}$/;
@@ -189,17 +190,34 @@ export async function onRequest(context) {
     if (used && used.user !== user) return fail(409, "this code is already used by another account");
     const cur = await planOf(kv, user, rec);
     if (used) {   // the same account again: nothing is added; a lost Premium record gets its time back
+      const refunded = cur ? [...(Array.isArray(cur.refunded) ? cur.refunded : []), ...(cur.revoked && Array.isArray(cur.ids) ? cur.ids : [])] : [];
+      if (refunded.includes(p.id)) return fail(409, "this code was refunded and no longer works");
       let plan = cur;
-      if (!cur || cur.exp < used.exp) { plan = {p: used.p, exp: used.exp, ids: [p.id]}; await kv.put("p:" + user, JSON.stringify(plan)); }
+      if (!cur || cur.exp < used.exp) { plan = {p: used.p, exp: used.exp, ids: [p.id], refunded}; await kv.put("p:" + user, JSON.stringify(plan)); }
       return json({ok: true, plan: planOut(plan), again: true});
+    }
+    if (env.DB) {   // the one place that can say "first": a UNIQUE row per code
+      try {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS code_claims (id TEXT PRIMARY KEY, user TEXT NOT NULL, at TEXT NOT NULL)").run();
+        const r = await env.DB.prepare("INSERT INTO code_claims (id, user, at) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO NOTHING").bind(p.id, user, new Date().toISOString()).run();
+        if (!(r && r.meta && r.meta.changes === 1)) {
+          const owner = await env.DB.prepare("SELECT user FROM code_claims WHERE id = ?1").bind(p.id).first();
+          if (!owner || owner.user !== user) return fail(409, "this code is already used by another account");
+          return json({ok: true, plan: planOut(cur), again: true});   // already this account's: nothing is added twice
+        }
+      } catch (e) { return fail(503, "the code could not be checked; try again in a minute"); }
     }
     const exp = Math.max(now, cur && cur.exp || 0) + (p.exp - p.iat);
     const mark = hex(crypto.getRandomValues(new Uint8Array(8)));
     await kv.put(key, JSON.stringify({user, p: p.p, exp, at: new Date().toISOString(), mark}));   // kept even if the account is deleted, so the code stays used
-    await sleep(env.LICENSE_SETTLE_MS != null ? Number(env.LICENSE_SETTLE_MS) : 400);
-    const won = JSON.parse(await kv.get(key) || "null");   // another account wrote the same code at the same moment: only one keeps it
-    if (!won || won.mark !== mark) return fail(409, "this code is already used by another account");
-    const plan = {p: p.p, exp, ids: [...((cur && Array.isArray(cur.ids)) ? cur.ids : []), p.id].slice(-50)};
+    if (!env.DB) {   // without D1: read back, so of two accounts writing at the same moment only one keeps it
+      await sleep(env.LICENSE_SETTLE_MS != null ? Number(env.LICENSE_SETTLE_MS) : 400);
+      const won = JSON.parse(await kv.get(key) || "null");
+      if (!won || won.mark !== mark) return fail(409, "this code is already used by another account");
+    }
+    // codes refunded earlier stay refunded (the premium-admin workflow marks them), whatever comes later
+    const refunded = cur ? [...new Set([...(Array.isArray(cur.refunded) ? cur.refunded : []), ...(cur.revoked && Array.isArray(cur.ids) ? cur.ids : [])])].slice(-50) : [];
+    const plan = {p: p.p, exp, ids: [...((cur && Array.isArray(cur.ids)) ? cur.ids : []), p.id].slice(-50), refunded};
     await kv.put("p:" + user, JSON.stringify(plan));
     return json({ok: true, plan: planOut(plan)});
   }
@@ -211,6 +229,7 @@ export async function onRequest(context) {
       const l = JSON.parse(await kv.get("lic:" + id) || "null");
       if (l && l.user === user) await kv.put("lic:" + id, JSON.stringify({user: "", deleted: true, at: l.at}));
     }
+    if (env.DB) { try { await env.DB.prepare("UPDATE code_claims SET user = '' WHERE user = ?1").bind(user).run(); } catch (e) {} }   // claims stay, the name goes
     await kv.delete("b:" + user);
     await kv.delete("p:" + user);
     await kv.delete("u:" + user);
