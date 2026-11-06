@@ -3,7 +3,7 @@
 // Run: python3 prototype/build_live.py engine/output /tmp/live.html && LIVE_HTML=/tmp/live.html node tests/live.js
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const html=fs.readFileSync(process.env.LIVE_HTML||path.join(__dirname,'..','live','index.html'),'utf8');
-const lwd=path.dirname(require.resolve('lightweight-charts'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
+const lwd=path.dirname(require.resolve('lightweight-charts/package.json').replace(/package\.json$/,'dist/lightweight-charts.standalone.production.js'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
 const routes=['home','brief','news','markets','crypto','inst-xauusd','inst-btcusd','inst-eurusd','dse','us','us-aapl','signals','archive','calendar','portfolio','calculators','calculator','profile'];
 (async()=>{const b=await chromium.launch();
  for(const w of [1440,390,360]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));

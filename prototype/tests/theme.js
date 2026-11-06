@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const fs=require('fs');
-const LIB=fs.readFileSync((d=>[d,require('path').join(d,'dist')].map(x=>require('path').join(x,'lightweight-charts.standalone.production.js')).find(f=>fs.existsSync(f)))(require('path').dirname(require.resolve('lightweight-charts'))),'utf8');const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
+const LIB=fs.readFileSync((d=>[d,require('path').join(d,'dist')].map(x=>require('path').join(x,'lightweight-charts.standalone.production.js')).find(f=>fs.existsSync(f)))(require('path').dirname(require.resolve('lightweight-charts/package.json').replace(/package\.json$/,'dist/lightweight-charts.standalone.production.js'))),'utf8');const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
 (async()=>{const b=await chromium.launch();
 for(const [w,h,scheme] of [[1440,900,'light'],[390,844,'dark']]){
  const p=await b.newPage({viewport:{width:w,height:h},colorScheme:scheme});const errs=[];p.on('pageerror',e=>errs.push(e.message));

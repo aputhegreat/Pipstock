@@ -594,7 +594,7 @@ th .linkbtn{font-weight:inherit;white-space:nowrap}
 <nav class="tabbar" id="tabbar" aria-label="Main sections"></nav>
 <div id="modalRoot"></div>
 
-<script async src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.dispatchEvent(new Event('lwc-ready'))" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js';s.integrity='sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
+<script async src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js" integrity="sha384-KkYqTZlM13Zya6fVUF3IGCBOQ1ehFeJVVgxaVvD/0MebineF9EI8Jkd3NnWNChqN" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.dispatchEvent(new Event('lwc-ready'))" onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js';s.integrity='sha384-KkYqTZlM13Zya6fVUF3IGCBOQ1ehFeJVVgxaVvD/0MebineF9EI8Jkd3NnWNChqN';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.onload=function(){window.dispatchEvent(new Event('lwc-ready'))};document.head.appendChild(s)"></script>
 <script>
 /* ---------- state ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('ps_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps_'+k,JSON.stringify(v))}catch(e){}try{if(typeof syncSchedule==='function')syncSchedule()}catch(e){}}};
@@ -3327,6 +3327,11 @@ function sessCard(){let now;try{now=new Date();tzOffsetMin('Europe/London',now)}
  return `<div class="card"><div class="card-h"><h2>${L('Sessions · Dhaka time','সেশন · ঢাকা সময়')}</h2><span class="note">${L('From each city\'s own clock, so summer and winter time are always right','প্রতিটি শহরের নিজস্ব ঘড়ি ধরে, তাই গ্রীষ্ম ও শীতের সময় সবসময় ঠিক')}</span></div>
   <div class="clock">${ss.map(x=>`<div class="sess ${x.open?'live':''}"><b>${L(x.en,x.bn)}${x.open?' · '+L('open','খোলা'):''}</b>${rng(x)}</div>`).join('')}<div class="sess ${ov.open?'live':''}"><b>${L('London–New York overlap','লন্ডন–নিউ ইয়র্ক একসাথে')}</b>${ov.b>ov.a?rng(ov):'—'}</div><div class="sess"><b>DSE</b>${L('Sun–Thu 10:00 AM–2:30 PM','রবি–বৃহস্পতি সকাল ১০টা–দুপুর ২:৩০')}</div></div>
   <p class="note">${L(`Forex and gold close for the weekend at ${dk(fri)} on ${dhDay(fri)}, Dhaka time; close or protect positions before that.`,`ফরেক্স ও সোনা সপ্তাহান্তে বন্ধ হয় ঢাকা সময় ${dhDay(fri)} ${dk(fri)}-এ; এর আগে পজিশন বন্ধ বা সুরক্ষিত করুন।`)}</p></div>`}
+/* the chart library changed its API in v5 (one addSeries(type, options) instead of addLineSeries etc.); this keeps
+   the page's calls working on v4 and v5 alike, with the same options */
+function lwcChart(LW,el,opts){const c=LW.createChart(el,opts);if(c.addCandlestickSeries||!c.addSeries)return c;
+ const map={addCandlestickSeries:'CandlestickSeries',addBarSeries:'BarSeries',addAreaSeries:'AreaSeries',addLineSeries:'LineSeries',addHistogramSeries:'HistogramSeries'};
+ for(const [m,t] of Object.entries(map))if(LW[t])c[m]=o=>c.addSeries(LW[t],o);return c}
 /* drawings come back from storage, backups and sync: keep known kinds with the points each needs */
 const DRAW_PTS={trend:2,hline:1,vline:1,rect:2,fib:2,text:1,long:3,short:3};
 function drawClean(a){return (Array.isArray(a)?a:[]).filter(d=>d&&typeof d==='object'&&Object.prototype.hasOwnProperty.call(DRAW_PTS,d.type)&&Array.isArray(d.pts)&&d.pts.length>=DRAW_PTS[d.type]&&d.pts.every(p=>p&&Number.isFinite(p.t)&&Number.isFinite(p.p))).slice(0,200).map(d=>({...d,text:typeof d.text==='string'?d.text.slice(0,200):undefined,col:typeof d.col==='string'&&/^(#[0-9a-fA-F]{3,8}|var\(--[a-z-]+\))$/.test(d.col)?d.col:undefined}))}
@@ -3368,7 +3373,7 @@ function superChart(host){
   </div>`;
   const root=host.querySelector('.sc'),main=host.querySelector('.sc-main'),ov=host.querySelector('.sc-ov'),lg=host.querySelector('.sc-legend'),ed=host.querySelector('.sc-edit'),px=host.querySelector('.sc-px');
   const base={autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.mut,fontFamily:'IBM Plex Mono, ui-monospace, monospace',fontSize:11},grid:{vertLines:{color:C.line},horzLines:{color:C.line}},rightPriceScale:{borderColor:C.line,minimumWidth:86},crosshair:{mode:0}};
-  chart=LW.createChart(main,{...base,timeScale:{borderColor:C.line,rightOffset:10,timeVisible:true,secondsVisible:false},handleScroll:{vertTouchDrag:false}});
+  chart=lwcChart(LW,main,{...base,timeScale:{borderColor:C.line,rightOffset:10,timeVisible:true,secondsVisible:false},handleScroll:{vertTouchDrag:false}});
   const ts=()=>chart.timeScale();
   const tToL=t=>{const n=bars.length;if(t<=bars[0].time)return(t-bars[0].time)/tfSec;if(t>=bars[n-1].time)return n-1+(t-bars[n-1].time)/tfSec;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(bars[m].time<=t)lo=m;else hi=m}return lo+(t-bars[lo].time)/(bars[hi].time-bars[lo].time)};
   const lToT=l=>{const n=bars.length;if(l<=0)return bars[0].time+l*tfSec;if(l>=n-1)return bars[n-1].time+(l-(n-1))*tfSec;const i=Math.floor(l);return bars[i].time+(l-i)*(bars[i+1].time-bars[i].time)};
@@ -3404,7 +3409,7 @@ function superChart(host){
   }
   function buildRsi(){const el=host.querySelector('.sc-rsi');
     if(!st.ind.rsi){if(rsiChart){rsiChart.remove();rsiChart=null;rsiS=null}el.hidden=true;return}
-    el.hidden=false;if(!rsiChart){rsiChart=LW.createChart(el,{...base,timeScale:{visible:false,rightOffset:10},handleScroll:false,handleScale:false});rsiS=rsiChart.addLineSeries({color:C.acc,lineWidth:1.5,priceLineVisible:false,priceFormat:{type:'price',precision:1,minMove:.1}});[70,30].forEach(v=>rsiS.createPriceLine({price:v,color:C.mut,lineStyle:LW.LineStyle.Dashed,lineWidth:1,axisLabelVisible:true,title:''}))}
+    el.hidden=false;if(!rsiChart){rsiChart=lwcChart(LW,el,{...base,timeScale:{visible:false,rightOffset:10},handleScroll:false,handleScale:false});rsiS=rsiChart.addLineSeries({color:C.acc,lineWidth:1.5,priceLineVisible:false,priceFormat:{type:'price',precision:1,minMove:.1}});[70,30].forEach(v=>rsiS.createPriceLine({price:v,color:C.mut,lineStyle:LW.LineStyle.Dashed,lineWidth:1,axisLabelVisible:true,title:''}))}
     rsiS.setData(ser(cache.rsi||rsiF(bars.map(b=>b.close),14)));const r=ts().getVisibleLogicalRange();if(r)rsiChart.timeScale().setVisibleLogicalRange(r)}
   ts().subscribeVisibleLogicalRangeChange(r=>{if(rsiChart&&r)rsiChart.timeScale().setVisibleLogicalRange(r)});
   function legend(b){if(!bars.length)return;b=b||bars[bars.length-1];const i=bars.indexOf(b),pv=bars[i-1]||b,ch=(b.close-pv.close)/pv.close*100,c=b.close>=b.open?C.up:C.dn,v=a=>a&&a[i]!=null?f(a[i],M.dec):'—';

@@ -4,7 +4,7 @@
 // Run after build_live.py:  node tests/fuzz.js   (LIVE_HTML may point to another build)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const src=process.env.LIVE_HTML||path.join(__dirname,'..','live','index.html');
-const lwd=path.dirname(require.resolve('lightweight-charts'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
+const lwd=path.dirname(require.resolve('lightweight-charts/package.json').replace(/package\.json$/,'dist/lightweight-charts.standalone.production.js'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
 let seed=Number(process.env.SEED||7);const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
 const JUNK=[null,'',0,-1,'abc',[],{},[null],{x:null},true];const junk=()=>JSON.parse(JSON.stringify(JUNK[Math.floor(rnd()*JUNK.length)]));
 function mangle(v,depth=0,p=0.15){if(depth>7)return v;if(rnd()<p)return junk();

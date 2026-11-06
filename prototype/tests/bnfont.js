@@ -3,7 +3,7 @@
 // Font files: FONT_DIR=<folder with hind-siliguri-bengali-*-normal.woff2> (from @fontsource/hind-siliguri).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const FD=process.env.FONT_DIR;const lwd=path.dirname(require.resolve('lightweight-charts'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
+const FD=process.env.FONT_DIR;const lwd=path.dirname(require.resolve('lightweight-charts/package.json').replace(/package\.json$/,'dist/lightweight-charts.standalone.production.js'));const lw=[path.join(lwd,'lightweight-charts.standalone.production.js'),path.join(lwd,'dist','lightweight-charts.standalone.production.js')].find(f=>fs.existsSync(f));
 (async()=>{const b=await chromium.launch();
  for(const w of [1440,390]){const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route('**/*',r=>{const u=r.request().url();
