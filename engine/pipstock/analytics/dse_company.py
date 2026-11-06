@@ -50,7 +50,8 @@ def analyse(code, c, medians, holding_qty=None):
         ratio = cf / eps if eps else None
         parts["earnings_quality"] = max(0, min(1, (ratio or 0) / 1.2))
         if ratio is not None and ratio < RL["nocfps_eps_flag"]:
-            flags.append({"id": "cash_below_eps", "level": "warn", "text": f"Operating cash flow per share is {ratio:.0%} of EPS"})
+            flags.append({"id": "cash_below_eps", "level": "warn", "text": f"Operating cash flow per share is {ratio:.0%} of EPS",
+                          "bn": f"শেয়ারপ্রতি পরিচালন নগদ প্রবাহ EPS-এর {ratio:.0%}"})
     divs = c.get("dividends") or []
     if divs:
         last = divs[0]
@@ -68,17 +69,21 @@ def analyse(code, c, medians, holding_qty=None):
     if ff is not None:
         c["free_float_pct"] = round(ff, 1)
         if ff <= RL["low_free_float_pct"]:
-            flags.append({"id": "low_float", "level": "info", "text": f"Only {ff:.0f}% free float: small trades can move the price"})
+            flags.append({"id": "low_float", "level": "info", "text": f"Only {ff:.0f}% free float: small trades can move the price",
+                          "bn": f"মাত্র {ff:.0f}% ফ্রি ফ্লোট: অল্প লেনদেনেই দাম নড়তে পারে"})
     if c.get("sponsor") is not None and c["sponsor"] < 30:
-        flags.append({"id": "sponsor_below_30", "level": "warn", "text": f"Sponsors and directors hold {c['sponsor']:.1f}%, below the 30% minimum"})
+        flags.append({"id": "sponsor_below_30", "level": "warn", "text": f"Sponsors and directors hold {c['sponsor']:.1f}%, below the 30% minimum",
+                      "bn": f"উদ্যোক্তা ও পরিচালকদের হাতে {c['sponsor']:.1f}%, ন্যূনতম ৩০%-এর কম"})
     if (c.get("category") or "").upper().startswith("Z"):
-        flags.append({"id": "z_category", "level": "bad", "text": "Z category: no AGM, no dividend or production stopped"})
+        flags.append({"id": "z_category", "level": "bad", "text": "Z category: no AGM, no dividend or production stopped",
+                      "bn": "Z ক্যাটাগরি: AGM হয়নি, ডিভিডেন্ড নেই বা উৎপাদন বন্ধ"})
     vol = c.get("avg_volume_20")
     if vol and holding_qty:
         days = holding_qty / (RL["participation_rate"] * vol)
         c["days_to_exit"] = round(days, 1)
         if days > RL["thin_trading_days"]:
-            flags.append({"id": "thin", "level": "warn", "text": f"Selling {holding_qty:,.0f} shares could take about {days:.0f} days"})
+            flags.append({"id": "thin", "level": "warn", "text": f"Selling {holding_qty:,.0f} shares could take about {days:.0f} days",
+                          "bn": f"{holding_qty:,.0f}টি শেয়ার বিক্রি করতে প্রায় {days:.0f} দিন লাগতে পারে"})
     if vol is not None:
         parts["liquidity"] = max(0, min(1, (c.get("avg_value_mn_20") or 0) / 50))
     if c.get("w52_low") and c.get("w52_high") and price:

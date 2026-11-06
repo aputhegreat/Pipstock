@@ -23,13 +23,16 @@ def analyse(sym, price, f, candles, prev_close=None, quote_ts=None):
     out["margin"] = round(100 * f["net_income"][-1]["value"] / f["revenue"][-1]["value"], 1) if f.get("net_income") and f.get("revenue") and f["revenue"][-1]["value"] else None
     flags = []
     if out["payout_ratio"] and out["payout_ratio"] > 90:
-        flags.append({"id": "high_payout", "level": "warn", "text": f"Pays out {out['payout_ratio']:.0f}% of earnings as dividends, leaving little room to raise them"})
+        flags.append({"id": "high_payout", "level": "warn", "text": f"Pays out {out['payout_ratio']:.0f}% of earnings as dividends, leaving little room to raise them",
+                      "bn": f"আয়ের {out['payout_ratio']:.0f}% ডিভিডেন্ড হিসেবে দেয়, বাড়ানোর সুযোগ কম"})
     if out["eps_growth"] is not None and out["eps_growth"] < -10:
-        flags.append({"id": "eps_down", "level": "warn", "text": f"Earnings per share fell {abs(out['eps_growth']):.0f}% in the last fiscal year"})
+        flags.append({"id": "eps_down", "level": "warn", "text": f"Earnings per share fell {abs(out['eps_growth']):.0f}% in the last fiscal year",
+                      "bn": f"গত অর্থবছরে শেয়ারপ্রতি আয় {abs(out['eps_growth']):.0f}% কমেছে"})
     if eps is not None and eps <= 0:
-        flags.append({"id": "loss", "level": "bad", "text": "The company lost money in its last fiscal year"})
+        flags.append({"id": "loss", "level": "bad", "text": "The company lost money in its last fiscal year", "bn": "গত অর্থবছরে কোম্পানি লোকসান করেছে"})
     if out["pe"] and out["pe"] > 50:
-        flags.append({"id": "rich", "level": "info", "text": f"P/E of {out['pe']:.0f} prices in strong future growth"})
+        flags.append({"id": "rich", "level": "info", "text": f"P/E of {out['pe']:.0f} prices in strong future growth",
+                      "bn": f"{out['pe']:.0f} P/E: দামে ভবিষ্যতের জোরালো প্রবৃদ্ধি ধরে নেওয়া আছে"})
     c = [x["c"] for x in candles]; h = [x["h"] for x in candles]; l = [x["l"] for x in candles]
     if len(c) >= 60:
         out["regime"] = st.regime(h, l, c)

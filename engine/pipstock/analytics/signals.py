@@ -7,6 +7,7 @@ Three setups, each fully explainable:
 Every candidate gets ATR-based stops, zone-based targets, a conviction score
 and the pre-publish checks. Only grade A and B plans are published."""
 
+import re
 from datetime import datetime, timezone
 
 from .. import load_config
@@ -55,6 +56,22 @@ def _clamp_stop(direction, entry_mid, sl, atr):
     return entry_mid + d if direction == "SELL" else entry_mid - d
 
 
+_WHY_BN = {"higher-timeframe downtrend": "বড় টাইমফ্রেমে নিম্নমুখী ধারা", "higher-timeframe uptrend": "বড় টাইমফ্রেমে ঊর্ধ্বমুখী ধারা",
+           "support broke in the last five bars and now acts as resistance": "শেষ পাঁচ বারে সাপোর্ট ভেঙেছে, এখন তা রেজিস্ট্যান্স",
+           "resistance broke in the last five bars and now acts as support": "শেষ পাঁচ বারে রেজিস্ট্যান্স ভেঙেছে, এখন তা সাপোর্ট",
+           "market is ranging": "বাজার একটি সীমার মধ্যে ঘুরছে", "price is near the top of the range": "দাম সীমার ওপরের দিকে",
+           "price is near the bottom of the range": "দাম সীমার নিচের দিকে"}
+
+
+def _why_bn(w):
+    """The Bangla of one reason; the touch-count reasons carry their number."""
+    if w in _WHY_BN:
+        return _WHY_BN[w]
+    m = re.match(r"nearest (resistance|support) has (\d+) touches", w)
+    if m:
+        return f"নিকটতম {'রেজিস্ট্যান্সে' if m.group(1) == 'resistance' else 'সাপোর্টে'} {m.group(2)} বার দাম ছুঁয়েছে"
+    return w
+
 def candidates(c, h, l, o, atr, zs, reg, htf_reg):
     last = c[-1]
     out = []
@@ -72,7 +89,7 @@ def candidates(c, h, l, o, atr, zs, reg, htf_reg):
         sl = _clamp_stop(direction, mid, _stop(direction, {"lo": e_lo, "hi": e_hi} if setup != "fade" else zone, atr), atr)
         tps = _targets(direction, mid, sl, zs, atr)
         out.append({"setup": setup, "direction": direction, "entry": [e_lo, e_hi], "sl": sl, "tps": tps, "zone": zone,
-                    "why": why, "htf_dir": htf_dir, "ltf_dir": ltf_dir})
+                    "why": why, "why_bn": [_why_bn(w) for w in why], "htf_dir": htf_dir, "ltf_dir": ltf_dir})
 
     res, sup = zs["resistance"], zs["support"]
     # 1. pullback with the higher-timeframe trend
@@ -128,22 +145,26 @@ def checks(p, ntz, others, xc_status, atr, events_in_window):
     mid = sum(p["entry"]) / 2
     out = []
     inside = ntz and not (p["entry"][1] < ntz[0] or p["entry"][0] > ntz[1])
-    out.append({"id": "no_trade_zone", "ok": not inside, "text": "Entry outside no-trade zone" if not inside else "Entry overlaps the no-trade zone"})
+    out.append({"id": "no_trade_zone", "ok": not inside, "text": "Entry outside no-trade zone" if not inside else "Entry overlaps the no-trade zone",
+                "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে" if not inside else "এন্ট্রি নো-ট্রেড জোনের সঙ্গে মিশে আছে"})
     conflict = False
     for o in others:
         if o["direction"] != p["direction"]:
             for tp in p["tps"]:
                 if o["entry"][0] <= tp <= o["entry"][1]:
                     conflict = True
-    out.append({"id": "conflict", "ok": not conflict, "text": "No conflicting plan" if not conflict else "A target runs into another plan's entry zone"})
+    out.append({"id": "conflict", "ok": not conflict, "text": "No conflicting plan" if not conflict else "A target runs into another plan's entry zone",
+                "bn": "বিরোধী কোনো প্ল্যান নেই" if not conflict else "একটি টার্গেট অন্য প্ল্যানের এন্ট্রি জোনে পড়ে"})
     rr1 = _rr(mid, p["sl"], p["tps"][0])
-    out.append({"id": "rr", "ok": rr1 >= SG["min_rr_tp1"], "text": f"R:R to TP1 is 1:{rr1:.1f}"})
+    out.append({"id": "rr", "ok": rr1 >= SG["min_rr_tp1"], "text": f"R:R to TP1 is 1:{rr1:.1f}", "bn": f"TP1 পর্যন্ত R:R ১:{rr1:.1f}"})
     sd = abs(mid - p["sl"]) / atr
-    out.append({"id": "stop_atr", "ok": SG["stop_atr_min"] - 1e-6 <= sd <= SG["stop_atr_max"] + 1e-6, "text": f"Stop is {sd:.1f}× ATR away"})
+    out.append({"id": "stop_atr", "ok": SG["stop_atr_min"] - 1e-6 <= sd <= SG["stop_atr_max"] + 1e-6, "text": f"Stop is {sd:.1f}× ATR away", "bn": f"স্টপ {sd:.1f}× ATR দূরে"})
     out.append({"id": "price_check", "ok": xc_status in ("Verified", "Single-source"), "warn": xc_status == "Single-source",
-                "text": {"Verified": "Two-source price", "Single-source": "Single-source price"}.get(xc_status, f"Price {xc_status.lower()}")})
+                "text": {"Verified": "Two-source price", "Single-source": "Single-source price"}.get(xc_status, f"Price {xc_status.lower()}"),
+                "bn": {"Verified": "দুই উৎসে মেলানো দাম", "Single-source": "এক উৎসের দাম"}.get(xc_status, "দাম যাচাই হয়নি")})
     out.append({"id": "events", "ok": True, "warn": bool(events_in_window),
-                "text": "No high-impact event in the entry window" if not events_in_window else "High-impact event in the window: " + ", ".join(e["title"] for e in events_in_window[:2])})
+                "text": "No high-impact event in the entry window" if not events_in_window else "High-impact event in the window: " + ", ".join(e["title"] for e in events_in_window[:2]),
+                "bn": "এন্ট্রির সময়ে বড় কোনো ইভেন্ট নেই" if not events_in_window else "এন্ট্রির সময়ে বড় ইভেন্ট: " + ", ".join(e["title"] for e in events_in_window[:2])})
     return out
 
 
@@ -178,4 +199,6 @@ def build_plan(key, tf, candles, htf_candles, events, quote_check, active_others
     best["id"] = "PS-" + datetime.fromtimestamp(now_ts, timezone.utc).strftime("%m%d") + "-" + key[:3].upper()
     best["management"] = "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3"
     best["invalidation"] = f"{tf} close {'above' if best['direction'] == 'SELL' else 'below'} {best['sl']:.{UNI[key]['dec']}f}"
+    best["management_bn"] = "TP1-এ ৫০% বন্ধ করে স্টপ এন্ট্রিতে আনুন; TP2-এ ৩০%; TP3-এ ২০%"
+    best["invalidation_bn"] = f"{tf} ক্লোজ {best['sl']:.{UNI[key]['dec']}f}-এর {'ওপরে' if best['direction'] == 'SELL' else 'নিচে'}"
     return best, ctx

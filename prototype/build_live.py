@@ -290,13 +290,17 @@ def build(folder):
             if len(entry) != 2 or None in entry or None in tps or not num(g.get("sl")):
                 continue
             ev = next((c.get("text") for c in g.get("checks") or [] if c.get("id") == "events"), "")
+            ev_bn = next((c.get("bn") for c in g.get("checks") or [] if c.get("id") == "events"), "")
             live["signals"].append({"id": txt(g.get("id"), 30), "inst": g["key"], "dir": "BUY" if g.get("direction") == "BUY" else "SELL",
                                     "setup": setups.get(g.get("setup"), txt(g.get("setup"), 40).replace("_", " ").capitalize()),
                                     "tf": txt(g.get("tf"), 10), "entry": entry, "sl": num(g["sl"]), "tps": tps, "status": states[g["state"]],
                                     "conv": txt(g.get("conviction"), 2) or "B",
                                     "valid": dhaka(g["valid_until"]).strftime("%a %d %b, ") + hm(dhaka(g["valid_until"])) if num(g.get("valid_until")) else "—",
                                     "trigger": "Price trades into the entry zone, then a 1H candle closes back in the plan's direction",
+                                    "trigger_bn": "দাম এন্ট্রি জোনে আসে, তারপর একটি ১ঘণ্টার ক্যান্ডেল প্ল্যানের দিকে ফিরে ক্লোজ হয়",
                                     "inval": txt(g.get("invalidation"), 120), "mgmt": txt(g.get("management"), 160), "events": txt(ev, 120),
+                                    "inval_bn": txt(g.get("invalidation_bn"), 120), "mgmt_bn": txt(g.get("management_bn"), 160), "events_bn": txt(ev_bn, 120),
+                                    "why_bn": [txt(w, 160) for w in (g.get("why_bn") or [])][:4], "why": [txt(w, 160) for w in (g.get("why") or [])][:4],
                                     "published": dhaka(g["published_at"]).strftime("%d %b, ") + hm(dhaka(g["published_at"])) if num(g.get("published_at")) else "—"})
         except Exception as e:  # noqa: BLE001 - skip one broken item, keep the page
             warn("signal", e)
