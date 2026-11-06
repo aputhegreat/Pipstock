@@ -92,6 +92,9 @@ jobs:
           i=0
           for k in "$K1" "$K2" "$K3" "$K4" "$K5"; do
             i=$((i+1))
+            # a pasted secret can end in a newline: grep -F would read it as two patterns, one of them empty, and an
+            # empty pattern matches every file. Trim it, as the engine does when it uses the value.
+            k=$(printf '%s' "$k" | tr -d '\r\n' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
             # only values long enough to be a key or token: a short one (e.g. a tiny alert rule) also occurs in normal data
             if [ ${#k} -ge 16 ] && grep -rqF -- "$k" output; then
               # which secret and which files, never the value
