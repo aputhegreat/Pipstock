@@ -6,7 +6,7 @@
     "test": "node tests/sweep2.js && node tests/sweep3.js && node tests/calc.js && node tests/mkt.js && node tests/theme.js && node tests/wl.js && node tests/news.js && node tests/caltest.js && node tests/learn.js && node tests/bnfont.js && python3 build_live.py && node tests/live.js && node tests/company.js"
   },
   "devDependencies": {
-    "axe-core": "4.14.0",
+    "axe-core": "4.14.1",
     "jsqr": "1.4.0",
     "lightweight-charts": "5.2.1",
     "playwright": "1.64.1"
