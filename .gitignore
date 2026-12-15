@@ -8,3 +8,5 @@ prototype/live/
 package-lock.json
 engine/output/
 !prototype/pwa/*.png
+signalbot/state.json
+signalbot/.env
