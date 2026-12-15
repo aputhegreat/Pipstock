@@ -10,7 +10,7 @@ Run it from this folder (see README.md):
 Secrets come from the environment only: TELEGRAM_BOT_TOKEN, optional TELEGRAM_CHAT_ID,
 optional EXNESS_SUFFIX (e.g. "m" for cent symbols such as XAUUSDm).
 """
-import os, io, sys, json, time, asyncio, logging, datetime as dt
+import os, io, re, sys, json, time, asyncio, logging, datetime as dt
 import numpy as np
 import pandas as pd
 import requests
@@ -22,7 +22,20 @@ import mplfinance as mpf
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("BOT_TOKEN", "")
+
+
+def clean_secret(v):
+    """A secret pasted on a phone often carries a line break, a space or quotes. Remove them."""
+    return (v or "").strip().strip("\"'").strip()
+
+
+def clean_token(v):
+    v = clean_secret(v)
+    return v[3:] if v.lower().startswith("bot") and v[3:4].isdigit() else v
+
+
+TOKEN_RE = re.compile(r"\d{6,12}:[A-Za-z0-9_-]{30,}")
+TOKEN = clean_token(os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("BOT_TOKEN"))
 SUFFIX = os.environ.get("EXNESS_SUFFIX", "")
 SCAN_MIN = 15          # অটো স্ক্যান (মিনিট)
 MIN_SCORE = 6          # 8 এর মধ্যে কমপক্ষে কত চেক পাস করলে সিগন্যাল যাবে
@@ -441,7 +454,7 @@ def save_state(st):
 
 def owner_chat():
     """The only chat that gets signals: TELEGRAM_CHAT_ID if set, else the first chat that pressed /start."""
-    env = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    env = clean_secret(os.environ.get("TELEGRAM_CHAT_ID"))
     if env.lstrip("-").isdigit():
         return int(env)
     return load_state().get("owner")
@@ -564,11 +577,30 @@ async def run_once(test=False):
         print(f"sent {n} signal(s)")
 
 
+def fail(msg):
+    print(f"::error::{msg}")
+    raise SystemExit(1)
+
+
 def main():
     if not TOKEN:
-        raise SystemExit("TELEGRAM_BOT_TOKEN is not set (see README.md)")
+        fail("TELEGRAM_BOT_TOKEN is not set (Settings, Secrets and variables, Actions)")
+    if not TOKEN_RE.fullmatch(TOKEN):
+        fail("TELEGRAM_BOT_TOKEN has the wrong shape. It should look like 1234567890:AAxxxxxxxx with no spaces, "
+             "quotes or line breaks. Copy it again from @BotFather and re-create the secret.")
     if "--once" in sys.argv or "--test" in sys.argv:
-        asyncio.run(run_once(test="--test" in sys.argv))
+        try:
+            asyncio.run(run_once(test="--test" in sys.argv))
+        except SystemExit:
+            raise
+        except Exception as e:                       # short, token-free message instead of a long traceback
+            msg = f"{type(e).__name__}: {e}".replace(TOKEN, "***")[:240]
+            hint = ""
+            if "InvalidToken" in msg or "Unauthorized" in msg:
+                hint = " (Telegram rejected the token: wrong, revoked, or from another bot)"
+            elif "Chat not found" in msg:
+                hint = " (TELEGRAM_CHAT_ID is wrong, or you never pressed Start in this bot)"
+            fail(msg + hint)
         return
     app = Application.builder().token(TOKEN).build()
     for cmd, fn in (("start", start), ("pause", pause), ("pairs", pairs), ("signal", signal)):
