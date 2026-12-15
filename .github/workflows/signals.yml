@@ -1,0 +1,53 @@
+name: pipstock-signals
+# Scans XAUUSD, BTCUSD, EURUSD, GBPUSD and USDJPY and sends a chart and a signal card to the same
+# Telegram bot as the engine alerts (secrets TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID).
+# Send-only: it never reads Telegram messages, so it cannot disturb the engine's alerts bot.
+# Prices come from Yahoo Finance here (no Exness MT5 on GitHub); a signal can differ a little from Exness.
+# GitHub's timer can run late; for exact timing use workflow_dispatch or cron-job.org.
+on:
+  schedule:
+    - cron: "7,37 * * * 1-5"      # twice an hour on weekdays (forex and gold)
+    - cron: "17 */4 * * 0,6"      # weekends: Bitcoin only matters
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Only send a test message (checks the bot token and chat id)"
+        type: boolean
+        default: false
+concurrency: pipstock-signals
+permissions:
+  contents: read
+jobs:
+  signals:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04   # pinned: ubuntu-latest moves to a new release on its own
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, pinned to a commit
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: signalbot/requirements.txt
+      - name: Install
+        run: pip install --quiet -r signalbot/requirements.txt
+      - name: Restore last-sent times (stops the same signal repeating)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: signalbot/state.json
+          key: signals-state-${{ github.run_id }}
+          restore-keys: signals-state-
+      - name: Send a test message
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python signalbot/pipstock_signals.py --test
+      - name: Scan and send
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test) }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python signalbot/pipstock_signals.py --once
