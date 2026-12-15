@@ -1,0 +1,9 @@
+python-telegram-bot[job-queue]>=21,<23
+yfinance>=0.2.50
+pandas>=2.1
+numpy>=1.26
+requests>=2.31
+matplotlib>=3.8
+mplfinance>=0.12.10b0
+# Exness MT5 prices (Windows only; the MT5 terminal must be open and logged in)
+MetaTrader5>=5.0.45; sys_platform == "win32"
