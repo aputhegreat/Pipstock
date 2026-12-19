@@ -1,0 +1,1188 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T16:17:37+00:00",
+ "sources": [
+  "Forex Factory (unofficial feed)"
+ ],
+ "data": [
+  {
+   "ts": 1797197400,
+   "country": "NZD",
+   "title": "BusinessNZ Services Index",
+   "impact": 1,
+   "forecast": null,
+   "previous": "51.7",
+   "actual": null
+  },
+  {
+   "ts": 1797205800,
+   "country": "JPY",
+   "title": "Tankan Manufacturing Index",
+   "impact": 1,
+   "forecast": "26",
+   "previous": "24",
+   "actual": null
+  },
+  {
+   "ts": 1797205800,
+   "country": "JPY",
+   "title": "Tankan Non-Manufacturing Index",
+   "impact": 1,
+   "forecast": "35",
+   "previous": "35",
+   "actual": null
+  },
+  {
+   "ts": 1797206460,
+   "country": "GBP",
+   "title": "Rightmove HPI m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-1.8%",
+   "actual": null
+  },
+  {
+   "ts": 1797222600,
+   "country": "JPY",
+   "title": "Revised Industrial Production m/m",
+   "impact": 1,
+   "forecast": "-1.6%",
+   "previous": "-1.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797235200,
+   "country": "CHF",
+   "title": "SECO Consumer Climate",
+   "impact": 1,
+   "forecast": "-40",
+   "previous": "-45",
+   "actual": null
+  },
+  {
+   "ts": 1797238920,
+   "country": "CNY",
+   "title": "M2 Money Supply y/y",
+   "impact": 1,
+   "forecast": "7.1%",
+   "previous": "7.1%",
+   "actual": null
+  },
+  {
+   "ts": 1797238920,
+   "country": "CNY",
+   "title": "New Loans",
+   "impact": 1,
+   "forecast": "220B",
+   "previous": "-100B",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "CAD",
+   "title": "CPI m/m",
+   "impact": 3,
+   "forecast": "-0.4%",
+   "previous": "0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "CAD",
+   "title": "Median CPI y/y",
+   "impact": 3,
+   "forecast": "2.1%",
+   "previous": "2.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "CAD",
+   "title": "Trimmed CPI y/y",
+   "impact": 3,
+   "forecast": "1.9%",
+   "previous": "1.8%",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "CAD",
+   "title": "Core CPI m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "CAD",
+   "title": "Manufacturing Sales m/m",
+   "impact": 1,
+   "forecast": "2.0%",
+   "previous": "0.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797255000,
+   "country": "USD",
+   "title": "FOMC Member Musalem Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797258600,
+   "country": "GBP",
+   "title": "CB Leading Index m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-0.1%",
+   "actual": null
+  },
+  {
+   "ts": 1797264900,
+   "country": "All",
+   "title": "G20 Meetings",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797287400,
+   "country": "AUD",
+   "title": "RBA Assist Gov Kent Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797291000,
+   "country": "AUD",
+   "title": "Westpac Consumer Sentiment",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-2.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797298200,
+   "country": "CNY",
+   "title": "New Home Prices m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-0.15%",
+   "actual": null
+  },
+  {
+   "ts": 1797300000,
+   "country": "CNY",
+   "title": "Fixed Asset Investment ytd/y",
+   "impact": 1,
+   "forecast": "-8.4%",
+   "previous": "-8.1%",
+   "actual": null
+  },
+  {
+   "ts": 1797300000,
+   "country": "CNY",
+   "title": "Industrial Production y/y",
+   "impact": 1,
+   "forecast": "5.0%",
+   "previous": "4.8%",
+   "actual": null
+  },
+  {
+   "ts": 1797300000,
+   "country": "CNY",
+   "title": "NBS Press Conference",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797300000,
+   "country": "CNY",
+   "title": "Retail Sales y/y",
+   "impact": 1,
+   "forecast": "0.8%",
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797300000,
+   "country": "CNY",
+   "title": "Unemployment Rate",
+   "impact": 1,
+   "forecast": "5.1%",
+   "previous": "5.1%",
+   "actual": null
+  },
+  {
+   "ts": 1797318000,
+   "country": "EUR",
+   "title": "German WPI m/m",
+   "impact": 1,
+   "forecast": "0.5%",
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797318000,
+   "country": "GBP",
+   "title": "Unemployment Rate",
+   "impact": 3,
+   "forecast": "4.6%",
+   "previous": "4.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797318000,
+   "country": "GBP",
+   "title": "Average Earnings Index 3m/y",
+   "impact": 2,
+   "forecast": "3.4%",
+   "previous": "3.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797318000,
+   "country": "GBP",
+   "title": "Claimant Count Change",
+   "impact": 1,
+   "forecast": "25.3K",
+   "previous": "33.2K",
+   "actual": null
+  },
+  {
+   "ts": 1797318000,
+   "country": "GBP",
+   "title": "HMRC Payrolls Change",
+   "impact": 1,
+   "forecast": "-10K",
+   "previous": "-34K",
+   "actual": null
+  },
+  {
+   "ts": 1797319800,
+   "country": "CHF",
+   "title": "PPI m/m",
+   "impact": 1,
+   "forecast": "0.4%",
+   "previous": "0.9%",
+   "actual": null
+  },
+  {
+   "ts": 1797328800,
+   "country": "EUR",
+   "title": "Industrial Production m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797328800,
+   "country": "EUR",
+   "title": "German ZEW Economic Sentiment",
+   "impact": 1,
+   "forecast": "31.5",
+   "previous": "35.6",
+   "actual": null
+  },
+  {
+   "ts": 1797328800,
+   "country": "EUR",
+   "title": "ZEW Economic Sentiment",
+   "impact": 1,
+   "forecast": "23.3",
+   "previous": "26.5",
+   "actual": null
+  },
+  {
+   "ts": 1797336000,
+   "country": "USD",
+   "title": "FOMC Member Bowman Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797340500,
+   "country": "CAD",
+   "title": "Housing Starts",
+   "impact": 1,
+   "forecast": "248K",
+   "previous": "245K",
+   "actual": null
+  },
+  {
+   "ts": 1797340500,
+   "country": "USD",
+   "title": "ADP Weekly Employment Change",
+   "impact": 1,
+   "forecast": null,
+   "previous": "9.0K",
+   "actual": null
+  },
+  {
+   "ts": 1797341400,
+   "country": "CAD",
+   "title": "Wholesale Sales m/m",
+   "impact": 1,
+   "forecast": "-1.7%",
+   "previous": "0.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797341400,
+   "country": "USD",
+   "title": "Core PPI m/m",
+   "impact": 3,
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797341400,
+   "country": "USD",
+   "title": "PPI m/m",
+   "impact": 3,
+   "forecast": "-0.1%",
+   "previous": "0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797341400,
+   "country": "USD",
+   "title": "Empire State Manufacturing Index",
+   "impact": 1,
+   "forecast": "10.4",
+   "previous": "7.8",
+   "actual": null
+  },
+  {
+   "ts": 1797343980,
+   "country": "NZD",
+   "title": "GDT Price Index",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-3.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797346800,
+   "country": "USD",
+   "title": "FOMC Member Bowman Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797351300,
+   "country": "All",
+   "title": "G20 Meetings",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797358500,
+   "country": "USD",
+   "title": "FOMC Member Williams Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797362400,
+   "country": "CAD",
+   "title": "BOC Gov Macklem Speaks",
+   "impact": 2,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797364800,
+   "country": "NZD",
+   "title": "Westpac Consumer Sentiment",
+   "impact": 1,
+   "forecast": null,
+   "previous": "89.5",
+   "actual": null
+  },
+  {
+   "ts": 1797368400,
+   "country": "USD",
+   "title": "TIC Long-Term Purchases",
+   "impact": 1,
+   "forecast": "164.2B",
+   "previous": "155.3B",
+   "actual": null
+  },
+  {
+   "ts": 1797370200,
+   "country": "USD",
+   "title": "API Weekly Statistical Bulletin",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797371100,
+   "country": "NZD",
+   "title": "Current Account",
+   "impact": 1,
+   "forecast": "-9.14B",
+   "previous": "-1.67B",
+   "actual": null
+  },
+  {
+   "ts": 1797372000,
+   "country": "AUD",
+   "title": "Flash Manufacturing PMI",
+   "impact": 1,
+   "forecast": null,
+   "previous": "48.7",
+   "actual": null
+  },
+  {
+   "ts": 1797372000,
+   "country": "AUD",
+   "title": "Flash Services PMI",
+   "impact": 1,
+   "forecast": null,
+   "previous": "46.2",
+   "actual": null
+  },
+  {
+   "ts": 1797378600,
+   "country": "JPY",
+   "title": "Core Machinery Orders m/m",
+   "impact": 1,
+   "forecast": "1.6%",
+   "previous": "-0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797378600,
+   "country": "JPY",
+   "title": "Trade Balance",
+   "impact": 1,
+   "forecast": "-0.78T",
+   "previous": "-0.77T",
+   "actual": null
+  },
+  {
+   "ts": 1797379320,
+   "country": "AUD",
+   "title": "MI Leading Index m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "0.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797381000,
+   "country": "JPY",
+   "title": "Flash Manufacturing PMI",
+   "impact": 1,
+   "forecast": "53.5",
+   "previous": "53.7",
+   "actual": null
+  },
+  {
+   "ts": 1797395400,
+   "country": "JPY",
+   "title": "Tertiary Industry Activity m/m",
+   "impact": 1,
+   "forecast": "0.7%",
+   "previous": "-0.5%",
+   "actual": null
+  },
+  {
+   "ts": 1797404400,
+   "country": "GBP",
+   "title": "CPI y/y",
+   "impact": 3,
+   "forecast": "3.7%",
+   "previous": "3.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797404400,
+   "country": "GBP",
+   "title": "Core CPI y/y",
+   "impact": 1,
+   "forecast": "2.9%",
+   "previous": "2.8%",
+   "actual": null
+  },
+  {
+   "ts": 1797404400,
+   "country": "GBP",
+   "title": "PPI Input m/m",
+   "impact": 1,
+   "forecast": "-0.5%",
+   "previous": "2.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797404400,
+   "country": "GBP",
+   "title": "PPI Output m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797404400,
+   "country": "GBP",
+   "title": "RPI y/y",
+   "impact": 1,
+   "forecast": "4.5%",
+   "previous": "4.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797408900,
+   "country": "EUR",
+   "title": "French Flash Manufacturing PMI",
+   "impact": 2,
+   "forecast": "47.9",
+   "previous": "47.9",
+   "actual": null
+  },
+  {
+   "ts": 1797408900,
+   "country": "EUR",
+   "title": "French Flash Services PMI",
+   "impact": 2,
+   "forecast": "48.1",
+   "previous": "46.6",
+   "actual": null
+  },
+  {
+   "ts": 1797409800,
+   "country": "EUR",
+   "title": "German Flash Manufacturing PMI",
+   "impact": 2,
+   "forecast": "54.8",
+   "previous": "55.0",
+   "actual": null
+  },
+  {
+   "ts": 1797409800,
+   "country": "EUR",
+   "title": "German Flash Services PMI",
+   "impact": 2,
+   "forecast": "54.6",
+   "previous": "54.0",
+   "actual": null
+  },
+  {
+   "ts": 1797411600,
+   "country": "EUR",
+   "title": "Flash Manufacturing PMI",
+   "impact": 1,
+   "forecast": "52.9",
+   "previous": "52.9",
+   "actual": null
+  },
+  {
+   "ts": 1797411600,
+   "country": "EUR",
+   "title": "Flash Services PMI",
+   "impact": 1,
+   "forecast": "51.6",
+   "previous": "51.2",
+   "actual": null
+  },
+  {
+   "ts": 1797413400,
+   "country": "GBP",
+   "title": "Flash Manufacturing PMI",
+   "impact": 2,
+   "forecast": "52.9",
+   "previous": "52.7",
+   "actual": null
+  },
+  {
+   "ts": 1797413400,
+   "country": "GBP",
+   "title": "Flash Services PMI",
+   "impact": 2,
+   "forecast": "53.0",
+   "previous": "52.0",
+   "actual": null
+  },
+  {
+   "ts": 1797413400,
+   "country": "GBP",
+   "title": "HPI y/y",
+   "impact": 1,
+   "forecast": "1.0%",
+   "previous": "1.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797415200,
+   "country": "EUR",
+   "title": "Italian Trade Balance",
+   "impact": 1,
+   "forecast": "2.87B",
+   "previous": "2.08B",
+   "actual": null
+  },
+  {
+   "ts": 1797415200,
+   "country": "EUR",
+   "title": "Trade Balance",
+   "impact": 1,
+   "forecast": "-5.2B",
+   "previous": "-8.7B",
+   "actual": null
+  },
+  {
+   "ts": 1797427800,
+   "country": "USD",
+   "title": "Core Retail Sales m/m",
+   "impact": 3,
+   "forecast": "-0.1%",
+   "previous": "0.6%",
+   "actual": null
+  },
+  {
+   "ts": 1797427800,
+   "country": "USD",
+   "title": "Retail Sales m/m",
+   "impact": 3,
+   "forecast": "0.0%",
+   "previous": "0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797429600,
+   "country": "CHF",
+   "title": "SNB Quarterly Bulletin",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797429600,
+   "country": "USD",
+   "title": "FOMC Member Bowman Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797430500,
+   "country": "USD",
+   "title": "Capacity Utilization Rate",
+   "impact": 1,
+   "forecast": "76.7%",
+   "previous": "76.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797430500,
+   "country": "USD",
+   "title": "Industrial Production m/m",
+   "impact": 1,
+   "forecast": "0.1%",
+   "previous": "-0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797432300,
+   "country": "USD",
+   "title": "Flash Manufacturing PMI",
+   "impact": 1,
+   "forecast": "54.0",
+   "previous": "54.5",
+   "actual": null
+  },
+  {
+   "ts": 1797432300,
+   "country": "USD",
+   "title": "Flash Services PMI",
+   "impact": 1,
+   "forecast": "54.5",
+   "previous": "54.7",
+   "actual": null
+  },
+  {
+   "ts": 1797433200,
+   "country": "USD",
+   "title": "Business Inventories m/m",
+   "impact": 1,
+   "forecast": "0.7%",
+   "previous": "0.5%",
+   "actual": null
+  },
+  {
+   "ts": 1797433200,
+   "country": "USD",
+   "title": "NAHB Housing Market Index",
+   "impact": 1,
+   "forecast": "25",
+   "previous": "25",
+   "actual": null
+  },
+  {
+   "ts": 1797435000,
+   "country": "USD",
+   "title": "Crude Oil Inventories",
+   "impact": 1,
+   "forecast": "2.1M",
+   "previous": "2.4M",
+   "actual": null
+  },
+  {
+   "ts": 1797457500,
+   "country": "NZD",
+   "title": "GDP q/q",
+   "impact": 3,
+   "forecast": "0.5%",
+   "previous": "0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797465600,
+   "country": "AUD",
+   "title": "MI Inflation Expectations",
+   "impact": 1,
+   "forecast": null,
+   "previous": "5.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797467400,
+   "country": "AUD",
+   "title": "Employment Change",
+   "impact": 3,
+   "forecast": "21.5K",
+   "previous": "-43.5K",
+   "actual": null
+  },
+  {
+   "ts": 1797467400,
+   "country": "AUD",
+   "title": "Unemployment Rate",
+   "impact": 3,
+   "forecast": "4.9%",
+   "previous": "4.9%",
+   "actual": null
+  },
+  {
+   "ts": 1797494400,
+   "country": "CHF",
+   "title": "SECO Economic Forecasts",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797498000,
+   "country": "EUR",
+   "title": "German ifo Business Climate",
+   "impact": 1,
+   "forecast": "90.9",
+   "previous": "90.6",
+   "actual": null
+  },
+  {
+   "ts": 1797501600,
+   "country": "EUR",
+   "title": "Final Core CPI y/y",
+   "impact": 1,
+   "forecast": "2.4%",
+   "previous": "2.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797501600,
+   "country": "EUR",
+   "title": "Final CPI y/y",
+   "impact": 1,
+   "forecast": "3.7%",
+   "previous": "3.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797506100,
+   "country": "EUR",
+   "title": "EU Economic Summit",
+   "impact": 2,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797508800,
+   "country": "GBP",
+   "title": "Monetary Policy Summary",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797508800,
+   "country": "GBP",
+   "title": "MPC Official Bank Rate Votes",
+   "impact": 3,
+   "forecast": "5-0-4",
+   "previous": "9-0-0",
+   "actual": null
+  },
+  {
+   "ts": 1797508800,
+   "country": "GBP",
+   "title": "Official Bank Rate",
+   "impact": 3,
+   "forecast": "4.25%",
+   "previous": "4.00%",
+   "actual": null
+  },
+  {
+   "ts": 1797508800,
+   "country": "GBP",
+   "title": "BOE Inflation Letter",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797513300,
+   "country": "EUR",
+   "title": "Main Refinancing Rate",
+   "impact": 3,
+   "forecast": "2.90%",
+   "previous": "2.65%",
+   "actual": null
+  },
+  {
+   "ts": 1797513300,
+   "country": "EUR",
+   "title": "Monetary Policy Statement",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "CAD",
+   "title": "Foreign Securities Purchases",
+   "impact": 1,
+   "forecast": "15.48B",
+   "previous": "19.46B",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "CAD",
+   "title": "IPPI m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "CAD",
+   "title": "RMPI m/m",
+   "impact": 1,
+   "forecast": "-2.3%",
+   "previous": "-1.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "USD",
+   "title": "Philly Fed Manufacturing Index",
+   "impact": 2,
+   "forecast": "12.3",
+   "previous": "6.3",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "USD",
+   "title": "Building Permits",
+   "impact": 1,
+   "forecast": "1.31M",
+   "previous": "1.30M",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "USD",
+   "title": "Housing Starts",
+   "impact": 1,
+   "forecast": "1.26M",
+   "previous": "1.31M",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "USD",
+   "title": "Import Prices m/m",
+   "impact": 1,
+   "forecast": "-0.4%",
+   "previous": "1.1%",
+   "actual": null
+  },
+  {
+   "ts": 1797514200,
+   "country": "USD",
+   "title": "Unemployment Claims",
+   "impact": 1,
+   "forecast": "195K",
+   "previous": "193K",
+   "actual": null
+  },
+  {
+   "ts": 1797515100,
+   "country": "EUR",
+   "title": "ECB Press Conference",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797519600,
+   "country": "USD",
+   "title": "Pending Home Sales m/m",
+   "impact": 1,
+   "forecast": "0.2%",
+   "previous": "-4.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797521400,
+   "country": "USD",
+   "title": "Natural Gas Storage",
+   "impact": 1,
+   "forecast": "-43B",
+   "previous": "-23B",
+   "actual": null
+  },
+  {
+   "ts": 1797534000,
+   "country": "GBP",
+   "title": "MPC Member Mann Speaks",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797543900,
+   "country": "NZD",
+   "title": "FPI m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797543900,
+   "country": "NZD",
+   "title": "Trade Balance",
+   "impact": 1,
+   "forecast": "-1630M",
+   "previous": "-2772M",
+   "actual": null
+  },
+  {
+   "ts": 1797550200,
+   "country": "JPY",
+   "title": "National Core CPI y/y",
+   "impact": 1,
+   "forecast": "2.6%",
+   "previous": "2.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797552000,
+   "country": "NZD",
+   "title": "ANZ Business Confidence",
+   "impact": 1,
+   "forecast": null,
+   "previous": "57.0",
+   "actual": null
+  },
+  {
+   "ts": 1797552060,
+   "country": "GBP",
+   "title": "GfK Consumer Confidence",
+   "impact": 1,
+   "forecast": "-21",
+   "previous": "-22",
+   "actual": null
+  },
+  {
+   "ts": 1797562380,
+   "country": "JPY",
+   "title": "BOJ Policy Rate",
+   "impact": 3,
+   "forecast": "<1.50%",
+   "previous": "<1.25%",
+   "actual": null
+  },
+  {
+   "ts": 1797562380,
+   "country": "JPY",
+   "title": "Monetary Policy Statement",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797575400,
+   "country": "JPY",
+   "title": "BOJ Press Conference",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797577200,
+   "country": "EUR",
+   "title": "German GfK Consumer Climate",
+   "impact": 1,
+   "forecast": "-29.7",
+   "previous": "-30.2",
+   "actual": null
+  },
+  {
+   "ts": 1797577200,
+   "country": "EUR",
+   "title": "German PPI m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "1.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797577200,
+   "country": "GBP",
+   "title": "Retail Sales m/m",
+   "impact": 2,
+   "forecast": "-0.3%",
+   "previous": "0.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797584400,
+   "country": "EUR",
+   "title": "Current Account",
+   "impact": 1,
+   "forecast": "10.2B",
+   "previous": "12.5B",
+   "actual": null
+  },
+  {
+   "ts": 1797591600,
+   "country": "GBP",
+   "title": "CBI Industrial Order Expectations",
+   "impact": 1,
+   "forecast": "-13",
+   "previous": "-12",
+   "actual": null
+  },
+  {
+   "ts": 1797592500,
+   "country": "EUR",
+   "title": "EU Economic Summit",
+   "impact": 2,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797600600,
+   "country": "CAD",
+   "title": "Core Retail Sales m/m",
+   "impact": 1,
+   "forecast": "-1.1%",
+   "previous": "1.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797600600,
+   "country": "CAD",
+   "title": "Retail Sales m/m",
+   "impact": 1,
+   "forecast": "-1.4%",
+   "previous": "0.8%",
+   "actual": null
+  },
+  {
+   "ts": 1797600600,
+   "country": "USD",
+   "title": "Current Account",
+   "impact": 1,
+   "forecast": "-328B",
+   "previous": "-246B",
+   "actual": null
+  },
+  {
+   "ts": 1797602400,
+   "country": "EUR",
+   "title": "Belgian NBB Business Climate",
+   "impact": 1,
+   "forecast": "-14.1",
+   "previous": "-14.7",
+   "actual": null
+  },
+  {
+   "ts": 1797606000,
+   "country": "USD",
+   "title": "Revised UoM Consumer Sentiment",
+   "impact": 2,
+   "forecast": "55.8",
+   "previous": "55.7",
+   "actual": null
+  },
+  {
+   "ts": 1797606000,
+   "country": "USD",
+   "title": "Revised UoM Inflation Expectations",
+   "impact": 2,
+   "forecast": null,
+   "previous": "3.5%",
+   "actual": null
+  },
+  {
+   "ts": 1797606000,
+   "country": "USD",
+   "title": "CB Leading Index m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "-0.3%",
+   "actual": null
+  }
+ ]
+}

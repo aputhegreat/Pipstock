@@ -1,0 +1,431 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T16:17:58+00:00",
+ "sources": [
+  "Bangladesh Bank"
+ ],
+ "data": {
+  "auctions": [
+   {
+    "d": "2026-10-29",
+    "isin": "BD0901418261",
+    "name": "14 days T.Bill",
+    "kind": "bill",
+    "left": "14 days",
+    "days": 14,
+    "cutoff": 8.9707,
+    "accepted_cr": 5000.0,
+    "price": 99.6626,
+    "standard": null
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0909125272",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "left": "91 days",
+    "days": 91,
+    "cutoff": 9.0998,
+    "accepted_cr": 3000.0,
+    "price": 97.8944,
+    "standard": null
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0918225279",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "left": "182 days",
+    "days": 182,
+    "cutoff": 9.1,
+    "accepted_cr": 2500.0,
+    "price": 95.8121,
+    "standard": null
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0936425273",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "left": "364 days",
+    "days": 364,
+    "cutoff": 9.15,
+    "accepted_cr": 2000.0,
+    "price": 91.8604,
+    "standard": null
+   },
+   {
+    "d": "2026-12-02",
+    "isin": "BD0928101056",
+    "name": "5yr T.Bond",
+    "kind": "bond",
+    "left": "2yr",
+    "days": 730,
+    "cutoff": 8.3499,
+    "accepted_cr": 2500.0,
+    "price": 101.3151,
+    "standard": 8.35
+   },
+   {
+    "d": "2026-12-02",
+    "isin": "BD0929261032",
+    "name": "3yr FRT.Bond",
+    "kind": "frt",
+    "left": "3yr",
+    "days": 1095,
+    "cutoff": 9.0,
+    "accepted_cr": 800.0,
+    "price": 101.0966,
+    "standard": 9.02
+   },
+   {
+    "d": "2026-12-09",
+    "isin": "BD0932851100",
+    "name": "10yr T.Bond",
+    "kind": "bond",
+    "left": "5yr",
+    "days": 1825,
+    "cutoff": 8.7502,
+    "accepted_cr": 2000.0,
+    "price": 97.8692,
+    "standard": 8.7
+   },
+   {
+    "d": "2026-12-17",
+    "isin": "BD0937821157",
+    "name": "15yr T.Bond",
+    "kind": "bond",
+    "left": "10yr",
+    "days": 3650,
+    "cutoff": 9.508,
+    "accepted_cr": 1500.0,
+    "price": 90.4806,
+    "standard": 9.5
+   },
+   {
+    "d": "2026-11-25",
+    "isin": "BD0942241201",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "left": "15yr",
+    "days": 5475,
+    "cutoff": 9.568,
+    "accepted_cr": 2750.0,
+    "price": 96.3715,
+    "standard": 9.39
+   },
+   {
+    "d": "2026-11-25",
+    "isin": "BD0945081208",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "left": "20yr",
+    "days": 7300,
+    "cutoff": 9.6,
+    "accepted_cr": 2750.0,
+    "price": 106.641,
+    "standard": 9.39
+   }
+  ],
+  "curve": [
+   {
+    "years": 1.78,
+    "cutoff": 8.35,
+    "tenor": 2,
+    "yield": 8.35
+   },
+   {
+    "years": 5.46,
+    "cutoff": 8.75,
+    "tenor": 5,
+    "yield": 8.7
+   },
+   {
+    "years": 10.61,
+    "cutoff": 9.33,
+    "tenor": 10,
+    "yield": 9.32
+   },
+   {
+    "years": 16.09,
+    "cutoff": 9.57,
+    "tenor": 15,
+    "yield": 9.55
+   },
+   {
+    "years": 18.75,
+    "cutoff": 9.6,
+    "tenor": 20,
+    "yield": 9.61
+   }
+  ],
+  "curve_date": "2026-12-09",
+  "history": [
+   {
+    "d": "2026-10-14",
+    "isin": "BD0932851100",
+    "name": "10yr T.Bond",
+    "kind": "bond",
+    "days": 1825,
+    "cutoff": 8.4699
+   },
+   {
+    "d": "2026-10-25",
+    "isin": "BD0937901157",
+    "name": "15yr T.Bond",
+    "kind": "bond",
+    "days": 3650,
+    "cutoff": 9.268
+   },
+   {
+    "d": "2026-10-28",
+    "isin": "BD0942241201",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "days": 5475,
+    "cutoff": 9.385
+   },
+   {
+    "d": "2026-10-28",
+    "isin": "BD0945081208",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "days": 7300,
+    "cutoff": 9.385
+   },
+   {
+    "d": "2026-10-29",
+    "isin": "BD0901418261",
+    "name": "14 days T.Bill",
+    "kind": "bill",
+    "days": 14,
+    "cutoff": 8.9707
+   },
+   {
+    "d": "2026-11-02",
+    "isin": "BD0909119275",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 8.3695
+   },
+   {
+    "d": "2026-11-02",
+    "isin": "BD0918219272",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 8.5396
+   },
+   {
+    "d": "2026-11-02",
+    "isin": "BD0936419276",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 8.6
+   },
+   {
+    "d": "2026-11-04",
+    "isin": "BD0928131103",
+    "name": "10yr T.Bond",
+    "kind": "bond",
+    "days": 730,
+    "cutoff": 8.55
+   },
+   {
+    "d": "2026-11-04",
+    "isin": "BD0929461038",
+    "name": "3yr FRT.Bond",
+    "kind": "frt",
+    "days": 1095,
+    "cutoff": 9.1894
+   },
+   {
+    "d": "2026-11-09",
+    "isin": "BD0909120273",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 8.1189
+   },
+   {
+    "d": "2026-11-09",
+    "isin": "BD0918220270",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 8.2875
+   },
+   {
+    "d": "2026-11-09",
+    "isin": "BD0936420274",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 8.34
+   },
+   {
+    "d": "2026-11-11",
+    "isin": "BD0932111109",
+    "name": "10yr T.Bond",
+    "kind": "bond",
+    "days": 1825,
+    "cutoff": 8.375
+   },
+   {
+    "d": "2026-11-16",
+    "isin": "BD0909121271",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 8.0884
+   },
+   {
+    "d": "2026-11-16",
+    "isin": "BD0918221278",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 8.2699
+   },
+   {
+    "d": "2026-11-16",
+    "isin": "BD0936421272",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 8.39
+   },
+   {
+    "d": "2026-11-18",
+    "isin": "BD0937901157",
+    "name": "15yr T.Bond",
+    "kind": "bond",
+    "days": 3650,
+    "cutoff": 9.33
+   },
+   {
+    "d": "2026-11-25",
+    "isin": "BD0942241201",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "days": 5475,
+    "cutoff": 9.568
+   },
+   {
+    "d": "2026-11-25",
+    "isin": "BD0945081208",
+    "name": "20yr T.Bond",
+    "kind": "bond",
+    "days": 7300,
+    "cutoff": 9.6
+   },
+   {
+    "d": "2026-11-30",
+    "isin": "BD0909123277",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 8.1193
+   },
+   {
+    "d": "2026-11-30",
+    "isin": "BD0918223274",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 8.39
+   },
+   {
+    "d": "2026-11-30",
+    "isin": "BD0936423278",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 8.4298
+   },
+   {
+    "d": "2026-12-02",
+    "isin": "BD0928101056",
+    "name": "5yr T.Bond",
+    "kind": "bond",
+    "days": 730,
+    "cutoff": 8.3499
+   },
+   {
+    "d": "2026-12-02",
+    "isin": "BD0929261032",
+    "name": "3yr FRT.Bond",
+    "kind": "frt",
+    "days": 1095,
+    "cutoff": 9.0
+   },
+   {
+    "d": "2026-12-07",
+    "isin": "BD0909124275",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 8.2889
+   },
+   {
+    "d": "2026-12-07",
+    "isin": "BD0918224272",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 8.4496
+   },
+   {
+    "d": "2026-12-07",
+    "isin": "BD0936424276",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 8.49
+   },
+   {
+    "d": "2026-12-09",
+    "isin": "BD0932851100",
+    "name": "10yr T.Bond",
+    "kind": "bond",
+    "days": 1825,
+    "cutoff": 8.7502
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0909125272",
+    "name": "91 days T.Bill",
+    "kind": "bill",
+    "days": 91,
+    "cutoff": 9.0998
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0918225279",
+    "name": "182 days T.Bill",
+    "kind": "bill",
+    "days": 182,
+    "cutoff": 9.1
+   },
+   {
+    "d": "2026-12-14",
+    "isin": "BD0936425273",
+    "name": "364 days T.Bill",
+    "kind": "bill",
+    "days": 364,
+    "cutoff": 9.15
+   },
+   {
+    "d": "2026-12-17",
+    "isin": "BD0937821157",
+    "name": "15yr T.Bond",
+    "kind": "bond",
+    "days": 3650,
+    "cutoff": 9.508
+   }
+  ],
+  "source_url": "https://www.bb.org.bd/en/index.php/monetaryactivity/treasury"
+ }
+}

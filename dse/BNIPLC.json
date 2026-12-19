@@ -1,0 +1,940 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T08:22:32+00:00",
+ "sources": [
+  "DSE"
+ ],
+ "data": {
+  "name": "Bangladesh National Insurance PLC",
+  "sector": "Insurance",
+  "category": "A",
+  "type": "Equity",
+  "price": 167.5,
+  "score": 36,
+  "flags": [],
+  "metrics": {
+   "pe": 34.82328482328482,
+   "nav": 31.26,
+   "eps": 4.81,
+   "nocfps": null,
+   "dividend_taka": 2.2,
+   "yield_after_tax": 1.18,
+   "cash_dividend_streak": 5,
+   "free_float_pct": 62.0,
+   "range_pos": 78,
+   "days_to_exit": null
+  },
+  "note": {
+   "en": [
+    "Bangladesh National Insurance PLC (BNIPLC) closed at ৳167.50, 78% of the way up its 52-week range.",
+    "The last cash dividend works out to ৳2.20 a share, a 1.2% yield after tax, paid 5 years in a row.",
+    "Quality score 36/100 from valuation, earnings quality, income and liquidity."
+   ],
+   "bn": [
+    "Bangladesh National Insurance PLC (BNIPLC) ৳167.50-এ ক্লোজ করেছে; ৫২ সপ্তাহের রেঞ্জের 78% উচ্চতায়।",
+    "শেষ নগদ ডিভিডেন্ড শেয়ারপ্রতি ৳2.20, কর বাদে ইল্ড 1.2%; টানা 5 বছর ডিভিডেন্ড দিয়েছে।",
+    "মূল্যায়ন, আয়ের মান, ডিভিডেন্ড ও তারল্য মিলিয়ে কোয়ালিটি স্কোর 36/100।"
+   ]
+  },
+  "news": [],
+  "profile": {
+   "basic": {
+    "name": "Bangladesh National Insurance PLC",
+    "code": "BNIPLC",
+    "sector": "Insurance",
+    "category": "A",
+    "board": "PUBLIC",
+    "isin": "BD0747BNICL8",
+    "scrip_code": "25747",
+    "type": "Equity",
+    "listing_year": "2016",
+    "status": "Active",
+    "year_end": "December",
+    "last_agm": "23-06-2026",
+    "electronic": "Y",
+    "otc": null
+   },
+   "stats": {
+    "price": 167.5,
+    "change": -6.800000000000011,
+    "change_pct": -3.9013195639701728,
+    "prev_close": 174.3,
+    "open": 174.4,
+    "high": 181.9,
+    "low": 165.0,
+    "volume": 118935.0,
+    "trades": 920.0,
+    "market_cap": 7712775000.000001,
+    "free_float_mcap": 3074857674.000025,
+    "free_float_pct": 39.867073446328,
+    "high_52w": 203.0,
+    "low_52w": 42.7,
+    "market_lot": 1.0,
+    "face_value": 10.0,
+    "value_mn": 20.188
+   },
+   "capital": {
+    "authorized_mn": 1000.0,
+    "paid_up_mn": 442.5,
+    "reserve_mn": 940.74,
+    "oci_mn": 0.0,
+    "loan_short_mn": null,
+    "loan_long_mn": null,
+    "credit_rating": null,
+    "credit_rating_short": null
+   },
+   "ratios": {
+    "pe": 34.82328482328482,
+    "eps": 4.81,
+    "nav": 31.26,
+    "book_value": 31.26,
+    "dividend_yield": 4.92
+   },
+   "contact": {
+    "head_office": "Rashid Tower (3rd floor), House No. 11, Road No. 18 , Gulshan-1, Dhaka-1212.",
+    "registered_office": "Rashid Tower (3rd floor), House No. 11, Road No. 18 , Gulshan-1, Dhaka-1212.",
+    "factory": null,
+    "phone": "09613112233",
+    "fax": null,
+    "email": "mail@bniplc.com",
+    "website": "https://www.bniplc.com",
+    "secretary": {
+     "name": "Md. Masud Rana",
+     "email": "masud.rana@bnicl.net",
+     "phone": "09613112233",
+     "cell": "01711582560"
+    },
+    "psi_url": "https://bnicl.net/wp-content/uploads/2025/07/Price-Sence.pdf",
+    "reports_url": "https://bnicl.net/wp-content/uploads/2025/07/2nd-Quarter.pdf"
+   },
+   "as_of": "2026-12-17 14:23:43",
+   "financials": [
+    {
+     "year": 2018,
+     "eps": 2.0,
+     "eps_diluted": null,
+     "nav": 18.02,
+     "profit_mn": 88.54,
+     "comprehensive_mn": 88.54,
+     "oci_mn": 0.0,
+     "pe": 8.2,
+     "dividend_pct": 12.0,
+     "dividend_yield": 7.32
+    },
+    {
+     "year": 2019,
+     "eps": 2.23,
+     "eps_diluted": null,
+     "nav": 19.05,
+     "profit_mn": 98.61,
+     "comprehensive_mn": 98.61,
+     "oci_mn": 0.0,
+     "pe": 11.31,
+     "dividend_pct": 12.0,
+     "dividend_yield": 4.76
+    },
+    {
+     "year": 2020,
+     "eps": 2.32,
+     "eps_diluted": null,
+     "nav": 20.17,
+     "profit_mn": 102.62,
+     "comprehensive_mn": 102.62,
+     "oci_mn": 0.0,
+     "pe": 31.69,
+     "dividend_pct": 15.0,
+     "dividend_yield": 2.04
+    },
+    {
+     "year": 2021,
+     "eps": 3.23,
+     "eps_diluted": null,
+     "nav": 21.85,
+     "profit_mn": 143.03,
+     "comprehensive_mn": 143.03,
+     "oci_mn": 0.0,
+     "pe": 42.04,
+     "dividend_pct": 18.0,
+     "dividend_yield": 1.32
+    },
+    {
+     "year": 2022,
+     "eps": 4.0,
+     "eps_diluted": null,
+     "nav": 23.8,
+     "profit_mn": 176.78,
+     "comprehensive_mn": 176.78,
+     "oci_mn": 0.0,
+     "pe": 14.49,
+     "dividend_pct": 20.0,
+     "dividend_yield": 3.45
+    },
+    {
+     "year": 2023,
+     "eps": 4.04,
+     "eps_diluted": null,
+     "nav": 26.28,
+     "profit_mn": 178.79,
+     "comprehensive_mn": 178.79,
+     "oci_mn": 0.0,
+     "pe": 14.03,
+     "dividend_pct": 20.0,
+     "dividend_yield": 3.53
+    },
+    {
+     "year": 2024,
+     "eps": 4.19,
+     "eps_diluted": null,
+     "nav": 28.45,
+     "profit_mn": 185.34,
+     "comprehensive_mn": 185.34,
+     "oci_mn": 0.0,
+     "pe": 10.27,
+     "dividend_pct": 20.0,
+     "dividend_yield": 4.65
+    },
+    {
+     "year": 2025,
+     "eps": 4.81,
+     "eps_diluted": null,
+     "nav": 31.26,
+     "profit_mn": 212.91,
+     "comprehensive_mn": 212.91,
+     "oci_mn": 0.0,
+     "pe": 9.29,
+     "dividend_pct": 22.0,
+     "dividend_yield": 4.92
+    }
+   ],
+   "interim": {
+    "period_ends": {
+     "q1": null,
+     "q2": null,
+     "half": null,
+     "q3": null,
+     "nine": null
+    },
+    "rows": []
+   },
+   "dividends": [
+    {
+     "year": 2025,
+     "cash_pct": 22.0,
+     "stock_pct": 0,
+     "yield_pct": 4.92,
+     "rights": null
+    },
+    {
+     "year": 2024,
+     "cash_pct": 20.0,
+     "stock_pct": 0,
+     "yield_pct": 4.65,
+     "rights": null
+    },
+    {
+     "year": 2023,
+     "cash_pct": 20.0,
+     "stock_pct": 0,
+     "yield_pct": 3.53,
+     "rights": null
+    },
+    {
+     "year": 2022,
+     "cash_pct": 20.0,
+     "stock_pct": 0,
+     "yield_pct": 3.45,
+     "rights": null
+    },
+    {
+     "year": 2021,
+     "cash_pct": 18.0,
+     "stock_pct": 0,
+     "yield_pct": 1.32,
+     "rights": null
+    }
+   ],
+   "shareholding": [
+    {
+     "date": "Oct 31, 2026",
+     "sponsor": 37.97,
+     "government": 0.0,
+     "institution": 11.93,
+     "foreign": 0.0,
+     "public": 50.1
+    },
+    {
+     "date": "Nov 30, 2026",
+     "sponsor": 37.97,
+     "government": 0.0,
+     "institution": 14.54,
+     "foreign": 0.0,
+     "public": 47.49
+    }
+   ],
+   "pe_trend": [],
+   "announcements": []
+  },
+  "technicals": {
+   "bars": 46,
+   "last": 167.5,
+   "sma20": 169.33,
+   "vs_sma20": -1.08,
+   "sma50": null,
+   "vs_sma50": null,
+   "sma200": null,
+   "vs_sma200": null,
+   "ema20": 170.89,
+   "rsi14": 49.5,
+   "macd": 5.637,
+   "macd_signal": 6.582,
+   "macd_hist": -0.946,
+   "stoch_k": 37.2,
+   "stoch_d": 53.0,
+   "adx": 20.8,
+   "atr14": 12.43,
+   "atr_pct": 7.42,
+   "bb_upper": 169.33,
+   "bb_lower": 135.52,
+   "high_52w": 203.0,
+   "low_52w": 140.0,
+   "range_pos": 44,
+   "returns": {
+    "1w": -3.18,
+    "1m": 14.96,
+    "3m": null,
+    "6m": null,
+    "1y": null
+   },
+   "avg_volume20": 377926,
+   "volume_vs_avg": 0.31,
+   "pivots": {
+    "P": 171.47,
+    "R1": 177.93,
+    "S1": 161.03,
+    "R2": 188.37,
+    "S2": 154.57,
+    "R3": 194.83,
+    "S3": 144.13
+   },
+   "signals": [
+    [
+     "RSI 14",
+     49.5,
+     "neutral"
+    ],
+    [
+     "MACD histogram",
+     -0.946,
+     "bearish"
+    ],
+    [
+     "SMA 20",
+     169.33,
+     "bearish"
+    ],
+    [
+     "Stochastic %K",
+     37.2,
+     "neutral"
+    ],
+    [
+     "ADX 14",
+     20.8,
+     "weak trend"
+    ]
+   ],
+   "tally": {
+    "bullish": 0,
+    "bearish": 2,
+    "neutral": 3
+   }
+  },
+  "adjustments": [],
+  "events": {
+   "insider": [],
+   "rights": [],
+   "auditor": [],
+   "subsidiary": [],
+   "board": [],
+   "agm": [],
+   "dividend": [],
+   "financials": [],
+   "other": []
+  },
+  "peers": [
+   {
+    "code": "NATLIFEINS",
+    "name": "National Life Insurance PLC",
+    "price": 100.2,
+    "pe": 27.08108108108108,
+    "nav": 59.87,
+    "eps": 3.7,
+    "pb": 1.67,
+    "dividend_yield": 3.96,
+    "market_cap_mn": 11134,
+    "free_float_pct": 38.914699686509,
+    "category": "A",
+    "self": false
+   },
+   {
+    "code": "RELIANCINS",
+    "name": "Reliance Insurance PLC.",
+    "price": 101.5,
+    "pe": 12.054631828978623,
+    "nav": 78.95,
+    "eps": 8.42,
+    "pb": 1.29,
+    "dividend_yield": 4.6,
+    "market_cap_mn": 10190,
+    "free_float_pct": 32.054385287973,
+    "category": "A",
+    "self": false
+   },
+   {
+    "code": "CITYGENINS",
+    "name": "City Insurance PLC.",
+    "price": 138.3,
+    "pe": 40.6764705882353,
+    "nav": 23.24,
+    "eps": 3.4,
+    "pb": 5.95,
+    "dividend_yield": 1.15,
+    "market_cap_mn": 9475,
+    "free_float_pct": 57.903381976167,
+    "category": "A",
+    "self": false
+   },
+   {
+    "code": "DELTALIFE",
+    "name": "Delta Life Insurance Company Ltd.",
+    "price": 73.8,
+    "pe": 0.0,
+    "nav": 0.0,
+    "eps": 0.0,
+    "pb": null,
+    "dividend_yield": 9.21,
+    "market_cap_mn": 9454,
+    "free_float_pct": 51.162029090909,
+    "category": "A",
+    "self": false
+   },
+   {
+    "code": "BNIPLC",
+    "name": "Bangladesh National Insurance PLC",
+    "price": 167.5,
+    "pe": 34.82328482328482,
+    "nav": 31.26,
+    "eps": 4.81,
+    "pb": 5.36,
+    "dividend_yield": 4.92,
+    "market_cap_mn": 7713,
+    "free_float_pct": 39.867073446328,
+    "category": "A",
+    "self": true
+   },
+   {
+    "code": "SIPLC",
+    "name": "Sena Insurance PLC",
+    "price": 175.9,
+    "pe": 34.02321083172147,
+    "nav": 28.58,
+    "eps": 5.17,
+    "pb": 6.15,
+    "dividend_yield": 2.84,
+    "market_cap_mn": 6892,
+    "free_float_pct": 40.0,
+    "category": "A",
+    "self": false
+   }
+  ],
+  "mismatch": null,
+  "candles": [
+   [
+    1791763200,
+    160.7,
+    162.0,
+    153.8,
+    158.3,
+    74141.0,
+    158.0
+   ],
+   [
+    1791849600,
+    158.5,
+    160.0,
+    155.0,
+    156.2,
+    78912.0,
+    158.3
+   ],
+   [
+    1791936000,
+    158.6,
+    160.7,
+    152.5,
+    156.8,
+    108379.0,
+    156.2
+   ],
+   [
+    1792022400,
+    157.0,
+    159.0,
+    153.1,
+    155.9,
+    28813.0,
+    156.8
+   ],
+   [
+    1792195200,
+    159.0,
+    159.0,
+    152.3,
+    155.8,
+    25397.0,
+    155.9
+   ],
+   [
+    1792281600,
+    157.8,
+    157.8,
+    153.5,
+    156.7,
+    160484.0,
+    155.8
+   ],
+   [
+    1792368000,
+    159.9,
+    159.9,
+    153.8,
+    154.0,
+    34097.0,
+    156.7
+   ],
+   [
+    1792886400,
+    151.4,
+    169.4,
+    151.4,
+    168.3,
+    293931.0,
+    154.0
+   ],
+   [
+    1792972800,
+    165.3,
+    172.8,
+    165.2,
+    166.4,
+    233206.0,
+    168.3
+   ],
+   [
+    1793059200,
+    166.4,
+    169.0,
+    160.1,
+    162.1,
+    375189.0,
+    166.4
+   ],
+   [
+    1793145600,
+    165.0,
+    165.8,
+    156.1,
+    160.1,
+    93166.0,
+    162.1
+   ],
+   [
+    1793232000,
+    155.0,
+    161.8,
+    155.0,
+    158.2,
+    33059.0,
+    160.1
+   ],
+   [
+    1793491200,
+    161.9,
+    161.9,
+    152.3,
+    153.8,
+    84397.0,
+    158.2
+   ],
+   [
+    1793577600,
+    157.5,
+    157.5,
+    153.1,
+    154.2,
+    31532.0,
+    153.8
+   ],
+   [
+    1793664000,
+    158.5,
+    158.5,
+    140.0,
+    144.6,
+    191578.0,
+    154.2
+   ],
+   [
+    1793750400,
+    149.8,
+    149.8,
+    143.1,
+    148.2,
+    33295.0,
+    144.6
+   ],
+   [
+    1793836800,
+    151.0,
+    161.4,
+    145.2,
+    158.5,
+    392953.0,
+    148.2
+   ],
+   [
+    1794096000,
+    159.8,
+    159.8,
+    142.7,
+    143.5,
+    154557.0,
+    158.5
+   ],
+   [
+    1794182400,
+    144.4,
+    150.0,
+    143.0,
+    145.3,
+    353073.0,
+    143.5
+   ],
+   [
+    1794268800,
+    143.2,
+    152.0,
+    143.0,
+    147.7,
+    96209.0,
+    145.3
+   ],
+   [
+    1794355200,
+    149.5,
+    150.9,
+    144.3,
+    150.1,
+    199233.0,
+    147.7
+   ],
+   [
+    1794441600,
+    145.2,
+    150.0,
+    144.7,
+    149.1,
+    358183.0,
+    150.1
+   ],
+   [
+    1794700800,
+    145.8,
+    148.9,
+    143.3,
+    146.9,
+    181283.0,
+    149.1
+   ],
+   [
+    1794787200,
+    148.2,
+    148.2,
+    141.1,
+    142.3,
+    48440.0,
+    146.9
+   ],
+   [
+    1794873600,
+    143.8,
+    150.9,
+    142.9,
+    145.7,
+    120168.0,
+    142.3
+   ],
+   [
+    1794960000,
+    146.0,
+    153.9,
+    145.6,
+    149.6,
+    257608.0,
+    145.7
+   ],
+   [
+    1795046400,
+    152.0,
+    152.0,
+    144.8,
+    146.3,
+    32913.0,
+    149.6
+   ],
+   [
+    1795305600,
+    146.3,
+    149.4,
+    140.0,
+    146.1,
+    333137.0,
+    146.3
+   ],
+   [
+    1795392000,
+    147.5,
+    151.9,
+    144.6,
+    150.0,
+    84716.0,
+    146.1
+   ],
+   [
+    1795478400,
+    147.9,
+    153.0,
+    146.3,
+    148.2,
+    61791.0,
+    150.0
+   ],
+   [
+    1795564800,
+    151.6,
+    151.6,
+    143.0,
+    144.9,
+    18480.0,
+    148.2
+   ],
+   [
+    1795651200,
+    145.0,
+    148.8,
+    141.1,
+    145.2,
+    51700.0,
+    144.9
+   ],
+   [
+    1795910400,
+    146.5,
+    159.7,
+    146.5,
+    159.7,
+    695844.0,
+    145.2
+   ],
+   [
+    1795996800,
+    162.2,
+    175.6,
+    162.2,
+    174.2,
+    549574.0,
+    159.7
+   ],
+   [
+    1796083200,
+    176.0,
+    189.1,
+    176.0,
+    186.0,
+    516507.0,
+    174.2
+   ],
+   [
+    1796169600,
+    186.0,
+    189.5,
+    177.8,
+    185.1,
+    308760.0,
+    186.0
+   ],
+   [
+    1796256000,
+    186.3,
+    189.0,
+    178.1,
+    182.6,
+    144324.0,
+    185.1
+   ],
+   [
+    1796515200,
+    188.0,
+    200.0,
+    176.0,
+    197.8,
+    816369.0,
+    182.6
+   ],
+   [
+    1796601600,
+    199.3,
+    203.0,
+    188.0,
+    192.0,
+    220063.0,
+    197.8
+   ],
+   [
+    1796688000,
+    192.0,
+    192.4,
+    183.0,
+    184.9,
+    219219.0,
+    192.0
+   ],
+   [
+    1796774400,
+    183.3,
+    184.6,
+    167.0,
+    173.0,
+    491114.0,
+    184.9
+   ],
+   [
+    1796860800,
+    174.0,
+    179.2,
+    170.0,
+    173.6,
+    142579.0,
+    173.0
+   ],
+   [
+    1797120000,
+    174.8,
+    183.0,
+    165.0,
+    171.9,
+    578757.0,
+    173.6
+   ],
+   [
+    1797206400,
+    174.6,
+    189.0,
+    173.0,
+    183.3,
+    1446759.0,
+    171.9
+   ],
+   [
+    1797292800,
+    183.3,
+    184.3,
+    173.9,
+    174.3,
+    588310.0,
+    183.3
+   ],
+   [
+    1797465600,
+    174.3,
+    181.9,
+    165.0,
+    167.5,
+    118935.0,
+    174.3
+   ]
+  ],
+  "company": {
+   "pe": 34.82328482328482,
+   "eps": 4.81,
+   "nav": 31.26,
+   "face_value": 10.0,
+   "paid_up_mn": 442500000.0,
+   "public": 47.49,
+   "institute": 14.54,
+   "foreign": 0.0,
+   "govt": 0.0,
+   "sponsor": 37.97,
+   "w52_low": 42.7,
+   "w52_high": 203.0,
+   "free_float_pct": 39.867073446328,
+   "market_cap_mn": 7712775000.000001,
+   "dividend_yield": 4.92,
+   "code": "BNIPLC",
+   "sector": "Insurance",
+   "category": "A",
+   "source": "DSE company page (dse.com.bd)",
+   "last_agm": "23-06-2026",
+   "dividends": [
+    {
+     "year": 2025,
+     "cash_pct": 22.0,
+     "stock_pct": 0.0
+    },
+    {
+     "year": 2024,
+     "cash_pct": 20.0,
+     "stock_pct": 0.0
+    },
+    {
+     "year": 2023,
+     "cash_pct": 20.0,
+     "stock_pct": 0.0
+    },
+    {
+     "year": 2022,
+     "cash_pct": 20.0,
+     "stock_pct": 0.0
+    },
+    {
+     "year": 2021,
+     "cash_pct": 18.0,
+     "stock_pct": 0.0
+    }
+   ]
+  },
+  "profile_at": 1797668269,
+  "xcheck": {
+   "status": "Verified",
+   "feed": 167.5,
+   "checked": [
+    {
+     "source": "company page",
+     "price": 167.5,
+     "gap_pct": 0.0
+    }
+   ],
+   "at": 1797668269
+  },
+  "cash_flow": {
+   "nocfps": 9.26,
+   "nocfps_prev": 2.76,
+   "period": "January-September 2026",
+   "eps_same_period": 4.84,
+   "date": "28 Oct 2026",
+   "source": "Q3 Financials"
+  },
+  "history_at": 1797351525,
+  "errors": {}
+ }
+}

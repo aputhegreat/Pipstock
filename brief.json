@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T16:17:58+00:00",
+ "sources": [
+  "Pipstock rules engine"
+ ],
+ "data": {
+  "title": {
+   "en": "Pressure stays on risk and metals",
+   "bn": "ডলার শক্ত, ঝুঁকিপূর্ণ সম্পদে চাপ"
+  },
+  "macro": {
+   "en": [
+    "US 10-year yield 4.99% (+6 bp on the week); real yield 2.86%.",
+    "The dollar is firmer on the week (+0.5%).",
+    "Risk mood: steady (VIX 20.4).",
+    "No high-impact releases in the next 36 hours."
+   ],
+   "bn": [
+    "আমেরিকার ১০ বছরের ইল্ড 4.99% (সপ্তাহে +6 bp); রিয়েল ইল্ড 2.86%।",
+    "সপ্তাহে ডলার শক্ত হয়েছে (+0.5%)।",
+    "ঝুঁকির মনোভাব: স্থিতিশীল (VIX 20.4)।",
+    "আগামী ৩৬ ঘণ্টায় বড় প্রভাবের কোনো ডাটা নেই।"
+   ]
+  },
+  "markets": [
+   {
+    "key": "xauusd",
+    "label": "XAUUSD",
+    "price": 3656.69746,
+    "bias": "bearish",
+    "plan": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "btcusd",
+    "label": "BTCUSD",
+    "price": 47195.91,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "eurusd",
+    "label": "EURUSD",
+    "price": 1.06853,
+    "bias": "bearish",
+    "plan": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "gbpusd",
+    "label": "GBPUSD",
+    "price": 1.27851,
+    "bias": "bearish",
+    "plan": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "usdjpy",
+    "label": "USDJPY",
+    "price": 161.69252,
+    "bias": "sideways",
+    "plan": {
+     "en": "Sideways bias. No trade plan right now.",
+     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "ethusd",
+    "label": "ETHUSD",
+    "price": 1562.39,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   }
+  ],
+  "dse": {
+   "en": "DSEX 5,650.52 (−0.60%; +2.9% over a month). Turnover ৳1,142 crore, above its 20-day average of ৳1,076 crore. 106 shares rose, 215 fell and 73 were unchanged. Strongest sector: Insurance (+1.10%); weakest: IT (−3.60%). Most traded: RUNNERAUTO (৳272.9 mn).",
+   "bn": "DSEX 5,650.52 (−0.60%; এক মাসে +2.9%)। লেনদেন ৳1,142 কোটি, ২০ দিনের গড় ৳1,076 কোটির ওপরে। 106টি শেয়ারের দাম বেড়েছে, 215টির কমেছে, 73টি অপরিবর্তিত। সবচেয়ে ভালো খাত: Insurance (+1.10%); সবচেয়ে দুর্বল: IT (−3.60%)। সবচেয়ে বেশি লেনদেন: RUNNERAUTO (৳272.9 মিলিয়ন)।"
+  },
+  "results": [
+   "PS-1217-ETH ETHUSD buy: Tp3 (+2.42R)"
+  ],
+  "sessions": {
+   "tokyo": [
+    "6:00 AM",
+    "3:00 PM"
+   ],
+   "london": [
+    "2:00 PM",
+    "10:30 PM"
+   ],
+   "new_york": [
+    "7:00 PM",
+    "4:00 AM"
+   ],
+   "overlap": [
+    "7:00 PM",
+    "10:30 PM"
+   ]
+  },
+  "weekly_close": "Sat 26 Dec, 4:00 AM",
+  "next_dse_open": "Sun 20 Dec, 10:00 AM",
+  "clock_changes": []
+ }
+}

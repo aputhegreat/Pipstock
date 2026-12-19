@@ -1,0 +1,1409 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-19T16:17:43+00:00",
+ "sources": [
+  "Pipstock rules engine"
+ ],
+ "data": {
+  "instruments": {
+   "xauusd": {
+    "label": "XAUUSD",
+    "price": 3656.69746,
+    "change_pct": -1.53,
+    "check": {
+     "price": 3656.69746,
+     "ts": 1797625020,
+     "sources": [
+      "Twelve Data",
+      "Alpha Vantage"
+     ],
+     "other": 3641.5730721694,
+     "gap": 15.124387830599971,
+     "tolerance": 1.82834873,
+     "status": "Verified",
+     "note": "Alpha Vantage agreed at 14:23 UTC (inside that hour's range)",
+     "checked_at": 1797603784,
+     "check_range": [
+      3630.29115,
+      3643.2527
+     ],
+     "market_closed": true
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Gold dropped 1.53% to 3,656.70.",
+     "bn": "গোল্ড 1.53% কমেছে, দাম এখন 3,656.70।"
+    },
+    "body": {
+     "en": [
+      "The bigger picture is a weak downtrend (price below the 20 and 50 averages and lower highs and lower lows), and the 1-hour chart agrees.",
+      "The nearest resistance is 3,661.93–3,673.23 (5 times tested) and the first support is 3,642.59–3,654.97.",
+      "The 3,654.97–3,661.93 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 46 (neutral), MACD crossed above its signal line and the last candle formed a bullish engulfing.",
+      "The broad dollar index is +0.5% on the week, which weighs on gold.",
+      "Large speculators are heavily short (net 168,557 contracts, 20th percentile of three years), which leaves room for a squeeze the other way.",
+      "US real yields rose 6 bp this week to 2.86%, a headwind for gold.",
+      "In the news: Investing.com Commodities reports “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার দুর্বল নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 3,661.93–3,673.23 (এখানে 5 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 3,642.59–3,654.97।",
+      "মাঝের 3,654.97–3,661.93 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 46 (নিরপেক্ষ), MACD সিগন্যাল লাইনের ওপরে উঠেছে ও শেষ ক্যান্ডেলে বুলিশ এনগালফিং তৈরি হয়েছে।",
+      "সপ্তাহে ডলার সূচক +0.5%, যা চাপ তৈরি করছে।",
+      "বড় স্পেকুলেটররা অনেক বেশি শর্ট (নেট 168,557 কন্ট্রাক্ট, তিন বছরের 20 পার্সেন্টাইল); উল্টো দিকে হঠাৎ মুভের ঝুঁকি আছে।",
+      "এই সপ্তাহে আমেরিকার রিয়েল ইল্ড 6 bp বেড়ে 2.86% হয়েছে, যা গোল্ডের জন্য নেতিবাচক।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব গোল্ড-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "weak downtrend",
+     "score": -2.5,
+     "adx": 16.5,
+     "bb_width_rank": 53,
+     "squeeze": false,
+     "ema_fast": 3659.5983148107152,
+     "ema_slow": 3668.8822515211577,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 16 shows no strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "weak downtrend",
+     "score": -2.5,
+     "adx": 13.4,
+     "bb_width_rank": 48,
+     "squeeze": false,
+     "ema_fast": 3674.234254231046,
+     "ema_slow": 3693.6243746047994,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 13 shows no strong trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 45.9,
+     "state": "neutral",
+     "macd_turn": "MACD crossed above its signal line",
+     "stoch_k": 59,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 3661.93057,
+       "hi": 3673.2295,
+       "mid": 3667.580035,
+       "touches": 5,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 3676.47059,
+       "hi": 3684.86992,
+       "mid": 3680.670255,
+       "touches": 5,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 3697.67786,
+       "hi": 3700.46718,
+       "mid": 3699.0725199999997,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 3642.58915,
+       "hi": 3654.97076,
+       "mid": 3648.779955,
+       "touches": 5,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 3628.53579,
+       "hi": 3636.66547,
+       "mid": 3632.60063,
+       "touches": 4,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": [
+     3654.97076,
+     3661.93057
+    ],
+    "atr": 12.488918826772066,
+    "patterns": [
+     {
+      "name": "inverted hammer",
+      "bias": 1,
+      "bars_ago": 2
+     },
+     {
+      "name": "bullish engulfing",
+      "bias": 1,
+      "bars_ago": 0
+     },
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 0
+     }
+    ],
+    "plan": {
+     "id": "PS-1218-XAU",
+     "key": "xauusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "SELL",
+     "entry": [
+      3646.57404,
+      3654.521266974642
+     ],
+     "sl": 3663.7930317783907,
+     "tps": [
+      3630.6795860507164,
+      3617.4342077596466,
+      3604.188829468577
+     ],
+     "conviction": "A",
+     "score": 0.86,
+     "rr1": 1.5,
+     "valid_until": 1797646737,
+     "created": 1797603537,
+     "published_at": 1797603537,
+     "state": "TRIGGERED",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close above 3663.79",
+     "why": [
+      "higher-timeframe downtrend",
+      "nearest resistance has 4 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:1.5",
+       "bn": "TP1 পর্যন্ত R:R ১:1.5"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": false,
+       "text": "No high-impact event in the entry window",
+       "bn": "এন্ট্রির সময়ে বড় কোনো ইভেন্ট নেই"
+      }
+     ],
+     "fill": 3646.57404,
+     "hit": 0,
+     "realised": 0.0,
+     "events": [
+      {
+       "t": 1797609600,
+       "state": "TRIGGERED",
+       "price": 3646.57404
+      }
+     ],
+     "closed": false,
+     "r": 0.0,
+     "last_t": 1797616800
+    }
+   },
+   "btcusd": {
+    "label": "BTCUSD",
+    "price": 47195.91,
+    "change_pct": 3.18,
+    "check": {
+     "price": 47195.91,
+     "ts": 1797697045,
+     "sources": [
+      "Binance",
+      "CoinGecko"
+     ],
+     "other": 47169.0,
+     "gap": 26.910000000003492,
+     "tolerance": 188.78364000000002,
+     "status": "Verified"
+    },
+    "bias": "bullish",
+    "summary": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Bitcoin rallied 3.18% to 47,196, its highest close in 6 sessions.",
+     "bn": "বিটকয়েন 3.18% বেড়েছে, দাম এখন 47,196; গত 6 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
+    },
+    "body": {
+     "en": [
+      "On the higher timeframe, the picture is a weak uptrend (higher highs and higher lows and ADX 21 shows no strong trend), while the shorter chart shows an uptrend.",
+      "Price sits between resistance at 47,258–47,508 and support at 46,831–47,182.",
+      "The 47,182–47,258 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 66 (positive).",
+      "Crypto sentiment reads 12 (extreme fear) from 7 a week ago. Extreme fear has often come near short-term lows, but it is not a signal on its own.",
+      "Equity volatility (VIX) is −5.8 points on the week at 20.4; bitcoin has tended to trade with risk appetite.",
+      "Speculators cut longs or added shorts last week (net change -1,311).",
+      "In the news: Investing.com Commodities writes “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার দুর্বল ঊর্ধ্বমুখী প্রবণতা-তে (উঁচু হাই ও উঁচু লো তৈরি হচ্ছে ও ADX 21, প্রবণতা জোরালো নয়); ছোট চার্টে অবশ্য ঊর্ধ্বমুখী প্রবণতা।",
+      "ওপরে রেজিস্ট্যান্স 47,258–47,508 (এখানে 10 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 46,831–47,182।",
+      "মাঝের 47,182–47,258 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 66 (ইতিবাচক)।",
+      "ক্রিপ্টো সেন্টিমেন্ট সূচক 12 (extreme fear), এক সপ্তাহ আগে ছিল 7।",
+      "শেয়ারবাজারের ভোলাটিলিটি VIX সপ্তাহে −5.8 পয়েন্ট, এখন 20.4।",
+      "গত সপ্তাহে স্পেকুলেটররা লং কমিয়েছে বা শর্ট বাড়িয়েছে (নেট পরিবর্তন -1,311)।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব বিটকয়েন-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "uptrend",
+     "score": 1.5,
+     "adx": 38.3,
+     "bb_width_rank": 21,
+     "squeeze": false,
+     "ema_fast": 46812.221080682466,
+     "ema_slow": 46124.60836942196,
+     "reasons": [
+      "price above the 20 and 50 averages",
+      "ADX 38 shows a strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "weak uptrend",
+     "score": 1.5,
+     "adx": 20.7,
+     "bb_width_rank": 63,
+     "squeeze": false,
+     "ema_fast": 46019.381124108004,
+     "ema_slow": 46372.698178289626,
+     "reasons": [
+      "higher highs and higher lows",
+      "ADX 21 shows no strong trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 65.5,
+     "state": "positive",
+     "macd_turn": null,
+     "stoch_k": 65,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 47258.3,
+       "hi": 47507.97,
+       "mid": 47383.135,
+       "touches": 10,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 47647.11,
+       "hi": 47888.26,
+       "mid": 47767.685,
+       "touches": 4,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 48080.84,
+       "hi": 48287.99,
+       "mid": 48184.41499999999,
+       "touches": 6,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 46830.64,
+       "hi": 47182.44,
+       "mid": 47006.54,
+       "touches": 7,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 46397.13,
+       "hi": 46693.0,
+       "mid": 46545.065,
+       "touches": 5,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 45864.08,
+       "hi": 46211.53,
+       "mid": 46037.805,
+       "touches": 5,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": [
+     47182.44,
+     47258.3
+    ],
+    "atr": 367.55250609660015,
+    "patterns": [],
+    "plan": {
+     "id": "PS-1219-BTC",
+     "key": "btcusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "BUY",
+     "entry": [
+      46651.50158630303,
+      46923.48789657576
+     ],
+     "sl": 46334.184224318175,
+     "tps": [
+      47460.06894828788,
+      48035.508948287876,
+      48374.08155136368
+     ],
+     "conviction": "A",
+     "score": 0.859,
+     "rr1": 1.4836942480834296,
+     "valid_until": 1797718661,
+     "created": 1797675461,
+     "published_at": 1797675461,
+     "state": "PENDING",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close below 46334",
+     "why": [
+      "higher-timeframe uptrend",
+      "nearest support has 4 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:1.5",
+       "bn": "TP1 পর্যন্ত R:R ১:1.5"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": false,
+       "text": "No high-impact event in the entry window",
+       "bn": "এন্ট্রির সময়ে বড় কোনো ইভেন্ট নেই"
+      }
+     ]
+    }
+   },
+   "eurusd": {
+    "label": "EURUSD",
+    "price": 1.06853,
+    "change_pct": -0.39,
+    "check": {
+     "price": 1.06853,
+     "ts": 1797625020,
+     "sources": [
+      "Twelve Data",
+      "Alpha Vantage"
+     ],
+     "other": 1.06873833,
+     "gap": 0.0002083299999999788,
+     "tolerance": 0.0005,
+     "status": "Verified",
+     "market_closed": true
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Euro / US Dollar slipped 0.39% to 1.0685.",
+     "bn": "ইউরো / ডলার 0.39% সামান্য কমেছে, দাম এখন 1.0685।"
+    },
+    "body": {
+     "en": [
+      "On the higher timeframe, the picture is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), and the 1-hour chart agrees.",
+      "Sellers have defended 1.0720–1.0726 3 times, while buyers have stepped in near 1.0682–1.0685.",
+      "RSI is 38 (negative).",
+      "The broad dollar index is +0.5% on the week, which weighs on EURUSD.",
+      "In the news: Investing.com Commodities reports “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: no setup passes all checks. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 1.0720–1.0726 (এখানে 3 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.0682–1.0685।",
+      "RSI 38 (নেতিবাচক)।",
+      "সপ্তাহে ডলার সূচক +0.5%, যা চাপ তৈরি করছে।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব ইউরো / ডলার-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: কোনো সেটআপ সব যাচাই পার হয়নি। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "downtrend",
+     "score": -1.5,
+     "adx": 26.4,
+     "bb_width_rank": 88,
+     "squeeze": false,
+     "ema_fast": 1.0700975849635788,
+     "ema_slow": 1.0708533591245422,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "ADX 26 shows a trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "downtrend",
+     "score": -2.5,
+     "adx": 25.9,
+     "bb_width_rank": 78,
+     "squeeze": false,
+     "ema_fast": 1.0714332153632409,
+     "ema_slow": 1.0748966032562435,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 26 shows a trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 37.7,
+     "state": "negative",
+     "macd_turn": null,
+     "stoch_k": 22,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 1.07204,
+       "hi": 1.07257,
+       "mid": 1.072305,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 1.07377,
+       "hi": 1.07467,
+       "mid": 1.07422,
+       "touches": 6,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 1.0753690509414806,
+       "hi": 1.0756009490585194,
+       "mid": 1.075485,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 1.0682440509414806,
+       "hi": 1.0684759490585194,
+       "mid": 1.06836,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 1.06699,
+       "hi": 1.06741,
+       "mid": 1.0672000000000001,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": null,
+    "atr": 0.0011594905851931001,
+    "patterns": [
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 2
+     },
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 0
+     }
+    ],
+    "plan": {
+     "id": "PS-1218-EUR",
+     "key": "eurusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "SELL",
+     "entry": [
+      1.0745473065072415,
+      1.075193467463792
+     ],
+     "sl": 1.0759473219131006,
+     "tps": [
+      1.0685753869855168,
+      1.0676253869855168,
+      1.0664353869855168
+     ],
+     "conviction": "A",
+     "score": 0.78,
+     "rr1": 5.845292820173372,
+     "valid_until": 1797596306,
+     "created": 1797553106,
+     "published_at": 1797553106,
+     "state": "TP2",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close above 1.0759",
+     "why": [
+      "higher-timeframe downtrend",
+      "nearest resistance has 3 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:5.8",
+       "bn": "TP1 পর্যন্ত R:R ১:5.8"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": true,
+       "text": "High-impact event in the window: BOJ Policy Rate, Monetary Policy Statement",
+       "bn": "এন্ট্রির সময়ে বড় ইভেন্ট: BOJ Policy Rate, Monetary Policy Statement"
+      }
+     ],
+     "fill": 1.0745473065072415,
+     "hit": 2,
+     "realised": 3.61,
+     "events": [
+      {
+       "t": 1797573600,
+       "state": "TRIGGERED",
+       "price": 1.0745473065072415
+      },
+      {
+       "t": 1797602400,
+       "state": "TP1",
+       "price": 1.0685753869855168
+      },
+      {
+       "t": 1797606000,
+       "state": "TP2",
+       "price": 1.0676253869855168
+      }
+     ],
+     "closed": false,
+     "r": 3.61,
+     "last_t": 1797609600
+    }
+   },
+   "gbpusd": {
+    "label": "GBPUSD",
+    "price": 1.27851,
+    "change_pct": -0.08,
+    "check": {
+     "price": 1.27851,
+     "ts": 1797625020,
+     "sources": [
+      "Twelve Data",
+      "Alpha Vantage"
+     ],
+     "other": 1.27871255,
+     "gap": 0.00020255000000002354,
+     "tolerance": 0.0005,
+     "status": "Verified",
+     "note": "Alpha Vantage agreed at 14:17 UTC (inside that hour's range)",
+     "checked_at": 1797603473,
+     "check_range": [
+      1.27675,
+      1.28049
+     ],
+     "market_closed": true
+    },
+    "bias": "bearish",
+    "summary": {
+     "en": "Bearish bias. No trade plan right now.",
+     "bn": "বায়াস বেয়ারিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Pound / US Dollar barely moved at 1.2785.",
+     "bn": "পাউন্ড / ডলার প্রায় অপরিবর্তিত, দাম 1.2785।"
+    },
+    "body": {
+     "en": [
+      "Structurally, the market is a downtrend (price below the 20 and 50 averages and lower highs and lower lows), while the shorter chart shows a weak downtrend.",
+      "Price sits between resistance at 1.2795–1.2809 and support at 1.2774–1.2778.",
+      "The 1.2778–1.2795 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 49 (neutral).",
+      "The broad dollar index is +0.5% on the week, which weighs on GBPUSD.",
+      "Speculators added to longs last week (net change +3,275).",
+      "In the news: Investing.com Commodities writes “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নিম্নমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের নিচে ও নিচু হাই ও নিচু লো তৈরি হচ্ছে); ছোট চার্টে অবশ্য দুর্বল নিম্নমুখী প্রবণতা।",
+      "ওপরে রেজিস্ট্যান্স 1.2795–1.2809 (এখানে 4 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1.2774–1.2778।",
+      "মাঝের 1.2778–1.2795 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 49 (নিরপেক্ষ)।",
+      "সপ্তাহে ডলার সূচক +0.5%, যা চাপ তৈরি করছে।",
+      "গত সপ্তাহে স্পেকুলেটররা লং বাড়িয়েছে (নেট পরিবর্তন +3,275)।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব পাউন্ড / ডলার-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "weak downtrend",
+     "score": -2.5,
+     "adx": 17.7,
+     "bb_width_rank": 29,
+     "squeeze": false,
+     "ema_fast": 1.2786784257130621,
+     "ema_slow": 1.278850539578464,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 18 shows no strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "downtrend",
+     "score": -2.5,
+     "adx": 42.0,
+     "bb_width_rank": 66,
+     "squeeze": false,
+     "ema_fast": 1.2797243572289665,
+     "ema_slow": 1.2851109304455708,
+     "reasons": [
+      "price below the 20 and 50 averages",
+      "lower highs and lower lows",
+      "ADX 42 shows a strong trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 49.3,
+     "state": "neutral",
+     "macd_turn": null,
+     "stoch_k": 38,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 1.27954,
+       "hi": 1.28085,
+       "mid": 1.280195,
+       "touches": 4,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 1.28134,
+       "hi": 1.28176,
+       "mid": 1.28155,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 1.28411,
+       "hi": 1.28545,
+       "mid": 1.28478,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 1.2774,
+       "hi": 1.27778,
+       "mid": 1.27759,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 1.2755,
+       "hi": 1.27648,
+       "mid": 1.2759900000000002,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 1.2715208695940001,
+       "hi": 1.271819130406,
+       "mid": 1.27167,
+       "touches": 1,
+       "strength": 0.97,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": [
+     1.27778,
+     1.27954
+    ],
+    "atr": 0.001491304059999868,
+    "patterns": [
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 2
+     },
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 0
+     }
+    ],
+    "plan": {
+     "id": "PS-1218-GBP",
+     "key": "gbpusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "SELL",
+     "entry": [
+      1.2797077031210258,
+      1.2807808124841031
+     ],
+     "sl": 1.2820327734076933,
+     "tps": [
+      1.2780277031210256,
+      1.2758577031210256,
+      1.2740188515605129
+     ],
+     "conviction": "B",
+     "score": 0.679,
+     "rr1": 1.2393264420966013,
+     "valid_until": 1797598584,
+     "created": 1797555384,
+     "published_at": 1797555384,
+     "state": "TP1",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close above 1.2820",
+     "why": [
+      "higher-timeframe downtrend",
+      "nearest resistance has 2 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:1.2",
+       "bn": "TP1 পর্যন্ত R:R ১:1.2"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": true,
+       "text": "High-impact event in the window: BOJ Policy Rate, Monetary Policy Statement",
+       "bn": "এন্ট্রির সময়ে বড় ইভেন্ট: BOJ Policy Rate, Monetary Policy Statement"
+      }
+     ],
+     "fill": 1.2797077031210258,
+     "hit": 1,
+     "realised": 0.36,
+     "events": [
+      {
+       "t": 1797555600,
+       "state": "TRIGGERED",
+       "price": 1.2797077031210258
+      },
+      {
+       "t": 1797580800,
+       "state": "TP1",
+       "price": 1.2780277031210256
+      }
+     ],
+     "closed": false,
+     "r": 0.36,
+     "last_t": 1797580800
+    }
+   },
+   "usdjpy": {
+    "label": "USDJPY",
+    "price": 161.69252,
+    "change_pct": 0.14,
+    "check": {
+     "price": 161.69252,
+     "ts": 1797625080,
+     "sources": [
+      "Twelve Data",
+      "Alpha Vantage"
+     ],
+     "other": 161.67519412,
+     "gap": 0.01732588000001556,
+     "tolerance": 0.05,
+     "status": "Verified",
+     "note": "Alpha Vantage agreed at 16:18 UTC (inside that hour's range)",
+     "checked_at": 1797610695,
+     "check_range": [
+      161.63032,
+      161.72736
+     ],
+     "market_closed": true
+    },
+    "bias": "sideways",
+    "summary": {
+     "en": "Sideways bias. No trade plan right now.",
+     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "US Dollar / Yen rose 0.14% to 161.69.",
+     "bn": "ডলার / ইয়েন 0.14% কিছুটা উঠেছে, দাম এখন 161.69।"
+    },
+    "body": {
+     "en": [
+      "Structurally, the market is a sideways range (ADX 29 is high, but the direction keeps changing), and the 1-hour chart agrees.",
+      "Price sits between resistance at 161.84–161.99 and support at 161.40–161.51.",
+      "The 161.51–161.84 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 57 (positive).",
+      "The broad dollar index is +0.5% on the week, which supports USDJPY.",
+      "Speculators cut longs or added shorts last week (net change -9,954).",
+      "US 10-year yields are +6 bp on the week, the main driver for USD/JPY.",
+      "In the news: Investing.com Commodities writes “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার নির্দিষ্ট সীমার মধ্যে ওঠানামা (রেঞ্জ)-তে (ADX 29 বেশি, কিন্তু দিক বারবার বদলাচ্ছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 161.84–161.99 (এখানে 6 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 161.40–161.51।",
+      "মাঝের 161.51–161.84 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 57 (ইতিবাচক)।",
+      "সপ্তাহে ডলার সূচক +0.5%, যা সহায়ক।",
+      "গত সপ্তাহে স্পেকুলেটররা লং কমিয়েছে বা শর্ট বাড়িয়েছে (নেট পরিবর্তন -9,954)।",
+      "সপ্তাহে আমেরিকার ১০ বছরের ইল্ড +6 bp, যা USD/JPY-এর প্রধান চালক।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব ডলার / ইয়েন-এর জন্য ইতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "range",
+     "score": 0.5,
+     "adx": 20.1,
+     "bb_width_rank": 85,
+     "squeeze": false,
+     "ema_fast": 161.54843267870731,
+     "ema_slow": 161.61421162411824,
+     "reasons": [
+      "ADX 20 shows no strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "range",
+     "score": -0.5,
+     "adx": 28.8,
+     "bb_width_rank": 81,
+     "squeeze": false,
+     "ema_fast": 161.66807334275163,
+     "ema_slow": 161.54085827751632,
+     "reasons": [
+      "ADX 29 is high, but the direction keeps changing"
+     ]
+    },
+    "momentum": {
+     "rsi": 56.9,
+     "state": "positive",
+     "macd_turn": null,
+     "stoch_k": 89,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 161.83939,
+       "hi": 161.98926,
+       "mid": 161.91432500000002,
+       "touches": 6,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 162.0263,
+       "hi": 162.17634,
+       "mid": 162.10132,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "resistance"
+      },
+      {
+       "lo": 162.19237,
+       "hi": 162.27062,
+       "mid": 162.231495,
+       "touches": 4,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 161.40219,
+       "hi": 161.5142,
+       "mid": 161.458195,
+       "touches": 8,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 161.23308,
+       "hi": 161.36182,
+       "mid": 161.29745,
+       "touches": 9,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 161.07195,
+       "hi": 161.21706,
+       "mid": 161.14450499999998,
+       "touches": 9,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": [
+      {
+       "lo": 161.6325,
+       "hi": 161.77246,
+       "mid": 161.70247999999998,
+       "touches": 14,
+       "strength": 1.0,
+       "kind": "inside"
+      }
+     ]
+    },
+    "no_trade_zone": [
+     161.5142,
+     161.83939
+    ],
+    "atr": 0.15509306599304984,
+    "patterns": [
+     {
+      "name": "doji",
+      "bias": 0,
+      "bars_ago": 2
+     }
+    ],
+    "plan": {
+     "id": "PS-1218-USD",
+     "key": "usdjpy",
+     "tf": "1H",
+     "setup": "retest",
+     "direction": "BUY",
+     "entry": [
+      160.86074701937875,
+      160.9881
+     ],
+     "sl": 160.7121685419873,
+     "tps": [
+      161.46592450322981,
+      161.6894945032298,
+      161.9309745032298
+     ],
+     "conviction": "A",
+     "score": 0.76,
+     "rr1": 2.551181719810142,
+     "valid_until": 1797625139,
+     "created": 1797581939,
+     "published_at": 1797581939,
+     "state": "PENDING",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close below 160.71",
+     "why": [
+      "resistance broke in the last five bars and now acts as support"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:2.6",
+       "bn": "TP1 পর্যন্ত R:R ১:2.6"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": false,
+       "text": "No high-impact event in the entry window",
+       "bn": "এন্ট্রির সময়ে বড় কোনো ইভেন্ট নেই"
+      }
+     ]
+    }
+   },
+   "ethusd": {
+    "label": "ETHUSD",
+    "price": 1562.39,
+    "change_pct": 3.07,
+    "check": {
+     "price": 1562.39,
+     "ts": 1797697045,
+     "sources": [
+      "Binance",
+      "CoinGecko"
+     ],
+     "other": 1560.62,
+     "gap": 1.7700000000002092,
+     "tolerance": 6.249560000000002,
+     "status": "Verified"
+    },
+    "bias": "bullish",
+    "summary": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    },
+    "headline": {
+     "en": "Ether jumped 3.07% to 1,562.39, its highest close in 16 sessions.",
+     "bn": "ইথার 3.07% উঠেছে, দাম এখন 1,562.39; গত 16 সেশনের মধ্যে এটি সর্বোচ্চ ক্লোজ।"
+    },
+    "body": {
+     "en": [
+      "Structurally, the market is an uptrend (price above the 20 and 50 averages and higher highs and higher lows), and the 1-hour chart agrees.",
+      "The nearest resistance is 1,572.63–1,575.79 (once tested) and the first support is 1,551.46–1,554.62.",
+      "The 1,554.62–1,572.63 area in between is too narrow to trade with a sensible stop.",
+      "RSI is 66 (positive).",
+      "Crypto sentiment reads 12 (extreme fear) from 7 a week ago. Extreme fear has often come near short-term lows, but it is not a signal on its own.",
+      "Equity volatility (VIX) is −5.8 points on the week at 20.4; bitcoin has tended to trade with risk appetite.",
+      "In the news: Investing.com Commodities says “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”. Higher US rate expectations usually lift the dollar and weigh on gold and bitcoin, which pay no interest.",
+      "No trade plan right now: price is stuck in the no-trade zone. Waiting is a position too."
+     ],
+     "bn": [
+      "বড় টাইমফ্রেমে বাজার ঊর্ধ্বমুখী প্রবণতা-তে (দাম ২০ ও ৫০ গড়ের ওপরে ও উঁচু হাই ও উঁচু লো তৈরি হচ্ছে); ছোট চার্টও একই কথা বলছে।",
+      "ওপরে রেজিস্ট্যান্স 1,572.63–1,575.79 (এখানে 1 বার দাম থেমেছে), নিচে প্রথম সাপোর্ট 1,551.46–1,554.62।",
+      "মাঝের 1,554.62–1,572.63 এলাকা এত সরু যে যুক্তিসংগত স্টপসহ ট্রেড করা যায় না।",
+      "RSI 66 (ইতিবাচক)।",
+      "ক্রিপ্টো সেন্টিমেন্ট সূচক 12 (extreme fear), এক সপ্তাহ আগে ছিল 7।",
+      "শেয়ারবাজারের ভোলাটিলিটি VIX সপ্তাহে −5.8 পয়েন্ট, এখন 20.4।",
+      "খবরে: Investing.com Commodities জানিয়েছে “Gold drops about 2% for the week as dollar surges on reinforced Fed rate hike bets”। এর প্রভাব ইথার-এর জন্য নেতিবাচক।",
+      "এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই: দাম নো-ট্রেড জোনের ভেতরে। অপেক্ষা করাও একটি সিদ্ধান্ত।"
+     ]
+    },
+    "regime": {
+     "label": "uptrend",
+     "score": 2.5,
+     "adx": 52.9,
+     "bb_width_rank": 22,
+     "squeeze": false,
+     "ema_fast": 1548.3722842529257,
+     "ema_slow": 1507.0376445826569,
+     "reasons": [
+      "price above the 20 and 50 averages",
+      "higher highs and higher lows",
+      "ADX 53 shows a strong trend"
+     ]
+    },
+    "htf_regime": {
+     "label": "uptrend",
+     "score": 2.5,
+     "adx": 29.7,
+     "bb_width_rank": 88,
+     "squeeze": false,
+     "ema_fast": 1491.1299997555352,
+     "ema_slow": 1465.4324958540506,
+     "reasons": [
+      "price above the 20 and 50 averages",
+      "higher highs and higher lows",
+      "ADX 30 shows a trend"
+     ]
+    },
+    "momentum": {
+     "rsi": 65.6,
+     "state": "positive",
+     "macd_turn": null,
+     "stoch_k": 33,
+     "divergence": null
+    },
+    "zones": {
+     "resistance": [
+      {
+       "lo": 1572.6261386649082,
+       "hi": 1575.7938613350918,
+       "mid": 1574.21,
+       "touches": 1,
+       "strength": 0.7,
+       "kind": "resistance"
+      },
+      {
+       "lo": 1589.97,
+       "hi": 1597.87,
+       "mid": 1593.92,
+       "touches": 2,
+       "strength": 1.0,
+       "kind": "resistance"
+      }
+     ],
+     "support": [
+      {
+       "lo": 1551.4561386649082,
+       "hi": 1554.6238613350918,
+       "mid": 1553.04,
+       "touches": 1,
+       "strength": 0.66,
+       "kind": "support"
+      },
+      {
+       "lo": 1534.68,
+       "hi": 1548.14,
+       "mid": 1541.41,
+       "touches": 3,
+       "strength": 1.0,
+       "kind": "support"
+      },
+      {
+       "lo": 1508.54,
+       "hi": 1518.35,
+       "mid": 1513.445,
+       "touches": 4,
+       "strength": 1.0,
+       "kind": "support"
+      }
+     ],
+     "inside": []
+    },
+    "no_trade_zone": [
+     1554.6238613350918,
+     1572.6261386649082
+    ],
+    "atr": 15.838613350917026,
+    "patterns": [
+     {
+      "name": "inside bar",
+      "bias": 0,
+      "bars_ago": 0
+     }
+    ],
+    "plan": {
+     "id": "PS-1219-ETH",
+     "key": "ethusd",
+     "tf": "1H",
+     "setup": "pullback",
+     "direction": "BUY",
+     "entry": [
+      1536.5683955947368,
+      1548.14
+     ],
+     "sl": 1523.0681904552628,
+     "tps": [
+      1663.0713992657895,
+      1682.3574066078952,
+      1701.6434139500009
+     ],
+     "conviction": "A",
+     "score": 0.88,
+     "rr1": 6.2593153329807345,
+     "valid_until": 1797718661,
+     "created": 1797675461,
+     "published_at": 1797675461,
+     "state": "PENDING",
+     "management": "Close 50% at TP1 and move the stop to entry; 30% at TP2; 20% at TP3",
+     "invalidation": "1H close below 1523.07",
+     "why": [
+      "higher-timeframe uptrend",
+      "nearest support has 3 touches"
+     ],
+     "checks": [
+      {
+       "id": "no_trade_zone",
+       "ok": true,
+       "text": "Entry outside no-trade zone",
+       "bn": "এন্ট্রি নো-ট্রেড জোনের বাইরে"
+      },
+      {
+       "id": "conflict",
+       "ok": true,
+       "text": "No conflicting plan",
+       "bn": "বিরোধী কোনো প্ল্যান নেই"
+      },
+      {
+       "id": "rr",
+       "ok": true,
+       "text": "R:R to TP1 is 1:6.3",
+       "bn": "TP1 পর্যন্ত R:R ১:6.3"
+      },
+      {
+       "id": "stop_atr",
+       "ok": true,
+       "text": "Stop is 1.0× ATR away",
+       "bn": "স্টপ 1.0× ATR দূরে"
+      },
+      {
+       "id": "price_check",
+       "ok": true,
+       "warn": false,
+       "text": "Two-source price",
+       "bn": "দুই উৎসে মেলানো দাম"
+      },
+      {
+       "id": "events",
+       "ok": true,
+       "warn": false,
+       "text": "No high-impact event in the entry window",
+       "bn": "এন্ট্রির সময়ে বড় কোনো ইভেন্ট নেই"
+      }
+     ]
+    }
+   }
+  },
+  "exposure": {
+   "legs": {
+    "XAU": -1,
+    "USD": 0,
+    "BTC": 1,
+    "JPY": -1,
+    "ETH": 1
+   },
+   "usd": 0,
+   "summary": "Dollar exposure cancels out across the plans: some gain if the dollar rises, others if it falls.",
+   "same_direction_cluster": false
+  }
+ }
+}
