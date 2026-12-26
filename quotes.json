@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T16:17:23+00:00",
+ "sources": [
+  "Alpha Vantage",
+  "Binance",
+  "CoinGecko",
+  "Twelve Data"
+ ],
+ "data": {
+  "xauusd": {
+   "price": 3640.066,
+   "ts": 1798229820,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 3636.7960844799,
+   "gap": 3.2699155200998575,
+   "tolerance": 1.820033,
+   "status": "Mismatch",
+   "note": "sources differ by 3.2699, above the 1.82 limit",
+   "market_closed": true
+  },
+  "btcusd": {
+   "price": 49320.05,
+   "ts": 1798301841,
+   "sources": [
+    "Binance",
+    "CoinGecko"
+   ],
+   "other": 49306.0,
+   "gap": 14.05000000000291,
+   "tolerance": 197.28020000000004,
+   "status": "Verified"
+  },
+  "eurusd": {
+   "price": 1.07045,
+   "ts": 1798229820,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 1.07161712,
+   "gap": 0.001167120000000077,
+   "tolerance": 0.0005,
+   "status": "Mismatch",
+   "note": "sources differ by 0.0011671, above the 0.0005 limit",
+   "market_closed": true
+  },
+  "gbpusd": {
+   "price": 1.27914,
+   "ts": 1798229820,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 1.27921961,
+   "gap": 7.961000000000773e-05,
+   "tolerance": 0.0005,
+   "status": "Verified",
+   "note": "Alpha Vantage agreed at 12:17 UTC (inside that hour's range)",
+   "checked_at": 1798201063,
+   "check_range": [
+    1.279,
+    1.28043
+   ],
+   "market_closed": true
+  },
+  "usdjpy": {
+   "price": 161.9556,
+   "ts": 1798229820,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 161.82119711,
+   "gap": 0.13440288999998984,
+   "tolerance": 0.05,
+   "status": "Verified",
+   "note": "Alpha Vantage agreed at 15:11 UTC (inside that hour's range)",
+   "checked_at": 1798211501,
+   "check_range": [
+    161.84801,
+    162.1796
+   ],
+   "market_closed": true
+  },
+  "ethusd": {
+   "price": 1574.56,
+   "ts": 1798301842,
+   "sources": [
+    "Binance",
+    "CoinGecko"
+   ],
+   "other": 1573.63,
+   "gap": 0.9299999999998363,
+   "tolerance": 6.298240000000001,
+   "status": "Verified"
+  }
+ }
+}

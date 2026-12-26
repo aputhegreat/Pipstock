@@ -1,0 +1,114 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T16:17:58+00:00",
+ "sources": [],
+ "data": {
+  "prices": {
+   "ok": true,
+   "at": "2026-12-26T16:17:23+00:00",
+   "instruments": 6,
+   "mismatches": [
+    "xauusd",
+    "eurusd"
+   ]
+  },
+  "candles": {
+   "ok": true,
+   "at": "2026-12-26T16:17:32+00:00",
+   "sets": 18
+  },
+  "macro": {
+   "ok": true,
+   "at": "2026-12-26T16:17:38+00:00",
+   "series": 8
+  },
+  "calendar": {
+   "ok": true,
+   "at": "2026-12-26T16:17:38+00:00",
+   "events": 41
+  },
+  "analysis": {
+   "ok": true,
+   "at": "2026-12-26T16:17:46+00:00",
+   "instruments": 6,
+   "new_signals": []
+  },
+  "news": {
+   "ok": true,
+   "at": "2026-12-26T16:17:46+00:00",
+   "stories": 73,
+   "feeds_ok": 13,
+   "feeds": 14,
+   "feeds_off": 3,
+   "failing": [
+    "fe-stock"
+   ]
+  },
+  "track": {
+   "ok": true,
+   "at": "2026-12-26T16:17:46+00:00",
+   "signals": 174,
+   "closed": 94
+  },
+  "dse": {
+   "ok": true,
+   "at": "2026-12-26T16:17:57+00:00",
+   "companies": 394,
+   "with_price": 394,
+   "refreshed": 0,
+   "with_profile": 394,
+   "with_history": 394
+  },
+  "us": {
+   "ok": true,
+   "at": "2026-12-26T16:17:57+00:00",
+   "skipped": "weekend: no US session",
+   "companies": 10
+  },
+  "bdt": {
+   "ok": true,
+   "at": "2026-12-26T16:17:57+00:00",
+   "usd_bdt": 124.9355,
+   "check": 0.09
+  },
+  "treasury": {
+   "ok": true,
+   "at": "2026-12-26T16:17:57+00:00",
+   "rows": 10,
+   "bill91": 9.0101,
+   "curve": 5
+  },
+  "alerts": {
+   "ok": true,
+   "at": "2026-12-26T16:17:58+00:00",
+   "linked": true,
+   "rules": 0,
+   "fired": 0,
+   "sent": 0,
+   "new_links": 0,
+   "updated": 0,
+   "refused": 0,
+   "reply_errors": 0,
+   "weekly": "sent"
+  },
+  "portfolio": {
+   "ok": true,
+   "at": "2026-12-26T16:17:58+00:00",
+   "users": 1
+  },
+  "brief": {
+   "ok": true,
+   "at": "2026-12-26T16:17:58+00:00"
+  },
+  "backtest": {
+   "ok": true,
+   "at": "2026-12-26T16:17:58+00:00",
+   "skipped": "fresh"
+  },
+  "item_errors": {
+   "ok": true,
+   "count": 0,
+   "examples": []
+  }
+ }
+}

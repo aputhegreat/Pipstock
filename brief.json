@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T16:17:58+00:00",
+ "sources": [
+  "Pipstock rules engine"
+ ],
+ "data": {
+  "title": {
+   "en": "Buyers return across markets",
+   "bn": "বাজারে ক্রেতারা ফিরছে"
+  },
+  "macro": {
+   "en": [
+    "US 10-year yield 5.02% (+18 bp on the week); real yield 2.86%.",
+    "The dollar is firmer on the week (+0.6%).",
+    "Brent crude at $93.0, +9.7 dollars on the week.",
+    "Risk mood: steady (VIX 15.7).",
+    "No high-impact releases in the next 36 hours."
+   ],
+   "bn": [
+    "আমেরিকার ১০ বছরের ইল্ড 5.02% (সপ্তাহে +18 bp); রিয়েল ইল্ড 2.86%।",
+    "সপ্তাহে ডলার শক্ত হয়েছে (+0.6%)।",
+    "ব্রেন্ট ক্রুড $93.0।",
+    "ঝুঁকির মনোভাব: স্থিতিশীল (VIX 15.7)।",
+    "আগামী ৩৬ ঘণ্টায় বড় প্রভাবের কোনো ডাটা নেই।"
+   ]
+  },
+  "markets": [
+   {
+    "key": "xauusd",
+    "label": "XAUUSD",
+    "price": 3640.066,
+    "bias": "sideways",
+    "plan": {
+     "en": "Sideways bias. No trade plan right now.",
+     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "btcusd",
+    "label": "BTCUSD",
+    "price": 49320.05,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "eurusd",
+    "label": "EURUSD",
+    "price": 1.07045,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "gbpusd",
+    "label": "GBPUSD",
+    "price": 1.27914,
+    "bias": "sideways",
+    "plan": {
+     "en": "Sideways bias. No trade plan right now.",
+     "bn": "বায়াস সাইডওয়েজ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "usdjpy",
+    "label": "USDJPY",
+    "price": 161.9556,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   },
+   {
+    "key": "ethusd",
+    "label": "ETHUSD",
+    "price": 1574.56,
+    "bias": "bullish",
+    "plan": {
+     "en": "Bullish bias. No trade plan right now.",
+     "bn": "বায়াস বুলিশ। এই মুহূর্তে কোনো ট্রেড প্ল্যান নেই।"
+    }
+   }
+  ],
+  "dse": {
+   "en": "DSEX 5,605.40 (−0.12%; +0.3% over a month). Turnover ৳881 crore, below its 20-day average of ৳1,073 crore. 97 shares rose, 235 fell and 62 were unchanged. Strongest sector: Jute (+3.14%); weakest: MutFund (−2.56%). Most traded: DOMINAGE (৳444.7 mn).",
+   "bn": "DSEX 5,605.40 (−0.12%; এক মাসে +0.3%)। লেনদেন ৳881 কোটি, ২০ দিনের গড় ৳1,073 কোটির নিচে। 97টি শেয়ারের দাম বেড়েছে, 235টির কমেছে, 62টি অপরিবর্তিত। সবচেয়ে ভালো খাত: Jute (+3.14%); সবচেয়ে দুর্বল: MutFund (−2.56%)। সবচেয়ে বেশি লেনদেন: DOMINAGE (৳444.7 মিলিয়ন)।"
+  },
+  "results": [
+   "PS-1224-USD USDJPY buy: Tp3 (+1.7R)"
+  ],
+  "sessions": {
+   "tokyo": [
+    "6:00 AM",
+    "3:00 PM"
+   ],
+   "london": [
+    "2:00 PM",
+    "10:30 PM"
+   ],
+   "new_york": [
+    "7:00 PM",
+    "4:00 AM"
+   ],
+   "overlap": [
+    "7:00 PM",
+    "10:30 PM"
+   ]
+  },
+  "weekly_close": "Sat 02 Jan, 4:00 AM",
+  "next_dse_open": "Sun 27 Dec, 10:00 AM",
+  "clock_changes": []
+ }
+}

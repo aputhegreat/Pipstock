@@ -1,0 +1,3986 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T16:17:46+00:00",
+ "sources": [
+  "CoinDesk",
+  "Cointelegraph",
+  "DSE disclosures",
+  "MarketWatch",
+  "Prothom Alo Business",
+  "The Business Standard"
+ ],
+ "data": {
+  "stories": [
+   {
+    "code": "REGL",
+    "title": "BSEC NEWS: Awareness Message for Investors",
+    "summary": "(Continuation of BSEC News - Awareness Message for Investors) 3. Do not pay any heed to rumors at the time of trading shares; it may cause loss to you. Even spreading rumor is legally prohibited. (Ref.: SEC letter no. SEC/SRMIC/2010/726 dated November 23, 2010). (end)",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/REGL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Regulatory",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/REGL"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/REGL"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/REGL"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "us_stocks",
+     "dse"
+    ],
+    "companies": [
+     "REGL"
+    ],
+    "topics": [
+     "geopolitics",
+     "regulation"
+    ],
+    "tone": -0.245,
+    "tone_words": [
+     "loss"
+    ],
+    "impact": {
+     "us_stocks": -1,
+     "REGL": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     },
+     {
+      "rule": "company_profit_down",
+      "why": "Lower earnings weigh on the share price."
+     }
+    ],
+    "importance": 0.684,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: BSEC NEWS: Awareness Message for Investors",
+      "impact": "Negative for US stocks and negative for REGL. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: BSEC NEWS: Awareness Message for Investors",
+      "impact": "মার্কিন শেয়ারবাজার-এর জন্য নেতিবাচক ও REGL-এর জন্য নেতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.68
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "title": "Square Pharma director Kazi Iqbal Harun to buy 5 lakh shares worth Tk10.7cr",
+    "link": "https://www.tbsnews.net/economy/stocks/square-pharma-director-kazi-iqbal-harun-buy-5-lakh-shares-worth-tk107cr-1643666",
+    "ts": 1798300500,
+    "summary": "He will buy the shares through the public and block markets within the next 30 working days, according to a Dhaka Stock Exchange disclosure.",
+    "source": "The Business Standard",
+    "source_id": "tbs-stocks",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "SQURPHARMA"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.578,
+    "card": {
+     "en": {
+      "news": "The Business Standard: Square Pharma director Kazi Iqbal Harun to buy 5 lakh shares worth Tk10.7cr",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "The Business Standard: Square Pharma director Kazi Iqbal Harun to buy 5 lakh shares worth Tk10.7cr",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.58
+    },
+    "time_dhaka": "Sat 26 Dec, 9:55 PM"
+   },
+   {
+    "code": "JHRML",
+    "title": "JHRML: Regarding the Revised Date and Venue/Mode of the 18th AGM",
+    "summary": "Refer to their earlier news disseminated by DSE on 28.10.2026 regarding Dividend Declaration, the company has further informed that 18th Annual General Meeting of the company will be held on January 20, 2027, at 11:00 a.m. instead of January 24, 2027 through a hybrid system combining the physical…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/JHRML",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "JHRML"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.149,
+    "tone_words": [
+     "dividend"
+    ],
+    "impact": {
+     "JHRML": 1
+    },
+    "rules": [
+     {
+      "rule": "company_dividend",
+      "why": "A dividend declaration usually draws income buyers before the record date."
+     }
+    ],
+    "importance": 0.577,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: JHRML: Regarding the Revised Date and Venue/Mode of the 18th AGM",
+      "impact": "Positive for JHRML. A dividend declaration usually draws income buyers before the record date.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: JHRML: Regarding the Revised Date and Venue/Mode of the 18th AGM",
+      "impact": "JHRML-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.58
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "VFSTDL",
+    "title": "VFSTDL: Regarding the Venue/Mode of the AGM",
+    "summary": "Refer to their earlier news disseminated by DSE on 29.10.2026 regarding Dividend Declaration, the company has further informed that the AGM will be held on December 30, 2026 at 10:30 AM through Hybrid System at factory location, RS-36, Vill.: Gazipur, BOF: Gazipur Sador, Gazipur, Bangladesh. Link…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/VFSTDL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "VFSTDL"
+    ],
+    "topics": [
+     "dividend",
+     "regulation"
+    ],
+    "tone": 0.149,
+    "tone_words": [
+     "dividend"
+    ],
+    "impact": {
+     "VFSTDL": 1
+    },
+    "rules": [
+     {
+      "rule": "company_dividend",
+      "why": "A dividend declaration usually draws income buyers before the record date."
+     }
+    ],
+    "importance": 0.577,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: VFSTDL: Regarding the Venue/Mode of the AGM",
+      "impact": "Positive for VFSTDL. A dividend declaration usually draws income buyers before the record date.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: VFSTDL: Regarding the Venue/Mode of the AGM",
+      "impact": "VFSTDL-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.58
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "POWERGRID",
+    "title": "POWERGRID: Regarding change of Venue/Mode of 30th AGM",
+    "summary": "Refer to their earlier news disseminated by DSE on 09.11.2026 regarding Dividend Declaration, the company has further informed that it has decided that the upcoming 30th Annual General Meeting (AGM) of the company, scheduled to be held on 06 February 2027, will be held on a Digital Platform…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/POWERGRID",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "POWERGRID"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.149,
+    "tone_words": [
+     "dividend"
+    ],
+    "impact": {
+     "POWERGRID": 1
+    },
+    "rules": [
+     {
+      "rule": "company_dividend",
+      "why": "A dividend declaration usually draws income buyers before the record date."
+     }
+    ],
+    "importance": 0.569,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: POWERGRID: Regarding change of Venue/Mode of 30th AGM",
+      "impact": "Positive for POWERGRID. A dividend declaration usually draws income buyers before the record date.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: POWERGRID: Regarding change of Venue/Mode of 30th AGM",
+      "impact": "POWERGRID-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.57
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "title": "The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
+    "link": "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
+    "ts": 1798290060,
+    "summary": "Nvidia and Micron are poised to lift S&P 500 profit growth for one more year. Then come the tough questions.",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "us_stocks"
+    ],
+    "companies": [
+     "NVDA"
+    ],
+    "topics": [
+     "growth",
+     "earnings"
+    ],
+    "tone": 0.572,
+    "tone_words": [
+     "growth",
+     "growth",
+     "profit",
+     "growth"
+    ],
+    "impact": {
+     "NVDA": 1
+    },
+    "rules": [],
+    "importance": 0.563,
+    "card": {
+     "en": {
+      "news": "MarketWatch: The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
+      "impact": "Positive for NVDA.",
+      "watch": "Operating cash flow per share against EPS in the full report."
+     },
+     "bn": {
+      "news": "MarketWatch: The S&P 500’s earnings growth runs through Nvidia and Micron — for now",
+      "impact": "NVDA-এর জন্য ইতিবাচক।",
+      "watch": "পূর্ণ প্রতিবেদনে শেয়ারপ্রতি অপারেটিং ক্যাশ ফ্লো বনাম EPS।"
+     },
+     "confidence": 0.56
+    },
+    "time_dhaka": "Sat 26 Dec, 7:01 PM"
+   },
+   {
+    "code": "EXCH",
+    "title": "DSE NEWS: Awareness message",
+    "summary": "DSE NEWS: All Stock Dealers, Stock Brokers and Authorized Representatives are asked to strictly follow the code of conduct as enumerated in the Second Schedule to the Securities and Exchange Commission (Stock Dealer, Stock Broker and Authorized Representative) Rules, 2000.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EXCH",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "EXCH"
+    ],
+    "topics": [
+     "geopolitics"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.56,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: DSE NEWS: Awareness message",
+      "impact": "Mostly neutral. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: DSE NEWS: Awareness message",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.56
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "title": "Alltex shares surge 25% despite no undisclosed information",
+    "link": "https://www.tbsnews.net/economy/stocks/alltex-shares-surge-25-despite-no-undisclosed-information-1643681",
+    "ts": 1798300800,
+    "summary": "According to DSE data, Alltex shares rose to Tk40.60 on 24 December from Tk32.40 on 17 December, gaining Tk8.20, or 25.3%, in a week.",
+    "source": "The Business Standard",
+    "source_id": "tbs-stocks",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.848,
+    "tone_words": [
+     "surge",
+     "surge",
+     "rose"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.559,
+    "card": {
+     "en": {
+      "news": "The Business Standard: Alltex shares surge 25% despite no undisclosed information",
+      "impact": "Leans positive in tone.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "The Business Standard: Alltex shares surge 25% despite no undisclosed information",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.56
+    },
+    "time_dhaka": "Sat 26 Dec, 10:00 PM"
+   },
+   {
+    "code": "ACTIVEFINE",
+    "title": "ACTIVEFINE: Inspection of the factory premises of Active Fine Chemicals Limited",
+    "summary": "A team of DSE visited the factory premises of Active Fine Chemicals Limited on June 25, 2026 and found the operation/production closed.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ACTIVEFINE",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ACTIVEFINE"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "ACTIVEFINE"
+    ],
+    "topics": [
+     "regulation"
+    ],
+    "tone": -0.635,
+    "tone_words": [
+     "fine",
+     "fine",
+     "fine"
+    ],
+    "impact": {
+     "ACTIVEFINE": -1
+    },
+    "rules": [],
+    "importance": 0.55,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ACTIVEFINE: Inspection of the factory premises of Active Fine Chemicals Limited",
+      "impact": "Negative for ACTIVEFINE.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: ACTIVEFINE: Inspection of the factory premises of Active Fine Chemicals Limited",
+      "impact": "ACTIVEFINE-এর জন্য নেতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.55
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "title": "BSEC halves minimum IPO capital requirement, cuts approval time by 20 days",
+    "link": "https://www.tbsnews.net/economy/stocks/bsec-halves-minimum-ipo-capital-requirement-cuts-approval-time-20-days-1643671",
+    "ts": 1798300800,
+    "summary": "Regulator also cuts approval timeline by 20 days, relaxes valuation rules.",
+    "source": "The Business Standard",
+    "source_id": "tbs-stocks",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [],
+    "topics": [
+     "regulation",
+     "ipo"
+    ],
+    "tone": 0.635,
+    "tone_words": [
+     "approval",
+     "approval",
+     "approval"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.53,
+    "card": {
+     "en": {
+      "news": "The Business Standard: BSEC halves minimum IPO capital requirement, cuts approval time by 20 days",
+      "impact": "Leans positive in tone.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "The Business Standard: BSEC halves minimum IPO capital requirement, cuts approval time by 20 days",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.53
+    },
+    "time_dhaka": "Sat 26 Dec, 10:00 PM"
+   },
+   {
+    "code": "ALLTEX",
+    "title": "ALLTEX: Query Response",
+    "summary": "In response to the DSE query today i.e., December 24, 2026, the company has informed that there is no undisclosed material or price sensitive information of the company for recent unusual price hike and increase in trading volume of shares.",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/ALLTEX",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "ALLTEX"
+    ],
+    "topics": [],
+    "tone": 0.173,
+    "tone_words": [
+     "increase"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.529,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ALLTEX: Query Response",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: ALLTEX: Query Response",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.53
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "EBL",
+    "title": "EBL: Declaration of share transfer by a Director",
+    "summary": "(Cont. News of EBL): dated December 23, 2026. The approval letter has been issued as per BSEC's letter No. BSEC/ICAD/SRIC/2023-306/Part-V/262, dated December 17, 2026 that grants exemption from Rule 5(2) of the Bangladesh Securities and Exchange Commission (Subidhabhogi Babsha Nishiddhokoron)…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EBL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EBL"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "EBL"
+    ],
+    "topics": [
+     "regulation"
+    ],
+    "tone": 0.245,
+    "tone_words": [
+     "approval"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.527,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: EBL: Declaration of share transfer by a Director",
+      "impact": "Leans positive in tone.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: EBL: Declaration of share transfer by a Director",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.53
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ASIAINS",
+    "title": "ASIAINS: Query Response",
+    "summary": "In response to the DSE query dated December 22, 2026, the company has informed that there is no undisclosed price sensitive information of the company for recent unusual price hike and increase in trading volume of shares.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ASIAINS",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "ASIAINS"
+    ],
+    "topics": [],
+    "tone": 0.173,
+    "tone_words": [
+     "increase"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.523,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ASIAINS: Query Response",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: ASIAINS: Query Response",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "SQURPHARMA",
+    "title": "SQURPHARMA: Buy Declaration of a Director",
+    "summary": "Mr. Kazi Iqbal Harun, one of the Directors of the Company, has expressed his intention to buy 500,000 shares of the company at prevailing market price (in the Public and Block Market) through Dhaka Stock Exchange PLC. within next 30 working days.",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/SQURPHARMA",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "SQURPHARMA"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.518,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SQURPHARMA: Buy Declaration of a Director",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: SQURPHARMA: Buy Declaration of a Director",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "QUASEMIND",
+    "title": "QUASEMIND: Category Change",
+    "summary": "The Company will be placed in 'B' category from existing 'A' category with effect from December 27, 2026 as the Company has approved 2% Cash Dividend for the year ended June 30, 2026.",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/QUASEMIND",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "QUASEMIND"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.149,
+    "tone_words": [
+     "dividend"
+    ],
+    "impact": {
+     "QUASEMIND": 1
+    },
+    "rules": [
+     {
+      "rule": "company_dividend",
+      "why": "A dividend declaration usually draws income buyers before the record date."
+     }
+    ],
+    "importance": 0.515,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: QUASEMIND: Category Change",
+      "impact": "Positive for QUASEMIND. A dividend declaration usually draws income buyers before the record date.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: QUASEMIND: Category Change",
+      "impact": "QUASEMIND-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.52
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "EXCH",
+    "title": "DSE NEWS: Daily Turnover of Main Board",
+    "summary": "Today's (24.12.2026) Total Trades: 227,743; Volume: 225,848,768 and Turnover: Tk. 8,814.47 million.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EXCH",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "EXCH"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: DSE NEWS: Daily Turnover of Main Board",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: DSE NEWS: Daily Turnover of Main Board",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "1STPRIMFMF",
+    "title": "1STPRIMFMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.36 per unit on the basis of current market price and Tk. 15.18 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 187,230,923.82 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/1STPRIMFMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/1STPRIMFMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "bd_macro"
+    ],
+    "companies": [
+     "1STPRIMFMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: 1STPRIMFMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: 1STPRIMFMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "AFCAGRO",
+    "title": "AFCAGRO: Inspection of the factory premises of AFC Agro Biotech Ltd.",
+    "summary": "A team of DSE visited the factory premises of AFC Agro Biotech Limited on July 09, 2026 and found the operation/production closed.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/AFCAGRO",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/AFCAGRO"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "AFCAGRO"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: AFCAGRO: Inspection of the factory premises of AFC Agro Biotech Ltd.",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: AFCAGRO: Inspection of the factory premises of AFC Agro Biotech Ltd.",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "CNATEX",
+    "title": "CNATEX: Inspection to the factory premises of C & A Textiles Limited",
+    "summary": "A team of DSE visited the factory premises of C & A Textiles Limited on October 04, 2026 and found the operation/production closed.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/CNATEX",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/CNATEX"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "CNATEX"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: CNATEX: Inspection to the factory premises of C & A Textiles Limited",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: CNATEX: Inspection to the factory premises of C & A Textiles Limited",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "EXCH",
+    "title": "DSE NEWS: Regarding Lodging Investor Complaints through CCAM",
+    "summary": "The Investors are requested to lodge their complaints against the TREC Holder Companies and the issuer of listed securities (if any) of DSE through Customer Complaint Address Module (CCAM) (link: https://www.cdbl.com.bd/complaints.sec.gov.bd/) for addressing their complaints virtually.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EXCH",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "EXCH"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: DSE NEWS: Regarding Lodging Investor Complaints through CCAM",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: DSE NEWS: Regarding Lodging Investor Complaints through CCAM",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "EXCH",
+    "title": "DSE NEWS: Greetings Message",
+    "summary": "Honorable Investors, Good morning! Please make your investment decision based on Company fundamentals, technical analysis, price level and disclosed information. Avoid rumor-based speculations.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EXCH",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXCH"
+     }
+    ],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "EXCH"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: DSE NEWS: Greetings Message",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: DSE NEWS: Greetings Message",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "GDF",
+    "title": "DSE NEWS: Withdrawal of Authorized Representatives",
+    "summary": "Withdrawal of Authorized Representatives: Green Delta Securities Ltd. (DSE TREC No. 59) has withdrawn five of its Authorized Representatives, i) Mr. Md. Abdul Malek, ii) Mr. Mohammad Tohiduzzaman, iii) Ms. Jenifer Ferdous, iv) Mr. Mallick Md. Washif Nokib and v) Ms. Afsana Ferdous Surovi.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/GDF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "GDF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: DSE NEWS: Withdrawal of Authorized Representatives",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: DSE NEWS: Withdrawal of Authorized Representatives",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "PF1STMF",
+    "title": "PF1STMF: Sale declaration of a Sponsor",
+    "summary": "Phoenix Finance & Investments Limited, the Sponsor of the Fund, has expressed its intention to sell 1,000,000 units out of its total holding of 4,000,000 units of the Fund at the prevailing market price in the public market through Dhaka Stock Exchange PLC. (DSE) within next 30 working days.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/PF1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "dse"
+    ],
+    "companies": [
+     "PF1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.512,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: PF1STMF: Sale declaration of a Sponsor",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: PF1STMF: Sale declaration of a Sponsor",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "FEKDIL",
+    "title": "FEKDIL: Category Change",
+    "summary": "The Company will be placed in 'B' category from existing 'A' category with effect from December 24, 2026 as the Company has approved 6% Cash Dividend for the year ended June 30, 2026.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/FEKDIL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "FEKDIL"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.149,
+    "tone_words": [
+     "dividend"
+    ],
+    "impact": {
+     "FEKDIL": 1
+    },
+    "rules": [
+     {
+      "rule": "company_dividend",
+      "why": "A dividend declaration usually draws income buyers before the record date."
+     }
+    ],
+    "importance": 0.509,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: FEKDIL: Category Change",
+      "impact": "Positive for FEKDIL. A dividend declaration usually draws income buyers before the record date.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: FEKDIL: Category Change",
+      "impact": "FEKDIL-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.51
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "TB20Y0642",
+    "title": "TB20Y0642: Suspension for Record Date",
+    "summary": "Trading of 20Y BGTB 29/06/2042 Government Securities will remain suspended on record date i.e., 28.12.2026 and day before the record date i.e., 27.12.2026. Trading of the Government Securities will resume on 29.12.2026.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/TB20Y0642",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB15Y0637"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0631"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1230"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/SAIFPOWER"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/BANKASI1PB"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1242"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1231"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PREBPBOND"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/POPULAR1MF"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PHPMF1"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EBLNRBMF"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ABB1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "TB20Y0642"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.762,
+    "tone_words": [
+     "record",
+     "record",
+     "record",
+     "record"
+    ],
+    "impact": {
+     "TB20Y0642": 1
+    },
+    "rules": [],
+    "importance": 0.498,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: TB20Y0642: Suspension for Record Date",
+      "impact": "Positive for TB20Y0642.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: TB20Y0642: Suspension for Record Date",
+      "impact": "TB20Y0642-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.5
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "TB20Y0632",
+    "title": "TB20Y0632: Resumption after Record Date",
+    "summary": "Trading of 20Y BGTB 27/06/2032 Government Securities will resume on 27.12.2026.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/TB20Y0632",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0639"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1233"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0633"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1232"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB15Y1228"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1227"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0634"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB15Y0629"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0628"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PREBPBOND"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/POPULAR1MF"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PHPMF1"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EBLNRBMF"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ABB1STMF"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0640"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB15Y0635"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y0629"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TB20Y1228"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/BDSERVICE"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "TB20Y0632"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.462,
+    "tone_words": [
+     "record",
+     "record"
+    ],
+    "impact": {
+     "TB20Y0632": 1
+    },
+    "rules": [],
+    "importance": 0.48,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: TB20Y0632: Resumption after Record Date",
+      "impact": "Positive for TB20Y0632.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: TB20Y0632: Resumption after Record Date",
+      "impact": "TB20Y0632-এর জন্য ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.48
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "RENATA",
+    "title": "RENATA: Decision to hold EGM",
+    "summary": "(Cont. News of RENATA): Date of EGM: February 06, 2027, Time: 11:30 AM, Venue/Mode: Digital Platform. Record Date: January 12, 2027. (end)",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/RENATA",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/RENATA"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "RENATA"
+    ],
+    "topics": [
+     "dividend"
+    ],
+    "tone": 0.245,
+    "tone_words": [
+     "record"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.466,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: RENATA: Decision to hold EGM",
+      "impact": "Leans positive in tone.",
+      "watch": "The record date: you must hold the shares on that day to receive the dividend."
+     },
+     "bn": {
+      "news": "DSE disclosures: RENATA: Decision to hold EGM",
+      "impact": "সুর ইতিবাচক।",
+      "watch": "রেকর্ড ডেট: ডিভিডেন্ড পেতে ওই দিন শেয়ার হাতে থাকতে হবে।"
+     },
+     "confidence": 0.47
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "SJIBLPBOND",
+    "title": "SJIBLPBOND: Declaration of Coupon Rate",
+    "summary": "The Trustee of SJIBL Mudaraba Perpetual Bond has confirmed the coupon/profit rate of 8.29% for the 6th year which will be reckoned from 01 January 2027 to 31st December 2027. Range of Return 6%-10% and Margin of Rate of Return: 2.50%. Coupon payment frequency is Annual.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/SJIBLPBOND",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "SJIBLPBOND"
+    ],
+    "topics": [
+     "earnings"
+    ],
+    "tone": 0.197,
+    "tone_words": [
+     "profit"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.464,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SJIBLPBOND: Declaration of Coupon Rate",
+      "impact": "Mostly neutral.",
+      "watch": "Operating cash flow per share against EPS in the full report."
+     },
+     "bn": {
+      "news": "DSE disclosures: SJIBLPBOND: Declaration of Coupon Rate",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পূর্ণ প্রতিবেদনে শেয়ারপ্রতি অপারেটিং ক্যাশ ফ্লো বনাম EPS।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "JHRML",
+    "title": "JHRML: Credit Rating Result",
+    "summary": "Alpha Credit Rating PLC. has assigned Surveillance rating of the Company as \"A+\" in the long term and \"ST-2\" in the short term along with Stable outlook based on audited financial statement up to June 30, 2026 and relevant qualitative information till December 23, 2026.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/JHRML",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/GQBALLPEN"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/INDEXAGRO"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/IFADAUTOS"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/UNIONCAP"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EASTERNINS"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ITC"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/GPHISPAT"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "JHRML"
+    ],
+    "topics": [
+     "rating"
+    ],
+    "tone": 0.1,
+    "tone_words": [
+     "up"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.458,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: JHRML: Credit Rating Result",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: JHRML: Credit Rating Result",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ACMEPL",
+    "title": "ACMEPL: Auditor's report regarding status of IPO Proceeds utilization",
+    "summary": "ACME Pesticides Limited submitted auditor's report regarding status of IPO (Initial Public Offering) Proceeds utilization statement for the month of June 2026. To view the details, please visit:…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/ACMEPL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ACMEPL"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/AOL"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ACFL"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ACFL"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ACMEPL"
+    ],
+    "topics": [
+     "ipo"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ACMEPL: Auditor's report regarding status of IPO Proceeds utilization",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: ACMEPL: Auditor's report regarding status of IPO Proceeds utilization",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "SAMATALETH",
+    "title": "SAMATALETH: Qualified Opinion and Emphasis of Matter",
+    "summary": "The auditor of the Samata Leather Complex Ltd. has given the Qualified Opinion and Emphasis of Matter paragraph in the audited financial statements for the year ended on 30 June 2026. To view the details, please visit:…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/SAMATALETH",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "SAMATALETH"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SAMATALETH: Qualified Opinion and Emphasis of Matter",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: SAMATALETH: Qualified Opinion and Emphasis of Matter",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "VFSTDL",
+    "title": "VFSTDL: Appointment of Company Secretary",
+    "summary": "The Company has informed that the Board of Directors has approved the appointment of Md. Shohel Hossain as the Company Secretary of the Company.",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/VFSTDL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "VFSTDL"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: VFSTDL: Appointment of Company Secretary",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: VFSTDL: Appointment of Company Secretary",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "PENINSULA",
+    "title": "PENINSULA: Transfer Intention",
+    "summary": "Mr. Mustafa Tahseen Arshad, one of the Sponsor Directors of the Company, has reported his intention to transfer 12,220,032 shares out of his total holdings of 14,620,032 shares of the Company to his daughters namely Ms. Tanvira Arshad (61,10,016 shares) and Ms. Tavinda Arshad (61,10,016 shares),…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/PENINSULA",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PENINSULA"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "PENINSULA"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: PENINSULA: Transfer Intention",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: PENINSULA: Transfer Intention",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "SEAPEARL",
+    "title": "SEAPEARL: Regarding postponement of 17th AGM",
+    "summary": "The company has informed that the board of directors has decided to postpone the 17th Annual General Meeting, scheduled to be held on 28th December, 2026 at 11:00 am through Hybrid System in combination of virtual platform due to unavoidable circumstances. The rescheduled date, time and venue will…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/SEAPEARL",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "SEAPEARL"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SEAPEARL: Regarding postponement of 17th AGM",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: SEAPEARL: Regarding postponement of 17th AGM",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "AIBLPBOND",
+    "title": "AIBLPBOND: Declaration of Annual Coupon Rate",
+    "summary": "The Trustee of AIBL Mudaraba Perpetual Bond has declared 7th Annual Coupon Rate @ 8.29% for the year ending December 31, 2027.",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/AIBLPBOND",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "AIBLPBOND"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: AIBLPBOND: Declaration of Annual Coupon Rate",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: AIBLPBOND: Declaration of Annual Coupon Rate",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "ROBI",
+    "title": "ROBI: Company Acquires 3.4 MHz Spectrum from Extended 900 MHz Band",
+    "summary": "(Cont. News of ROBI): Robi will make total payment in 3 equal instalments to acquire the spectrum and the 1st instalment payment to BTRC will have to made within 30 days from the day of the auction to confirm the acquisition. This additional spectrum will enhance Robi's capacity further to better…",
+    "ts": 1798048800,
+    "link": "https://dse.com.bd/company/ROBI",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ROBI"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ROBI"
+    ],
+    "topics": [
+     "regulation"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.456,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ROBI: Company Acquires 3.4 MHz Spectrum from Extended 900 MHz Band",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: ROBI: Company Acquires 3.4 MHz Spectrum from Extended 900 MHz Band",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.46
+    },
+    "time_dhaka": "Thu 24 Dec, 12:00 AM"
+   },
+   {
+    "code": "SEMLIBBLSF",
+    "title": "SEMLIBBLSF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.84 per unit on the basis of current market price and Tk. 11.85 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 983,502,238.30 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/SEMLIBBLSF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/SEMLIBBLSF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "SEMLIBBLSF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SEMLIBBLSF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: SEMLIBBLSF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "TRUSTB1MF",
+    "title": "TRUSTB1MF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.62 per unit on the basis of current market price and Tk. 11.51 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 2,009,740,842.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/TRUSTB1MF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/TRUSTB1MF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "TRUSTB1MF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: TRUSTB1MF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: TRUSTB1MF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "POPULAR1MF",
+    "title": "POPULAR1MF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 7.16 per unit on the basis of current market price and Tk. 11.53 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 2,142,900,664.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/POPULAR1MF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/POPULAR1MF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "POPULAR1MF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: POPULAR1MF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: POPULAR1MF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "PHPMF1",
+    "title": "PHPMF1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.81 per unit on the basis of current market price and Tk. 11.40 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,920,272,222.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/PHPMF1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PHPMF1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "PHPMF1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: PHPMF1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: PHPMF1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "IFIC1STMF",
+    "title": "IFIC1STMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 7.99 per unit on the basis of current market price and Tk. 11.80 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,455,083,706.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/IFIC1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/IFIC1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "IFIC1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: IFIC1STMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: IFIC1STMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "FBFIF",
+    "title": "FBFIF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 5.99 per unit on the basis of current market price and Tk. 11.27 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 4,647,111,255.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/FBFIF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/FBFIF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "FBFIF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: FBFIF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: FBFIF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "EXIM1STMF",
+    "title": "EXIM1STMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 7.33 per unit on the basis of current market price and Tk. 11.67 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,050,409,737.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EXIM1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EXIM1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "EXIM1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: EXIM1STMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: EXIM1STMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "EBLNRBMF",
+    "title": "EBLNRBMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 5.76 per unit on the basis of current market price and Tk. 11.32 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,291,767,376.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EBLNRBMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EBLNRBMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "EBLNRBMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: EBLNRBMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: EBLNRBMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "EBL1STMF",
+    "title": "EBL1STMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.75 per unit on the basis of current market price and Tk. 11.60 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 976,939,282.00 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/EBL1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/EBL1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "EBL1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: EBL1STMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: EBL1STMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ABB1STMF",
+    "title": "ABB1STMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.80 per unit on the basis of current market price and Tk. 11.69 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,624,682,976.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ABB1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ABB1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ABB1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ABB1STMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: ABB1STMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "1JANATAMF",
+    "title": "1JANATAMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 6.20 per unit on the basis of current market price and Tk. 11.51 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,797,046,917.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/1JANATAMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/1JANATAMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "1JANATAMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: 1JANATAMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: 1JANATAMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "RELIANCE1",
+    "title": "RELIANCE1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 10.57 per unit on the basis of current market price and Tk. 10.89 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 639,493,313.00 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/RELIANCE1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/RELIANCE1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "RELIANCE1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: RELIANCE1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: RELIANCE1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "GRAMEENS2",
+    "title": "GRAMEENS2: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 16.10 per unit on the basis of current market price and Tk. 10.69 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 2,937,050,867.00 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/GRAMEENS2",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/GRAMEENS2"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "GRAMEENS2"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: GRAMEENS2: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: GRAMEENS2: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "SEMLFBSLGF",
+    "title": "SEMLFBSLGF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.96 per unit on the basis of current market price and Tk. 11.74 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 726,750,590.60 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/SEMLFBSLGF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/SEMLFBSLGF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "SEMLFBSLGF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: SEMLFBSLGF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: SEMLFBSLGF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "CAPITECGBF",
+    "title": "CAPITECGBF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.40 per unit on the basis of current market price and Tk. 10.44 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,462,867,666.01 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/CAPITECGBF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/CAPITECGBF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "CAPITECGBF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: CAPITECGBF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: CAPITECGBF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "CAPMIBBLMF",
+    "title": "CAPMIBBLMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 7.96 per unit on the basis of current market price and Tk. 11.40 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 532,036,671.79 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/CAPMIBBLMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/CAPMIBBLMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "CAPMIBBLMF"
+    ],
+    "topics": [
+     "growth"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: CAPMIBBLMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: CAPMIBBLMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "GLDNJMF",
+    "title": "GLDNJMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 10.31 per unit on the basis of current market price and Tk. 11.71 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 1,030,526,810.53 on…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/GLDNJMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/GLDNJMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "GLDNJMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: GLDNJMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: GLDNJMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ICBAGRANI1",
+    "title": "ICBAGRANI1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.71 per unit on the basis of current market price and Tk. 12.41 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 953,065,699.86 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ICBAGRANI1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ICBAGRANI1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ICBAGRANI1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ICBAGRANI1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: ICBAGRANI1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ICBSONALI1",
+    "title": "ICBSONALI1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 8.97 per unit on the basis of current market price and Tk. 12.72 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 897,045,783.40 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ICBSONALI1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ICBSONALI1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ICBSONALI1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ICBSONALI1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: ICBSONALI1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "IFILISLMF1",
+    "title": "IFILISLMF1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 7.41 per unit on the basis of current market price and Tk. 11.40 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 740,551,670.50 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/IFILISLMF1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/IFILISLMF1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "IFILISLMF1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: IFILISLMF1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: IFILISLMF1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "PF1STMF",
+    "title": "PF1STMF: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 8.75 per unit on the basis of current market price and Tk. 12.38 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 525,278,310.06 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/PF1STMF",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PF1STMF"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "PF1STMF"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: PF1STMF: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: PF1STMF: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ICB3RDNRB",
+    "title": "ICB3RDNRB: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 8.48 per unit on the basis of current market price and Tk. 12.40 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 848,391,916.60 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ICB3RDNRB",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ICB3RDNRB"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ICB3RDNRB"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ICB3RDNRB: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: ICB3RDNRB: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "PRIME1ICBA",
+    "title": "PRIME1ICBA: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 8.54 per unit on the basis of current market price and Tk. 12.91 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 853,974,871.08 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/PRIME1ICBA",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/PRIME1ICBA"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "PRIME1ICBA"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: PRIME1ICBA: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: PRIME1ICBA: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ICBEPMF1S1",
+    "title": "ICBEPMF1S1: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 8.31 per unit on the basis of current market price and Tk. 12.32 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 623,295,411.25 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ICBEPMF1S1",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ICBEPMF1S1"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ICBEPMF1S1"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ICBEPMF1S1: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "Follow-up statements from officials."
+     },
+     "bn": {
+      "news": "DSE disclosures: ICBEPMF1S1: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "ICBAMCL2ND",
+    "title": "ICBAMCL2ND: Daily NAV",
+    "summary": "On the close of operation on 23-Dec-2026, the Fund has reported Net Asset Value (NAV) of Tk. 9.46 per unit on the basis of current market price and Tk. 13.23 per unit on the basis of cost price against face value of Tk. 10.00 whereas total Net Assets of the Fund stood at Tk. 473,057,240.45 on the…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/ICBAMCL2ND",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/ICBAMCL2ND"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "ICBAMCL2ND"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: ICBAMCL2ND: Daily NAV",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: ICBAMCL2ND: Daily NAV",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "AIBLPBOND",
+    "title": "AIBLPBOND: Price Limit Open",
+    "summary": "There will be no price limit on the trading of the AIBL Mudaraba Perpetual Bond today (24.12.2026) following its corporate declaration.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/AIBLPBOND",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/SJIBLPBOND"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "AIBLPBOND"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: AIBLPBOND: Price Limit Open",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: AIBLPBOND: Price Limit Open",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "GREENDELT",
+    "title": "GREENDELT: Lifting of Suspension & Resumption of Marine Cargo Insurance Business",
+    "summary": "The company has informed that the Insurance Development and Regulatory Authority (IDRA) vide its letter dated 21 December 2026 has lifted the suspension imposed on the Marine Cargo insurance business of Green Delta Insurance PLC, thereby permitting the Company to resume its Marine Cargo insurance…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/GREENDELT",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "GREENDELT"
+    ],
+    "topics": [
+     "regulation"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: GREENDELT: Lifting of Suspension & Resumption of Marine Cargo Insurance Business",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: GREENDELT: Lifting of Suspension & Resumption of Marine Cargo Insurance Business",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "BEXIMCO",
+    "title": "BEXIMCO: Ordinary Shares of BEXIMCO credited against BEXGSUKUK",
+    "summary": "The company has informed that a total 2,24,69,197 ordinary shares of Tk. 10.00 each of BEXIMCO has already been credited on 23rd December, 2026 to the respective BO IDs of the 157 Nos. of Sukukholders who applied for conversion of their Sukuk holdings into ordinary shares of BEXIMCO and as such…",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/BEXIMCO",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/BEXGSUKUK"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "BEXIMCO"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: BEXIMCO: Ordinary Shares of BEXIMCO credited against BEXGSUKUK",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: BEXIMCO: Ordinary Shares of BEXIMCO credited against BEXGSUKUK",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "NTC",
+    "title": "NTC: Change of venue of AGM",
+    "summary": "The company has informed that the 47th and 48th Annual General Meetings (AGMs) of the Company will be held exclusively through an online platform instead of the hybrid mode on December 30, 2026, at 10:30 a.m. and 11:30 a.m., respectively.",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/NTC",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "AGM notice",
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "NTC"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: NTC: Change of venue of AGM",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "DSE disclosures: NTC: Change of venue of AGM",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "code": "BEXGSUKUK",
+    "title": "BEXGSUKUK: Conversion of Beximco Green Sukuk Al Istisna'a",
+    "summary": "(Cont. news of BEXGSUKUK): After the conversion process, the total sukuk holding is 27,67,79,448 (Twenty Seven Crore Sixty Seven Lakh Seventy Nine Thousand Four Hundred Forty Eight). (end)",
+    "ts": 1797962400,
+    "link": "https://dse.com.bd/company/BEXGSUKUK",
+    "source": "DSE disclosures",
+    "source_id": "dse-news",
+    "weight": 1.0,
+    "lang": "en",
+    "markets": [
+     "dse"
+    ],
+    "disclosure": true,
+    "dse_type": "Price sensitive",
+    "also": [
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/BEXGSUKUK"
+     },
+     {
+      "source": "DSE disclosures",
+      "link": "https://dse.com.bd/company/BEXGSUKUK"
+     }
+    ],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "BEXGSUKUK"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.452,
+    "card": {
+     "en": {
+      "news": "DSE disclosures: BEXGSUKUK: Conversion of Beximco Green Sukuk Al Istisna'a",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "DSE disclosures: BEXGSUKUK: Conversion of Beximco Green Sukuk Al Istisna'a",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.45
+    },
+    "time_dhaka": "Wed 23 Dec, 12:00 AM"
+   },
+   {
+    "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
+    "link": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+    "ts": 1798208670,
+    "summary": "An attacker found a bug at the crypto exchange, and helped themselves to USDC and cbBTC. Customer funds were unaffected, the company said.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "security"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     },
+     {
+      "rule": "crypto_hack",
+      "why": "Security incidents tend to hurt crypto sentiment."
+     }
+    ],
+    "importance": 0.434,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Coinbase exploited for more than $80 million through deposit-processing bug",
+      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 49,126–49,277 and support on ether at 1,562.27–1,564.49."
+     },
+     "bn": {
+      "news": "CoinDesk: Coinbase exploited for more than $80 million through deposit-processing bug",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 49,126–49,277 ও ইথার-এর সাপোর্ট 1,562.27–1,564.49।"
+     },
+     "confidence": 0.43
+    },
+    "time_dhaka": "Fri 25 Dec, 8:24 PM"
+   },
+   {
+    "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+    "link": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+    "ts": 1798288200,
+    "summary": "A University of Amsterdam study found that a widely used training dataset lets models peek at the future. The top model's score fell from 0.846 to 0.291 once the leak was closed, low enough that a far simpler model beats it.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.05,
+    "tone_words": [
+     "fell",
+     "beats"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.405,
+    "card": {
+     "en": {
+      "news": "CoinDesk: AI models built to catch bitcoin criminals look far better on paper than they are",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "CoinDesk: AI models built to catch bitcoin criminals look far better on paper than they are",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.41
+    },
+    "time_dhaka": "Sat 26 Dec, 6:30 PM"
+   },
+   {
+    "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+    "link": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
+    "ts": 1798203600,
+    "summary": "Three regulatory developments this month could make it easier for investors to trade, hold and move assets between traditional and blockchain-based markets.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd",
+     "us_stocks"
+    ],
+    "companies": [],
+    "topics": [
+     "regulation"
+    ],
+    "tone": -0.197,
+    "tone_words": [
+     "down",
+     "down"
+    ],
+    "impact": {},
+    "rules": [],
+    "importance": 0.397,
+    "card": {
+     "en": {
+      "news": "CoinDesk: The SEC is breaking down the barriers between Wall Street and crypto",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "CoinDesk: The SEC is breaking down the barriers between Wall Street and crypto",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.4
+    },
+    "time_dhaka": "Fri 25 Dec, 7:00 PM"
+   },
+   {
+    "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+    "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "ts": 1798286400,
+    "summary": "ESMA’s MiCA register faces scrutiny over broken white paper links, duplicate provider records and missing firms as the regulator prepares a new system for 2027.",
+    "source": "Cointelegraph",
+    "source_id": "cointelegraph",
+    "weight": 0.7,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "regulation"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.397,
+    "card": {
+     "en": {
+      "news": "Cointelegraph: EU’s MiCA crypto register shows cracks 2 years after rollout",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "Cointelegraph: EU’s MiCA crypto register shows cracks 2 years after rollout",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.4
+    },
+    "time_dhaka": "Sat 26 Dec, 6:00 PM"
+   },
+   {
+    "title": "I don’t want to exchange holiday gifts with my friends anymore. How can I get out of it?",
+    "link": "https://www.marketwatch.com/story/i-dont-want-to-exchange-holiday-gifts-with-my-friends-anymore-how-can-i-get-out-of-it-cf36030a?mod=mw_rss_topstories",
+    "ts": 1798293840,
+    "summary": "‘One friend is a terrible gift giver, choosing cheap items from Amazon that I would feel bad giving anyone’",
+    "source": "MarketWatch",
+    "source_id": "marketwatch",
+    "weight": 0.85,
+    "lang": "en",
+    "markets": [
+     "us"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [],
+    "companies": [
+     "AMZN"
+    ],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.395,
+    "card": {
+     "en": {
+      "news": "MarketWatch: I don’t want to exchange holiday gifts with my friends anymore. How can I get out of it?",
+      "impact": "Mostly neutral.",
+      "watch": "The market's reaction in the next session."
+     },
+     "bn": {
+      "news": "MarketWatch: I don’t want to exchange holiday gifts with my friends anymore. How can I get out of it?",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.4
+    },
+    "time_dhaka": "Sat 26 Dec, 8:04 PM"
+   },
+   {
+    "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+    "link": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+    "ts": 1798201800,
+    "summary": "Customers can buy bitcoin and ether with rubles through Sberbank’s Android app and website, with transfers to outside wallets planned for early 2027.",
+    "source": "CoinDesk",
+    "source_id": "coindesk",
+    "weight": 0.9,
+    "lang": "en",
+    "markets": [
+     "crypto"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "btcusd",
+     "ethusd"
+    ],
+    "companies": [],
+    "topics": [
+     "geopolitics",
+     "regulation"
+    ],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {
+     "btcusd": -1,
+     "ethusd": -1
+    },
+    "rules": [
+     {
+      "rule": "risk_off",
+      "why": "Geopolitical stress tends to send money to safe havens such as gold and the yen."
+     }
+    ],
+    "importance": 0.366,
+    "card": {
+     "en": {
+      "news": "CoinDesk: Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+      "impact": "Negative for bitcoin and negative for ether. Geopolitical stress tends to send money to safe havens such as gold and the yen.",
+      "watch": "Support on bitcoin at 49,126–49,277 and support on ether at 1,562.27–1,564.49."
+     },
+     "bn": {
+      "news": "CoinDesk: Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+      "impact": "বিটকয়েন-এর জন্য নেতিবাচক ও ইথার-এর জন্য নেতিবাচক।",
+      "watch": "বিটকয়েন-এর সাপোর্ট 49,126–49,277 ও ইথার-এর সাপোর্ট 1,562.27–1,564.49।"
+     },
+     "confidence": 0.37
+    },
+    "time_dhaka": "Fri 25 Dec, 6:30 PM"
+   },
+   {
+    "title": "পিস্তল ঠেকিয়ে ১০৫ ভরি সোনা লুট, ফেরত দিয়ে ডাকাত বললেন রাস্তায় কুড়িয়ে পেয়েছেন",
+    "link": "https://www.prothomalo.com/bangladesh/crime/x49sfeo9g8",
+    "ts": 1798295417,
+    "summary": "",
+    "source": "Prothom Alo Business",
+    "source_id": "prothomalo-biz",
+    "weight": 0.75,
+    "lang": "bn",
+    "markets": [
+     "dse"
+    ],
+    "also": [],
+    "outlets": 1,
+    "assets": [
+     "xauusd"
+    ],
+    "companies": [],
+    "topics": [],
+    "tone": 0.0,
+    "tone_words": [],
+    "impact": {},
+    "rules": [],
+    "importance": 0.354,
+    "card": {
+     "en": {
+      "news": "Prothom Alo Business: পিস্তল ঠেকিয়ে ১০৫ ভরি সোনা লুট, ফেরত দিয়ে ডাকাত বললেন রাস্তায় কুড়িয়ে পেয়েছেন",
+      "impact": "Mostly neutral.",
+      "watch": "Whether other outlets confirm the story."
+     },
+     "bn": {
+      "news": "Prothom Alo Business: পিস্তল ঠেকিয়ে ১০৫ ভরি সোনা লুট, ফেরত দিয়ে ডাকাত বললেন রাস্তায় কুড়িয়ে পেয়েছেন",
+      "impact": "মোটামুটি নিরপেক্ষ।",
+      "watch": "পরের সেশনে বাজারের প্রতিক্রিয়া।"
+     },
+     "confidence": 0.35
+    },
+    "time_dhaka": "Sat 26 Dec, 8:30 PM"
+   }
+  ],
+  "by_asset": {
+   "us_stocks": [
+    "https://dse.com.bd/company/REGL",
+    "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories",
+    "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto"
+   ],
+   "dse": [
+    "https://dse.com.bd/company/REGL",
+    "https://www.tbsnews.net/economy/stocks/square-pharma-director-kazi-iqbal-harun-buy-5-lakh-shares-worth-tk107cr-1643666",
+    "https://dse.com.bd/company/JHRML",
+    "https://dse.com.bd/company/VFSTDL",
+    "https://dse.com.bd/company/POWERGRID",
+    "https://dse.com.bd/company/EXCH",
+    "https://www.tbsnews.net/economy/stocks/alltex-shares-surge-25-despite-no-undisclosed-information-1643681",
+    "https://dse.com.bd/company/ACTIVEFINE"
+   ],
+   "REGL": [
+    "https://dse.com.bd/company/REGL"
+   ],
+   "SQURPHARMA": [
+    "https://www.tbsnews.net/economy/stocks/square-pharma-director-kazi-iqbal-harun-buy-5-lakh-shares-worth-tk107cr-1643666",
+    "https://dse.com.bd/company/SQURPHARMA"
+   ],
+   "JHRML": [
+    "https://dse.com.bd/company/JHRML",
+    "https://dse.com.bd/company/JHRML"
+   ],
+   "VFSTDL": [
+    "https://dse.com.bd/company/VFSTDL",
+    "https://dse.com.bd/company/VFSTDL"
+   ],
+   "POWERGRID": [
+    "https://dse.com.bd/company/POWERGRID"
+   ],
+   "NVDA": [
+    "https://www.marketwatch.com/story/the-s-p-500s-earnings-growth-runs-through-nvidia-and-micron-for-now-4d483bc0?mod=mw_rss_topstories"
+   ],
+   "EXCH": [
+    "https://dse.com.bd/company/EXCH",
+    "https://dse.com.bd/company/EXCH",
+    "https://dse.com.bd/company/EXCH",
+    "https://dse.com.bd/company/EXCH"
+   ],
+   "ACTIVEFINE": [
+    "https://dse.com.bd/company/ACTIVEFINE"
+   ],
+   "ALLTEX": [
+    "https://dse.com.bd/company/ALLTEX"
+   ],
+   "EBL": [
+    "https://dse.com.bd/company/EBL"
+   ],
+   "ASIAINS": [
+    "https://dse.com.bd/company/ASIAINS"
+   ],
+   "QUASEMIND": [
+    "https://dse.com.bd/company/QUASEMIND"
+   ],
+   "bd_macro": [
+    "https://dse.com.bd/company/1STPRIMFMF"
+   ],
+   "1STPRIMFMF": [
+    "https://dse.com.bd/company/1STPRIMFMF"
+   ],
+   "AFCAGRO": [
+    "https://dse.com.bd/company/AFCAGRO"
+   ],
+   "CNATEX": [
+    "https://dse.com.bd/company/CNATEX"
+   ],
+   "GDF": [
+    "https://dse.com.bd/company/GDF"
+   ],
+   "PF1STMF": [
+    "https://dse.com.bd/company/PF1STMF",
+    "https://dse.com.bd/company/PF1STMF"
+   ],
+   "FEKDIL": [
+    "https://dse.com.bd/company/FEKDIL"
+   ],
+   "TB20Y0642": [
+    "https://dse.com.bd/company/TB20Y0642"
+   ],
+   "TB20Y0632": [
+    "https://dse.com.bd/company/TB20Y0632"
+   ],
+   "RENATA": [
+    "https://dse.com.bd/company/RENATA"
+   ],
+   "SJIBLPBOND": [
+    "https://dse.com.bd/company/SJIBLPBOND"
+   ],
+   "ACMEPL": [
+    "https://dse.com.bd/company/ACMEPL"
+   ],
+   "SAMATALETH": [
+    "https://dse.com.bd/company/SAMATALETH"
+   ],
+   "PENINSULA": [
+    "https://dse.com.bd/company/PENINSULA"
+   ],
+   "SEAPEARL": [
+    "https://dse.com.bd/company/SEAPEARL"
+   ],
+   "AIBLPBOND": [
+    "https://dse.com.bd/company/AIBLPBOND",
+    "https://dse.com.bd/company/AIBLPBOND"
+   ],
+   "ROBI": [
+    "https://dse.com.bd/company/ROBI"
+   ],
+   "SEMLIBBLSF": [
+    "https://dse.com.bd/company/SEMLIBBLSF"
+   ],
+   "TRUSTB1MF": [
+    "https://dse.com.bd/company/TRUSTB1MF"
+   ],
+   "POPULAR1MF": [
+    "https://dse.com.bd/company/POPULAR1MF"
+   ],
+   "PHPMF1": [
+    "https://dse.com.bd/company/PHPMF1"
+   ],
+   "IFIC1STMF": [
+    "https://dse.com.bd/company/IFIC1STMF"
+   ],
+   "FBFIF": [
+    "https://dse.com.bd/company/FBFIF"
+   ],
+   "EXIM1STMF": [
+    "https://dse.com.bd/company/EXIM1STMF"
+   ],
+   "EBLNRBMF": [
+    "https://dse.com.bd/company/EBLNRBMF"
+   ],
+   "EBL1STMF": [
+    "https://dse.com.bd/company/EBL1STMF"
+   ],
+   "ABB1STMF": [
+    "https://dse.com.bd/company/ABB1STMF"
+   ],
+   "1JANATAMF": [
+    "https://dse.com.bd/company/1JANATAMF"
+   ],
+   "RELIANCE1": [
+    "https://dse.com.bd/company/RELIANCE1"
+   ],
+   "GRAMEENS2": [
+    "https://dse.com.bd/company/GRAMEENS2"
+   ],
+   "SEMLFBSLGF": [
+    "https://dse.com.bd/company/SEMLFBSLGF"
+   ],
+   "CAPITECGBF": [
+    "https://dse.com.bd/company/CAPITECGBF"
+   ],
+   "CAPMIBBLMF": [
+    "https://dse.com.bd/company/CAPMIBBLMF"
+   ],
+   "GLDNJMF": [
+    "https://dse.com.bd/company/GLDNJMF"
+   ],
+   "ICBAGRANI1": [
+    "https://dse.com.bd/company/ICBAGRANI1"
+   ],
+   "ICBSONALI1": [
+    "https://dse.com.bd/company/ICBSONALI1"
+   ],
+   "IFILISLMF1": [
+    "https://dse.com.bd/company/IFILISLMF1"
+   ],
+   "ICB3RDNRB": [
+    "https://dse.com.bd/company/ICB3RDNRB"
+   ],
+   "PRIME1ICBA": [
+    "https://dse.com.bd/company/PRIME1ICBA"
+   ],
+   "ICBEPMF1S1": [
+    "https://dse.com.bd/company/ICBEPMF1S1"
+   ],
+   "ICBAMCL2ND": [
+    "https://dse.com.bd/company/ICBAMCL2ND"
+   ],
+   "GREENDELT": [
+    "https://dse.com.bd/company/GREENDELT"
+   ],
+   "BEXIMCO": [
+    "https://dse.com.bd/company/BEXIMCO"
+   ],
+   "NTC": [
+    "https://dse.com.bd/company/NTC"
+   ],
+   "BEXGSUKUK": [
+    "https://dse.com.bd/company/BEXGSUKUK"
+   ],
+   "btcusd": [
+    "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+    "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+    "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
+    "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients"
+   ],
+   "ethusd": [
+    "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+    "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
+    "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients"
+   ],
+   "AMZN": [
+    "https://www.marketwatch.com/story/i-dont-want-to-exchange-holiday-gifts-with-my-friends-anymore-how-can-i-get-out-of-it-cf36030a?mod=mw_rss_topstories"
+   ],
+   "xauusd": [
+    "https://www.prothomalo.com/bangladesh/crime/x49sfeo9g8"
+   ]
+  },
+  "feeds": {
+   "fxstreet": {
+    "ok": false,
+    "error": "disabled: 403 Forbidden from GitHub servers since 30 Oct 2026: FXStreet refuses automated server requests, so it stays off unless licensed"
+   },
+   "investing-fx": {
+    "ok": true,
+    "items": 10,
+    "newest": "2026-12-26 07:33 UTC"
+   },
+   "investing-commod": {
+    "ok": true,
+    "items": 10,
+    "newest": "2026-12-26 16:04 UTC"
+   },
+   "kitco": {
+    "ok": false,
+    "error": "disabled: 404 since 30 Oct 2026 and no official replacement address found; MINING.COM Gold covers gold news instead"
+   },
+   "mining-gold": {
+    "ok": false,
+    "error": "disabled: 403 Forbidden from GitHub servers on 1 Nov 2026: the site refuses automated server requests"
+   },
+   "coindesk": {
+    "ok": true,
+    "items": 15,
+    "newest": "2026-12-26 12:30 UTC"
+   },
+   "cointelegraph": {
+    "ok": true,
+    "items": 30,
+    "newest": "2026-12-26 12:00 UTC"
+   },
+   "fed": {
+    "ok": true,
+    "items": 20,
+    "newest": "2026-12-21 21:00 UTC"
+   },
+   "ecb": {
+    "ok": true,
+    "items": 15,
+    "newest": "2026-12-24 07:00 UTC"
+   },
+   "tbs-stocks": {
+    "ok": true,
+    "items": 20,
+    "newest": "2026-12-26 16:00 UTC"
+   },
+   "dailystar-biz": {
+    "ok": true,
+    "items": 0
+   },
+   "fe-stock": {
+    "ok": false,
+    "error": "https://thefinancialexpress.com.bd/feed: HTTP Error 404: Not Found"
+   },
+   "prothomalo-biz": {
+    "ok": true,
+    "items": 58,
+    "newest": "2026-12-26 16:08 UTC"
+   },
+   "dse-news": {
+    "ok": true,
+    "items": 300,
+    "newest": "2026-12-23 18:00 UTC"
+   },
+   "marketwatch": {
+    "ok": true,
+    "items": 10,
+    "newest": "2026-12-26 15:42 UTC"
+   },
+   "cnbc-markets": {
+    "ok": true,
+    "items": 30,
+    "newest": "2026-12-24 06:41 UTC"
+   },
+   "sec-press": {
+    "ok": true,
+    "items": 25,
+    "newest": "2026-12-21 16:52 UTC"
+   }
+  }
+ }
+}

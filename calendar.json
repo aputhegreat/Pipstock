@@ -1,0 +1,378 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-26T16:17:38+00:00",
+ "sources": [
+  "Forex Factory (unofficial feed)"
+ ],
+ "data": [
+  {
+   "ts": 1797813000,
+   "country": "AUD",
+   "title": "Private Sector Credit m/m",
+   "impact": 1,
+   "forecast": "0.4%",
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797814800,
+   "country": "CNY",
+   "title": "1-y Loan Prime Rate",
+   "impact": 1,
+   "forecast": "3.00%",
+   "previous": "3.00%",
+   "actual": null
+  },
+  {
+   "ts": 1797814800,
+   "country": "CNY",
+   "title": "5-y Loan Prime Rate",
+   "impact": 1,
+   "forecast": "3.50%",
+   "previous": "3.50%",
+   "actual": null
+  },
+  {
+   "ts": 1797818400,
+   "country": "NZD",
+   "title": "Credit Card Spending y/y",
+   "impact": 1,
+   "forecast": null,
+   "previous": "5.0%",
+   "actual": null
+  },
+  {
+   "ts": 1797850800,
+   "country": "EUR",
+   "title": "German Buba Monthly Report",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797850800,
+   "country": "GBP",
+   "title": "CBI Realized Sales",
+   "impact": 1,
+   "forecast": "8",
+   "previous": "9",
+   "actual": null
+  },
+  {
+   "ts": 1797865200,
+   "country": "EUR",
+   "title": "Consumer Confidence",
+   "impact": 1,
+   "forecast": "-17",
+   "previous": "-17",
+   "actual": null
+  },
+  {
+   "ts": 1797899400,
+   "country": "AUD",
+   "title": "Monetary Policy Meeting Minutes",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797915600,
+   "country": "JPY",
+   "title": "BOJ Core CPI y/y",
+   "impact": 1,
+   "forecast": null,
+   "previous": "2.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797922800,
+   "country": "GBP",
+   "title": "Current Account",
+   "impact": 1,
+   "forecast": "-20.1B",
+   "previous": "-19.9B",
+   "actual": null
+  },
+  {
+   "ts": 1797922800,
+   "country": "GBP",
+   "title": "Final GDP q/q",
+   "impact": 1,
+   "forecast": "0.7%",
+   "previous": "0.7%",
+   "actual": null
+  },
+  {
+   "ts": 1797922800,
+   "country": "GBP",
+   "title": "Public Sector Net Borrowing",
+   "impact": 1,
+   "forecast": "10.9B",
+   "previous": "17.0B",
+   "actual": null
+  },
+  {
+   "ts": 1797922800,
+   "country": "GBP",
+   "title": "Revised Business Investment q/q",
+   "impact": 1,
+   "forecast": "0.4%",
+   "previous": "0.4%",
+   "actual": null
+  },
+  {
+   "ts": 1797945300,
+   "country": "USD",
+   "title": "ADP Weekly Employment Change",
+   "impact": 1,
+   "forecast": null,
+   "previous": "1.3K",
+   "actual": null
+  },
+  {
+   "ts": 1797946200,
+   "country": "CAD",
+   "title": "NHPI m/m",
+   "impact": 1,
+   "forecast": "-0.1%",
+   "previous": "-0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1797948000,
+   "country": "CNY",
+   "title": "CB Leading Index m/m",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1797951600,
+   "country": "USD",
+   "title": "CB Consumer Confidence",
+   "impact": 2,
+   "forecast": "101.6",
+   "previous": "103.3",
+   "actual": null
+  },
+  {
+   "ts": 1797951600,
+   "country": "USD",
+   "title": "Richmond Manufacturing Index",
+   "impact": 1,
+   "forecast": "4",
+   "previous": "3",
+   "actual": null
+  },
+  {
+   "ts": 1797975000,
+   "country": "USD",
+   "title": "API Weekly Statistical Bulletin",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1797983400,
+   "country": "JPY",
+   "title": "Monetary Policy Meeting Minutes",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1798009200,
+   "country": "EUR",
+   "title": "German Import Prices m/m",
+   "impact": 1,
+   "forecast": "-0.4%",
+   "previous": "1.8%",
+   "actual": null
+  },
+  {
+   "ts": 1798016400,
+   "country": "CHF",
+   "title": "UBS Economic Expectations",
+   "impact": 1,
+   "forecast": null,
+   "previous": "2.3",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "CAD",
+   "title": "GDP m/m",
+   "impact": 3,
+   "forecast": "0.2%",
+   "previous": "-0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Core PCE Price Index m/m",
+   "impact": 3,
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Final GDP q/q",
+   "impact": 3,
+   "forecast": "4.3%",
+   "previous": "4.3%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Final GDP Price Index q/q",
+   "impact": 2,
+   "forecast": "1.9%",
+   "previous": "1.9%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Core Durable Goods Orders m/m",
+   "impact": 1,
+   "forecast": "0.4%",
+   "previous": "0.5%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Durable Goods Orders m/m",
+   "impact": 1,
+   "forecast": "-0.7%",
+   "previous": "0.2%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Personal Income m/m",
+   "impact": 1,
+   "forecast": "0.3%",
+   "previous": "0.7%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Personal Spending m/m",
+   "impact": 1,
+   "forecast": "0.3%",
+   "previous": "0.3%",
+   "actual": null
+  },
+  {
+   "ts": 1798032600,
+   "country": "USD",
+   "title": "Unemployment Claims",
+   "impact": 1,
+   "forecast": "190K",
+   "previous": "181K",
+   "actual": null
+  },
+  {
+   "ts": 1798038000,
+   "country": "USD",
+   "title": "New Home Sales",
+   "impact": 1,
+   "forecast": "655K",
+   "previous": "701K",
+   "actual": null
+  },
+  {
+   "ts": 1798039800,
+   "country": "USD",
+   "title": "Crude Oil Inventories",
+   "impact": 1,
+   "forecast": "-0.9M",
+   "previous": "-2.1M",
+   "actual": null
+  },
+  {
+   "ts": 1798045200,
+   "country": "USD",
+   "title": "Natural Gas Storage",
+   "impact": 1,
+   "forecast": "-100B",
+   "previous": "-55B",
+   "actual": null
+  },
+  {
+   "ts": 1798050600,
+   "country": "CAD",
+   "title": "BOC Summary of Deliberations",
+   "impact": 1,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1798069800,
+   "country": "JPY",
+   "title": "SPPI y/y",
+   "impact": 1,
+   "forecast": "4.0%",
+   "previous": "4.2%",
+   "actual": null
+  },
+  {
+   "ts": 1798083840,
+   "country": "JPY",
+   "title": "BOJ Gov Ueda Speaks",
+   "impact": 3,
+   "forecast": null,
+   "previous": null,
+   "actual": null
+  },
+  {
+   "ts": 1798155000,
+   "country": "JPY",
+   "title": "Tokyo Core CPI y/y",
+   "impact": 2,
+   "forecast": "3.2%",
+   "previous": "2.9%",
+   "actual": null
+  },
+  {
+   "ts": 1798155000,
+   "country": "JPY",
+   "title": "Unemployment Rate",
+   "impact": 1,
+   "forecast": "2.4%",
+   "previous": "2.4%",
+   "actual": null
+  },
+  {
+   "ts": 1798174800,
+   "country": "JPY",
+   "title": "Housing Starts y/y",
+   "impact": 1,
+   "forecast": "0.5%",
+   "previous": "-10.0%",
+   "actual": null
+  },
+  {
+   "ts": 1798189200,
+   "country": "CNY",
+   "title": "Foreign Direct Investment ytd/y",
+   "impact": 1,
+   "forecast": null,
+   "previous": "-2.4%",
+   "actual": null
+  }
+ ]
+}
