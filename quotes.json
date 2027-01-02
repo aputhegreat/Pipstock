@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "generated_at": "2027-01-02T16:17:17+00:00",
+ "sources": [
+  "Alpha Vantage",
+  "Binance",
+  "CoinGecko",
+  "Twelve Data"
+ ],
+ "data": {
+  "xauusd": {
+   "price": 3575.87299,
+   "ts": 1798834620,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 3576.8641274508,
+   "gap": 0.9911374508001245,
+   "tolerance": 1.787936495,
+   "status": "Verified",
+   "note": "Alpha Vantage agreed at 16:02 UTC (inside that hour's range)",
+   "checked_at": 1798819364,
+   "check_range": [
+    3575.84098,
+    3576.07891
+   ],
+   "market_closed": true
+  },
+  "btcusd": {
+   "price": 46832.29,
+   "ts": 1798906636,
+   "sources": [
+    "Binance",
+    "CoinGecko"
+   ],
+   "other": 46837.0,
+   "gap": 4.709999999999127,
+   "tolerance": 187.32916,
+   "status": "Verified"
+  },
+  "eurusd": {
+   "price": 1.05421,
+   "ts": 1798834620,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 1.05522443,
+   "gap": 0.0010144299999998996,
+   "tolerance": 0.0005,
+   "status": "Mismatch",
+   "note": "Alpha Vantage 1.0552 at 18:17 UTC is outside that hour's range 1.054-1.0543",
+   "checked_at": 1798827455,
+   "check_range": [
+    1.05396,
+    1.05431
+   ],
+   "market_closed": true
+  },
+  "gbpusd": {
+   "price": 1.26704,
+   "ts": 1798834620,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 1.26677924,
+   "gap": 0.000260759999999971,
+   "tolerance": 0.0005,
+   "status": "Verified",
+   "note": "Alpha Vantage agreed at 12:18 UTC (inside that hour's range)",
+   "checked_at": 1798805883,
+   "check_range": [
+    1.26637,
+    1.26785
+   ],
+   "market_closed": true
+  },
+  "usdjpy": {
+   "price": 162.97906,
+   "ts": 1798834680,
+   "sources": [
+    "Twelve Data",
+    "Alpha Vantage"
+   ],
+   "other": 162.55344167,
+   "gap": 0.42561832999999183,
+   "tolerance": 0.05,
+   "status": "Mismatch",
+   "note": "Alpha Vantage 162.55 at 18:18 UTC is outside that hour's range 162.94-163.01",
+   "checked_at": 1798827480,
+   "check_range": [
+    162.93695,
+    163.00576
+   ],
+   "market_closed": true
+  },
+  "ethusd": {
+   "price": 1494.43,
+   "ts": 1798906637,
+   "sources": [
+    "Binance",
+    "CoinGecko"
+   ],
+   "other": 1513.14,
+   "gap": 18.710000000000036,
+   "tolerance": 5.977720000000001,
+   "status": "Mismatch",
+   "note": "sources differ by 18.71, above the 5.9777 limit"
+  }
+ }
+}
